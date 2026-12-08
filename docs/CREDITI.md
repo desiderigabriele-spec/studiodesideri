@@ -38,9 +38,24 @@ Schermate piccole usate solo nella pagina delle proposte, per mostrare da dove v
 | Modello «dalla pianta alla casa» | Codice scritto per questo progetto, nessuna libreria | Nostro |
 | Disegno della casa con il tetto sollevato (`tre-d/spaccato.jpg`) | Fatto con Blender dallo script `tre-d/spaccato.py` e dalla pianta `tre-d/pianta.svg`. Casa di esempio, non reale | Blender è software libero (GPL); il disegno prodotto è nostro |
 
+## Filmato di apertura
+
+Usato in `proposte/2026-12-08-esperienza/film/`.
+
+| Cosa | Come è fatto | Licenza |
+|---|---|---|
+| Filmato «dal progetto alla casa» (10 immagini chiave e 8 spezzoni da 5 secondi, orizzontali e verticali) | Creato l'8 dicembre 2026 con Higgsfield, dall'account dello studio, su nostra descrizione. Poi tagliato in fotogrammi con ffmpeg | I termini d'uso di Higgsfield, punto 4.4, dicono che Higgsfield non rivendica la proprietà di ciò che si crea e non ne limita l'uso commerciale. Letti l'8 dicembre 2026: https://higgsfield.ai/terms-of-use-agreement |
+
+Da sapere:
+
+- La villa, il terreno e le mani **non sono reali**. È un filmato illustrativo e sulla pagina c'è scritto. Non va mai usato per un immobile in vendita: lì servono solo foto vere.
+- Lo stesso punto 4.4 dice che Higgsfield può usare ciò che si crea per migliorare i propri sistemi.
+- Gli originali ad alta qualità non sono in questa cartella (pesano troppo): restano nella libreria Higgsfield dell'account. Conviene scaricarne una copia. Spezzoni usati, in ordine: orizzontali `12bb5114`, `6d8586ec`, `d812b3f4`, `2c21f32a`; verticali `fb0b65d0`, `6cfcef56`, `ba3b8276`, `a5a082d1` (inizio del codice di ogni lavoro).
+- ffmpeg è software libero (LGPL/GPL); serve solo a preparare i file, non entra nel sito.
+
 ## Codice di terzi
 
-Nessuno, per ora. Le proposte sono HTML, CSS e poco JavaScript scritti a mano.
+Nessuno, per ora. Le proposte sono HTML, CSS e poco JavaScript scritti a mano, compreso il film che avanza con lo scorrimento.
 Se nel sito definitivo servirà una libreria, entra qui prima di essere usata. GSAP si usa solo dopo il tuo sì.
 
 ## Fonti della ricerca

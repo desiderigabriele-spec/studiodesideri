@@ -7,7 +7,7 @@ Finché un dato è qui, nel sito resta un segnaposto giallo e la versione pubbli
 
 | # | Dato | Dove serve | Stato |
 |---|---|---|---|
-| 1 | Nome definitivo del marchio | Ovunque | Ipotesi: «Studio Desideri · Geometri & Immobiliare · dal 1985» |
+| 1 | Nome definitivo del marchio | Ovunque | **Confermato l'8 dicembre 2026:** «Studio Desideri · Geometri & Immobiliare · dal 1985». Resta la domanda 26 sulla parola «Studio» |
 | 2 | Indirizzo completo della sede | Contatti, piè di pagina | Manca |
 | 3 | Telefono, WhatsApp, email dello studio | Pulsanti principali | Manca |
 | 4 | Orari in cui qualcuno risponde | Home, contatti | Manca |
@@ -53,6 +53,15 @@ I riferimenti di legge sono in [ricerca/01-regole.md](ricerca/01-regole.md).
 | 27 | Una pianta vera di una casa seguita dallo studio, con permesso scritto del proprietario | Manca |
 | 28 | Dati liberi di altitudine per il plastico del Montalbano (licenza da verificare) | Da cercare, solo se scegli quell'idea |
 
+## Per il film di apertura e le aziende
+
+| # | Cosa | Stato |
+|---|---|---|
+| 29 | Lo studio segue anche il progetto e i lavori di case nuove o ristrutturazioni? Il film racconta «dal progetto alla casa finita»: se lo studio fa solo pratiche e catasto, il racconto va cambiato | Da chiedere al babbo |
+| 30 | Testi definitivi delle cinque tappe del film | Provvisori. Li scriviamo insieme |
+| 31 | Elenco delle aziende con cui lo studio lavora: nome, mestiere, da quanto tempo, e permesso scritto di nominarle (e di usare il loro marchio) | Manca |
+| 32 | Copia degli originali del film scaricata dalla libreria Higgsfield | Da fare |
+
 ---
 
 ## Messaggio pronto per il babbo
@@ -69,6 +78,8 @@ I riferimenti di legge sono in [ricerca/01-regole.md](ricerca/01-regole.md).
 > 8. Hai tre o quattro clienti storici a cui chiedere una recensione su Google?
 > 9. Hai una pianta di una casa che avete seguito, con un proprietario disposto a farcela usare? Serve per un disegno sul sito, senza nomi.
 > 10. Ci sono foto vecchie dello studio, dei cantieri, degli strumenti? Anche di carta, le scansioniamo.
+> 11. Lo studio segue anche progetti e lavori (case nuove, ristrutturazioni, direzione lavori) o solo pratiche, catasto e stime?
+> 12. Con quali aziende e professionisti lavorate di solito (imprese, impiantisti, notai, altri)? Mi servono nome e mestiere. Poi chiediamo a ognuno se possiamo scriverlo sul sito.
 
 ## Messaggio pronto per la cugina
 
