@@ -24,3 +24,16 @@ Il testo completo è nella cronologia di Higgsfield (lavoro del 8 dicembre 2026,
 - **Crediti Higgsfield:** 2 per il foglio in terracotta, 2 per il cambio colore in mattone. In totale, per il logo: 8 crediti (restano 152 su 160).
 - **Consiglio:** 10 · Quadrato e arco come logo principale; seconda scelta 01 · L'arco sul nome.
 - **Scelta:** in attesa.
+
+## Terzo giro (8 dicembre 2026, sera)
+
+- **Richiesta:** «7 o 3 ci potrebbero stare, ma non ancora è quello finale, devi farne migliori più strutturati e studiati». Poi: «devi propormi delle varianti, ma sapendo che tra quelli proposti sono quelli che mi piacciono di più».
+- **Come:** niente generatore di immagini. Dieci varianti disegnate in vettoriale con i caratteri veri (Cormorant Garamond 600 e Montserrat 500, licenza OFL), trasformati in tracciati: nessun carattere esterno da caricare. Ogni misura è dichiarata in **U** (altezza delle maiuscole di «DESIDERI»).
+- **Le dieci:** dagli angoli della 7: 01 Angoli · foglio A (cornice 1 : √2), 02 Il cartiglio, 03 Angoli in riga, 04 Il quarto angolo, 05 La squadra. Dal tetto della 3: 06 Tetto sul nome, 07 Il frontone (pendenza 17°, la minima perché STUDIO stia dentro), 08 Tetto lungo, 09 Casa aperta (22,5°), 10 Tetto nel foglio. Più due icone: «angoli» (SD) e «tetto» (D).
+- **Per ognuna:** versione a colori, costruzione con le misure, a un colore, in negativo su fondo scuro.
+- **Contrasti calcolati:** mattone #8E2B11 su carta 7,25 : 1; carta su inchiostro 13,25 : 1; mattone chiaro #D9774F (solo nel negativo) su inchiostro 4,89 : 1.
+- **File:** `giro-3.html` (pagina), `img/g3/*.svg` (48 file: 12 disegni × 4 versioni), `strumenti/costruisci.py` (disegna i loghi; i caratteri si scaricano da npm: `@fontsource/cormorant-garamond` e `@fontsource/montserrat` 5.3.1), `strumenti/pagina.py` e `strumenti/modello.html` (montano la pagina).
+- **Pagina pubblicata:** https://claude.ai/artifact/4mPGtLth5PZo2vcMEvVNaH
+- **Crediti Higgsfield:** nessuno.
+- **Consiglio:** 04 · Il quarto angolo; seconda scelta 06 · Tetto sul nome.
+- **Scelta:** in attesa.
