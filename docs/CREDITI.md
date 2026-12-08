@@ -55,7 +55,7 @@ Schermate piccole usate solo nella pagina delle proposte, per mostrare da dove v
 
 ## Filmato di apertura
 
-Usato in `proposte/2026-12-08-esperienza/film/` (fotogrammi), in `proposte/2026-12-08-presentazione/film/` (gli stessi spezzoni uniti in due filmati senza audio, con ffmpeg) e in `proposte/2026-12-08-dieci-soluzioni/img/` (sei immagini ferme prese da quei filmati).
+Usato in `proposte/2026-12-08-esperienza/film/` (fotogrammi), in `proposte/2026-12-08-presentazione/film/` (gli stessi spezzoni uniti in un filmato di 7 secondi senza audio, orizzontale e verticale, salvato in due formati, AV1 e H.264, più una versione leggera a 720p; preparati con ffmpeg) e in `proposte/2026-12-08-dieci-soluzioni/img/` (sei immagini ferme prese da quei filmati).
 
 | Cosa | Come è fatto | Licenza |
 |---|---|---|
@@ -66,7 +66,8 @@ Da sapere:
 - La villa, il terreno e le mani **non sono reali**. È un filmato illustrativo e sulla pagina c'è scritto. Non va mai usato per un immobile in vendita: lì servono solo foto vere.
 - Lo stesso punto 4.4 dice che Higgsfield può usare ciò che si crea per migliorare i propri sistemi.
 - Gli originali ad alta qualità non sono in questa cartella (pesano troppo): restano nella libreria Higgsfield dell'account. Conviene scaricarne una copia. Spezzoni usati, in ordine: orizzontali `12bb5114`, `6d8586ec`, `d812b3f4`, `2c21f32a`; verticali `fb0b65d0`, `6cfcef56`, `ba3b8276`, `a5a082d1` (inizio del codice di ogni lavoro).
-- ffmpeg è software libero (LGPL/GPL); serve solo a preparare i file, non entra nel sito.
+- ffmpeg è software libero (LGPL/GPL), e così i codificatori usati dentro ffmpeg: SVT-AV1 per i file AV1 (licenza BSD) e x264 per i file H.264 (licenza GPL). Servono solo a preparare i file, non entrano nel sito.
+- Formati scelti: AV1 è senza diritti da pagare (licenza brevetti gratuita di Alliance for Open Media); H.264 è il formato che leggono tutti. HEVC (H.265) è stato provato e scartato: avrebbe fatto risparmiare circa il 20% sugli iPhone più vecchi, ma le sue licenze sono poco chiare e la regola è non usare materiale con licenza poco chiara.
 
 ## Codice di terzi
 
