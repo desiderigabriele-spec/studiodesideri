@@ -2,8 +2,20 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": null,
-  "buildCommand": "mkdir -p _anteprima/presentazione && cp -r docs/proposte/2026-12-08-esperienza/. _anteprima/ && cp -r docs/proposte/2026-12-08-presentazione/. _anteprima/presentazione/",
+  "buildCommand": "sh scripts/anteprima.sh",
   "outputDirectory": "_anteprima",
+  "redirects": [
+    {
+      "source": "/presentazione",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/presentazione/",
+      "destination": "/",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -24,7 +36,7 @@
       ]
     },
     {
-      "source": "/presentazione/(film|fonts)/(.*)",
+      "source": "/(scorrimento|dieci)/(film|fonts)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

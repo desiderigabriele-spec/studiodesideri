@@ -5,8 +5,8 @@ Ogni proposta mostrata, con data, motivo, link e scelta fatta.
 | Data | Proposta | Perché | Dove | Scelta |
 |---|---|---|---|---|
 | 8 dicembre 2026 | Tre direzioni creative (A · L'Archivio, B · Stato di fatto, C · Foglio 1), con nome, tre marchi, studio grafico e idee 3D | Fase 3: scegliere la direzione prima di costruire il sito | Cartella [2026-12-08-direzioni/](2026-12-08-direzioni/) · pagina pubblicata: https://claude.ai/artifact/HGgECVvstgbiyuWS1zaRyp | **Scelta l'8 dicembre 2026: B · Stato di fatto**, con l'archivio per decenni della A e le quattro situazioni della C. Nome confermato: «Studio Desideri · Geometri & Immobiliare · dal 1985» |
-| 8 dicembre 2026 | Apertura con il film che scorre: a tutto schermo, dal progetto su carta alla casa finita, in versione computer e telefono | Dare al sito un tocco più «da vivere», senza togliere spazio a servizi e case in vendita | Cartella [2026-12-08-esperienza/](2026-12-08-esperienza/) · pagina pubblicata: https://claude.ai/artifact/AXQyuACD6YU7RvRM96tGfW | **In attesa.** I testi sopra il film sono provvisori |
-| 8 dicembre 2026 | Prova: presentazione che parte da sola e tre scelte. Il filmato gira senza scritte e senza scorrere (circa 9 secondi); alla fine si sceglie tra «Mi serve un geometra», «Voglio vendere casa» e «Voglio vedere le case» | Nella versione che scorre ci si perde: qui il filmato fa da presentazione e poi si sceglie subito la propria strada | Cartella [2026-12-08-presentazione/](2026-12-08-presentazione/) · pagina pubblicata: https://claude.ai/artifact/UHEdBxHif7m9a325eJZL2W · su Vercel: https://studiodesideri.vercel.app/presentazione/ | **In attesa.** I testi delle tre scelte sono provvisori |
+| 8 dicembre 2026 | Apertura con il film che scorre: a tutto schermo, dal progetto su carta alla casa finita, in versione computer e telefono | Dare al sito un tocco più «da vivere», senza togliere spazio a servizi e case in vendita | Cartella [2026-12-08-esperienza/](2026-12-08-esperienza/) · pagina pubblicata: https://claude.ai/artifact/AXQyuACD6YU7RvRM96tGfW | **Scartata l'8 dicembre 2026**: ci si perde. Resta visibile per confronto a https://studiodesideri.vercel.app/scorrimento/ |
+| 8 dicembre 2026 | Prova: presentazione che parte da sola e tre scelte. Il filmato gira senza scritte e senza scorrere (circa 7 secondi); alla fine si sceglie tra «Mi serve un geometra», «Voglio vendere casa» e «Voglio vedere le case» | Nella versione che scorre ci si perde: qui il filmato fa da presentazione e poi si sceglie subito la propria strada | Cartella [2026-12-08-presentazione/](2026-12-08-presentazione/) · pagina pubblicata: https://claude.ai/artifact/UHEdBxHif7m9a325eJZL2W · su Vercel: https://studiodesideri.vercel.app | **Scelta l'8 dicembre 2026: si tiene questa apertura**, a 7 secondi. Resta da rifare la grafica delle tre scelte (vedi la proposta sotto) |
 
 ## Tavola dei marchi in Adobe Express
 
@@ -38,20 +38,20 @@ La villa del film non esiste: è un filmato illustrativo, e sulla pagina c'è sc
 ## Cosa c'è nella cartella 2026-12-08-presentazione
 
 - `index.html`: l'apertura con il filmato che parte da solo e, alla fine, le tre scelte. Sotto, le tre sezioni a cui portano (geometri, vendere, case in vendita), poi aziende e contatti.
-- `film/presentazione-orizzontale.mp4` (1920 × 1080, circa 7,5 MB) e `film/presentazione-verticale.mp4` (1080 × 1920, circa 6 MB): gli stessi spezzoni del film che scorre, uniti in un filmato unico senza audio, alla risoluzione piena degli originali. Gli originali durano 21 secondi: qui sono accelerati a circa 9 secondi (un fotogramma ogni due, a 30 al secondo). Per ritoccare ancora la velocità c'è un numero nel codice (`RITMO`).
+- `film/presentazione-orizzontale.mp4` (1920 × 1080, circa 7,5 MB) e `film/presentazione-verticale.mp4` (1080 × 1920, circa 6 MB): gli stessi spezzoni del film che scorre, uniti in un filmato unico senza audio, alla risoluzione piena degli originali. Gli originali durano 21 secondi: qui sono accelerati a circa 9 secondi (un fotogramma ogni due, a 30 al secondo). La pagina li fa andare ancora un po' più svelti, per arrivare a circa 7 secondi: è un numero nel codice (`RITMO`).
 - `film/inizio-*.webp` e `film/fine-*.webp`: prima e ultima immagine, per quando il filmato non è ancora arrivato o non parte.
 - `fonts/`: Barlow e IBM Plex Mono.
 
 Come funziona: il filmato parte da solo, senza scritte sopra. In basso ci sono la nota «Filmato illustrativo» e il tasto «Salta». Quando finisce (o si salta) compaiono le tre scelte, e il tasto diventa «Rivedi la presentazione». Chi ha chiesto meno movimento o il risparmio dati, e i telefoni che non fanno partire i filmati da soli, vedono subito le tre scelte.
 
-Prove fatte l'8 dicembre 2026 in Chromium, a 1440 × 900, 390 × 844 e 375 × 667: il filmato parte, finisce in circa 9 secondi, le tre scelte stanno nello schermo, nessun errore, nessuno scorrimento orizzontale. Non ancora provato su un iPhone vero.
+Prove fatte l'8 dicembre 2026 in Chromium, a 1440 × 900, 390 × 844 e 375 × 667: il filmato parte, finisce in circa 7 secondi, le tre scelte stanno nello schermo, nessun errore, nessuno scorrimento orizzontale. Non ancora provato su un iPhone vero.
 
 Storia: la prima versione durava circa 13 secondi a 1600 × 900. Lo stesso giorno è stata rifatta più veloce e a risoluzione piena, dopo il giudizio «troppo lento». Crediti Higgsfield spesi: nessuno. Il modello usato arriva al massimo a 1080p, quindi i crediti non avrebbero dato più risoluzione; per andare oltre servirebbe un ingrandimento a parte, da valutare prima.
 
 ## Anteprima su Vercel
 
 - Indirizzo: https://studiodesideri.vercel.app (progetto Vercel `studiodesideri`, collegato a questo repository l'8 dicembre 2026).
-- Cosa mostra, per ora: all'indirizzo principale l'apertura con il film che scorre (cartella `2026-12-08-esperienza`); a `/presentazione/` la prova con il filmato che parte da solo e le tre scelte (cartella `2026-12-08-presentazione`). Lo decide il file `vercel.json` nella cartella principale. Quando ci sarà il sito vero, si cambia lì.
+- Cosa mostra, per ora: all'indirizzo principale l'apertura scelta, con il filmato che parte da solo e le tre scelte (cartella `2026-12-08-presentazione`); a `/scorrimento/` la versione scartata con il film che scorre (cartella `2026-12-08-esperienza`), per confronto. Lo decidono `vercel.json` e `scripts/anteprima.sh`. Quando ci sarà il sito vero, si cambia lì.
 - È nascosta ai motori di ricerca: ogni pagina esce con l'indicazione `noindex`, sia nel file `vercel.json` sia dentro la pagina.
 - Si aggiorna da sola a ogni modifica unita al ramo `main`.
 - Il dominio vero dello studio non è collegato.
