@@ -6,15 +6,41 @@
 <meta name="robots" content="noindex">
 <title>Studio Desideri · presentazione e tre scelte</title>
 <meta name="claude:search" content="Prova dell'apertura del sito di Studio Desideri, geometri e immobiliare: un filmato senza scritte che parte da solo, dal progetto su carta alla casa finita, e alla fine tre scelte: mi serve un geometra, voglio vendere casa, voglio vedere le case in vendita.">
-<link rel="preload" as="image" href="film/inizio-orizzontale.webp" media="(min-aspect-ratio: 1001/1000)" fetchpriority="high">
-<link rel="preload" as="image" href="film/inizio-verticale.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
 <script>
 /* Il filmato parte subito solo per chi non ha chiesto meno movimento o il risparmio dati.
-   Gli altri vedono direttamente le tre scelte. */
+   Gli altri vedono direttamente le tre scelte.
+   Qui, prima di tutto il resto, si decide anche quale file serve: orizzontale o verticale,
+   e il formato: AV1 (più leggero) se il dispositivo lo legge bene, altrimenti H.264, che leggono tutti. */
 (function(){
-  var fermo=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var w=window, d=document, mm=w.matchMedia;
+  var fermo=mm && mm('(prefers-reduced-motion: reduce)').matches;
   var risparmio=navigator.connection && navigator.connection.saveData;
-  document.documentElement.className='js'+((fermo||risparmio)?'':' gira');
+  var gira=!(fermo||risparmio);
+  d.documentElement.className='js'+(gira?' gira':'');
+  var SD=w.SD={gira:gira};
+  /* rete lenta dichiarata dal browser (solo Chrome e simili lo dicono): versione leggera a 720p, sotto 1 MB */
+  var cn=navigator.connection;
+  SD.leggera=!!cn && (/2g|3g/.test(cn.effectiveType||'') || (cn.downlink>0 && cn.downlink<3));
+  SD.serie=function(){ return mm && mm('(max-aspect-ratio: 1/1)').matches?'verticale':'orizzontale'; };
+  /* la sola immagine che serve subito: la prima del filmato (leggera) oppure, senza filmato, l'ultima */
+  var l=d.createElement('link'); l.rel='preload'; l.as='image';
+  l.href='film/'+(gira?'inizio-'+SD.serie()+'-v3':'fine-'+SD.serie())+'.webp';
+  l.setAttribute('fetchpriority','high'); d.head.appendChild(l);
+  var v=d.createElement('video');
+  function sa(t){ try{ return !!v.canPlayType && v.canPlayType(t)!==''; }catch(e){ return false; } }
+  var AV1='video/mp4; codecs="av01.0.08M.08"';
+  SD.formato=new Promise(function(ok){
+    var mc=navigator.mediaCapabilities, deciso=false;
+    function di(k){ if(!deciso){ deciso=true; ok(k); } }
+    if(!sa(AV1) || !mc || !mc.decodingInfo){ di('h264'); return; }
+    setTimeout(function(){ di('h264'); },120);   /* non si aspetta mai più di un attimo */
+    var alto=SD.serie()==='verticale';
+    mc.decodingInfo({type:'file',video:{contentType:AV1,width:alto?1080:1920,height:alto?1920:1080,bitrate:2500000,framerate:30}}).then(function(r){
+      /* sui telefoni AV1 solo se il dispositivo lo legge senza fatica; sui computer basta che vada liscio */
+      var dito=mm && mm('(pointer: coarse)').matches;
+      di(r.supported && r.smooth && (r.powerEfficient || !dito)?'av1':'h264');
+    },function(){ di('h264'); });
+  });
 })();
 </script>
 <style>
@@ -81,9 +107,12 @@ img,video{max-width:100%}
 .apertura{position:relative;height:100vh;height:100svh;min-height:34rem;overflow:hidden;background:var(--china);color:#fff}
 .quadro,.quadro img,.quadro video{position:absolute;inset:0;width:100%;height:100%}
 .quadro img,.quadro video{object-fit:cover;object-position:38% 50%;display:block}
-.quadro .inizio,.quadro video{opacity:0}
+/* prima ancora del filmato: una versione minuscola e sfocata della prima immagine, scritta dentro la pagina (meno di 1 kB) */
+.gira .quadro{background:#8A7F78 url(data:image/webp;base64,UklGRgwBAABXRUJQVlA4IAABAAAwBwCdASowABsAPsFMn0snpCKhsAgA8BgJQBOmX9eF+kAiuj9I6g1g/S8kPTAR0R0dpDzz0tBwDY9xHNUdfdj55jAA/vOayIncYAgtx981wTlAlwPnc7PzKBdJpr/G2jML0sIcjcXJNEzZcScXU7vWwlT8rHI30BxSGZb2PujO12qEctzBpbLT3+qwa7PhCHhsixwhZs/Ci9xk2NU6GiJnfmY+O+FZ0EuNS/kVxH1CbK1peowxoW1cgO6oK3MPYT5w/pnnhmwCkMKxOMreYY29j26VEMpAOfAdW+IvLzfxfmFSS68VB4zfvynVS76SItWmFb+BKTpoK06TmXMpwAAA) 38% 50%/cover no-repeat}
+.quadro video{opacity:0}
 .quadro .fine{transition:opacity .7s ease}
-.gira .quadro .inizio,.gira .quadro video{opacity:1}
+.quadro .fine:not([src]){visibility:hidden}
+.gira .quadro video{opacity:1}
 .gira .quadro .fine{opacity:0}
 .velo{position:absolute;left:0;right:0;pointer-events:none;background-repeat:no-repeat;transition:opacity .6s ease}
 /* velo chiaro in alto: per leggere la testata sopra il cielo, solo mentre il filmato gira */
@@ -120,6 +149,7 @@ html:not(.js) .comando{display:none}
 
 @media (max-aspect-ratio:1/1){
   .quadro img,.quadro video{object-position:50% 50%}
+  .gira .quadro{background-image:url(data:image/webp;base64,UklGRvAAAABXRUJQVlA4IOQAAADQBgCdASobADAAPr1In0qnJCKhurM4AOAXiUATpmAA5Ahm/oOhCeElub1sUZrsv9itl+onVj2As5ym/ZKgDAAA/vT5fSk+OC3UPuHRcjTMZ4BUpmfdOrJ8NduzgykjLZqXGlvb7vyjX0p3q36n1ru7ibg3nuJqHYRPxh/9wSNaCqggWe6gkNN/w0sJthm4izZ/xDKy4RJ/sqMYeIT8Br8y32iE83cy6KjOaYZyIS/8HOJ+ctDVbxZVET/3kGaW8wgoxPFd/ffeM72Y4Buj+bXSW+j/G8x2bx2GuG638TnxzAAeIAA=);background-position:50% 50%}
 }
 @media (max-width:47.99rem){
   .porte{grid-template-columns:1fr;gap:.5rem}
@@ -181,16 +211,32 @@ html:not(.js) .comando{display:none}
 <main>
 <section class="apertura" id="apertura" aria-label="Presentazione e scelta">
   <div class="quadro">
-    <picture>
-      <source media="(max-aspect-ratio: 1/1)" srcset="film/inizio-verticale.webp" width="1080" height="1920">
-      <img class="inizio" src="film/inizio-orizzontale.webp" width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
-    </picture>
     <!-- Filmato illustrativo, senza audio. Origine e licenza in docs/CREDITI.md -->
-    <video id="filmato" muted playsinline preload="none" disablepictureinpicture aria-label="Presentazione: due mani tengono il disegno di una casa davanti a un terreno in collina; sul terreno nascono le fondamenta, i muri e la casa finita, poi si entra in salotto."></video>
-    <picture>
-      <source media="(max-aspect-ratio: 1/1)" srcset="film/fine-verticale.webp" width="1080" height="1920">
-      <img class="fine" src="film/fine-orizzontale.webp" width="1920" height="1080" alt="Il salotto di una casa in collina, al tramonto." decoding="async">
-    </picture>
+    <video id="filmato" muted playsinline preload="auto" disablepictureinpicture aria-label="Presentazione: due mani tengono il disegno di una casa davanti a un terreno in collina; sul terreno nascono le fondamenta, i muri e la casa finita, poi si entra in salotto."></video>
+    <!-- L'ultima immagine si carica solo quando serve, per non togliere banda al filmato -->
+    <img class="fine" id="ultima" alt="Il salotto di una casa in collina, al tramonto." decoding="async">
+    <noscript><picture>
+      <source media="(max-aspect-ratio: 1/1)" srcset="film/fine-verticale.webp">
+      <img class="fine" src="film/fine-orizzontale.webp" alt="Il salotto di una casa in collina, al tramonto.">
+    </picture></noscript>
+    <script>
+    /* Parte subito: appena il filmato è in pagina, senza aspettare il resto. */
+    (function(){
+      var SD=window.SD, f=document.getElementById('filmato'), u=document.getElementById('ultima');
+      SD.ultima=function(){ if(!u.getAttribute('src')) u.src='film/fine-'+SD.serie()+'.webp'; };
+      SD.carica=function(forza){
+        return SD.formato.then(function(k){
+          var serie=SD.serie(); k=forza||k;
+          if(f.getAttribute('data-serie')===serie && f.getAttribute('data-formato')===k) return;
+          f.setAttribute('data-serie',serie); f.setAttribute('data-formato',k);
+          f.poster='film/inizio-'+serie+'-v3.webp';
+          f.src='film/presentazione-'+serie+'-v3-'+(SD.leggera?'leggera-':'')+k+'.mp4';
+        });
+      };
+      if(SD.gira) SD.primo=SD.carica().then(function(){ return f.play(); });
+      else SD.ultima();
+    })();
+    </script>
     <div class="velo carta"></div>
     <div class="velo basso"></div>
     <div class="velo pieno"></div>
@@ -285,22 +331,13 @@ html:not(.js) .comando{display:none}
   var d=document, radice=d.documentElement, corpo=d.body;
   var apertura=d.getElementById('apertura'), film=d.getElementById('filmato');
   var comando=d.getElementById('comando'), avanza=d.getElementById('avanza'), salta=d.getElementById('salta-film');
-  var RITMO=1.23;     /* velocità: 1 = circa 9 secondi (il filmato è già accelerato), 1.23 = circa 7 */
+  var SD=window.SD;   /* preparato in testa alla pagina: formato scelto e primo avvio */
   var DENTRO=.86;     /* da qui in poi si entra in casa: la testata diventa bianca */
-  var verticale=window.matchMedia('(max-aspect-ratio: 1/1)');
   var giro=null, visto=false;
 
   /* Fine dell'apertura: la testata diventa una barra piena */
   function testata(){ corpo.classList.toggle('oltre', apertura.getBoundingClientRect().bottom<=72); }
   window.addEventListener('scroll',testata,{passive:true}); testata();
-
-  function sorgente(){
-    var serie=verticale.matches?'verticale':'orizzontale';
-    if(film.getAttribute('data-serie')===serie) return;
-    film.setAttribute('data-serie',serie);
-    film.poster='film/inizio-'+serie+'.webp';
-    film.src='film/presentazione-'+serie+'.mp4';
-  }
 
   function passo(){
     giro=null;
@@ -313,26 +350,34 @@ html:not(.js) .comando{display:none}
 
   /* Mostra le tre scelte */
   function scelta(){
+    SD.ultima();
     radice.classList.remove('gira','dentro');
     film.pause();
     comando.textContent=visto?'Rivedi la presentazione':'Guarda la presentazione';
   }
 
   function parti(){
-    sorgente();
-    try{ film.currentTime=0; }catch(e){}
-    film.defaultPlaybackRate=RITMO; film.playbackRate=RITMO;
+    var p=SD.primo; SD.primo=null;      /* la prima volta il filmato è già stato avviato più in alto nella pagina */
+    if(!p) p=SD.carica().then(function(){ try{ film.currentTime=0; }catch(e){} return film.play(); });
     radice.classList.add('gira');
     comando.textContent='Salta';
     avanza.style.transform='scaleX(0)';
-    var p=film.play();
-    if(p && p.catch) p.catch(scelta);   /* se il telefono non fa partire i filmati da soli, si passa alle scelte */
+    /* se il telefono non fa partire i filmati da soli, si passa alle scelte; gli altri errori li gestisce l'evento qui sotto */
+    p.catch(function(e){ if(!e || e.name==='NotAllowedError') scelta(); });
     if(!giro) giro=requestAnimationFrame(passo);
   }
 
-  film.addEventListener('playing',function(){ visto=true; film.playbackRate=RITMO; });
+  /* quando il filmato gira, si prepara con calma l'ultima immagine */
+  function visibile(){ visto=true; setTimeout(SD.ultima,1200); }
+  film.addEventListener('playing',visibile);
+  if(!film.paused && film.readyState>2) visibile();
   film.addEventListener('ended',scelta);
-  film.addEventListener('error',scelta);
+  /* se un formato leggero non va, si riprova una volta con quello che leggono tutti */
+  film.addEventListener('error',function(){
+    if(film.getAttribute('data-formato')!=='h264' && radice.classList.contains('gira')){
+      SD.carica('h264').then(function(){ return film.play(); }).catch(scelta);
+    } else scelta();
+  });
 
   comando.addEventListener('click',function(){
     if(radice.classList.contains('gira')) scelta();

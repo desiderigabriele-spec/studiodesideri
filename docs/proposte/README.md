@@ -39,13 +39,33 @@ La villa del film non esiste: è un filmato illustrativo, e sulla pagina c'è sc
 ## Cosa c'è nella cartella 2026-12-08-presentazione
 
 - `index.html`: l'apertura con il filmato che parte da solo e, alla fine, le tre scelte. Sotto, le tre sezioni a cui portano (geometri, vendere, case in vendita), poi aziende e contatti.
-- `film/presentazione-orizzontale.mp4` (1920 × 1080, circa 7,5 MB) e `film/presentazione-verticale.mp4` (1080 × 1920, circa 6 MB): gli stessi spezzoni del film che scorre, uniti in un filmato unico senza audio, alla risoluzione piena degli originali. Gli originali durano 21 secondi: qui sono accelerati a circa 9 secondi (un fotogramma ogni due, a 30 al secondo). La pagina li fa andare ancora un po' più svelti, per arrivare a circa 7 secondi: è un numero nel codice (`RITMO`).
-- `film/inizio-*.webp` e `film/fine-*.webp`: prima e ultima immagine, per quando il filmato non è ancora arrivato o non parte.
+- `film/presentazione-<orizzontale|verticale>-v3-<formato>.mp4`: il filmato di 7 secondi, senza audio, 1920 × 1080 (orizzontale) e 1080 × 1920 (verticale). Sono gli stessi spezzoni del film che scorre, uniti e accelerati una volta per tutte nel file (210 fotogrammi a 30 al secondo): la pagina non deve più accelerarli. Ogni filmato esiste in due formati, e la pagina sceglie da sola:
+  - **AV1**, il più leggero: orizzontale 2,3 MB, verticale 1,9 MB. Va ai dispositivi che lo leggono senza fatica.
+  - **H.264**, che leggono tutti: orizzontale 3,7 MB, verticale 3,2 MB.
+  - **Versione leggera a 720p** (`-leggera-av1` 1,0 / 0,75 MB e `-leggera-h264` 1,3 / 1,05 MB): solo quando il browser dice che la rete è lenta (meno di 3 Mbit/s). Si vede un po' più morbida, ma scorre senza fermarsi. Safari, quindi l'iPhone, questa informazione non la dà: lì si usa sempre la versione piena.
+- Prima i filmati erano due file H.264 da 7,5 MB e 5,9 MB, fatti andare più svelti dalla pagina. La qualità dei nuovi è stata misurata contro l'originale senza perdite: circa 40–41 dB di PSNR, lo stesso livello dei vecchi. Il formato HEVC è stato provato e scartato (vedi [../CREDITI.md](../CREDITI.md)).
+- `film/inizio-*-v3.webp` (1280 px, 76 e 58 KB): la prima immagine del filmato, che si vede finché il filmato non parte. Sotto c'è anche una sua versione minuscola scritta dentro la pagina, così lo schermo non è mai vuoto.
+- `film/fine-*.webp`: l'ultima immagine, sotto le tre scelte. Si carica solo dopo che il filmato è partito, per non rubargli rete.
 - `fonts/`: Barlow e IBM Plex Mono.
 
 Come funziona: il filmato parte da solo, senza scritte sopra. In basso ci sono la nota «Filmato illustrativo» e il tasto «Salta». Quando finisce (o si salta) compaiono le tre scelte, e il tasto diventa «Rivedi la presentazione». Chi ha chiesto meno movimento o il risparmio dati, e i telefoni che non fanno partire i filmati da soli, vedono subito le tre scelte.
 
-Prove fatte l'8 dicembre 2026 in Chromium, a 1440 × 900, 390 × 844 e 375 × 667: il filmato parte, finisce in circa 7 secondi, le tre scelte stanno nello schermo, nessun errore, nessuno scorrimento orizzontale. Non ancora provato su un iPhone vero.
+Come parte così in fretta: la scelta del file (orizzontale o verticale, AV1 o H.264, piena o leggera) avviene nelle prime righe della pagina, e il filmato comincia a scaricarsi subito, prima di tutto il resto. Prima, invece, il filmato si chiedeva solo alla fine della pagina, dopo due immagini grandi. Su Vercel i filmati restano in memoria nel browser per un anno: il nome contiene la versione (`-v3`), quindi se un giorno cambiano si cambia nome.
+
+Prove fatte l'8 dicembre 2026 in Chromium, a 1440 × 900, 390 × 844 e 375 × 667: il filmato parte, finisce in 7 secondi, «Salta» e «Rivedi» funzionano, se il file AV1 non arriva si passa da solo all'H.264, se il telefono non fa partire i filmati da soli si vedono subito le tre scelte; nessun errore, nessuno scorrimento orizzontale.
+
+Tempi misurati l'8 dicembre 2026 (Chromium, rete rallentata in prova, mediana di 3 giri; «parte» = primo fotogramma in movimento, «finisce» = fine del filmato, contando dall'apertura della pagina):
+
+| Rete | Schermo | Prima: parte / finisce / fermate | Ora: parte / finisce / fermate |
+|---|---|---|---|
+| Lenta (1,6 Mbit/s) | telefono | 2,8 s / 31,9 s / 25 | 1,4 s / 8,4 s / 0 (leggera) · 1,8 s / 11,6 s / 13 (piena) |
+| Lenta (1,6 Mbit/s) | computer | 3,8 s / 40,6 s / 27 | 1,8 s / 8,8 s / 0 (leggera) · 2,3 s / 14,2 s / 18 (piena) |
+| Media (4 Mbit/s) | telefono | 1,2 s / 13,0 s / 13 | 0,8 s / 7,8 s / 0 |
+| Media (4 Mbit/s) | computer | 1,6 s / 16,6 s / 18 | 1,0 s / 8,0 s / 0 |
+| Buona (12 Mbit/s) | telefono | 0,4 s / 7,5 s / 0 | 0,3 s / 7,4 s / 0 |
+| Buona (12 Mbit/s) | computer | 0,6 s / 7,6 s / 0 | 0,4 s / 7,4 s / 0 |
+
+Sulla rete lenta la versione piena si ferma ancora: è per questo che c'è quella leggera, che però scatta solo dove il browser dice com'è la rete. Limiti: provato solo in Chromium; non ancora su un iPhone vero; la rete di prova è simulata, non una rete mobile reale.
 
 Storia: la prima versione durava circa 13 secondi a 1600 × 900. Lo stesso giorno è stata rifatta più veloce e a risoluzione piena, dopo il giudizio «troppo lento». Crediti Higgsfield spesi: nessuno. Il modello usato arriva al massimo a 1080p, quindi i crediti non avrebbero dato più risoluzione; per andare oltre servirebbe un ingrandimento a parte, da valutare prima.
 
