@@ -182,14 +182,14 @@ html:not(.js) .comando{display:none}
 <section class="apertura" id="apertura" aria-label="Presentazione e scelta">
   <div class="quadro">
     <picture>
-      <source media="(max-aspect-ratio: 1/1)" srcset="film/inizio-verticale.webp" width="720" height="1280">
-      <img class="inizio" src="film/inizio-orizzontale.webp" width="1600" height="900" alt="" fetchpriority="high" decoding="async">
+      <source media="(max-aspect-ratio: 1/1)" srcset="film/inizio-verticale.webp" width="1080" height="1920">
+      <img class="inizio" src="film/inizio-orizzontale.webp" width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
     </picture>
     <!-- Filmato illustrativo, senza audio. Origine e licenza in docs/CREDITI.md -->
     <video id="filmato" muted playsinline preload="none" disablepictureinpicture aria-label="Presentazione: due mani tengono il disegno di una casa davanti a un terreno in collina; sul terreno nascono le fondamenta, i muri e la casa finita, poi si entra in salotto."></video>
     <picture>
-      <source media="(max-aspect-ratio: 1/1)" srcset="film/fine-verticale.webp" width="720" height="1280">
-      <img class="fine" src="film/fine-orizzontale.webp" width="1600" height="900" alt="Il salotto di una casa in collina, al tramonto." decoding="async">
+      <source media="(max-aspect-ratio: 1/1)" srcset="film/fine-verticale.webp" width="1080" height="1920">
+      <img class="fine" src="film/fine-orizzontale.webp" width="1920" height="1080" alt="Il salotto di una casa in collina, al tramonto." decoding="async">
     </picture>
     <div class="velo carta"></div>
     <div class="velo basso"></div>
@@ -285,7 +285,7 @@ html:not(.js) .comando{display:none}
   var d=document, radice=d.documentElement, corpo=d.body;
   var apertura=d.getElementById('apertura'), film=d.getElementById('filmato');
   var comando=d.getElementById('comando'), avanza=d.getElementById('avanza'), salta=d.getElementById('salta-film');
-  var RITMO=1.6;      /* velocità: 1 = circa 21 secondi, 1.6 = circa 13 secondi */
+  var RITMO=1;        /* velocità: 1 = circa 9 secondi (il filmato è già accelerato), 1.2 = circa 7 */
   var DENTRO=.86;     /* da qui in poi si entra in casa: la testata diventa bianca */
   var verticale=window.matchMedia('(max-aspect-ratio: 1/1)');
   var giro=null, visto=false;
