@@ -20,13 +20,14 @@
   d.documentElement.className='js'+(gira?' gira':'');
   var SD=w.SD={gira:gira};
   /* Tre livelli del filmato: 0 alta qualità, 1 media, 2 leggera (720p, sotto 1 MB).
-     Si parte sempre dall'alta; si scende da soli solo se la rete, misurata mentre scarica, non ce la fa.
-     Fa eccezione la rete davvero lenta (2G o 3G) dichiarata dal browser: lì si parte dalla leggera.
+     Il livello si sceglie misurando la rete vera (vedi sotto, con la prima immagine); se non si riesce a misurare
+     si parte dall'alta. Durante il filmato si scende da soli se la rete cala.
+     La rete davvero lenta (2G o 3G) dichiarata dal browser parte subito dalla leggera.
      Non si guarda la velocità stimata dal browser: Chrome a volte la sottostima, e si toglierebbe qualità a chi non serve. */
   var cn=navigator.connection;
   SD.livello=(cn && /2g|3g/.test(cn.effectiveType||''))?2:0;
   SD.serie=function(){ return mm && mm('(max-aspect-ratio: 1/1)').matches?'verticale':'orizzontale'; };
-  /* la sola immagine che serve subito: la prima del filmato (leggera) oppure, senza filmato, l'ultima */
+  /* la sola immagine che serve subito: la prima del filmato oppure, senza filmato, l'ultima */
   var l=d.createElement('link'); l.rel='preload'; l.as='image';
   l.href='film/'+(gira?'inizio-'+SD.serie()+'-v4':'fine-'+SD.serie())+'.webp';
   l.setAttribute('fetchpriority','high');
