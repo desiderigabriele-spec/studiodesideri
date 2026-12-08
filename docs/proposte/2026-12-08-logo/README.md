@@ -60,3 +60,14 @@ Il testo completo è nella cronologia di Higgsfield (lavoro del 8 dicembre 2026,
 - **Crediti Higgsfield:** nessuno.
 - **Consiglio:** 24 · Le viti, con 26 · Lunga (con le viti) per testata del sito ed email; seconda scelta 22 · Due colori.
 - **Scelta:** in attesa.
+
+## Mix tra 28, 23 e 24 (8 dicembre 2026, sera)
+
+- **Richiesta:** «Fai delle varianti con un mix tra 28-23-24» (targa col frontone, filetto, viti).
+- **Come:** stesso metodo vettoriale. Numerate 31–40.
+- **Le dieci:** 31 Frontone e viti, 32 Frontone e filetto, 33 Tutti e tre, 34 Cornice a casa (il doppio filetto disegna la casa, viti nei triangoli), 35 Lastra a casa, 36 Il timpano (triangolo chiuso, altezza minima calcolata perché STUDIO stia dentro), 37 Viti sulla casa, 38 Chiara (su carta), 39 In inchiostro (viti in mattone chiaro, 4,89 : 1), 40 Lunga. Più l'icona «casa».
+- **File:** `giro-6.html`, `img/g6/*.svg` (44 file), `strumenti/costruisci4.py`, `strumenti/modello6.html`. Montaggio: `python3 pagina.py out6 modello6.html giro-6.html 31 m4 g6`.
+- **Pagina pubblicata:** https://claude.ai/artifact/7v2BZuu5NFnMwGE19zJ6M6
+- **Crediti Higgsfield:** nessuno.
+- **Consiglio:** 34 · Cornice a casa; seconda scelta 36 · Il timpano; 40 per sito ed email, 38 per fondi chiari.
+- **Scelta:** in attesa.

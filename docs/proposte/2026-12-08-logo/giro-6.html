@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Studio Desideri · logo, mix tra 28, 23 e 24</title>
+<style>
+/* Pagina di presentazione. I loghi sono file SVG disegnati con i caratteri veri (Cormorant Garamond e Montserrat, licenza OFL),
+   trasformati in tracciati: la pagina non carica caratteri esterni. */
+:root{--inchiostro:#1E2724;--mattone:#8E2B11;--carta:#F3EEE4;--riga:#DDD5C6;--grigio:#5E6663}
+*{box-sizing:border-box}
+body{margin:0;background:var(--carta);color:var(--inchiostro);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+header,main,footer{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+header{padding-top:2.25rem}
+.m{font-size:.8125rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mattone);margin:0 0 .5rem;font-weight:600}
+h1,h2{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:clamp(2rem,6vw,3.25rem);line-height:1.05;margin:0 0 1rem}
+h2{font-size:1.5rem;margin:2.75rem 0 1rem;padding-top:1.5rem;border-top:1px solid var(--riga)}
+h3{font-size:1.0625rem;margin:1.75rem 0 .75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--grigio)}
+p{margin:0 0 1rem;max-width:44rem}
+.nota{color:var(--grigio);font-size:.9375rem}
+img{display:block;max-width:100%;height:auto}
+/* foglio 10 in 1 */
+.foglio{display:grid;grid-template-columns:repeat(2,1fr);gap:0;background:#fff;border:1px solid var(--riga)}
+.foglio .f{position:relative;margin:0;padding:1.25rem .9rem .75rem;border:0 solid var(--riga);border-width:0 1px 1px 0;display:flex;flex-direction:column;justify-content:space-between;gap:.5rem}
+.foglio .f:nth-child(2n){border-right:0}
+.foglio .f img{width:100%;aspect-ratio:16/10;object-fit:contain}
+.foglio .n{position:absolute;top:.5rem;left:.6rem;font-size:.75rem;font-weight:700;color:var(--mattone);letter-spacing:.08em}
+.foglio figcaption{font-size:.8125rem;color:var(--grigio);text-align:center}
+.foglio .cons{background:#FBF6EC}
+@media (min-width:52rem){.foglio{grid-template-columns:repeat(5,1fr)}.foglio .f:nth-child(2n){border-right:1px solid var(--riga)}.foglio .f:nth-child(5n){border-right:0}}
+/* schede */
+.lista{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+.logo{border:1px solid var(--riga);background:#fff}
+.logo .vista{background:var(--carta);padding:1.5rem 1rem;border-bottom:1px solid var(--riga)}
+.logo .vista img{width:100%;aspect-ratio:16/9;object-fit:contain}
+.logo .t{padding:.9rem 1rem 1rem}
+.logo b{display:block;font-size:1.0625rem}
+.logo span{display:block;color:var(--grigio);font-size:.9375rem}
+.logo.consiglio{outline:2px solid var(--mattone)}
+.logo.consiglio b::after{content:"  · consigliato";color:var(--mattone)}
+details{margin-top:.75rem}
+summary{cursor:pointer;color:var(--mattone);font-weight:600;font-size:.9375rem;padding:.35rem 0}
+details img{margin-top:.5rem;background:var(--carta);border:1px solid var(--riga)}
+/* prove */
+.griglia{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));padding:1rem;border:1px solid var(--riga)}
+.griglia figure{margin:0}
+.griglia img{width:100%;aspect-ratio:16/10;object-fit:contain}
+.griglia figcaption{font-size:.75rem;text-align:center;margin-top:.25rem}
+.scuro{background:var(--inchiostro);color:#C9CFC9}
+.chiaro{background:#fff;color:var(--grigio)}
+.piccoli{background:#fff;border:1px solid var(--riga);padding:.5rem 1rem;overflow-x:auto}
+.riga-p{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center;padding:.75rem 0;border-bottom:1px solid var(--riga)}
+.riga-p:last-child{border-bottom:0}
+.riga-p b{width:100%;color:var(--mattone);font-size:.8125rem}
+.icone{display:flex;flex-wrap:wrap;gap:2rem;align-items:flex-end;background:#fff;border:1px solid var(--riga);padding:1rem}
+.icone figure{margin:0;display:flex;gap:1rem;align-items:flex-end}
+.icone figcaption{font-size:.8125rem;color:var(--grigio)}
+.tab{background:#E9E4DA;border-radius:.6rem .6rem 0 0;display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .8rem;font-size:.8125rem;color:#333}
+/* biglietti */
+.biglietti{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+.bv{aspect-ratio:85/55;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.12),0 6px 18px rgba(30,39,36,.12);display:flex;align-items:center;justify-content:center;padding:9%}
+.bv.fronte{background:var(--carta)}
+.bv.retro{background:var(--inchiostro)}
+.bv img{max-height:100%;width:auto}
+.bv.retro img{height:52%}
+.bvc{font-size:.875rem;color:var(--grigio);margin:.4rem 0 1rem}
+footer{padding:1.5rem 1.25rem 3rem;color:var(--grigio);font-size:.8125rem;border-top:1px solid var(--riga);margin-top:2.75rem}
+</style>
+</head>
+<body>
+<header>
+  <p class="m">Logo · mix tra 28, 23 e 24 · 8 dicembre 2026</p>
+  <h1>Frontone, filetto e viti</h1>
+  <p>Dieci varianti che mescolano la <strong>28</strong> (il frontone), la <strong>23</strong> (il filetto) e la <strong>24</strong> (le viti). Sono numerate dalla <strong>31 alla 40</strong>.</p>
+  <p>Le prime tre mettono insieme i tre elementi così come sono. Le altre li fondono: il filetto che diventa la casa, la lastra a forma di casa, il timpano classico, le viti che fissano il tetto. In fondo c'è anche una versione lunga per il sito. Tocca «Mostra le misure» per vedere le proporzioni.</p>
+  <p class="nota">Stessi colori e caratteri del secondo giro: inchiostro #1E2724, mattone #8E2B11, carta #F3EEE4. Nome in Cormorant Garamond, riga sotto in Montserrat, tutti e due gratuiti con licenza OFL. Unità di misura: <strong>U</strong> = altezza delle lettere di «DESIDERI».</p>
+</header>
+<main>
+  <h2>Il foglio: 10 in 1</h2>
+  <div class="foglio"><figure class="f"><span class="n">31</span><img src="img/g6/m1-colore.svg" alt="Frontone e viti" loading="lazy"><figcaption>31 · Frontone e viti</figcaption></figure><figure class="f"><span class="n">32</span><img src="img/g6/m2-colore.svg" alt="Frontone e filetto" loading="lazy"><figcaption>32 · Frontone e filetto</figcaption></figure><figure class="f"><span class="n">33</span><img src="img/g6/m3-colore.svg" alt="Tutti e tre" loading="lazy"><figcaption>33 · Tutti e tre</figcaption></figure><figure class="f cons"><span class="n">34</span><img src="img/g6/m4-colore.svg" alt="Cornice a casa" loading="lazy"><figcaption>34 · Cornice a casa</figcaption></figure><figure class="f"><span class="n">35</span><img src="img/g6/m5-colore.svg" alt="Lastra a casa" loading="lazy"><figcaption>35 · Lastra a casa</figcaption></figure><figure class="f"><span class="n">36</span><img src="img/g6/m6-colore.svg" alt="Il timpano" loading="lazy"><figcaption>36 · Il timpano</figcaption></figure><figure class="f"><span class="n">37</span><img src="img/g6/m7-colore.svg" alt="Viti sulla casa" loading="lazy"><figcaption>37 · Viti sulla casa</figcaption></figure><figure class="f"><span class="n">38</span><img src="img/g6/m8-colore.svg" alt="Chiara" loading="lazy"><figcaption>38 · Chiara</figcaption></figure><figure class="f"><span class="n">39</span><img src="img/g6/m9-colore.svg" alt="In inchiostro" loading="lazy"><figcaption>39 · In inchiostro</figcaption></figure><figure class="f"><span class="n">40</span><img src="img/g6/m10-colore.svg" alt="Lunga" loading="lazy"><figcaption>40 · Lunga</figcaption></figure></div>
+  <p class="nota" style="margin-top:.75rem">31–33 mettono insieme i tre elementi · 34–37 li fondono · 38–40 colori e formato lungo.</p>
+
+  <h2>Insieme e fusi</h2>
+  <p>Dalla somma semplice (31–33) a due versioni in cui il filetto o la lastra stessa diventano la casa (34–35).</p>
+  <div class="lista"><article class="logo" id="m1">
+  <div class="vista"><img src="img/g6/m1-colore.svg" alt="Frontone e viti" loading="lazy"></div>
+  <div class="t"><b>31 · Frontone e viti</b><span>28 + 24: la targa col frontone, avvitata al muro con quattro viti.</span>
+  <details><summary>Mostra le misure</summary><img src="img/g6/m1-costruzione.svg" alt="Costruzione di Frontone e viti: griglia e misure" loading="lazy"></details></div>
+</article><article class="logo" id="m2">
+  <div class="vista"><img src="img/g6/m2-colore.svg" alt="Frontone e filetto" loading="lazy"></div>
+  <div class="t"><b>32 · Frontone e filetto</b><span>28 + 23: il frontone dentro la doppia cornice incisa. La più «targa in ottone».</span>
+  <details><summary>Mostra le misure</summary><img src="img/g6/m2-costruzione.svg" alt="Costruzione di Frontone e filetto: griglia e misure" loading="lazy"></details></div>
+</article><article class="logo" id="m3">
+  <div class="vista"><img src="img/g6/m3-colore.svg" alt="Tutti e tre" loading="lazy"></div>
+  <div class="t"><b>33 · Tutti e tre</b><span>28 + 23 + 24: frontone, doppio filetto e viti negli angoli, fuori dal filetto.</span>
+  <details><summary>Mostra le misure</summary><img src="img/g6/m3-costruzione.svg" alt="Costruzione di Tutti e tre: griglia e misure" loading="lazy"></details></div>
+</article><article class="logo consiglio" id="m4">
+  <div class="vista"><img src="img/g6/m4-colore.svg" alt="Cornice a casa" loading="lazy"></div>
+  <div class="t"><b>34 · Cornice a casa</b><span>Il doppio filetto prende la forma della casa: tetto a due falde e muri. Le viti stanno nei due triangoli in alto.</span>
+  <details><summary>Mostra le misure</summary><img src="img/g6/m4-costruzione.svg" alt="Costruzione di Cornice a casa: griglia e misure" loading="lazy"></details></div>
+</article><article class="logo" id="m5">
+  <div class="vista"><img src="img/g6/m5-colore.svg" alt="Lastra a casa" loading="lazy"></div>
+  <div class="t"><b>35 · Lastra a casa</b><span>La lastra stessa ha la forma di una casa, con il filetto che la segue e tre viti: al colmo e ai piedi dei muri.</span>
+  <details><summary>Mostra le misure</summary><img src="img/g6/m5-costruzione.svg" alt="Costruzione di Lastra a casa: griglia e misure" loading="lazy"></details></div>
+</article></div>
+
+  <h2>Timpano, viti, colori, formato lungo</h2>
+  <p>Il frontone classico, le viti sulla casa, due versioni di colore della 33 e una lunga per la testata del sito.</p>
+  <div class="lista"><article class="logo" id="m6">
+  <div class="vista"><img src="img/g6/m6-colore.svg" alt="Il timpano" loading="lazy"></div>
+  <div class="t"><b>36 · Il timpano</b><span>Il frontone classico: il triangolo è chiuso alla base dalla riga del filetto, con STUDIO dentro, come sulle facciate toscane.</span>
+  <details><summary>Mostra le misure</summary><img src="img/g6/m6-costruzione.svg" alt="Costruzione di Il timpano: griglia e misure" loading="lazy"></details></div>
+</article><article class="logo" id="m7">
+  <div class="vista"><img src="img/g6/m7-colore.svg" alt="Viti sulla casa" loading="lazy"></div>
+  <div class="t"><b>37 · Viti sulla casa</b><span>Le viti non stanno agli angoli della lastra, ma alle gronde e ai capi della linea di terra: fissano la casa.</span>
+  <details><summary>Mostra le misure</summary><img src="img/g6/m7-costruzione.svg" alt="Costruzione di Viti sulla casa: griglia e misure" loading="lazy"></details></div>
+</article><article class="logo" id="m8">
+  <div class="vista"><img src="img/g6/m8-colore.svg" alt="Chiara" loading="lazy"></div>
+  <div class="t"><b>38 · Chiara</b><span>La 33 su fondo carta: filetto, tetto e viti in mattone, nome in inchiostro. Per carta intestata e fondi chiari.</span>
+  <details><summary>Mostra le misure</summary><img src="img/g6/m8-costruzione.svg" alt="Costruzione di Chiara: griglia e misure" loading="lazy"></details></div>
+</article><article class="logo" id="m9">
+  <div class="vista"><img src="img/g6/m9-colore.svg" alt="In inchiostro" loading="lazy"></div>
+  <div class="t"><b>39 · In inchiostro</b><span>La 33 su lastra scura: il mattone resta solo nelle viti, come teste di rame.</span>
+  <details><summary>Mostra le misure</summary><img src="img/g6/m9-costruzione.svg" alt="Costruzione di In inchiostro: griglia e misure" loading="lazy"></details></div>
+</article><article class="logo" id="m10">
+  <div class="vista"><img src="img/g6/m10-colore.svg" alt="Lunga" loading="lazy"></div>
+  <div class="t"><b>40 · Lunga</b><span>Nome su una riga sotto un tetto basso, con filetto e viti: per facciata, testata del sito ed email.</span>
+  <details><summary>Mostra le misure</summary><img src="img/g6/m10-costruzione.svg" alt="Costruzione di Lunga: griglia e misure" loading="lazy"></details></div>
+</article></div>
+
+  <h2>Le prove</h2>
+  <h3>Su fondo scuro</h3>
+  <p class="nota">Le lastre mattone restano uguali: si staccano già dal fondo scuro. La 39, che è scura, su fondo scuro diventa un grigio verde un po' più chiaro.</p>
+  <div class="griglia scuro"><figure><img src="img/g6/m1-negativo.svg" alt="Frontone e viti su fondo scuro" loading="lazy"><figcaption>31</figcaption></figure><figure><img src="img/g6/m2-negativo.svg" alt="Frontone e filetto su fondo scuro" loading="lazy"><figcaption>32</figcaption></figure><figure><img src="img/g6/m3-negativo.svg" alt="Tutti e tre su fondo scuro" loading="lazy"><figcaption>33</figcaption></figure><figure><img src="img/g6/m4-negativo.svg" alt="Cornice a casa su fondo scuro" loading="lazy"><figcaption>34</figcaption></figure><figure><img src="img/g6/m5-negativo.svg" alt="Lastra a casa su fondo scuro" loading="lazy"><figcaption>35</figcaption></figure><figure><img src="img/g6/m6-negativo.svg" alt="Il timpano su fondo scuro" loading="lazy"><figcaption>36</figcaption></figure><figure><img src="img/g6/m7-negativo.svg" alt="Viti sulla casa su fondo scuro" loading="lazy"><figcaption>37</figcaption></figure><figure><img src="img/g6/m8-negativo.svg" alt="Chiara su fondo scuro" loading="lazy"><figcaption>38</figcaption></figure><figure><img src="img/g6/m9-negativo.svg" alt="In inchiostro su fondo scuro" loading="lazy"><figcaption>39</figcaption></figure><figure><img src="img/g6/m10-negativo.svg" alt="Lunga su fondo scuro" loading="lazy"><figcaption>40</figcaption></figure></div>
+  <h3>A un colore solo</h3>
+  <p class="nota">Per timbri, fax, fotocopie, incisioni e ricami.</p>
+  <div class="griglia chiaro"><figure><img src="img/g6/m1-uncolore.svg" alt="Frontone e viti a un colore" loading="lazy"><figcaption>31</figcaption></figure><figure><img src="img/g6/m2-uncolore.svg" alt="Frontone e filetto a un colore" loading="lazy"><figcaption>32</figcaption></figure><figure><img src="img/g6/m3-uncolore.svg" alt="Tutti e tre a un colore" loading="lazy"><figcaption>33</figcaption></figure><figure><img src="img/g6/m4-uncolore.svg" alt="Cornice a casa a un colore" loading="lazy"><figcaption>34</figcaption></figure><figure><img src="img/g6/m5-uncolore.svg" alt="Lastra a casa a un colore" loading="lazy"><figcaption>35</figcaption></figure><figure><img src="img/g6/m6-uncolore.svg" alt="Il timpano a un colore" loading="lazy"><figcaption>36</figcaption></figure><figure><img src="img/g6/m7-uncolore.svg" alt="Viti sulla casa a un colore" loading="lazy"><figcaption>37</figcaption></figure><figure><img src="img/g6/m8-uncolore.svg" alt="Chiara a un colore" loading="lazy"><figcaption>38</figcaption></figure><figure><img src="img/g6/m9-uncolore.svg" alt="In inchiostro a un colore" loading="lazy"><figcaption>39</figcaption></figure><figure><img src="img/g6/m10-uncolore.svg" alt="Lunga a un colore" loading="lazy"><figcaption>40</figcaption></figure></div>
+  <h3>In piccolo</h3>
+  <p class="nota">240, 160 e 110 pixel di larghezza: più o meno la testata del sito sul telefono e la firma email. Quelli che restano leggibili anche a 110 sono i più sicuri.</p>
+  <div class="piccoli"><div class="riga-p"><b>31</b><img src="img/g6/m1-colore.svg" alt="Frontone e viti" loading="lazy" style="width:240px"><img src="img/g6/m1-colore.svg" alt="Frontone e viti" loading="lazy" style="width:160px"><img src="img/g6/m1-colore.svg" alt="Frontone e viti" loading="lazy" style="width:110px"></div><div class="riga-p"><b>32</b><img src="img/g6/m2-colore.svg" alt="Frontone e filetto" loading="lazy" style="width:240px"><img src="img/g6/m2-colore.svg" alt="Frontone e filetto" loading="lazy" style="width:160px"><img src="img/g6/m2-colore.svg" alt="Frontone e filetto" loading="lazy" style="width:110px"></div><div class="riga-p"><b>33</b><img src="img/g6/m3-colore.svg" alt="Tutti e tre" loading="lazy" style="width:240px"><img src="img/g6/m3-colore.svg" alt="Tutti e tre" loading="lazy" style="width:160px"><img src="img/g6/m3-colore.svg" alt="Tutti e tre" loading="lazy" style="width:110px"></div><div class="riga-p"><b>34</b><img src="img/g6/m4-colore.svg" alt="Cornice a casa" loading="lazy" style="width:240px"><img src="img/g6/m4-colore.svg" alt="Cornice a casa" loading="lazy" style="width:160px"><img src="img/g6/m4-colore.svg" alt="Cornice a casa" loading="lazy" style="width:110px"></div><div class="riga-p"><b>35</b><img src="img/g6/m5-colore.svg" alt="Lastra a casa" loading="lazy" style="width:240px"><img src="img/g6/m5-colore.svg" alt="Lastra a casa" loading="lazy" style="width:160px"><img src="img/g6/m5-colore.svg" alt="Lastra a casa" loading="lazy" style="width:110px"></div><div class="riga-p"><b>36</b><img src="img/g6/m6-colore.svg" alt="Il timpano" loading="lazy" style="width:240px"><img src="img/g6/m6-colore.svg" alt="Il timpano" loading="lazy" style="width:160px"><img src="img/g6/m6-colore.svg" alt="Il timpano" loading="lazy" style="width:110px"></div><div class="riga-p"><b>37</b><img src="img/g6/m7-colore.svg" alt="Viti sulla casa" loading="lazy" style="width:240px"><img src="img/g6/m7-colore.svg" alt="Viti sulla casa" loading="lazy" style="width:160px"><img src="img/g6/m7-colore.svg" alt="Viti sulla casa" loading="lazy" style="width:110px"></div><div class="riga-p"><b>38</b><img src="img/g6/m8-colore.svg" alt="Chiara" loading="lazy" style="width:240px"><img src="img/g6/m8-colore.svg" alt="Chiara" loading="lazy" style="width:160px"><img src="img/g6/m8-colore.svg" alt="Chiara" loading="lazy" style="width:110px"></div><div class="riga-p"><b>39</b><img src="img/g6/m9-colore.svg" alt="In inchiostro" loading="lazy" style="width:240px"><img src="img/g6/m9-colore.svg" alt="In inchiostro" loading="lazy" style="width:160px"><img src="img/g6/m9-colore.svg" alt="In inchiostro" loading="lazy" style="width:110px"></div><div class="riga-p"><b>40</b><img src="img/g6/m10-colore.svg" alt="Lunga" loading="lazy" style="width:240px"><img src="img/g6/m10-colore.svg" alt="Lunga" loading="lazy" style="width:160px"><img src="img/g6/m10-colore.svg" alt="Lunga" loading="lazy" style="width:110px"></div></div>
+  <h3>L'icona «casa»</h3>
+  <p class="nota">Lastra, filetto, viti e tetto sopra SD, a 120, 32 e 16 pixel. A 16 pixel restano il tetto e SD.</p>
+  <div class="icone">
+    <figure><img src="img/g6/ic-casa-colore.svg" alt="Icona casa" style="width:120px"><img src="img/g6/ic-casa-colore.svg" alt="" style="width:32px"><img src="img/g6/ic-casa-colore.svg" alt="" style="width:16px"><figcaption>Icona «casa»</figcaption></figure>
+  </div>
+  <p style="margin-top:1rem"><span class="tab"><img src="img/g6/ic-casa-colore.svg" alt="" style="width:16px">Studio Desideri</span></p>
+
+  <h3>Sul biglietto da visita</h3>
+  <p class="nota">Fronte e retro, misura standard 85 × 55 mm. Solo il logo: nomi e contatti li mettiamo quando sono confermati.</p>
+  <div class="biglietti">
+    <div><div class="bv fronte"><img src="img/g6/m4-colore.svg" alt="Biglietto, fronte: logo 34"></div><p class="bvc">34 · fronte</p></div>
+    <div><div class="bv retro"><img src="img/g6/ic-casa-colore.svg" alt="Biglietto, retro: icona casa"></div><p class="bvc">34 · retro</p></div>
+    <div><div class="bv fronte"><img src="img/g6/m6-colore.svg" alt="Biglietto, fronte: logo 36"></div><p class="bvc">36 · fronte</p></div>
+    <div><div class="bv fronte"><img src="img/g6/m8-colore.svg" alt="Biglietto, fronte: logo 38"></div><p class="bvc">38 · fronte</p></div>
+  </div>
+
+  <h2>Cosa ti consiglio</h2>
+  <p><strong>34 · Cornice a casa.</strong> È il mix più riuscito, perché i tre elementi diventano un segno solo. Il doppio filetto della 23 disegna la casa della 28, e le viti della 24 stanno nei due triangoli rimasti in alto. Si legge subito come una targa e come una casa, senza segni in più.</p>
+  <p><strong>Seconda scelta: 36 · Il timpano.</strong> È il frontone delle facciate toscane, chiuso alla base. È il più classico e il più «Rinascimento».</p>
+  <p><strong>Per la testata del sito e la firma email:</strong> la <strong>40 · Lunga</strong>. <strong>Per carta intestata e fondi chiari:</strong> la <strong>38 · Chiara</strong>.</p>
+  <p class="nota">Dimmi il numero (o un mix) e preparo la versione finale con tutte le misure d'uso.</p>
+</main>
+<footer>
+  Bozze di proposta, non ancora approvate. Disegnate in vettoriale. Caratteri: Cormorant Garamond e Montserrat, licenza SIL Open Font License 1.1. Fonti e crediti in <code>docs/CREDITI.md</code>.
+</footer>
+</body>
+</html>
