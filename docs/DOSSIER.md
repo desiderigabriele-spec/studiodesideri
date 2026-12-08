@@ -10,8 +10,6 @@ I quattro file di ricerca (lì trovi i dettagli e le fonti complete):
 
 Regola di lettura: dove un dato è una stima c'è scritto «(stima)». Dove un dato non c'è, c'è scritto «non trovato». Questo documento non è una consulenza legale.
 
----
-
 ## Il cliente in breve
 
 Quello che sappiamo (detto a voce dal committente):
@@ -33,8 +31,6 @@ Quello che manca ancora:
 - Nome e numero di Albo del geometra collaboratore: non trovati.
 - Data del patentino e struttura giuridica scelta (un soggetto o due): non trovate. Vedi «Le regole».
 - Prezzi, tempi e numeri reali dello studio: non trovati.
-
----
 
 ## Il settore
 
@@ -77,8 +73,6 @@ Limiti: l'ha pagata l'associazione degli agenti. Non dice quante persone sono st
 
 **Dati sulle difformità.** Non esiste un numero solido sulla quota di case con irregolarità. Vedi «Numeri da NON usare».
 
----
-
 ## Il territorio
 
 Fonte abitanti: ISTAT al 1/1/2026 (dati stimati, i definitivi escono a dicembre), tramite Tuttitalia, letto l'8/12/2026: [Comuni della provincia di Pistoia](https://www.tuttitalia.it/toscana/provincia-di-pistoia/12-comuni/popolazione/)
@@ -102,8 +96,6 @@ Altri dati su Lamporecchio:
 - Conclusione della ricerca: tanta offerta e prezzi in calo. Un compratore ha più bisogno di «come scelgo bene» che di «dove trovo case».
 
 Non trovato: seconde case, stranieri residenti o acquirenti stranieri, età media.
-
----
 
 ## I concorrenti
 
@@ -142,8 +134,6 @@ Colori in zona (da file 02):
 3. **I 40 anni come prova concreta**, con lavori e zone vere, non come frase generica. E un look caldo, di terra, contro il mare di blu.
 
 Attenzione: due recensioni di agenzie vicine (Pistoia e Monsummano) lodano già i geometri interni che controllano l'immobile. L'idea non è nuova nella testa dei clienti: va dimostrato il metodo.
-
----
 
 ## La voce dei clienti
 
@@ -196,15 +186,12 @@ Limiti: per i geometri non sono state trovate recensioni negative con testo, sol
 - **Stato legittimo, tolleranze, doppia conformità:** non usati dai clienti nelle fonti lette. Compaiono solo nei testi dei tecnici e nel decreto.
 - **Penale per violazione di esclusiva, mediazione:** i venditori le leggono nel mandato e chiedono aiuto al forum.
 
----
-
 ## Le regole
 
 Non è una consulenza legale. Livello di certezza e punti non verificati sono nel file [01](ricerca/01-regole.md).
 
 ### Cosa si può scrivere
-- Dati dell'impresa: ragione sociale, sede, email, REA o numero Registro imprese, partita IVA (art. 7, D.Lgs. 70/2003): [Normattiva](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2003-04-09;70~art7)
-- Per i geometri: nome del professionista iscritto, Collegio e numero di Albo (stesso articolo).
+- Dati dell'impresa (ragione sociale, sede, email, REA, partita IVA) e, per i geometri, nome, Collegio e numero di Albo (art. 7, D.Lgs. 70/2003): [Normattiva](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2003-04-09;70~art7)
 - Servizi tecnici descritti in modo veritiero, con compensi o preventivi chiari. La pubblicità informativa è ammessa «con ogni mezzo» se veritiera, corretta e non ingannevole (art. 4, DPR 137/2012): [Normattiva](https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:2012-08-07;137~art4)
 - «Lo studio è stato fondato nel 1985», se vero e continuo. Il fondatore va presentato come storia dello studio.
 - Testimonianze di clienti, con consenso scritto e la dicitura «selezionate dallo studio» (se non sono verificate come recensioni).
@@ -220,10 +207,8 @@ Non è una consulenza legale. Livello di certezza e punti non verificati sono ne
 - «Immobile garantito conforme», «nessun rischio», «100% regolare», «risultato garantito».
 - «Recensioni verificate» o «tutte autentiche» senza controlli. Recensioni false, scritte da altri o pagate sono vietate (art. 23, Codice del consumo): [Normattiva](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-06;206~art23)
 - «40 anni di esperienza» se non vale per i professionisti di oggi. Non dare al marchio nuovo (agenzia) un'esperienza che non ha.
-- Confronti denigratori con altri studi o agenzie.
-- Nomi, indirizzi o dettagli di pratiche dei clienti senza consenso.
+- Confronti denigratori con altri studi; nomi o dettagli di pratiche dei clienti senza consenso.
 - Presentare studio e agenzia come un solo soggetto (una P.IVA, una polizza) se in realtà sono due.
-- Annunci di vendita o affitto senza classe energetica.
 
 ### Cosa va fatto confermare, e da chi
 
@@ -248,8 +233,6 @@ Non è una consulenza legale. Livello di certezza e punti non verificati sono ne
 
 Struttura più prudente suggerita dalla ricerca (interpretazione, da far verificare): due soggetti giuridici distinti, nessuna persona che sia insieme geometra iscritto e agente, e una regola scritta per cui il geometra non attesta e non firma nulla su un immobile che l'agenzia sta mediando.
 
----
-
 ## Le prove che abbiamo e quelle che mancano
 
 ### Cosa possiamo dimostrare oggi
@@ -269,8 +252,6 @@ Struttura più prudente suggerita dalla ricerca (interpretazione, da far verific
 - Come lavora lo studio, passo per passo (non va inventato), e la data dell'iscrizione della cugina.
 - Risposte scritte di Camera di Commercio e Collegio.
 
----
-
 ## Numeri da NON usare
 
 | Numero | Perché no |
@@ -287,10 +268,7 @@ Struttura più prudente suggerita dalla ricerca (interpretazione, da far verific
 | APE «150-250 euro» | Solo anteprima di ricerca. La fascia verificata è 90-1.000 euro, molto larga. |
 | Sanzione «circa 1.000 euro» per CILA in sanatoria; «1500e di tecnico+1000e di multa» | Post di utenti del forum (2020). Non sono dati ufficiali. |
 | Voto 4,9 su 58 recensioni di TC Architettura | Viene dal widget sul loro sito, non verificato su Maps. |
-| Pena dell'art. 348 c.p. (reclusione da 6 mesi a 3 anni, multa) | Fonte secondaria, non verificata su Normattiva. |
 | Massimali polizza (260.000, 520.000, 1.550.000 euro) | Fonte di una Camera di Commercio che cita una circolare del 2001. Da far confermare. |
-
----
 
 ## Sintesi
 
@@ -310,8 +288,6 @@ Struttura più prudente suggerita dalla ricerca (interpretazione, da far verific
 1. **Regole su titolo e incompatibilità.** Il fondatore non è più iscritto: non può comparire come tecnico che firma. Il marchio «Geometri & Immobiliare» prima del patentino può essere un atto di mediazione abusiva. La compatibilità tra geometra e agente sotto un unico marchio è senza risposta ufficiale.
 2. **Conflitto di interessi percepito (e reale).** Se lo stesso marchio controlla e vende, il cliente può pensare che il tecnico «chiuda un occhio». Serve un incarico separato, un esito scritto, e il tecnico senza interesse sulla provvigione.
 3. **Promettere ciò che non si controlla.** Tempi dei Comuni («variano drasticamente»), percentuali sulle difformità, «immobile in regola», «recensioni verificate». E la concorrenza già dice cose simili (due agenzie vicine con geometri interni).
-
----
 
 ## Limiti di questa ricerca
 
