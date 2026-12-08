@@ -48,3 +48,15 @@ Il testo completo è nella cronologia di Higgsfield (lavoro del 8 dicembre 2026,
 - **Crediti Higgsfield:** nessuno.
 - **Consiglio:** 13 · Timbro con le iniziali; seconda scelta 15 · La targa; per il tetto 16 · Casa a tratti. Tra terzo e quarto giro: 04 e 13.
 - **Scelta:** in attesa.
+
+## Varianti della targa (8 dicembre 2026, sera)
+
+- **Richiesta:** «Fammi delle varianti della targa» (la 15 del quarto giro).
+- **Come:** stesso metodo vettoriale. Numerate 21–30.
+- **Le dieci:** 21 Targa classica (lastra 2 : 1), 22 Due colori (lastra inchiostro e fascia mattone), 23 Il filetto (doppia cornice incisa), 24 Le viti, 25 In piedi (verticale 1 : √2 con SD), 26 Lunga (nome su una riga), 27 Targa e cartiglio, 28 Targa col frontone, 29 Incisa (solo bordo, nome in inchiostro), 30 L'angolo tagliato. Più l'icona «targa» (SD con le viti).
+- **Contrasti:** carta su mattone 7,25 : 1; carta su inchiostro 13,25 : 1.
+- **File:** `giro-5.html`, `img/g5/*.svg` (44 file), `strumenti/costruisci3.py`, `strumenti/modello5.html`. Montaggio: `python3 pagina.py out5 modello5.html giro-5.html 21 t4 g5`.
+- **Pagina pubblicata:** https://claude.ai/artifact/LTPQV8JmdVaYbjXZwmZVpz
+- **Crediti Higgsfield:** nessuno.
+- **Consiglio:** 24 · Le viti, con 26 · Lunga (con le viti) per testata del sito ed email; seconda scelta 22 · Due colori.
+- **Scelta:** in attesa.

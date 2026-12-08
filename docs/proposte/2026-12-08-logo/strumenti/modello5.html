@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Studio Desideri · logo, varianti della targa</title>
+<style>
+/* Pagina di presentazione. I loghi sono file SVG disegnati con i caratteri veri (Cormorant Garamond e Montserrat, licenza OFL),
+   trasformati in tracciati: la pagina non carica caratteri esterni. */
+:root{--inchiostro:#1E2724;--mattone:#8E2B11;--carta:#F3EEE4;--riga:#DDD5C6;--grigio:#5E6663}
+*{box-sizing:border-box}
+body{margin:0;background:var(--carta);color:var(--inchiostro);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+header,main,footer{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+header{padding-top:2.25rem}
+.m{font-size:.8125rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mattone);margin:0 0 .5rem;font-weight:600}
+h1,h2{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:clamp(2rem,6vw,3.25rem);line-height:1.05;margin:0 0 1rem}
+h2{font-size:1.5rem;margin:2.75rem 0 1rem;padding-top:1.5rem;border-top:1px solid var(--riga)}
+h3{font-size:1.0625rem;margin:1.75rem 0 .75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--grigio)}
+p{margin:0 0 1rem;max-width:44rem}
+.nota{color:var(--grigio);font-size:.9375rem}
+img{display:block;max-width:100%;height:auto}
+/* foglio 10 in 1 */
+.foglio{display:grid;grid-template-columns:repeat(2,1fr);gap:0;background:#fff;border:1px solid var(--riga)}
+.foglio .f{position:relative;margin:0;padding:1.25rem .9rem .75rem;border:0 solid var(--riga);border-width:0 1px 1px 0;display:flex;flex-direction:column;justify-content:space-between;gap:.5rem}
+.foglio .f:nth-child(2n){border-right:0}
+.foglio .f img{width:100%;aspect-ratio:16/10;object-fit:contain}
+.foglio .n{position:absolute;top:.5rem;left:.6rem;font-size:.75rem;font-weight:700;color:var(--mattone);letter-spacing:.08em}
+.foglio figcaption{font-size:.8125rem;color:var(--grigio);text-align:center}
+.foglio .cons{background:#FBF6EC}
+@media (min-width:52rem){.foglio{grid-template-columns:repeat(5,1fr)}.foglio .f:nth-child(2n){border-right:1px solid var(--riga)}.foglio .f:nth-child(5n){border-right:0}}
+/* schede */
+.lista{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+.logo{border:1px solid var(--riga);background:#fff}
+.logo .vista{background:var(--carta);padding:1.5rem 1rem;border-bottom:1px solid var(--riga)}
+.logo .vista img{width:100%;aspect-ratio:16/9;object-fit:contain}
+.logo .t{padding:.9rem 1rem 1rem}
+.logo b{display:block;font-size:1.0625rem}
+.logo span{display:block;color:var(--grigio);font-size:.9375rem}
+.logo.consiglio{outline:2px solid var(--mattone)}
+.logo.consiglio b::after{content:"  · consigliato";color:var(--mattone)}
+details{margin-top:.75rem}
+summary{cursor:pointer;color:var(--mattone);font-weight:600;font-size:.9375rem;padding:.35rem 0}
+details img{margin-top:.5rem;background:var(--carta);border:1px solid var(--riga)}
+/* prove */
+.griglia{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));padding:1rem;border:1px solid var(--riga)}
+.griglia figure{margin:0}
+.griglia img{width:100%;aspect-ratio:16/10;object-fit:contain}
+.griglia figcaption{font-size:.75rem;text-align:center;margin-top:.25rem}
+.scuro{background:var(--inchiostro);color:#C9CFC9}
+.chiaro{background:#fff;color:var(--grigio)}
+.piccoli{background:#fff;border:1px solid var(--riga);padding:.5rem 1rem;overflow-x:auto}
+.riga-p{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center;padding:.75rem 0;border-bottom:1px solid var(--riga)}
+.riga-p:last-child{border-bottom:0}
+.riga-p b{width:100%;color:var(--mattone);font-size:.8125rem}
+.icone{display:flex;flex-wrap:wrap;gap:2rem;align-items:flex-end;background:#fff;border:1px solid var(--riga);padding:1rem}
+.icone figure{margin:0;display:flex;gap:1rem;align-items:flex-end}
+.icone figcaption{font-size:.8125rem;color:var(--grigio)}
+.tab{background:#E9E4DA;border-radius:.6rem .6rem 0 0;display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .8rem;font-size:.8125rem;color:#333}
+/* biglietti */
+.biglietti{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+.bv{aspect-ratio:85/55;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.12),0 6px 18px rgba(30,39,36,.12);display:flex;align-items:center;justify-content:center;padding:9%}
+.bv.fronte{background:var(--carta)}
+.bv.retro{background:var(--inchiostro)}
+.bv img{max-height:100%;width:auto}
+.bv.retro img{height:52%}
+.bvc{font-size:.875rem;color:var(--grigio);margin:.4rem 0 1rem}
+footer{padding:1.5rem 1.25rem 3rem;color:var(--grigio);font-size:.8125rem;border-top:1px solid var(--riga);margin-top:2.75rem}
+</style>
+</head>
+<body>
+<header>
+  <p class="m">Logo · varianti della targa · 8 dicembre 2026</p>
+  <h1>La targa</h1>
+  <p>Dieci varianti della <strong>15 · La targa</strong>, numerate dalla <strong>21 alla 30</strong>. L'idea resta la stessa: una lastra, come la targa sul portone dello studio. Cambiano la forma, i colori e i dettagli.</p>
+  <p>Come prima, sono disegnate in vettoriale con i caratteri veri. Ogni misura ha un perché: tocca «Mostra le misure».</p>
+  <p class="nota">Stessi colori e caratteri del secondo giro: inchiostro #1E2724, mattone #8E2B11, carta #F3EEE4. Nome in Cormorant Garamond, riga sotto in Montserrat, tutti e due gratuiti con licenza OFL. Unità di misura: <strong>U</strong> = altezza delle lettere di «DESIDERI».</p>
+</header>
+<main>
+  <h2>Il foglio: 10 in 1</h2>
+  <div class="foglio">{{FOGLIO}}</div>
+  <p class="nota" style="margin-top:.75rem">21–25 cambiano la lastra · 26–30 cambiano forma e uso.</p>
+
+  <h2>Cinque lastre</h2>
+  <p>Stessa forma larga, cinque modi di trattare la lastra: in proporzione, a due colori, col filetto, con le viti, in piedi.</p>
+  <div class="lista">{{SCHEDE_A}}</div>
+
+  <h2>Cinque forme e usi</h2>
+  <p>Una lunga per la facciata e il sito, una col cartiglio, una col tetto, una solo incisa per i fondi chiari, una con l'angolo tagliato.</p>
+  <div class="lista">{{SCHEDE_B}}</div>
+
+  <h2>Le prove</h2>
+  <h3>Su fondo scuro</h3>
+  <p class="nota">Le lastre mattone restano uguali: si staccano già dal fondo scuro. La 22 su fondo scuro inverte la lastra (carta con nome inchiostro). La 29 usa il mattone chiaro #D9774F.</p>
+  <div class="griglia scuro">{{SCURO}}</div>
+  <h3>A un colore solo</h3>
+  <p class="nota">Per timbri, fax, fotocopie, incisioni e ricami.</p>
+  <div class="griglia chiaro">{{UNCO}}</div>
+  <h3>In piccolo</h3>
+  <p class="nota">240, 160 e 110 pixel di larghezza: più o meno la testata del sito sul telefono e la firma email. Quelli che restano leggibili anche a 110 sono i più sicuri.</p>
+  <div class="piccoli">{{PICCOLI}}</div>
+  <h3>L'icona «targa»</h3>
+  <p class="nota">Quadrato mattone con SD e le quattro viti, a 120, 32 e 16 pixel. A 16 pixel le viti spariscono, ma SD resta leggibile.</p>
+  <div class="icone">
+    <figure><img src="img/g5/ic-targa-colore.svg" alt="Icona targa" style="width:120px"><img src="img/g5/ic-targa-colore.svg" alt="" style="width:32px"><img src="img/g5/ic-targa-colore.svg" alt="" style="width:16px"><figcaption>Icona «targa»</figcaption></figure>
+  </div>
+  <p style="margin-top:1rem"><span class="tab"><img src="img/g5/ic-targa-colore.svg" alt="" style="width:16px">Studio Desideri</span></p>
+
+  <h3>Sul biglietto da visita</h3>
+  <p class="nota">Fronte e retro, misura standard 85 × 55 mm. Solo il logo: nomi e contatti li mettiamo quando sono confermati.</p>
+  <div class="biglietti">
+    <div><div class="bv fronte"><img src="img/g5/t4-colore.svg" alt="Biglietto, fronte: logo 24"></div><p class="bvc">24 · fronte</p></div>
+    <div><div class="bv retro"><img src="img/g5/ic-targa-colore.svg" alt="Biglietto, retro: icona targa"></div><p class="bvc">24 · retro</p></div>
+    <div><div class="bv fronte"><img src="img/g5/t2-colore.svg" alt="Biglietto, fronte: logo 22"></div><p class="bvc">22 · fronte</p></div>
+    <div><div class="bv fronte"><img src="img/g5/t1-colore.svg" alt="Biglietto, fronte: logo 21"></div><p class="bvc">21 · fronte</p></div>
+  </div>
+
+  <h2>Cosa ti consiglio</h2>
+  <p><strong>24 · Le viti.</strong> È la targa più semplice e più «vera»: quattro punti bastano per far capire che è una targa avvitata al muro, senza bisogno di spiegarla. Il nome resta grande e pulito. L'icona con le viti nasce dallo stesso segno, e la targa si può davvero fare in ottone o in pietra per il portone.</p>
+  <p><strong>Per la testata del sito e la firma email:</strong> la <strong>26 · Lunga</strong>, che è la stessa lastra con il nome su una riga. Con le viti al posto degli angoli diventa la compagna della 24.</p>
+  <p><strong>Seconda scelta: 22 · Due colori.</strong> Più seria e più contrastata. Il mattone resta solo nella fascia, quindi pesa meno.</p>
+  <p class="nota">Dimmi il numero che ti piace (anche un mix, per esempio «22 con le viti») e preparo la versione finale con tutte le misure d'uso.</p>
+</main>
+<footer>
+  Bozze di proposta, non ancora approvate. Disegnate in vettoriale. Caratteri: Cormorant Garamond e Montserrat, licenza SIL Open Font License 1.1. Fonti e crediti in <code>docs/CREDITI.md</code>.
+</footer>
+</body>
+</html>
