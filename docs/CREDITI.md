@@ -55,7 +55,7 @@ Schermate piccole usate solo nella pagina delle proposte, per mostrare da dove v
 
 ## Filmato di apertura
 
-Usato in `proposte/2026-12-08-esperienza/film/` (fotogrammi), in `proposte/2026-12-08-presentazione/film/` (gli stessi spezzoni uniti in un filmato di 7 secondi senza audio, orizzontale e verticale, salvato in due formati, AV1 e H.264, più una versione leggera a 720p; preparati con ffmpeg) e in `proposte/2026-12-08-dieci-soluzioni/img/` (sei immagini ferme prese da quei filmati).
+Usato in `proposte/2026-12-08-esperienza/film/` (fotogrammi), in `proposte/2026-12-08-presentazione/film/` (gli stessi spezzoni uniti in un filmato di 7 secondi senza audio, orizzontale e verticale, salvato in due formati, AV1 e H.264, in tre livelli di qualità (alta, media e leggera a 720p); preparati con ffmpeg) e in `proposte/2026-12-08-dieci-soluzioni/img/` (sei immagini ferme prese da quei filmati).
 
 | Cosa | Come è fatto | Licenza |
 |---|---|---|
