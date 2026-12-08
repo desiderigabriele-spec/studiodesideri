@@ -2,16 +2,35 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": null,
-  "buildCommand": null,
-  "outputDirectory": "docs/proposte/2026-12-08-esperienza",
+  "buildCommand": "mkdir -p _anteprima/presentazione && cp -r docs/proposte/2026-12-08-esperienza/. _anteprima/ && cp -r docs/proposte/2026-12-08-presentazione/. _anteprima/presentazione/",
+  "outputDirectory": "_anteprima",
   "headers": [
     {
       "source": "/(.*)",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     },
     {
       "source": "/(film|fonts)/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/presentazione/(film|fonts)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
     }
   ]
 }
