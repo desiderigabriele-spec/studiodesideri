@@ -27,7 +27,7 @@ Per le dieci soluzioni della schermata di scelta (`proposte/2026-12-08-dieci-sol
 | Cormorant Garamond | Soluzione 04, titoli | `@fontsource/cormorant-garamond` |
 | Archivo | Soluzioni 05 e 10, titoli e testi | `@fontsource-variable/archivo` |
 | Newsreader | Soluzione 06, titoli | `@fontsource-variable/newsreader` |
-| Barlow Condensed | Soluzione 07, titoli | `@fontsource/barlow-condensed` |
+| Barlow Condensed | Soluzione 07, titoli; dall'8 dicembre 2026 anche nella pagina principale (`proposte/2026-12-08-presentazione/fonts/`, pesi 600 e 700) | `@fontsource/barlow-condensed` |
 | Barlow e IBM Plex Mono | Soluzioni 03, 07 e 09; pagina delle proposte | già in elenco sopra |
 
 Quando viene scelta una soluzione, gli altri caratteri si tolgono.
