@@ -1,0 +1,63 @@
+# Crediti
+
+Tutto quello che viene da fuori, con licenza e dove è usato. Data: 8 dicembre 2026.
+
+## Caratteri
+
+Tutti con licenza SIL Open Font License 1.1 (uso libero, anche commerciale). File presi dai pacchetti Fontsource e salvati in `proposte/2026-12-08-direzioni/fonts/`.
+
+| Carattere | Dove | Pacchetto |
+|---|---|---|
+| Besley | Direzione A, titoli | `@fontsource-variable/besley` |
+| Libre Franklin | Direzione A, testi | `@fontsource/libre-franklin` |
+| Barlow | Direzione B, titoli e testi; pagina delle proposte | `@fontsource/barlow` |
+| IBM Plex Mono | Direzione B, quote ed etichette | `@fontsource/ibm-plex-mono` |
+| Newsreader | Direzione C, titoli | `@fontsource-variable/newsreader` |
+| DM Mono | Direzione C, etichette | `@fontsource/dm-mono` |
+
+Nel sito definitivo restano solo i caratteri della direzione scelta.
+
+## Riferimenti grafici
+
+Schermate piccole usate solo nella pagina delle proposte, per mostrare da dove vengono le idee. Non entrano nel sito. Nessun codice, testo o immagine è stato copiato da questi siti.
+
+| Sito | Indirizzo |
+|---|---|
+| Aerie Architecture (sito dimostrativo) | https://aerie.baroc.dev |
+| Heron AI | https://heronaiapp.com |
+| Bélanger Salach, 60 anni | https://60.belangersalach.ca/ |
+| Interlocks Surveys | https://interlocksurveys.co.uk/ |
+| BC Land Surveying | https://www.bclandsurveying.com/ |
+| BLEW | https://blew.com/ |
+
+## Grafiche e modelli
+
+| Cosa | Come è fatto | Licenza |
+|---|---|---|
+| Marchi, piante, timbro, mappa delle particelle | Disegnati nel codice (SVG) per questo progetto | Nostri |
+| Modello «dalla pianta alla casa» | Codice scritto per questo progetto, nessuna libreria | Nostro |
+| Disegno della casa con il tetto sollevato (`tre-d/spaccato.jpg`) | Fatto con Blender dallo script `tre-d/spaccato.py` e dalla pianta `tre-d/pianta.svg`. Casa di esempio, non reale | Blender è software libero (GPL); il disegno prodotto è nostro |
+
+## Filmato di apertura
+
+Usato in `proposte/2026-12-08-esperienza/film/`.
+
+| Cosa | Come è fatto | Licenza |
+|---|---|---|
+| Filmato «dal progetto alla casa» (10 immagini chiave e 8 spezzoni da 5 secondi, orizzontali e verticali) | Creato l'8 dicembre 2026 con Higgsfield, dall'account dello studio, su nostra descrizione. Poi tagliato in fotogrammi con ffmpeg | I termini d'uso di Higgsfield, punto 4.4, dicono che Higgsfield non rivendica la proprietà di ciò che si crea e non ne limita l'uso commerciale. Letti l'8 dicembre 2026: https://higgsfield.ai/terms-of-use-agreement |
+
+Da sapere:
+
+- La villa, il terreno e le mani **non sono reali**. È un filmato illustrativo e sulla pagina c'è scritto. Non va mai usato per un immobile in vendita: lì servono solo foto vere.
+- Lo stesso punto 4.4 dice che Higgsfield può usare ciò che si crea per migliorare i propri sistemi.
+- Gli originali ad alta qualità non sono in questa cartella (pesano troppo): restano nella libreria Higgsfield dell'account. Conviene scaricarne una copia. Spezzoni usati, in ordine: orizzontali `12bb5114`, `6d8586ec`, `d812b3f4`, `2c21f32a`; verticali `fb0b65d0`, `6cfcef56`, `ba3b8276`, `a5a082d1` (inizio del codice di ogni lavoro).
+- ffmpeg è software libero (LGPL/GPL); serve solo a preparare i file, non entra nel sito.
+
+## Codice di terzi
+
+Nessuno, per ora. Le proposte sono HTML, CSS e poco JavaScript scritti a mano, compreso il film che avanza con lo scorrimento.
+Se nel sito definitivo servirà una libreria, entra qui prima di essere usata. GSAP si usa solo dopo il tuo sì.
+
+## Fonti della ricerca
+
+Ogni numero e ogni citazione ha il suo link nei file in [ricerca/](ricerca/) e nel [dossier](DOSSIER.md).

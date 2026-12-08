@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Studio Desideri · apertura con il film che scorre</title>
+<meta name="claude:search" content="Anteprima dell'apertura del sito di Studio Desideri, geometri e immobiliare: un film a tutto schermo che avanza con lo scorrimento, dal progetto su carta alla casa finita in collina, in versione computer e telefono, seguito dalle sezioni che spiegano i servizi e mostrano le case in vendita.">
+<link rel="preload" as="image" href="film/d/000.webp" media="(min-aspect-ratio: 1001/1000)" fetchpriority="high">
+<link rel="preload" as="image" href="film/m/000.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
+<style>
+/* Caratteri: Barlow e IBM Plex Mono, licenza SIL OFL 1.1 (vedi docs/CREDITI.md) */
+@font-face{font-family:"Barlow";src:url(fonts/barlow-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+
+:root{
+  /* Colori della direzione B, ognuno con un compito */
+  --lucido:#F5F6F4;   /* fondo: carta da lucido */
+  --china:#111417;    /* testo e linee: inchiostro */
+  --grafite:#5A6068;  /* testo secondario */
+  --linea:#C9CDD1;    /* linee leggere */
+  --rosso:#C8251C;    /* azione e segni di misura */
+  --giallo:#F2C230;   /* solo per i dati ancora da confermare */
+  --foglio:#FFFFFF;
+  --testo:"Barlow",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  /* Una sola scala: etichetta, testo, intro, scheda, sottotitolo, sezione, display */
+  --t1:.75rem; --t2:1rem; --t3:1.125rem; --t4:1.25rem;
+  --t5:clamp(1.375rem,1.1rem + 1.2vw,2rem);
+  --t6:clamp(1.875rem,1.3rem + 2.4vw,3.5rem);
+  --t7:clamp(2.75rem,1.5rem + 5.4vw,6rem);
+  --testata:64px;
+  --bordo:clamp(1rem,4vw,3rem);
+  --sotto:0px; /* spazio che la barra del browser del telefono può coprire */
+}
+@supports (height:100lvh){ :root{ --sotto:calc(100lvh - 100svh) } }
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--lucido);color:var(--china);font-family:var(--testo);font-size:var(--t2);line-height:1.5}
+a{color:inherit}
+img{max-width:100%}
+:focus-visible{outline:3px solid var(--rosso);outline-offset:3px}
+.m{font-family:var(--mono);font-size:var(--t1);letter-spacing:.08em;text-transform:uppercase;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.4rem;background:var(--rosso);color:#fff;font-weight:600;font-size:var(--t3);text-decoration:none}
+.btn:hover{background:#A51D15}
+.btn.piccolo{min-height:44px;padding:.5rem 1rem;font-size:var(--t2)}
+.btn.secondo{background:transparent;color:var(--china);box-shadow:inset 0 0 0 1px var(--china)}
+.dc{display:inline-block;background:var(--giallo);color:var(--china);font-family:var(--mono);font-size:var(--t1);padding:.1rem .4rem}
+.salta{position:absolute;left:var(--bordo);top:-100px;z-index:30;background:var(--china);color:#fff;padding:.7rem 1rem}
+.salta:focus{top:.5rem}
+
+/* Testata: sopra il film è trasparente, dopo il film diventa una barra piena */
+.testata{position:fixed;top:0;left:0;right:0;z-index:20;height:var(--testata);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 var(--bordo);color:var(--china);transition:color .3s ease}
+.testata::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--lucido);border-bottom:1px solid var(--china);opacity:0;transition:opacity .3s ease}
+.oltre .testata::before{opacity:1}
+.dentro:not(.oltre) .testata{color:#fff}
+.marchio{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.marchio svg{width:34px;height:34px;flex:none}
+.marchio b{display:block;font-weight:600;letter-spacing:.06em;text-transform:uppercase;line-height:1.1}
+.marchio span{display:block;font-family:var(--mono);font-size:.625rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+
+/* ---------- IL FILM ----------
+   Senza JavaScript, o con «riduci movimento», resta una foto ferma con i testi sotto.
+   Con il film attivo la sezione diventa alta e il palco resta fermo a tutto schermo. */
+.film{position:relative;background:var(--china)}
+.palco{position:relative;color:#fff;overflow:hidden}
+.quadro{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--china)}
+.quadro img,.quadro canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% 50%;display:block}
+.quadro canvas{opacity:0}
+.quadro canvas.pronta{opacity:1}
+.velo{position:absolute;left:0;right:0;pointer-events:none;transition:opacity .5s ease}
+/* velo chiaro in alto: come un foglio di carta da lucido sopra il cielo, per leggere testata e titolo */
+.velo.carta{top:0;height:44%;background:linear-gradient(to bottom,rgba(245,246,244,.9) 0%,rgba(245,246,244,.74) 48%,rgba(245,246,244,0) 100%)}
+/* velo scuro in basso: per leggere i testi bianchi */
+.velo.inchiostro{bottom:0;height:58%;background:linear-gradient(to top,rgba(17,20,23,.9) 0%,rgba(17,20,23,.72) 34%,rgba(17,20,23,0) 100%)}
+
+.passo{margin:0}
+.passo .m{display:block;margin-bottom:.6rem}
+.passo h1,.passo h2{margin:0;font-weight:600;line-height:1;letter-spacing:-.01em;text-wrap:balance}
+.passo h1{font-size:var(--t7)}
+.passo h2{font-size:var(--t6)}
+.passo p{margin:.7rem 0 0;font-size:var(--t3);max-width:30ch}
+.passo.sopra{position:absolute;left:var(--bordo);right:var(--bordo);top:calc(var(--testata) + clamp(.75rem,3vh,2.5rem));color:var(--china)}
+.passo.sopra h1{text-wrap:wrap}
+.passo.sopra p:not(.m){font-weight:500}
+.testi-fermi{display:grid;gap:1.5rem;padding:2rem var(--bordo) 2.5rem;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}
+
+.avanza{position:absolute;left:var(--bordo);right:var(--bordo);bottom:calc(var(--sotto) + 1.1rem + env(safe-area-inset-bottom,0px));display:none;grid-template-columns:auto minmax(2rem,1fr) auto;gap:1rem;align-items:center}
+.avanza .riga{position:relative;height:11px}
+.avanza .riga::before{content:"";position:absolute;left:0;right:0;top:5px;height:1px;background:rgba(255,255,255,.55)}
+.avanza .riga i{position:absolute;top:0;width:1px;height:11px;background:#fff}
+.avanza .riga b{position:absolute;left:0;right:0;top:4px;height:3px;background:var(--rosso);transform-origin:0 50%;transform:scaleX(0);will-change:transform}
+.avanza .nota{opacity:.9}
+
+/* film attivo */
+.film-attivo .film{height:600vh}
+.film-attivo .palco{position:sticky;top:0;height:100vh;height:100lvh}
+.film-attivo .quadro{position:absolute;inset:0;height:auto}
+.film-attivo .testi-fermi{display:block;padding:0}
+.film-attivo .passo{position:absolute;left:var(--bordo);right:var(--bordo);opacity:0;transform:translateY(18px);transition:opacity .45s ease,transform .45s ease;pointer-events:none}
+.film-attivo .passo.sotto{max-width:36rem;bottom:calc(var(--sotto) + 4.2rem + env(safe-area-inset-bottom,0px))}
+.film-attivo .passo.attivo{opacity:1;transform:none}
+.film-attivo .avanza{display:grid}
+.film-attivo .velo.carta{opacity:0}
+.film-attivo .palco[data-testo="0"] .velo.carta{opacity:1}
+.film-attivo .velo.inchiostro{height:46%}
+.film-attivo .palco[data-tappa="0"] .velo.inchiostro{height:24%}
+.senza-testi .passo{visibility:hidden}
+.senza-testi .velo.carta{opacity:0 !important}
+
+@media (max-aspect-ratio:1/1){
+  .quadro img,.quadro canvas{object-position:50% 50%}
+  .film-attivo .film{height:540vh}
+  .avanza{grid-template-columns:auto minmax(2rem,1fr)}
+  .avanza .nota{grid-column:1 / -1;order:3}
+  .avanza .nota .lungo{display:none}
+  .film-attivo .passo.sotto{bottom:calc(var(--sotto) + 5.2rem + env(safe-area-inset-bottom,0px))}
+  .anteprima span{display:none}
+  html:not(.film-attivo) .anteprima span{display:inline}
+  .anteprima{padding:.2rem}
+  .film-attivo .velo.inchiostro{height:52%}
+  .testata .btn{padding:.5rem .8rem}
+  .marchio span{display:none}
+}
+
+/* ---------- DOPO IL FILM: il sito che spiega ---------- */
+.blocco{padding:clamp(3rem,8vw,6rem) var(--bordo);border-top:1px solid var(--china)}
+.blocco > .m{color:var(--grafite)}
+.blocco h2{font-size:var(--t6);font-weight:600;line-height:1.05;margin:.5rem 0 1.5rem;max-width:20ch;text-wrap:balance}
+.blocco .intro{font-size:var(--t3);max-width:52ch;margin:0 0 2rem}
+.quattro{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));border-top:1px solid var(--china);border-left:1px solid var(--china)}
+.quattro li{border-right:1px solid var(--china);border-bottom:1px solid var(--china);background:var(--foglio)}
+.quattro a{display:flex;flex-direction:column;gap:.5rem;min-height:100%;padding:1.25rem;text-decoration:none}
+.quattro a:hover b{color:var(--rosso)}
+.quattro .m{color:var(--grafite)}
+.quattro b{font-size:var(--t5);font-weight:600;line-height:1.1}
+.quattro span.v{margin-top:auto;padding-top:1rem;font-weight:600;text-decoration:underline;text-underline-offset:.2em}
+.case{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.25rem}
+.casa{border:1px solid var(--china);background:var(--foglio);display:flex;flex-direction:column}
+.casa .foto{aspect-ratio:4/3;border-bottom:1px solid var(--china);background:repeating-linear-gradient(45deg,transparent 0 9px,var(--linea) 9px 10px);display:flex;align-items:flex-start;padding:.75rem}
+.casa .dati{padding:1rem;display:grid;gap:.4rem}
+.casa .m{color:var(--grafite)}
+.rete{list-style:none;margin:0;padding:0;border-top:1px solid var(--china)}
+.rete li{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:1rem;padding:1rem 0;border-bottom:1px solid var(--linea);align-items:baseline}
+.rete .m{color:var(--grafite)}
+.contatti{background:var(--china);color:#fff}
+.contatti > .m{color:#C9CDD1}
+.contatti .btn.secondo{color:#fff;box-shadow:inset 0 0 0 1px #fff}
+.azioni{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.piede{padding:1.5rem var(--bordo);border-top:1px solid var(--china);display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between;color:var(--grafite)}
+
+/* Comandi dell'anteprima: non fanno parte del sito */
+.anteprima{position:fixed;right:.75rem;top:calc(var(--testata) + .5rem);z-index:25;display:flex;gap:.5rem;align-items:center;background:var(--giallo);color:var(--china);padding:.3rem .35rem .3rem .6rem;font-family:var(--mono);font-size:var(--t1)}
+.anteprima button{font:inherit;min-height:32px;padding:.2rem .6rem;background:var(--china);color:#fff;border:0;cursor:pointer}
+html:not(.film-attivo) .anteprima button{display:none}
+
+@media (prefers-reduced-motion:reduce){ *{transition:none !important} }
+</style>
+</head>
+<body>
+<a class="salta" href="#dopo">Salta il filmato</a>
+
+<header class="testata">
+  <a class="marchio" href="#" aria-label="Studio Desideri, inizio pagina">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M26 16v88h84" fill="none" stroke="currentColor" stroke-width="13"/><path d="M26 22a82 82 0 0 1 82 82" fill="none" stroke="#C8251C" stroke-width="5"/></svg>
+    <div><b>Studio Desideri</b><span>Geometri &amp; Immobiliare · dal 1985</span></div>
+  </a>
+  <a class="btn piccolo" href="#contatti">Parla con noi</a>
+</header>
+
+<div class="anteprima" role="group" aria-label="Comandi dell'anteprima">
+  <span>Testi provvisori</span>
+  <button type="button" id="mostra-testi" aria-pressed="true">Nascondi testi</button>
+</div>
+
+<main>
+<section class="film" id="film" aria-label="Dal progetto alla casa finita">
+  <div class="palco" id="palco" data-tappa="0" data-testo="0">
+    <div class="quadro">
+      <picture>
+        <source media="(max-aspect-ratio: 1/1)" srcset="film/m/000.webp" width="720" height="1280">
+        <img id="fermo" src="film/d/000.webp" width="1600" height="900" alt="Due mani tengono il disegno di una casa davanti a un terreno in collina, al tramonto. Scorrendo, sul terreno nascono le fondamenta, i muri e la casa finita." fetchpriority="high" decoding="async">
+      </picture>
+      <canvas id="tela" width="1600" height="900" aria-hidden="true"></canvas>
+      <div class="velo carta"></div>
+      <div class="velo inchiostro"></div>
+    </div>
+
+    <!-- Testi provvisori: servono a vedere dove cadono le scritte. I definitivi arrivano dopo. -->
+    <div class="passo sopra attivo" data-tappa="0">
+      <p class="m">01 · Sulla carta</p>
+      <h1>Prima il progetto.</h1>
+      <p>Un foglio, un terreno, le misure giuste.</p>
+    </div>
+    <div class="testi-fermi">
+      <div class="passo sotto" data-tappa="1">
+        <p class="m">02 · Sul terreno</p>
+        <h2>Poi le fondamenta.</h2>
+        <p>Si traccia, si scava, si getta.</p>
+      </div>
+      <div class="passo sotto" data-tappa="2">
+        <p class="m">03 · In cantiere</p>
+        <h2>Poi i muri.</h2>
+        <p>Pietra su pietra, fino al tetto.</p>
+      </div>
+      <div class="passo sotto" data-tappa="3">
+        <p class="m">04 · Fine lavori</p>
+        <h2>Poi la casa.</h2>
+        <p>Finita, con le carte a posto.</p>
+      </div>
+      <div class="passo sotto" data-tappa="4">
+        <p class="m">05 · Le chiavi</p>
+        <h2>E alla fine, ci abiti.</h2>
+        <p>O la vendi, o la compri: ci siamo noi.</p>
+      </div>
+    </div>
+
+    <div class="avanza" aria-hidden="true">
+      <p class="m" id="dove">01 / 05 · Sulla carta</p>
+      <div class="riga"><i style="left:0"></i><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i><i style="right:0"></i><b id="segno"></b></div>
+      <p class="m nota">Filmato illustrativo<span class="lungo"> · non è una casa in vendita</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="blocco" id="dopo">
+  <p class="m">Da dove parti</p>
+  <h2>Quattro situazioni, una strada per ognuna.</h2>
+  <p class="intro">Scegli la tua. Ti diciamo cosa serve, in che ordine e chi se ne occupa. <span class="dc">testi da confermare</span></p>
+  <ul class="quattro">
+    <li><a href="#"><span class="m">01</span><b>Vendo casa</b><span>Prima controlliamo le carte, poi la mettiamo in vendita.</span><span class="v">Come funziona</span></a></li>
+    <li><a href="#"><span class="m">02</span><b>Compro casa</b><span>Ti diciamo cosa stai comprando, prima che tu firmi.</span><span class="v">Come funziona</span></a></li>
+    <li><a href="#"><span class="m">03</span><b>Sistemo casa</b><span>Pratiche, catasto e lavori, dall'inizio alla fine.</span><span class="v">Come funziona</span></a></li>
+    <li><a href="#"><span class="m">04</span><b>Ho ereditato una casa</b><span>Successione, volture e stima: un passo alla volta.</span><span class="v">Come funziona</span></a></li>
+  </ul>
+</section>
+
+<section class="blocco" id="immobili">
+  <p class="m">Case in vendita</p>
+  <h2>Ogni casa con la sua scheda di controllo.</h2>
+  <p class="intro">Qui arrivano gli immobili veri, con foto vere. <span class="dc">dopo l'apertura dell'agenzia</span></p>
+  <div class="case">
+    <div class="casa"><div class="foto"><span class="dc">foto vera dell'immobile</span></div><div class="dati"><span class="dc">primo immobile</span><span class="m">Scheda di controllo allegata</span></div></div>
+    <div class="casa"><div class="foto"><span class="dc">foto vera dell'immobile</span></div><div class="dati"><span class="dc">secondo immobile</span><span class="m">Scheda di controllo allegata</span></div></div>
+    <div class="casa"><div class="foto"><span class="dc">foto vera dell'immobile</span></div><div class="dati"><span class="dc">terzo immobile</span><span class="m">Scheda di controllo allegata</span></div></div>
+  </div>
+</section>
+
+<section class="blocco" id="rete">
+  <p class="m">Con chi lavoriamo</p>
+  <h2>Le aziende di cui ci fidiamo.</h2>
+  <p class="intro">Imprese e professionisti con cui lo studio collabora. <span class="dc">nomi e mestieri da confermare</span></p>
+  <ul class="rete">
+    <li><span class="m">A</span><span><span class="dc">azienda 1 · mestiere</span></span></li>
+    <li><span class="m">B</span><span><span class="dc">azienda 2 · mestiere</span></span></li>
+    <li><span class="m">C</span><span><span class="dc">azienda 3 · mestiere</span></span></li>
+    <li><span class="m">D</span><span><span class="dc">azienda 4 · mestiere</span></span></li>
+  </ul>
+</section>
+
+<section class="blocco contatti" id="contatti">
+  <p class="m">Contatti</p>
+  <h2>Raccontaci la tua casa.</h2>
+  <div class="azioni"><a class="btn" href="#">Chiama lo studio</a><a class="btn secondo" href="#">Scrivi su WhatsApp</a><span class="dc">telefono da confermare</span></div>
+</section>
+</main>
+
+<footer class="piede">
+  <span>Studio Desideri · Geometri &amp; Immobiliare · dal 1985</span>
+  <span class="m">Anteprima privata</span>
+</footer>
+
+<script>
+/* Film che avanza con lo scorrimento. Scritto a mano per questo progetto, nessuna libreria.
+   I fotogrammi vengono da un filmato illustrativo (vedi docs/CREDITI.md), in due serie:
+   orizzontale per il computer, verticale per il telefono. Si caricano dopo il testo,
+   prima a salti larghi e poi tutti, così si può scorrere subito. */
+(function(){
+  'use strict';
+  var d=document, radice=d.documentElement, corpo=d.body;
+  var film=d.getElementById('film'), palco=d.getElementById('palco'), tela=d.getElementById('tela');
+  var segno=d.getElementById('segno'), dove=d.getElementById('dove');
+  var passi=[].slice.call(d.querySelectorAll('.passo'));
+  var NOMI=['Sulla carta','Sul terreno','In cantiere','Fine lavori','Le chiavi'];
+
+  /* Fine del film: la testata diventa una barra piena */
+  function testata(){ var r=film.getBoundingClientRect(); corpo.classList.toggle('oltre', r.bottom<=72); }
+
+  /* Comando dell'anteprima: mostra o nasconde i testi provvisori */
+  var tasto=d.getElementById('mostra-testi');
+  tasto.addEventListener('click',function(){
+    var via=corpo.classList.toggle('senza-testi');
+    tasto.textContent=via?'Mostra testi':'Nascondi testi'; tasto.setAttribute('aria-pressed',via?'false':'true');
+  });
+
+  var fermo=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var risparmio=navigator.connection && navigator.connection.saveData; /* chi ha attivato il risparmio dati vede la foto ferma */
+  if(fermo || risparmio || !tela.getContext){ window.addEventListener('scroll',testata,{passive:true}); testata(); return; }
+
+  /* n = fotogrammi; tappe = fotogramma di ogni momento chiave */
+  var SERIE={
+    d:{cartella:'film/d/', n:133, tappe:[0,33,66,99,132], w:1600, h:900},
+    m:{cartella:'film/m/', n:105, tappe:[0,26,52,78,104], w:720, h:1280}
+  };
+  var SOSTE=[.03,.05,.05,.05,.07];           /* quanto resta ferma ogni tappa (parte dello scorrimento) */
+  var TRATTO=(1-.25)/4;                       /* quanto dura ogni passaggio */
+  var verticale=window.matchMedia('(max-aspect-ratio: 1/1)');
+  var ctx=tela.getContext('2d',{alpha:false});
+  var s, img, stato, coda, inVolo, pp, ff;
+  var cur=0, obiettivo=0, disegnato=-1, giro=null, tappaOra=-1;
+
+  function nome(i){ return s.cartella+('00'+i).slice(-3)+'.webp'; }
+
+  function prepara(){
+    s=verticale.matches?SERIE.m:SERIE.d;
+    tela.width=s.w; tela.height=s.h; tela.classList.remove('pronta');
+    img=new Array(s.n); stato=new Uint8Array(s.n); coda=[]; inVolo=0; disegnato=-1;
+    /* ordine di carico: prima un fotogramma ogni 16, poi ogni 8, 4, 2, infine tutti */
+    var visto=new Uint8Array(s.n), salti=[16,8,4,2,1], a, i;
+    for(a=0;a<salti.length;a++) for(i=0;i<s.n;i+=salti[a]) if(!visto[i]){ visto[i]=1; coda.push(i); }
+    if(!visto[s.n-1]) coda.push(s.n-1);
+    /* tabella scorrimento -> fotogramma, con le soste */
+    pp=[]; ff=[]; var p=0;
+    for(i=0;i<5;i++){ pp.push(p); ff.push(s.tappe[i]); p+=SOSTE[i]; pp.push(p); ff.push(s.tappe[i]); p+=TRATTO; }
+    pp[pp.length-1]=1;
+    carica(); aggiorna();
+  }
+
+  function carica(){
+    while(inVolo<6 && coda.length){
+      var i=coda.shift(); if(stato[i]) continue;
+      stato[i]=1; inVolo++;
+      (function(i){
+        var im=new Image(); im.decoding='async';
+        im.onload=function(){ stato[i]=2; img[i]=im; inVolo--; if(disegnato<0 || Math.abs(i-cur)<Math.abs(disegnato-cur)) disegna(); carica(); };
+        im.onerror=function(){ stato[i]=3; inVolo--; carica(); };
+        im.src=nome(i);
+      })(i);
+    }
+  }
+
+  function vicino(k){
+    for(var e=0;e<s.n;e++){
+      if(k-e>=0 && stato[k-e]===2) return k-e;
+      if(k+e<s.n && stato[k+e]===2) return k+e;
+    }
+    return -1;
+  }
+
+  /* Prepara i due fotogrammi successivi nel verso in cui si scorre, così disegnarli non blocca lo scorrimento */
+  var ultimoK=0;
+  function anticipa(k,verso){
+    var v=verso<0?-1:1, e, i;
+    for(e=1;e<=2;e++){
+      i=k+v*e;
+      if(i>=0 && i<s.n && stato[i]===2 && img[i].decode && !img[i].preparato){ img[i].preparato=1; img[i].decode().catch(function(){}); }
+    }
+  }
+  function disegna(){
+    var k=Math.round(cur), j=vicino(k);
+    if(stato[k]===0){ coda.unshift(k); carica(); }
+    if(k!==ultimoK){ anticipa(k,k-ultimoK); ultimoK=k; }
+    if(j<0 || j===disegnato) return;
+    ctx.drawImage(img[j],0,0,s.w,s.h); disegnato=j;
+    tela.classList.add('pronta');
+  }
+
+  function avanzamento(){
+    var r=film.getBoundingClientRect(), tot=film.offsetHeight-window.innerHeight;
+    return tot>0?Math.max(0,Math.min(1,-r.top/tot)):0;
+  }
+
+  function fotogramma(p){
+    for(var i=1;i<pp.length;i++) if(p<=pp[i]){
+      var a=pp[i-1], b=pp[i]; return b>a ? ff[i-1]+(ff[i]-ff[i-1])*(p-a)/(b-a) : ff[i];
+    }
+    return ff[ff.length-1];
+  }
+
+  function aggiorna(){
+    var p=avanzamento(), i, t=-1, vic=0;
+    obiettivo=fotogramma(p);
+    /* il testo di una tappa si vede durante la sosta e per un terzo dei passaggi vicini */
+    for(i=0;i<5;i++){
+      var da=pp[2*i]-TRATTO*.3, a=pp[2*i+1]+TRATTO*.3;
+      if(i===0) da=-1; if(i===4) a=2;
+      if(p>=da && p<=a) t=i;
+      if(Math.abs(obiettivo-s.tappe[i])<Math.abs(obiettivo-s.tappe[vic])) vic=i;
+    }
+    if(t!==tappaOra){
+      tappaOra=t; palco.setAttribute('data-testo',t);
+      for(i=0;i<passi.length;i++) passi[i].classList.toggle('attivo', +passi[i].getAttribute('data-tappa')===t);
+    }
+    if(palco.getAttribute('data-tappa')!==String(vic)){
+      palco.setAttribute('data-tappa',vic);
+      dove.textContent='0'+(vic+1)+' / 05 · '+NOMI[vic];
+      corpo.classList.toggle('dentro', vic===4);
+    }
+    segno.style.transform='scaleX('+p.toFixed(4)+')';
+    testata();
+    if(!giro) giro=requestAnimationFrame(passoGiro);
+  }
+
+  function passoGiro(){
+    giro=null;
+    cur+=(obiettivo-cur)*.2;
+    if(Math.abs(obiettivo-cur)<.04) cur=obiettivo;
+    disegna();
+    if(cur!==obiettivo) giro=requestAnimationFrame(passoGiro);
+  }
+
+  radice.classList.add('film-attivo');
+  prepara(); cur=obiettivo; disegna();
+  window.addEventListener('scroll',aggiorna,{passive:true});
+  window.addEventListener('resize',aggiorna);
+  if(verticale.addEventListener) verticale.addEventListener('change',prepara);
+})();
+</script>
+</body>
+</html>

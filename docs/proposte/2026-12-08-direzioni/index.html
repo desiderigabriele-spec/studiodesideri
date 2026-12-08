@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Studio Desideri, tre direzioni</title>
+<meta name="claude:search" content="Proposta di identità per il sito di uno studio di geometri e agenzia immobiliare: studio grafico, marchio e tre direzioni creative chiamate L'Archivio, Stato di fatto e Foglio 1. Ogni direzione ha un'anteprima vera da telefono e da computer che si apre a tutto schermo, con colori, caratteri, momento firma, rischi e un consiglio finale. Pagina chiara da scorrere, con tabelle e riquadri di anteprima.">
+<style>
+@font-face{font-family:"Barlow";src:url(fonts/barlow-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{
+  /* Impaginazione: una colonna di lettura, le anteprime escono dalla colonna. Un solo accento, il rosso di revisione. */
+  --fondo:#F5F6F4; --testo:#111417; --secondo:#5A6068; --riga:#C9CDD1; --piano:#FFFFFF; --accento:#C8251C;
+  --corpo:"Barlow","Helvetica Neue",Arial,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fondo:#14171A;--testo:#ECEDEA;--secondo:#A3A8AE;--riga:#3A4047;--piano:#1D2125;--accento:#F0685A;color-scheme:dark}}
+:root[data-theme="dark"]{--fondo:#14171A;--testo:#ECEDEA;--secondo:#A3A8AE;--riga:#3A4047;--piano:#1D2125;--accento:#F0685A;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--testo);font-family:var(--corpo);font-size:1.0625rem;line-height:1.55}
+main{max-width:70rem;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem) 4rem}
+h1,h2,h3{line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.015em;font-weight:600}
+h1{font-size:clamp(2.1rem,1.4rem + 3.4vw,3.75rem)}
+h2{font-size:clamp(1.6rem,1.2rem + 1.8vw,2.4rem);margin-bottom:1rem}
+h3{font-size:1.25rem;margin:1.75rem 0 .5rem}
+p{margin:0 0 .9rem;max-width:42rem}
+a{color:inherit;text-underline-offset:.2em}
+.m{font-family:var(--mono);font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--secondo)}
+section{padding:clamp(2.25rem,6vw,4rem) 0;border-top:1px solid var(--testo)}
+header.cima{padding:clamp(2rem,6vw,4rem) 0 clamp(1.5rem,4vw,2.5rem)}
+header.cima p{font-size:1.25rem;line-height:1.45;margin-top:1rem}
+.passi{list-style:none;padding:0;margin:1.5rem 0 0;display:grid;gap:.5rem;max-width:42rem}
+.passi li{display:grid;grid-template-columns:2rem 1fr;gap:.5rem}
+.passi b{font-family:var(--mono);font-weight:400;color:var(--accento)}
+.consiglio{background:var(--piano);border:1px solid var(--testo);padding:1.25rem;margin-top:1.75rem;max-width:46rem}
+.consiglio p:last-child{margin-bottom:0}
+ul.punti{padding-left:1.1rem;margin:0 0 1rem;max-width:42rem}
+ul.punti li{margin-bottom:.5rem}
+.tab{overflow-x:auto;margin:1rem 0 1.25rem}
+table{border-collapse:collapse;width:100%;min-width:34rem;font-size:.9375rem}
+th,td{text-align:left;padding:.55rem .7rem .55rem 0;border-bottom:1px solid var(--riga);vertical-align:top}
+th{font-family:var(--mono);font-size:.75rem;font-weight:400;letter-spacing:.05em;text-transform:uppercase;color:var(--secondo);border-bottom-color:var(--testo)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cmp{display:inline-block;width:1.1rem;height:1.1rem;border:1px solid var(--riga);vertical-align:-.2rem;margin-right:.4rem}
+.striscia{display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin:.25rem 0}
+.rif{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));margin-top:1.25rem}
+.rif figure{margin:0}
+.rif img{display:block;width:100%;height:auto;border:1px solid var(--riga)}
+.rif figcaption{font-size:.9375rem;margin-top:.5rem}
+.rif figcaption b{display:block}
+.marchi{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));margin:1.25rem 0}
+.marchi figure{margin:0;border:1px solid var(--testo);display:grid}
+.marchi .campo{display:flex;align-items:center;justify-content:center;gap:.9rem;padding:1.75rem 1rem;min-height:9.5rem}
+.marchi figcaption{border-top:1px solid var(--testo);padding:.7rem .8rem;font-size:.9375rem;background:var(--piano)}
+.dir{border-top:6px solid var(--testo)}
+.dir .lettera{font-family:var(--mono);font-size:.875rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accento)}
+.dir h2{margin:.5rem 0 .6rem}
+.idea{font-size:1.25rem;line-height:1.4}
+.viste{display:grid;gap:1.25rem;margin:1.5rem 0 1rem;align-items:start}
+.vista{min-width:0}
+.cornice{border:1px solid var(--testo);background:#fff;overflow:hidden;position:relative}
+.cornice iframe{border:0;display:block;transform-origin:0 0;background:#fff}
+.vista .m{display:block;margin-bottom:.4rem}
+.apri{display:inline-flex;align-items:center;min-height:48px;padding:.6rem 1.2rem;background:var(--testo);color:var(--fondo);border:0;font:600 1rem var(--corpo);cursor:pointer;margin:.25rem 0 1rem}
+.apri:hover{background:var(--accento);color:#fff}
+:focus-visible{outline:3px solid var(--accento);outline-offset:3px}
+dl.scheda{display:grid;gap:0;margin:1rem 0 0;max-width:52rem}
+dl.scheda dt{font-family:var(--mono);font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--secondo);padding-top:.9rem;border-top:1px solid var(--riga)}
+dl.scheda dd{margin:.25rem 0 .9rem}
+.schermo{position:fixed;inset:0;z-index:50;background:#fff;display:none}
+.schermo.su{display:block}
+.schermo iframe{width:100%;height:100%;border:0;display:block}
+.schermo button{position:absolute;right:.75rem;bottom:.75rem;min-height:48px;padding:.6rem 1.1rem;background:#111417;color:#fff;border:2px solid #fff;font:600 1rem var(--corpo);cursor:pointer;z-index:2}
+
+.tre{display:grid;gap:1.5rem;align-items:start;margin:1.25rem 0}
+.modello{border:1px solid var(--testo);background:#F5F6F4;color:#111417}
+.modello svg{display:block;width:100%;height:auto}
+.modello .comandi{display:grid;gap:.6rem;padding:.9rem 1rem 1rem;border-top:1px solid #111417}
+.modello label{display:grid;grid-template-columns:minmax(0,11rem) 1fr;gap:.75rem;align-items:center;font-size:.9375rem}
+.modello input[type=range]{width:100%;min-height:44px;accent-color:#C8251C;margin:0}
+.modello .m{color:#5A6068;padding:.6rem 1rem 0}
+.piccolo{font-size:.875rem;color:var(--muto,inherit);opacity:.8;margin-top:.4rem}
+.render{display:block;width:100%;height:auto;border:1px solid var(--testo);background:#fff}
+@media (min-width:900px){.tre{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+@media (min-width:900px){
+  .viste{grid-template-columns:minmax(0,390fr) minmax(0,1440fr)}
+  dl.scheda{grid-template-columns:12rem 1fr}
+  dl.scheda dd{padding-top:.9rem;border-top:1px solid var(--riga);margin:0 0 .9rem}
+}
+</style>
+</head>
+<body>
+<main>
+
+<header class="cima">
+  <p class="m">Fase 3 · Studio grafico e direzioni · 8 dicembre 2026</p>
+  <h1>Studio Desideri: tre strade per il sito e per il marchio</h1>
+  <p>Qui trovi cosa ho scoperto, il marchio, e tre direzioni diverse sul serio. Ogni direzione è una pagina vera: la vedi da telefono e da computer, e la puoi aprire a tutto schermo.</p>
+  <ol class="passi">
+    <li><b>01</b><span>Guarda le tre anteprime e prova i momenti firma (il timbro, la linea da spostare, la mappa da toccare).</span></li>
+    <li><b>02</b><span>Leggi rischi e materiali che servono: alcune strade chiedono più cose al babbo.</span></li>
+    <li><b>03</b><span>Dimmi A, B o C. Finché non scegli, non costruisco il sito.</span></li>
+  </ol>
+  <div class="consiglio">
+    <p class="m">Il mio consiglio</p>
+    <p><strong>B · Stato di fatto</strong>, con la sezione «storico per decenni» presa dalla A appena arrivano lavori e foto. È l'unica che fa vedere il metodo invece di raccontarlo, e funziona anche oggi che non abbiamo ancora fotografie. Le ragioni complete sono in fondo.</p>
+  </div>
+</header>
+
+<section>
+  <p class="m">Da dove partono le scelte</p>
+  <h2>Cinque cose scoperte nella ricerca</h2>
+  <ul class="punti">
+    <li><strong>In zona è tutto blu.</strong> Cinque siti su otto tra agenzie e studi vicini usano il blu come colore principale o dei pulsanti. Nessuna delle tre direzioni lo usa.</li>
+    <li><strong>Nessun sito letto dichiara che le case in vendita sono già controllate.</strong> Chi vende non parla di carte in regola, chi controlla le carte non vende.</li>
+    <li><strong>L'idea però esiste già a voce.</strong> Un cliente di un'agenzia di Pistoia scrive: «controllano l'immobile prima di metterlo in vendita e questo è una tranquillità». Quindi non basta dirlo: bisogna far vedere come si fa.</li>
+    <li><strong>I geometri di Lamporecchio non hanno un sito.</strong> Su Google Maps ne compaiono nove, nessuno con un sito proprio. In Italia quasi nessuno studio tecnico mostra prezzi o tempi.</li>
+    <li><strong>Attenzione alla parola «verificato».</strong> Per legge non può voler dire «garantito in regola», e lo stesso marchio che controlla e vende può sembrare in conflitto di interessi. Nelle anteprime scrivo «controllato», con i limiti detti chiari. Va chiesto un parere prima del lancio.</li>
+  </ul>
+  <p>I numeri sulle «case irregolari» che girano online (80%, 95%) non hanno una fonte solida: non li uso. Dettagli e fonti in <code>docs/DOSSIER.md</code>.</p>
+</section>
+
+<section>
+  <p class="m">Studio grafico</p>
+  <h2>Colori, caratteri e riferimenti</h2>
+
+  <h3>I colori dei concorrenti</h3>
+  <p>Letti dal codice dei loro siti. Servono per non confonderci con loro.</p>
+  <div class="tab"><table>
+    <thead><tr><th>Chi</th><th>Colori principali</th><th>Cosa trasmette</th></tr></thead>
+    <tbody>
+      <tr><td>La Meridiana (Lamporecchio)</td><td><span class="cmp" style="background:#054F95"></span>#054F95 <span class="cmp" style="background:#D70A16"></span>#D70A16</td><td>Blu e rosso da agenzia classica</td></tr>
+      <tr><td>L'Altracasa (Lamporecchio)</td><td><span class="cmp" style="background:#45619D"></span>#45619D <span class="cmp" style="background:#F1D600"></span>#F1D600</td><td>Blu e giallo, aspetto da programma gestionale</td></tr>
+      <tr><td>Nelli (Lamporecchio)</td><td><span class="cmp" style="background:#C7BEB7"></span>#C7BEB7 <span class="cmp" style="background:#3C763D"></span>#3C763D</td><td>Beige e verde, senza un'idea forte</td></tr>
+      <tr><td>Edo Casa (Vinci)</td><td><span class="cmp" style="background:#1D2570"></span>#1D2570 <span class="cmp" style="background:#CC3366"></span>#CC3366</td><td>Blu notte e fucsia, il più curato</td></tr>
+      <tr><td>Studio Artefici</td><td><span class="cmp" style="background:#1B2343"></span>#1B2343 <span class="cmp" style="background:#007BFF"></span>#007BFF</td><td>Blu notte, sito lasciato a metà</td></tr>
+      <tr><td>RogitoSubito</td><td><span class="cmp" style="background:#212845"></span>#212845 <span class="cmp" style="background:#D8BB3C"></span>#D8BB3C</td><td>Blu e oro</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Cosa ne ricavo:</strong> niente blu. Il rosso da noi non è un colore di marca: è il rosso con cui sui disegni tecnici si segna il nuovo. Liberi in zona: carta chiara con inchiostro nero, verdi scuri, toni di terra.</p>
+
+  <h3>I caratteri</h3>
+  <p>Due per direzione, tutti con licenza libera (SIL OFL), scaricati e ospitati da noi. Nessun carattere a pagamento.</p>
+  <div class="tab"><table>
+    <thead><tr><th>Direzione</th><th>Titoli</th><th>Testi e dati</th><th>Perché</th></tr></thead>
+    <tbody>
+      <tr><td>A</td><td>Besley</td><td>Libre Franklin</td><td>Besley ha le forme dei timbri e delle vecchie intestazioni. Franklin è il carattere dei moduli d'ufficio.</td></tr>
+      <tr><td>B</td><td>Barlow</td><td>IBM Plex Mono per quote ed etichette</td><td>Barlow richiama targhe e cartelli. Il monospazio è quello delle quote sui disegni.</td></tr>
+      <tr><td>C</td><td>Newsreader, anche in corsivo</td><td>DM Mono per coordinate ed etichette</td><td>Sulle carte geografiche i nomi sono in corsivo con le grazie. Newsreader nasce per la lettura a schermo.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Una sola scala di grandezze</h3>
+  <p>Sette passi, misurati sui siti migliori che ho aperto e alzati di poco per chi legge con fatica. Vale per tutte e tre le direzioni.</p>
+  <div class="tab"><table>
+    <thead><tr><th>Passo</th><th>Uso</th><th>Telefono</th><th>Computer</th></tr></thead>
+    <tbody>
+      <tr><td>7</td><td>Titolo della prima schermata</td><td class="n">40–44 px</td><td class="n">76–104 px</td></tr>
+      <tr><td>6</td><td>Titolo di sezione</td><td class="n">32 px</td><td class="n">52–56 px</td></tr>
+      <tr><td>5</td><td>Titolo di blocco</td><td class="n">26 px</td><td class="n">26–28 px</td></tr>
+      <tr><td>4</td><td>Paragrafo d'apertura</td><td class="n">20 px</td><td class="n">20 px</td></tr>
+      <tr><td>3</td><td>Testo</td><td class="n">17 px</td><td class="n">17 px</td></tr>
+      <tr><td>2</td><td>Testo piccolo</td><td class="n">14 px</td><td class="n">14 px</td></tr>
+      <tr><td>1</td><td>Etichette e quote</td><td class="n">12 px</td><td class="n">12 px</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Sei riferimenti veri</h3>
+  <p>Siti aperti e guardati. Prendo il principio, non la forma. Elenco completo, sezione per sezione, in <code>docs/ricerca/04-riferimenti-grafici.md</code>.</p>
+  <div class="rif">
+    <figure><img src="rif/aerie.jpg" width="800" height="450" alt="Schermata del sito Aerie: pagina impaginata come un foglio di disegno tecnico" loading="lazy"><figcaption><b><a href="https://aerie.baroc.dev">Aerie Architecture</a></b>Pagina come foglio di disegno, con cartiglio. Prendo: i dati veri nel cartiglio. Nota: è un sito dimostrativo, non un cliente vero.</figcaption></figure>
+    <figure><img src="rif/heron.jpg" width="800" height="450" alt="Schermata del sito Heron AI: un prospetto a linea sottile con una linea arancione" loading="lazy"><figcaption><b><a href="https://heronaiapp.com">Heron AI</a></b>Un solo colore usato come penna di revisione. Prendo: l'accento solo dove serve attenzione.</figcaption></figure>
+    <figure><img src="rif/belanger.jpg" width="800" height="450" alt="Schermata del sito Bélanger Salach: una linea rossa disegna il profilo di sei edifici" loading="lazy"><figcaption><b><a href="https://60.belangersalach.ca/">Bélanger Salach, 60 anni</a></b>La storia di uno studio come archivio da sfogliare. Prendo: i lavori in ordine di anno.</figcaption></figure>
+    <figure><img src="rif/interlocks.jpg" width="800" height="450" alt="Schermata del sito Interlocks Surveys: fondo nero con curve di livello" loading="lazy"><figcaption><b><a href="https://interlocksurveys.co.uk/">Interlocks Surveys</a></b>Telefono sempre in vista e un glossario dei termini. Evito: le curve di livello usate come decorazione.</figcaption></figure>
+    <figure><img src="rif/bcls.jpg" width="800" height="450" alt="Schermata del sito BC Land Surveying: titolo su fondo scuro e foto di rilievi" loading="lazy"><figcaption><b><a href="https://www.bclandsurveying.com/">BC Land Surveying</a></b>Servizi raggruppati per bisogno del cliente. Evito: blu e foto di repertorio col drone.</figcaption></figure>
+    <figure><img src="rif/blew.jpg" width="800" height="450" alt="Schermata del sito BLEW: titolo con grazie e tre numeri" loading="lazy"><figcaption><b><a href="https://blew.com/">BLEW</a></b>Tre numeri con etichetta chiara. Prendo: i numeri solo se veri e spiegati.</figcaption></figure>
+  </div>
+  <p style="margin-top:1.25rem">Limiti di questo studio: non ho trovato buoni esempi italiani, e per l'elenco degli immobili ho letto solo schede di galleria. Lo completo prima di costruire quella parte.</p>
+</section>
+
+<section>
+  <p class="m">Nome e marchio</p>
+  <h2>Un nome, tre segni</h2>
+  <p>Consiglio di tenere <strong>Studio Desideri</strong>, con sotto <strong>Geometri &amp; Immobiliare · dal 1985</strong>. Dice chi siete, cosa fate e da quando, senza la parola «tecnico». Ogni direzione ha il suo segno.</p>
+  <div class="marchi">
+    <figure>
+      <div class="campo" style="background:#F3F1EA;color:#1C1B19">
+        <svg width="96" height="96" viewBox="0 0 200 200" aria-hidden="true" style="color:#1F4D3B;transform:rotate(-8deg)"><defs><path id="i-su" d="M30 100 A70 70 0 0 1 170 100"/><path id="i-giu" d="M20 100 A80 80 0 0 0 180 100"/></defs><g fill="none" stroke="currentColor"><circle cx="100" cy="100" r="96" stroke-width="3"/><circle cx="100" cy="100" r="90" stroke-width="1"/><circle cx="100" cy="100" r="60" stroke-width="1"/></g><g fill="currentColor" font-family="Barlow,Arial,sans-serif" font-weight="600" font-size="13.5" letter-spacing="2.2"><text><textPath href="#i-su" startOffset="50%" text-anchor="middle">STUDIO DESIDERI</textPath></text><text font-size="10.5" letter-spacing="1.6"><textPath href="#i-giu" startOffset="50%" text-anchor="middle">GEOMETRI &amp; IMMOBILIARE</textPath></text><text x="100" y="88" text-anchor="middle" font-size="10" letter-spacing="3">DAL</text><text x="100" y="122" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="34" letter-spacing="0">1985</text></g></svg>
+      </div>
+      <figcaption><strong>A · Il timbro.</strong> Il timbro del geometra diventa marchio. Mette davanti la storia.</figcaption>
+    </figure>
+    <figure>
+      <div class="campo" style="background:#F5F6F4;color:#111417">
+        <svg width="84" height="84" viewBox="0 0 120 120" aria-hidden="true"><path d="M26 16v88h84" fill="none" stroke="#111417" stroke-width="13"/><path d="M26 22a82 82 0 0 1 82 82" fill="none" stroke="#C8251C" stroke-width="5"/></svg>
+        <div style="font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:1.2rem;line-height:1.1">Studio<br>Desideri</div>
+      </div>
+      <figcaption><strong>B · La porta.</strong> Il segno della porta in pianta disegna una D. È la soglia di casa e un tratto da geometra.</figcaption>
+    </figure>
+    <figure>
+      <div class="campo" style="background:#15181B;color:#EDE9DD">
+        <svg width="88" height="88" viewBox="0 0 84 84" aria-hidden="true"><path d="M10 16 60 8l16 44-30 24L8 58z" fill="none" stroke="#EDE9DD" stroke-width="3" stroke-linejoin="round"/><g fill="#E5503F"><circle cx="10" cy="16" r="4.5"/><circle cx="60" cy="8" r="4.5"/><circle cx="76" cy="52" r="4.5"/><circle cx="46" cy="76" r="4.5"/><circle cx="8" cy="58" r="4.5"/></g><text x="41" y="47" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-weight="500" font-size="15" fill="#EDE9DD">1985</text></svg>
+        <div style="font-family:Georgia,serif;font-style:italic;font-size:1.4rem;line-height:1.1">Studio<br>Desideri</div>
+      </div>
+      <figcaption><strong>C · La particella.</strong> Un terreno sulla mappa con i suoi punti di confine. Il numero della particella è l'anno di nascita.</figcaption>
+    </figure>
+  </div>
+  <p><strong>Da confermare prima di registrare nome e dominio:</strong> se si può usare «Geometri» al plurale e «Studio» quando firma un solo geometra iscritto, e come presentare il fondatore. Le domande sono già scritte in <code>docs/DA-CONFERMARE.md</code>.</p>
+  <p>Altri nomi valutati: «Desideri Casa» (caldo, ma perde lo studio), «Desideri 1985» (elegante, ma non dice cosa fate). Le versioni definitive del marchio (colori, bianco e nero, icona) le preparo dopo la scelta.</p>
+</section>
+
+<!-- ============ A ============ -->
+<section class="dir" id="direzione-a">
+  <p class="lettera">Direzione A · Solida</p>
+  <h2>L'Archivio</h2>
+  <p class="idea">Quarant'anni di pratiche sono la garanzia: il sito è uno schedario ordinato, e ogni cosa controllata prende il timbro dello studio.</p>
+  <div class="viste">
+    <div class="vista"><span class="m">Telefono · 390 px</span><div class="cornice" data-w="390" data-h="760"><iframe src="a.html" title="Direzione A, anteprima da telefono" loading="lazy"></iframe></div></div>
+    <div class="vista"><span class="m">Computer · 1440 px</span><div class="cornice" data-w="1440" data-h="900"><iframe src="a.html" title="Direzione A, anteprima da computer" loading="lazy"></iframe></div></div>
+  </div>
+  <button class="apri" type="button" data-apri="a.html">Apri la A a tutto schermo</button>
+  <dl class="scheda">
+    <dt>Forme del mestiere</dt><dd>La scheda d'archivio, la cartella con la linguetta, il timbro tondo. Righe sottili e campi con l'etichetta, come nei moduli.</dd>
+    <dt>Colori e ruoli</dt><dd>
+      <div class="striscia"><span><span class="cmp" style="background:#F3F1EA"></span>Carta #F3F1EA, fondo</span><span><span class="cmp" style="background:#1C1B19"></span>Inchiostro #1C1B19, testi (15,2 a 1)</span><span><span class="cmp" style="background:#5F5B53"></span>Grafite #5F5B53, testi secondari (6,0 a 1)</span><span><span class="cmp" style="background:#E3D9C3"></span>Cartoncino #E3D9C3, schede</span><span><span class="cmp" style="background:#1F4D3B"></span>Verde registro #1F4D3B, timbro e pulsante (8,5 a 1; bianco sopra 9,6 a 1)</span></div>
+      Perché: il verde è quello delle copertine dei registri. Lo usa solo il timbro e il pulsante principale.</dd>
+    <dt>Griglia</dt><dd>Due colonne larghe su computer, una sul telefono. Le cartelle dei decenni sono l'unica fascia che scorre di lato, perché è una linea del tempo.</dd>
+    <dt>Momento firma</dt><dd>Il timbro che batte sulla scheda di controllo di una casa, dopo che le quattro voci si sono spuntate. Fa capire in tre secondi che prima di vendere c'è un controllo.</dd>
+    <dt>Cosa si muove e perché</dt><dd>Solo il timbro e le spunte, quando la scheda entra nello schermo. Con «riduci movimento» è tutto già al suo posto.</dd>
+    <dt>Foto e materiali</dt><dd>Servono molto: foto vere dello studio e del babbo al lavoro, vecchi disegni, un lavoro per decennio da raccontare, il numero di pratiche seguite.</dd>
+    <dt>Rischi e costi</dt><dd>Può sembrare rivolta al passato. Senza i materiali del babbo resta vuota: è la strada che dipende di più da lui. Lavoro di costruzione: il più leggero dei tre.</dd>
+  </dl>
+</section>
+
+<!-- ============ B ============ -->
+<section class="dir" id="direzione-b">
+  <p class="lettera">Direzione B · Distintiva</p>
+  <h2>Stato di fatto</h2>
+  <p class="idea">Prima si misura, poi si vende: il sito è una tavola tecnica, e il rosso segna solo ciò che è nuovo.</p>
+  <div class="viste">
+    <div class="vista"><span class="m">Telefono · 390 px</span><div class="cornice" data-w="390" data-h="760"><iframe src="b.html" title="Direzione B, anteprima da telefono" loading="lazy"></iframe></div></div>
+    <div class="vista"><span class="m">Computer · 1440 px</span><div class="cornice" data-w="1440" data-h="900"><iframe src="b.html" title="Direzione B, anteprima da computer" loading="lazy"></iframe></div></div>
+  </div>
+  <button class="apri" type="button" data-apri="b.html">Apri la B a tutto schermo</button>
+  <dl class="scheda">
+    <dt>Forme del mestiere</dt><dd>La cornice del foglio, il cartiglio con i dati, le linee di quota. E i «gialli e rossi»: sui disegni di confronto il rosso è il costruito, il giallo il demolito.</dd>
+    <dt>Colori e ruoli</dt><dd>
+      <div class="striscia"><span><span class="cmp" style="background:#F5F6F4"></span>Lucido #F5F6F4, fondo</span><span><span class="cmp" style="background:#111417"></span>China #111417, testi e linee (17,0 a 1)</span><span><span class="cmp" style="background:#5A6068"></span>Grafite #5A6068, quote (5,9 a 1)</span><span><span class="cmp" style="background:#C9CDD1"></span>Linea #C9CDD1, righe sottili</span><span><span class="cmp" style="background:#C8251C"></span>Rosso #C8251C, il nuovo e il pulsante (bianco sopra 5,6 a 1)</span><span><span class="cmp" style="background:#F2C230"></span>Giallo #F2C230, il demolito e i dati da confermare</span></div>
+      Perché: sono i colori veri dei disegni di confronto. Il rosso non riempie mai una schermata.</dd>
+    <dt>Griglia</dt><dd>Il foglio con la cornice in apertura, poi righe a tutta larghezza come una legenda. Niente riquadri arrotondati.</dd>
+    <dt>Momento firma</dt><dd>La linea da spostare tra «sulle carte» e «com'è davvero»: compaiono la veranda chiusa in rosso e il muro tolto in giallo. Spiega il problema e il lavoro dello studio senza una parola tecnica.</dd>
+    <dt>Cosa si muove e perché</dt><dd>Le linee di quota si tendono quando entrano nello schermo (misurare). La linea del confronto la muove la persona. Nient'altro.</dd>
+    <dt>Foto e materiali</dt><dd>Parte anche senza foto: i disegni sono fatti nel codice e si vede che sono disegni. Poi servono una foto vera dello studio e una pianta vera (con permesso) per il confronto.</dd>
+    <dt>Rischi e costi</dt><dd>Può risultare fredda: va scaldata con volti veri e frasi semplici. L'impianto dell'apertura somiglia al riferimento Aerie: nella versione definitiva metto il confronto come immagine principale, così resta solo nostro. Il rosso è usato come accento da quattro concorrenti, ma sempre insieme al blu. Lavoro di costruzione: medio.</dd>
+  </dl>
+</section>
+
+<!-- ============ C ============ -->
+<section class="dir" id="direzione-c">
+  <p class="lettera">Direzione C · Coraggiosa</p>
+  <h2>Foglio 1</h2>
+  <p class="idea">Ogni casa è un punto sulla mappa: la prima schermata è un foglio di mappa da toccare, e la persona parte dalla sua situazione.</p>
+  <div class="viste">
+    <div class="vista"><span class="m">Telefono · 390 px</span><div class="cornice" data-w="390" data-h="760"><iframe src="c.html" title="Direzione C, anteprima da telefono" loading="lazy"></iframe></div></div>
+    <div class="vista"><span class="m">Computer · 1440 px</span><div class="cornice" data-w="1440" data-h="900"><iframe src="c.html" title="Direzione C, anteprima da computer" loading="lazy"></iframe></div></div>
+  </div>
+  <button class="apri" type="button" data-apri="c.html">Apri la C a tutto schermo</button>
+  <dl class="scheda">
+    <dt>Forme del mestiere</dt><dd>La mappa catastale: particelle, punti di confine, numeri. La palina a strisce bianche e rosse dei rilievi segna quanto hai letto.</dd>
+    <dt>Colori e ruoli</dt><dd>
+      <div class="striscia"><span><span class="cmp" style="background:#15181B"></span>Notte #15181B, fondo dell'apertura</span><span><span class="cmp" style="background:#EDE9DD"></span>Carta #EDE9DD, testi su scuro (14,7 a 1) e sezioni chiare</span><span><span class="cmp" style="background:#C98A4B"></span>Bistro #C98A4B, curve e parole in evidenza (6,1 a 1)</span><span><span class="cmp" style="background:#2F4A3C"></span>Bosco #2F4A3C, particelle</span><span><span class="cmp" style="background:#9A9D97"></span>Grigio #9A9D97, testi secondari (6,5 a 1)</span><span><span class="cmp" style="background:#E5503F"></span>Palina #E5503F, particella scelta e pulsante (testo scuro sopra 4,7 a 1)</span></div>
+      Perché: il marrone è quello delle curve di livello sulle carte topografiche, il rosso quello della palina.</dd>
+    <dt>Griglia</dt><dd>Apertura scura a due colonne (titolo e mappa), poi sezioni chiare. Titoli molto grandi, in corsivo come i nomi sulle carte.</dd>
+    <dt>Momento firma</dt><dd>La mappa delle situazioni: tocchi «Vendo», «Compro», «Sistemo» o «Ho ereditato» e la risposta cambia, con il suo pulsante. Chi arriva non deve capire i servizi: dice cosa gli succede.</dd>
+    <dt>Cosa si muove e perché</dt><dd>La particella cambia colore al tocco (riscontro). La palina a sinistra cresce mentre scorri (orientamento).</dd>
+    <dt>Foto e materiali</dt><dd>Serve una mappa disegnata bene e vera. Le curve di livello qui sono disegnate a mano per l'anteprima: nel sito andrebbero prese da dati reali del Montalbano, e devo ancora verificare se esistono dati liberi.</dd>
+    <dt>Rischi e costi</dt><dd>È la più memorabile e la più delicata. Il fondo scuro piace meno a un pubblico anziano. Le curve di livello decorative sono già un cliché del settore. Lavoro di costruzione: il più alto, soprattutto per la mappa.</dd>
+  </dl>
+</section>
+
+<section id="tre-d">
+  <p class="m">Strutture in 3D</p>
+  <h2>Dove il 3D serve davvero</h2>
+  <p>Il 3D lo metto solo dove spiega qualcosa. Tre idee, dalla più leggera alla più impegnativa. La prima funziona già qui sotto.</p>
+  <div class="tre">
+    <div class="modello">
+      <p class="m">Prova · modello di esempio, disegnato nel codice</p>
+      <svg id="m3d" viewBox="0 0 480 380" role="img" aria-label="Modello di una casa che passa dalla pianta al volume: la veranda aggiunta è in rosso"></svg>
+      <div class="comandi">
+        <label for="m3d-t">Dalla pianta alla casa<input type="range" id="m3d-t" min="0" max="100" value="100"></label>
+        <label for="m3d-a">Gira la casa<input type="range" id="m3d-a" min="-180" max="180" value="0"></label>
+      </div>
+    </div>
+    <div>
+      <h3 style="margin-top:0">1 · Dalla pianta alla casa</h3>
+      <p>La pianta si alza e diventa volume. In rosso resta ciò che sulle carte non c'è. È il seguito naturale del confronto della direzione B: prima vedi la differenza sul disegno, poi la vedi sulla casa.</p>
+      <p><strong>Come è fatto:</strong> poche righe di codice scritte apposta, nessuna libreria, pochi kB. Va bene sul telefono e con «riduci movimento» resta ferma.</p>
+      <h3>2 · Lo spaccato di una casa vera</h3>
+      <p>Una casa seguita dallo studio, modellata in Blender e resa come un disegno a linee, non come una foto finta. Su computer si apre mentre scorri, sul telefono è un'immagine ferma. Serve una pianta vera, con il permesso del proprietario.</p>
+      <img class="render" src="tre-d/spaccato.jpg" width="1600" height="1200" loading="lazy" alt="Disegno a linee di una casa di esempio con il tetto sollevato: si vedono le stanze, la veranda aggiunta è in rosso">
+      <p class="piccolo">Prova fatta con Blender partendo dalla pianta di esempio. Casa inventata, serve solo a mostrare lo stile.</p>
+      <h3>3 · Il plastico del Montalbano</h3>
+      <p>Il rilievo vero della collina con i comuni dove lo studio ha lavorato. È la più bella e la più pesante: servono dati di altitudine liberi (da verificare) e va caricata dopo il testo. La terrei per una seconda fase.</p>
+    </div>
+  </div>
+  <p><strong>Come lavorano insieme Adobe e Blender:</strong> la pianta di carta viene scansionata, Adobe la trasforma in disegno vettoriale pulito, Blender alza i muri e fa il disegno finale. Non servono immagini generate: bastano le piante vere dello studio. Per questa prova la pianta l'ho disegnata io. Blender qui non era collegato, l'ho installato per fare il render. Il caricamento verso Adobe da questo ambiente è bloccato dalla rete: le scansioni vere le carichi tu dal selettore di Adobe e io le trasformo.</p>
+</section>
+
+<section>
+  <p class="m">Confronto e consiglio</p>
+  <h2>Quale scegliere</h2>
+  <div class="tab"><table>
+    <thead><tr><th></th><th>A · L'Archivio</th><th>B · Stato di fatto</th><th>C · Foglio 1</th></tr></thead>
+    <tbody>
+      <tr><td>Si capisce cosa fate in 5 secondi</td><td>Sì</td><td>Sì</td><td>Sì, dopo un tocco</td></tr>
+      <tr><td>Fa vedere il metodo</td><td>In parte (il timbro)</td><td>Sì (il confronto)</td><td>No, porta al servizio giusto</td></tr>
+      <tr><td>Diversa dai concorrenti</td><td>Abbastanza</td><td>Molto</td><td>Moltissimo</td></tr>
+      <tr><td>Parte senza foto</td><td>No</td><td>Sì</td><td>In parte</td></tr>
+      <tr><td>Quanto chiede al babbo</td><td>Molto</td><td>Poco</td><td>Poco</td></tr>
+      <tr><td>Adatta a chi ha 60-70 anni</td><td>Molto</td><td>Sì</td><td>Meno</td></tr>
+      <tr><td>Lavoro per costruirla</td><td>Basso</td><td>Medio</td><td>Alto</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Consiglio la B.</strong> La ricerca dice che l'idea «controlliamo prima di vendere» non è più nuova a parole: vince chi la dimostra. Il confronto tra le carte e la casa vera la dimostra in un gesto, ed è anche la risposta più onesta al dubbio sul conflitto di interessi, perché fa vedere cosa viene controllato. In più parte oggi, senza aspettare foto e lavori.</p>
+  <p>Dalla A prenderei lo storico per decenni, da aggiungere quando il babbo manda i lavori. Dalla C prenderei le quattro situazioni («Vendo», «Compro», «Sistemo», «Ho ereditato») come ingresso ai servizi, in forma semplice.</p>
+</section>
+
+<section>
+  <p class="m">Cosa mi serve da te</p>
+  <h2>Tre risposte per andare avanti</h2>
+  <ol class="punti" style="padding-left:1.3rem">
+    <li><strong>La direzione:</strong> A, B o C. Oppure B con i due prestiti che ho descritto.</li>
+    <li><strong>Il nome:</strong> va bene «Studio Desideri · Geometri &amp; Immobiliare · dal 1985»?</li>
+    <li><strong>Il parere su tre punti</strong> (commercialista, Camera di Commercio, Collegio dei Geometri): marchio unico per studio e agenzia, parola «controllato», come presentare il fondatore. Il messaggio da mandare è pronto in <code>docs/DA-CONFERMARE.md</code>.</li>
+  </ol>
+  <p>Nelle anteprime tutto ciò che è giallo è un dato che non ho e che non ho inventato: orari, numero di pratiche, iscrizioni all'Albo, elenco dei servizi, se la prima telefonata è gratuita.</p>
+</section>
+
+</main>
+
+<div class="schermo" id="schermo" role="dialog" aria-modal="true" aria-label="Anteprima a tutto schermo">
+  <iframe title="Anteprima a tutto schermo" id="schermo-f"></iframe>
+  <button type="button" id="schermo-x">Chiudi anteprima</button>
+</div>
+
+<script>
+(function(){
+  var cornici=[].slice.call(document.querySelectorAll('.cornice'));
+  function misura(){
+    cornici.forEach(function(c){
+      var w=+c.dataset.w,h=+c.dataset.h,f=c.firstElementChild,s=Math.min(1,c.clientWidth/w);
+      f.style.width=w+'px';f.style.height=h+'px';f.style.transform='scale('+s+')';
+      c.style.height=Math.round(h*s)+'px';
+    });
+  }
+  misura();addEventListener('resize',misura);
+  var sch=document.getElementById('schermo'),sf=document.getElementById('schermo-f'),ultimo=null;
+  document.querySelectorAll('[data-apri]').forEach(function(b){
+    b.addEventListener('click',function(){ultimo=b;sf.src=b.dataset.apri;sch.classList.add('su');document.getElementById('schermo-x').focus()});
+  });
+  function chiudi(){sch.classList.remove('su');sf.removeAttribute('src');if(ultimo){ultimo.focus()}}
+  document.getElementById('schermo-x').addEventListener('click',chiudi);
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&sch.classList.contains('su')){chiudi()}});
+})();
+
+(function(){
+  var svg=document.getElementById('m3d'),ti=document.getElementById('m3d-t'),ai=document.getElementById('m3d-a');
+  if(!svg){return}
+  var H=3,R=4.6,V=2.6;
+  // facce: [punti, tipo]. tipo: 'c' casa, 't' tetto, 'v' veranda
+  var F=[
+    [[[0,0,0],[9,0,0],[9,0,H],[0,0,H]],'c'],[[[0,7,0],[9,7,0],[9,7,H],[0,7,H]],'c'],
+    [[[0,0,0],[0,7,0],[0,7,H],[0,3.5,R],[0,0,H]],'c'],[[[9,0,0],[9,7,0],[9,7,H],[9,3.5,R],[9,0,H]],'c'],
+    [[[0,0,H],[9,0,H],[9,3.5,R],[0,3.5,R]],'t'],[[[0,7,H],[9,7,H],[9,3.5,R],[0,3.5,R]],'t'],
+    [[[9,3,0],[12,3,0],[12,3,V],[9,3,V]],'v'],[[[9,7,0],[12,7,0],[12,7,V],[9,7,V]],'v'],
+    [[[12,3,0],[12,7,0],[12,7,V],[12,3,V]],'v'],[[[9,3,V],[12,3,V],[12,7,V],[9,7,V]],'v']
+  ];
+  var P=[[[4.5,0],[4.5,3.5]],[[0,3.5],[3,3.5]],[[4,3.5],[9,3.5]]];
+  function disegna(){
+    var t=ti.value/100,e=(90-60*t)*Math.PI/180,a=(35*t+ +ai.value)*Math.PI/180;
+    var ca=Math.cos(a),sa=Math.sin(a),ce=Math.cos(e),se=Math.sin(e),k=25;
+    function pr(p){var x=p[0]-6,y=p[1]-3.5,z=(p[2]||0)*t,xr=x*ca-y*sa,yr=x*sa+y*ca;return [240+xr*k,208+(yr*se-z*ce)*k,-yr*ce-z*se]}
+    var o='',pieno=Math.max(0,Math.min(1,(t-.12)/.3));
+    o+='<polygon points="'+[[0,0],[9,0],[9,7],[0,7]].map(function(p){var q=pr(p);return q[0].toFixed(1)+','+q[1].toFixed(1)}).join(' ')+'" fill="#fff" stroke="#111417" stroke-width="3"/>';
+    o+='<polygon points="'+[[9,3],[12,3],[12,7],[9,7]].map(function(p){var q=pr(p);return q[0].toFixed(1)+','+q[1].toFixed(1)}).join(' ')+'" fill="#fff" stroke="#C8251C" stroke-width="3"/>';
+    P.forEach(function(l){var p=pr(l[0]),q=pr(l[1]);o+='<line x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+q[0].toFixed(1)+'" y2="'+q[1].toFixed(1)+'" stroke="#111417" stroke-width="1.6"/>'});
+    F.map(function(f){var q=f[0].map(pr),d=0;q.forEach(function(v){d+=v[2]});return {q:q,d:d/q.length,k:f[1]}})
+     .sort(function(m,n){return n.d-m.d})
+     .forEach(function(f){var c=f.k==='v'?'#C8251C':'#111417';
+       o+='<polygon points="'+f.q.map(function(v){return v[0].toFixed(1)+','+v[1].toFixed(1)}).join(' ')+'" fill="'+(f.k==='t'?'#E9EBE8':'#F5F6F4')+'" fill-opacity="'+pieno.toFixed(2)+'" stroke="'+c+'" stroke-opacity="'+Math.min(1,t*4).toFixed(2)+'" stroke-width="'+(f.k==='v'?2.2:1.6)+'" stroke-linejoin="round"/>'});
+    var e1=pr([10.5,7,0]);
+    o+='<text x="'+e1[0].toFixed(1)+'" y="'+(e1[1]+22).toFixed(1)+'" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#C8251C" stroke="#F5F6F4" stroke-width="4" paint-order="stroke">veranda</text>';
+    svg.innerHTML=o;
+  }
+  ti.addEventListener('input',disegna);ai.addEventListener('input',disegna);disegna();
+})();
+</script>
+</body>
+</html>

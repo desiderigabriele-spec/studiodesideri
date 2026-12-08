@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Direzione C · Foglio 1</title>
+<style>
+/* Caratteri: Newsreader e DM Mono, licenza SIL OFL 1.1 (vedi docs/CREDITI.md) */
+@font-face{font-family:"Newsreader";src:url(fonts/newsreader-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(fonts/newsreader-latin-wght-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"DM Mono";src:url(fonts/dm-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Mono";src:url(fonts/dm-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+
+:root{
+  /* Idea di impaginazione: la mappa. La prima schermata è un foglio di mappa da toccare; i titoli sono scritti come i nomi sulle carte. */
+  --notte:#15181B;     /* fondo dell'apertura: china */
+  --carta:#EDE9DD;     /* testi su scuro e fondo delle sezioni chiare */
+  --bistro:#C98A4B;    /* curve di livello e dettagli (il marrone delle carte topografiche) */
+  --bosco:#2F4A3C;     /* particelle a riposo */
+  --grigio:#9A9D97;    /* testi secondari su scuro */
+  --palina:#E5503F;    /* accento: particella scelta e pulsante principale */
+  --giallo:#F2C230;    /* solo segnaposto "da confermare" */
+
+  --t1:.75rem; --t2:.875rem; --t3:1.0625rem; --t4:1.25rem; --t5:1.75rem;
+  --t6:clamp(2rem,1.3rem + 3vw,3.25rem);
+  --t7:clamp(2.6rem,1.3rem + 5.6vw,5.5rem);
+
+  --titoli:"Newsreader",Georgia,"Times New Roman",serif;
+  --dati:"DM Mono",ui-monospace,Menlo,monospace;
+  --gola:clamp(1.25rem,4vw,4rem);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--notte);color:var(--carta);font-family:var(--titoli);font-size:var(--t3);line-height:1.5}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:400;line-height:1.02;text-wrap:balance;letter-spacing:-.02em}
+p{margin:0}
+.d{font-family:var(--dati);font-size:var(--t1);letter-spacing:.06em;text-transform:uppercase;color:var(--grigio)}
+.dc{background:var(--giallo);color:var(--notte);font-family:var(--dati);font-size:var(--t1);padding:.15em .5em;white-space:nowrap}
+:focus-visible{outline:3px solid var(--palina);outline-offset:3px}
+
+/* palina: barra di avanzamento a strisce bianche e rosse, come l'asta dei rilievi */
+.palina{position:fixed;left:0;top:0;bottom:0;width:6px;z-index:5;background:repeating-linear-gradient(180deg,var(--palina) 0 28px,var(--carta) 28px 56px);opacity:.9}
+.palina i{position:absolute;left:0;right:0;top:0;height:100%;background:var(--notte);transform-origin:bottom;transform:scaleY(calc(1 - var(--scorri,0)))}
+
+.testata{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem var(--gola) 1rem calc(var(--gola) + 6px);position:relative;z-index:2}
+.marchio{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.marchio svg{width:50px;height:50px;flex:none}
+.marchio b{display:block;font-weight:500;font-style:italic;font-size:1.5rem;line-height:1;letter-spacing:-.01em}
+.marchio span{display:block;font-family:var(--dati);font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--grigio);margin-top:.3rem}
+.menu{display:none;gap:1.75rem;font-family:var(--dati);font-size:var(--t2)}
+.menu a{text-decoration:none}
+.menu a:hover{text-decoration:underline;text-underline-offset:.35em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.4rem;background:var(--palina);color:var(--notte);font-family:var(--dati);font-weight:500;font-size:var(--t2);letter-spacing:.02em;text-decoration:none;border:0;border-radius:999px;cursor:pointer}
+.btn:hover{background:#F0685A}
+.btn.secondo{background:transparent;color:var(--carta);box-shadow:inset 0 0 0 1px var(--carta)}
+.btn.secondo:hover{background:rgba(237,233,221,.1)}
+
+/* Apertura */
+.apertura{position:relative;overflow:hidden;padding:clamp(1.5rem,5vw,4rem) var(--gola) clamp(2.5rem,6vw,5rem) calc(var(--gola) + 6px);display:grid;gap:2rem}
+.curve{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.34}
+.apertura > *:not(.curve){position:relative}
+.apertura h1{font-size:var(--t7);margin:1rem 0 1.25rem}
+.apertura h1 em{font-style:italic;color:var(--bistro)}
+.sotto{font-size:var(--t4);line-height:1.42;max-width:31rem;color:var(--carta)}
+.coord{display:flex;flex-wrap:wrap;gap:.3rem 1.5rem;margin-top:1.75rem}
+
+/* Momento firma: la mappa delle situazioni */
+.mappa{display:grid;gap:1rem}
+.mappa svg{display:block;width:100%;height:auto;max-width:30rem;justify-self:center}
+.part{fill:var(--bosco);stroke:var(--carta);stroke-width:1.5;cursor:pointer;transition:fill .25s ease}
+.part:hover{fill:#3B5C4B}
+.part.scelta{fill:var(--palina)}
+.nome{font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:21px;fill:var(--carta);pointer-events:none}
+.nome.scelta{fill:var(--notte)}
+.num{font-family:"DM Mono",monospace;font-size:9px;fill:var(--carta);opacity:.7;pointer-events:none;letter-spacing:.08em}
+.num.scelta{fill:var(--notte);opacity:.8}
+.scelte{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.scelte button{min-height:44px;padding:.5rem .75rem;background:transparent;color:var(--carta);border:1px solid rgba(237,233,221,.45);border-radius:999px;font-family:var(--dati);font-size:var(--t2);cursor:pointer}
+.scelte button[aria-pressed="true"]{background:var(--palina);border-color:var(--palina);color:var(--notte)}
+.risposta{border-top:1px solid rgba(237,233,221,.4);padding-top:1.1rem;display:grid;gap:.9rem}
+.risposta h2{font-size:var(--t5);font-style:italic}
+.risposta p{font-size:var(--t3);max-width:30rem}
+.risposta .btn{justify-self:start}
+.risposta small{font-family:var(--dati);font-size:var(--t1);color:var(--grigio)}
+
+/* Sezione chiara: gli immobili sulla mappa */
+.chiara{background:var(--carta);color:var(--notte);padding:clamp(2.5rem,7vw,5.5rem) var(--gola) clamp(2.5rem,7vw,5rem) calc(var(--gola) + 6px)}
+.chiara .d{color:#5B5F58}
+.chiara h2{font-size:var(--t6);margin:.9rem 0 .9rem;max-width:20ch}
+.chiara h2 em{font-style:italic;color:#8A5524}
+.chiara > p{max-width:34rem}
+.schede{display:grid;gap:1rem;margin-top:2rem}
+.casa{border:1px solid var(--notte);display:grid;grid-template-rows:auto 1fr}
+.casa .foto{aspect-ratio:4/3;background:repeating-linear-gradient(135deg,rgba(21,24,27,.07) 0 10px,transparent 10px 20px);display:grid;place-items:center;border-bottom:1px solid var(--notte)}
+.casa .dati{padding:1rem;display:grid;gap:.45rem}
+.casa h3{font-size:var(--t5);font-style:italic}
+.casa .d{display:flex;justify-content:space-between;gap:1rem}
+.verif{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--dati);font-size:var(--t1);letter-spacing:.04em;text-transform:uppercase;color:var(--bosco)}
+.verif svg{width:1rem;height:1rem}
+.chiusura{padding:clamp(2.5rem,7vw,5rem) var(--gola) clamp(2.5rem,7vw,5rem) calc(var(--gola) + 6px);display:grid;gap:1.5rem}
+.chiusura h2{font-size:var(--t6);font-style:italic}
+
+@media (min-width:860px){
+  .menu{display:flex}
+  .apertura{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:4rem;align-items:center}
+  .schede{grid-template-columns:repeat(3,1fr)}
+  .chiusura{grid-template-columns:1fr auto;align-items:end}
+}
+@media (max-width:859px){.testata .btn{display:none}}
+@media (prefers-reduced-motion:reduce){.part{transition:none}}
+</style>
+</head>
+<body>
+<div class="palina" aria-hidden="true"><i></i></div>
+
+<header class="testata">
+  <a class="marchio" href="#" aria-label="Studio Desideri, inizio pagina">
+    <svg viewBox="0 0 84 84" aria-hidden="true"><path d="M10 16 60 8l16 44-30 24L8 58z" fill="none" stroke="#EDE9DD" stroke-width="3" stroke-linejoin="round"/><g fill="#E5503F"><circle cx="10" cy="16" r="4.5"/><circle cx="60" cy="8" r="4.5"/><circle cx="76" cy="52" r="4.5"/><circle cx="46" cy="76" r="4.5"/><circle cx="8" cy="58" r="4.5"/></g><text x="41" y="47" text-anchor="middle" font-family="'DM Mono',monospace" font-weight="500" font-size="15" fill="#EDE9DD">1985</text></svg>
+    <div><b>Studio Desideri</b><span>Geometri &amp; Immobiliare</span></div>
+  </a>
+  <nav class="menu" aria-label="Sezioni">
+    <a href="#">Servizi</a><a href="#">Immobili</a><a href="#">Lo studio</a>
+  </nav>
+  <a class="btn" href="#">Chiama lo studio</a>
+</header>
+
+<main>
+<section class="apertura">
+  <svg class="curve" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#C98A4B" stroke-width="1.2">
+      <path d="M-20 560C160 500 260 380 420 360s300 90 470 40 240-190 340-210"/>
+      <path d="M-20 500C150 440 250 330 410 310s310 80 480 30 230-180 330-200"/>
+      <path d="M-20 440C140 380 240 285 400 262s315 70 490 20 215-165 330-185"/>
+      <path d="M-20 380C130 325 235 240 395 216s320 58 495 12 205-150 330-170"/>
+      <path d="M-20 320C120 270 230 196 390 172s322 46 500 4 196-134 330-154"/>
+      <path d="M-20 262C110 216 228 152 386 130s322 34 504-4 188-118 330-136"/>
+      <path d="M520 620c60-70 170-90 250-50s110 110 40 150-230 20-290-20-30-50 0-80z"/>
+      <path d="M580 640c40-40 110-52 160-28s70 66 26 90-146 12-186-12-22-30 0-50z"/>
+    </g>
+  </svg>
+
+  <div>
+    <p class="d">Geometri e agenzia immobiliare · Lamporecchio, Montalbano</p>
+    <h1>Ogni casa ha le sue carte. <em>Noi le leggiamo dal 1985.</em></h1>
+    <p class="sotto">Vendi, compri, sistemi o hai ereditato? Tocca la tua situazione sulla mappa: ti diciamo cosa serve e da dove si parte.</p>
+    <div class="coord d"><span>Sede: Lamporecchio (PT)</span><span>Zona: tutta la Toscana</span></div>
+  </div>
+
+  <div class="mappa" id="mappa">
+    <svg viewBox="0 0 400 340" role="img" aria-label="Mappa con quattro particelle: vendo, compro, sistemo, ho ereditato">
+      <g id="particelle">
+        <path class="part scelta" data-k="vendo" d="M18 34 192 18 206 152 40 172z"/>
+        <path class="part" data-k="compro" d="M192 18 382 42 372 162 206 152z"/>
+        <path class="part" data-k="sistemo" d="M40 172 206 152 216 322 28 312z"/>
+        <path class="part" data-k="eredito" d="M206 152 372 162 386 300 216 322z"/>
+      </g>
+      <g fill="#EDE9DD"><circle cx="18" cy="34" r="3.5"/><circle cx="192" cy="18" r="3.5"/><circle cx="382" cy="42" r="3.5"/><circle cx="40" cy="172" r="3.5"/><circle cx="206" cy="152" r="3.5"/><circle cx="372" cy="162" r="3.5"/><circle cx="28" cy="312" r="3.5"/><circle cx="216" cy="322" r="3.5"/><circle cx="386" cy="300" r="3.5"/></g>
+      <text class="nome scelta" data-k="vendo" x="112" y="100" text-anchor="middle">Vendo</text>
+      <text class="nome" data-k="compro" x="290" y="98" text-anchor="middle">Compro</text>
+      <text class="nome" data-k="sistemo" x="122" y="246" text-anchor="middle">Sistemo</text>
+      <text class="nome" data-k="eredito" x="296" y="240" text-anchor="middle">Ho ereditato</text>
+      <text class="num scelta" data-k="vendo" x="112" y="118" text-anchor="middle">PART. 1</text>
+      <text class="num" data-k="compro" x="290" y="116" text-anchor="middle">PART. 2</text>
+      <text class="num" data-k="sistemo" x="122" y="264" text-anchor="middle">PART. 3</text>
+      <text class="num" data-k="eredito" x="296" y="258" text-anchor="middle">PART. 4</text>
+    </svg>
+    <div class="scelte" role="group" aria-label="La tua situazione">
+      <button type="button" data-k="vendo" aria-pressed="true">Vendo casa</button>
+      <button type="button" data-k="compro" aria-pressed="false">Compro casa</button>
+      <button type="button" data-k="sistemo" aria-pressed="false">Sistemo casa</button>
+      <button type="button" data-k="eredito" aria-pressed="false">Ho ereditato</button>
+    </div>
+    <div class="risposta" aria-live="polite">
+      <h2 id="r-tit">Prima dell'annuncio, le carte.</h2>
+      <p id="r-txt">Controlliamo planimetria, catasto e permessi. Se qualcosa non torna, lo sistemiamo noi. Poi valutiamo la casa e la mettiamo in vendita.</p>
+      <a class="btn" href="#" id="r-btn">Fai valutare la tua casa</a>
+      <small>Si parte con una telefonata allo studio.</small>
+    </div>
+  </div>
+</section>
+
+<section class="chiara" aria-labelledby="c-imm">
+  <p class="d">Immobili in vendita</p>
+  <h2 id="c-imm">Case già controllate, <em>una per una.</em></h2>
+  <p>Ogni scheda dice cosa abbiamo verificato prima di pubblicarla. Le foto sono vere e le misure sono le nostre.</p>
+  <div class="schede">
+    <article class="casa"><div class="foto"><span class="dc">foto da inserire</span></div><div class="dati"><p class="d"><span>Comune</span><span>mq</span></p><h3>Immobile da inserire</h3><span class="verif"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2"/></svg>Catasto e permessi controllati</span></div></article>
+    <article class="casa"><div class="foto"><span class="dc">foto da inserire</span></div><div class="dati"><p class="d"><span>Comune</span><span>mq</span></p><h3>Immobile da inserire</h3><span class="verif"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2"/></svg>Catasto e permessi controllati</span></div></article>
+    <article class="casa"><div class="foto"><span class="dc">foto da inserire</span></div><div class="dati"><p class="d"><span>Comune</span><span>mq</span></p><h3>Immobile da inserire</h3><span class="verif"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2"/></svg>Catasto e permessi controllati</span></div></article>
+  </div>
+</section>
+
+<section class="chiusura">
+  <div>
+    <p class="d">Dal 1985 a Lamporecchio</p>
+    <h2 style="margin-top:.8rem">Dicci dov'è la casa. Il resto lo guardiamo noi.</h2>
+  </div>
+  <a class="btn" href="#">Chiama lo studio</a>
+</section>
+</main>
+
+<script>
+(function(){
+  var testi={
+    vendo:{t:"Prima dell'annuncio, le carte.",p:"Controlliamo planimetria, catasto e permessi. Se qualcosa non torna, lo sistemiamo noi. Poi valutiamo la casa e la mettiamo in vendita.",b:"Fai valutare la tua casa"},
+    compro:{t:"Prima della proposta, un controllo.",p:"Facci vedere le carte della casa che ti piace. Ti diciamo se è in regola, cosa manca e quanto costa metterla a posto.",b:"Fai controllare la casa che vuoi comprare"},
+    sistemo:{t:"Il permesso giusto, prima dei lavori.",p:"Ristrutturi, ampli o vuoi mettere in regola un lavoro già fatto? Ti diciamo quale pratica serve, i tempi e i costi.",b:"Chiedi quale pratica ti serve"},
+    eredito:{t:"Una casa in più persone.",p:"Seguiamo la successione, l'intestazione al Catasto e la divisione tra eredi. Se decidete di vendere, ci pensiamo noi.",b:"Parla della tua successione"}
+  };
+  var m=document.getElementById('mappa');
+  function scegli(k){
+    m.querySelectorAll('[data-k]').forEach(function(e){
+      var on=e.getAttribute('data-k')===k;
+      if(e.tagName==='BUTTON'){e.setAttribute('aria-pressed',on)}else{e.classList.toggle('scelta',on)}
+    });
+    document.getElementById('r-tit').textContent=testi[k].t;
+    document.getElementById('r-txt').textContent=testi[k].p;
+    document.getElementById('r-btn').textContent=testi[k].b;
+  }
+  m.addEventListener('click',function(ev){var e=ev.target.closest('[data-k]');if(e){scegli(e.getAttribute('data-k'))}});
+  var pal=document.querySelector('.palina');
+  function scorri(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;pal.style.setProperty('--scorri',max>0?(h.scrollTop/max).toFixed(3):0)}
+  addEventListener('scroll',scorri,{passive:true});scorri();
+})();
+</script>
+</body>
+</html>
