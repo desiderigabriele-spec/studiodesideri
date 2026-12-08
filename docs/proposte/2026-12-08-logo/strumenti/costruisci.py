@@ -380,19 +380,25 @@ LOGHI = [
     ('ic-tetto', ic_tetto, 'Icona «tetto»', 'Per favicon, profilo social, timbro.'),
 ]
 
-out = os.path.join(QUI, 'out'); os.makedirs(out, exist_ok=True)
-dati = {}
-for nome, fn, titolo, perche in LOGHI:
-    dis, box = fn()
-    mg = 0.22 * U if nome.startswith('ic') else 0.5 * U
-    v = {
-        'colore': svg(dis, box, margine=mg),
-        'costruzione': svg(dis, box, guide=True, margine=0.9 * U),
-        'uncolore': svg(dis, box, margine=mg, colori={MATTONE: INK}),
-        'negativo': svg(dis, box, margine=mg, colori={MATTONE: '#D9774F', INK: CARTA}),
-    }
-    for k, s in v.items():
-        open(f'{out}/{nome}-{k}.svg', 'w').write(s)
-    dati[nome] = {'titolo': titolo, 'perche': perche, **v}
-json.dump(dati, open(f'{out}/dati.json', 'w'))
-print('ok', len(dati))
+def esporta(LOGHI, cartella, uguale_negativo=()):
+  out = os.path.join(QUI, cartella); os.makedirs(out, exist_ok=True)
+  dati = {}
+  for nome, fn, titolo, perche in LOGHI:
+      dis, box = fn()
+      mg = 0.22 * U if nome.startswith('ic') else 0.5 * U
+      v = {
+          'colore': svg(dis, box, margine=mg),
+          'costruzione': svg(dis, box, guide=True, margine=0.9 * U),
+          'uncolore': svg(dis, box, margine=mg, colori={MATTONE: INK}),
+          'negativo': svg(dis, box, margine=mg) if nome in uguale_negativo else svg(dis, box, margine=mg, colori={MATTONE: '#D9774F', INK: CARTA}),
+      }
+      for k, s in v.items():
+          open(f'{out}/{nome}-{k}.svg', 'w').write(s)
+      dati[nome] = {'titolo': titolo, 'perche': perche, **v}
+  json.dump(dati, open(f'{out}/dati.json', 'w'))
+  print('ok', len(dati))
+
+  return dati
+
+if __name__ == '__main__':
+    esporta(LOGHI, 'out')
