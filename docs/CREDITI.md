@@ -40,7 +40,7 @@ Schermate piccole usate solo nella pagina delle proposte, per mostrare da dove v
 
 ## Filmato di apertura
 
-Usato in `proposte/2026-12-08-esperienza/film/`.
+Usato in `proposte/2026-12-08-esperienza/film/` (fotogrammi) e in `proposte/2026-12-08-presentazione/film/` (gli stessi spezzoni uniti in due filmati senza audio, con ffmpeg).
 
 | Cosa | Come è fatto | Licenza |
 |---|---|---|
@@ -55,7 +55,7 @@ Da sapere:
 
 ## Codice di terzi
 
-Nessuno, per ora. Le proposte sono HTML, CSS e poco JavaScript scritti a mano, compreso il film che avanza con lo scorrimento.
+Nessuno, per ora. Le proposte sono HTML, CSS e poco JavaScript scritti a mano, compresi il film che avanza con lo scorrimento e la presentazione che parte da sola.
 Se nel sito definitivo servirà una libreria, entra qui prima di essere usata. GSAP si usa solo dopo il tuo sì.
 
 ## Fonti della ricerca
