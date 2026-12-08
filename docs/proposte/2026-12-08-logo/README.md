@@ -71,3 +71,19 @@ Il testo completo è nella cronologia di Higgsfield (lavoro del 8 dicembre 2026,
 - **Crediti Higgsfield:** nessuno.
 - **Consiglio:** 34 · Cornice a casa; seconda scelta 36 · Il timpano; 40 per sito ed email, 38 per fondi chiari.
 - **Scelta:** in attesa.
+
+## Varianti del logo del cliente (8 dicembre 2026, sera)
+
+- **Richiesta:** il cliente ha mandato un suo logo (STUDIO senza grazie, DESIDERI con grazie, tetto sabbia che parte dopo STUDIO, linea di terra, sotto «GEOMETRI & IMMOBILIARE · DAL 1985») e ha scritto: «Fammi delle varianti di questo, magari spostando la scritta dal 1985 e facendo altri colori e font».
+- **Riferimento:** `img/riferimento-tetto-tuo.jpg` (immagine mandata dal cliente, tenuta solo come riferimento).
+- **Come:** stessa struttura del suo logo, ridisegnata in vettoriale con caratteri veri. Cambiano tre cose: carattere, colori, posto di «DAL 1985». Numerate 41–50.
+- **Caratteri (tutti SIL OFL 1.1, da npm `@fontsource/*` 5.3.1):** Cinzel + Jost, Cormorant Garamond + Jost, Bodoni Moda + Jost, Marcellus + Montserrat, Playfair Display + Raleway, solo Jost, solo Josefin Sans.
+- **Colori (scritte / tetto e linea / fondo) e contrasti delle scritte sul fondo carta #F3EEE4:** sabbia (#1E2724 / #C29A64, 13,25 : 1; il sabbia da solo 2,24 : 1, va bene per linee, non per testi piccoli), mattone (#1E2724 / #8E2B11, 13,25 e 7,25 : 1), blu notte e ottone (#1D2A3F / #B08D57, 12,48 : 1), verde bosco e terracotta (#1F3A2E / #C0643B, 10,66 : 1), bordeaux e oro (#5E1A28 / #B08D57, 10,98 : 1), pietra serena (#2E3534 / #7D8B8A, 10,84 : 1), oliva (#2B3024 / #7A7F4E, 11,71 : 1), su fondo scuro (#F3EEE4 su #1E2724, 13,25 : 1; sabbia su scuro 5,91 : 1), un colore solo.
+- **Posti della data:** come il suo (in fondo alla riga sotto), dentro il tetto (sotto il colmo), in fondo alla linea di terra, al centro della linea di terra, su una riga a parte sotto.
+- **Le dieci:** 41 Romana · sabbia · tetto; 42 Garamond · mattone · linea; 43 Bodoni · blu notte · centro; 44 Marcellus · verde e terracotta · tetto; 45 Playfair · bordeaux · sotto; 46 Moderno · pietra · linea; 47 Romana · fondo scuro · centro; 48 Garamond · oliva · sotto; 49 Bodoni · sabbia · linea; 50 Josefin · mattone · tetto.
+- **Strumento «Prova tu»:** nella pagina si scelgono carattere, colori e posto della data e il logo cambia subito (7 × 9 × 5 = 315 combinazioni, da 35 disegni in `img/g7/cfg/` colorati dalla pagina).
+- **File:** `giro-7.html`, `img/g7/*.svg` (40 file) e `img/g7/cfg/*.svg` (35 file), `strumenti/costruisci5.py`, `strumenti/modello7.html`. Montaggio: `python3 pagina.py out7 modello7.html giro-7.html 41 k1 g7`.
+- **Pagina pubblicata:** https://claude.ai/artifact/3vwJefWeZnq2auGiMEQ93E
+- **Crediti Higgsfield:** nessuno.
+- **Consiglio:** data dentro il tetto; 41 · Romana sabbia; seconda scelta 44 · Marcellus verde e terracotta.
+- **Scelta:** in attesa.
