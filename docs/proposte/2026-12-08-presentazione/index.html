@@ -19,14 +19,37 @@
   var gira=!(fermo||risparmio);
   d.documentElement.className='js'+(gira?' gira':'');
   var SD=w.SD={gira:gira};
-  /* rete lenta dichiarata dal browser (solo Chrome e simili lo dicono): versione leggera a 720p, sotto 1 MB */
+  /* Tre livelli del filmato: 0 alta qualità, 1 media, 2 leggera (720p, sotto 1 MB).
+     Si parte sempre dall'alta; si scende da soli solo se la rete, misurata mentre scarica, non ce la fa.
+     Fa eccezione la rete davvero lenta (2G o 3G) dichiarata dal browser: lì si parte dalla leggera.
+     Non si guarda la velocità stimata dal browser: Chrome a volte la sottostima, e si toglierebbe qualità a chi non serve. */
   var cn=navigator.connection;
-  SD.leggera=!!cn && (/2g|3g/.test(cn.effectiveType||'') || (cn.downlink>0 && cn.downlink<3));
+  SD.livello=(cn && /2g|3g/.test(cn.effectiveType||''))?2:0;
   SD.serie=function(){ return mm && mm('(max-aspect-ratio: 1/1)').matches?'verticale':'orizzontale'; };
   /* la sola immagine che serve subito: la prima del filmato (leggera) oppure, senza filmato, l'ultima */
   var l=d.createElement('link'); l.rel='preload'; l.as='image';
-  l.href='film/'+(gira?'inizio-'+SD.serie()+'-v3':'fine-'+SD.serie())+'.webp';
-  l.setAttribute('fetchpriority','high'); d.head.appendChild(l);
+  l.href='film/'+(gira?'inizio-'+SD.serie()+'-v4':'fine-'+SD.serie())+'.webp';
+  l.setAttribute('fetchpriority','high');
+  /* Quanto ci mette ad arrivare questa immagine dice quanto va la rete, in Mbit al secondo, misurato davvero.
+     0 = non si sa (per esempio era già in memoria); -1 = più di 0,9 secondi: rete lenta. */
+  SD.rete=new Promise(function(ok){
+    if(!gira){ ok(0); return; }
+    var fatto=false; function di(x){ if(!fatto){ fatto=true; ok(x); } }
+    setTimeout(function(){ di(-1); },900);
+    l.onload=function(){
+      var P=w.performance, e=P && P.getEntriesByName ? P.getEntriesByName(l.href)[0] : null;
+      if(!e || !e.responseStart || !(e.encodedBodySize>50000)){ di(0); return; }
+      /* nello stesso intervallo arrivano anche i caratteri: si conta tutto quello che è passato, non solo l'immagine */
+      var a=e.responseStart, z=e.responseEnd, byte=0;
+      P.getEntriesByType('resource').forEach(function(r){
+        var da=Math.max(a,r.responseStart||0), fino=Math.min(z,r.responseEnd||0), lungo=(r.responseEnd||0)-(r.responseStart||0);
+        if(fino>da && r.encodedBodySize) byte+=r.encodedBodySize*(lungo>0?(fino-da)/lungo:1);
+      });
+      di(z-a>10 ? byte*8/((z-a)/1000)/1e6 : 0);
+    };
+    l.onerror=function(){ di(0); };
+  });
+  d.head.appendChild(l);
   var v=d.createElement('video');
   function sa(t){ try{ return !!v.canPlayType && v.canPlayType(t)!==''; }catch(e){ return false; } }
   var AV1='video/mp4; codecs="av01.0.08M.08"';
@@ -36,7 +59,7 @@
     if(!sa(AV1) || !mc || !mc.decodingInfo){ di('h264'); return; }
     setTimeout(function(){ di('h264'); },120);   /* non si aspetta mai più di un attimo */
     var alto=SD.serie()==='verticale';
-    mc.decodingInfo({type:'file',video:{contentType:AV1,width:alto?1080:1920,height:alto?1920:1080,bitrate:2500000,framerate:30}}).then(function(r){
+    mc.decodingInfo({type:'file',video:{contentType:AV1,width:alto?1080:1920,height:alto?1920:1080,bitrate:5500000,framerate:30}}).then(function(r){
       /* sui telefoni AV1 solo se il dispositivo lo legge senza fatica; sui computer basta che vada liscio */
       var dito=mm && mm('(pointer: coarse)').matches;
       di(r.supported && r.smooth && (r.powerEfficient || !dito)?'av1':'h264');
@@ -245,16 +268,86 @@ html:not(.js) .comando{display:none}
     (function(){
       var SD=window.SD, f=document.getElementById('filmato'), u=document.getElementById('ultima');
       SD.ultima=function(){ if(!u.getAttribute('src')) u.src='film/fine-'+SD.serie()+'.webp'; };
+      /* nome dei file per livello (0 alta, 1 media, 2 leggera) e loro peso rispetto all'alta, misurato sui file */
+      var LIV=['v4-','v4-media-','v3-leggera-'], PESO={av1:[1,.61,.19],h264:[1,.38,.17]};
+      /* banda che serve a ogni livello perché scorra senza aspettare, in Mbit al secondo (grandezza del file / 7 secondi) */
+      var BANDA={av1:{verticale:[4.74,2.86],orizzontale:[5.52,3.41]},h264:{verticale:[7.42,2.74],orizzontale:[8.33,3.27]}};
+      function scegli(k,serie,mbit){
+        if(SD.scelto) return; SD.scelto=true;
+        if(mbit<0){ SD.livello=2; return; }
+        if(!mbit || SD.livello) return;                 /* non si sa: si parte dall'alta e si guarda come va */
+        var b=BANDA[k][serie];
+        function attesa(i){ return b[i]*7/(mbit*.85)-7; }   /* secondi da aspettare prima di partire */
+        SD.livello=attesa(0)<=1.5?0:attesa(1)<=1.5?1:2;
+      }
       SD.carica=function(forza){
-        return SD.formato.then(function(k){
-          var serie=SD.serie(); k=forza||k;
-          if(f.getAttribute('data-serie')===serie && f.getAttribute('data-formato')===k) return;
-          f.setAttribute('data-serie',serie); f.setAttribute('data-formato',k);
-          f.poster='film/inizio-'+serie+'-v3.webp';
-          f.src='film/presentazione-'+serie+'-v3-'+(SD.leggera?'leggera-':'')+k+'.mp4';
+        return Promise.all([SD.formato,SD.rete]).then(function(r){
+          var k=r[0], serie=SD.serie(), nome;
+          scegli(k,serie,r[1]);
+          if(forza) SD.forza=forza;   /* se AV1 ha dato errore, si resta su H.264 anche cambiando livello */
+          k=SD.forza||k;
+          nome='film/presentazione-'+serie+'-'+LIV[SD.livello]+k+'.mp4';
+          if(f.getAttribute('data-file')===nome) return;
+          f.setAttribute('data-file',nome); f.setAttribute('data-formato',k);
+          f.poster='film/inizio-'+serie+'-v4.webp';
+          f.src=nome;
         });
       };
-      if(SD.gira) SD.primo=SD.carica().then(function(){ return f.play(); });
+      function gira(){ return document.documentElement.classList.contains('gira'); }
+      /* Si scende di livello dallo stesso punto del filmato. Vale per tutti, iPhone compreso:
+         si guarda come va davvero il filmato, non cosa dice il browser. */
+      SD.passa=function(a){
+        if(SD.livello>=2 || !gira()) return;
+        SD.livello=Math.min(2,Math.max(a||0,SD.livello+1));
+        var t=f.currentTime||0;
+        SD.carica().then(function(){ if(t>.05){ try{ f.currentTime=t; }catch(e){} } return SD.avvia(); }).catch(function(){});
+      };
+      /* Qualità senza fermate. Si misura quanto scarica davvero la rete e si lascia correre il filmato
+         solo quando il resto arriverà prima che serva (con un margine). Intanto resta ferma la prima immagine,
+         già nitida. Se l'attesa supererebbe 2,5 secondi si scende di livello: alla media se basta, se no alla leggera.
+         Il filmato si avvia comunque subito (e al massimo si trattiene): alcuni telefoni non scaricano niente prima. */
+      var giro=null, t0=0, b0=0, t1=0, b1=0;
+      function scaricato(){   /* fin dove è arrivato il filmato, a partire dal punto in cui si è */
+        var b=f.buffered, c=f.currentTime;
+        for(var i=0;i<b.length;i++) if(b.start(i)<=c+.1 && b.end(i)>=c) return b.end(i);
+        return c;
+      }
+      function conti(){
+        var ora=performance.now(), s=(ora-t0)/1000, fin=scaricato(), dur=f.duration||0;
+        /* la velocità si misura dal primo pezzo arrivato: così non conta l'attesa iniziale della rete */
+        if(!t1 && fin>b0+.05){ t1=ora; b1=fin; }
+        var w=t1?(ora-t1)/1000:0, v=w>.25?(fin-b1)/w:(s>0?(fin-b0)/s:0);   /* secondi di filmato scaricati in un secondo */
+        var resto=dur-f.currentTime, davanti=fin-f.currentTime;
+        var serve=resto*(1-Math.min(1,v*.85));          /* quanto deve esserci già, perché il resto arrivi in tempo */
+        return { s:s, v:v, misurato:w>.4, sicuro: dur>0 && f.readyState>2 && (davanti>=resto-.05 || davanti>=serve),
+                 attesa: v>0 ? s+Math.max(0,serve-davanti)/v : 99 };
+      }
+      function basta(){ clearInterval(giro); f.removeEventListener('playing',guarda); }
+      function guarda(){
+        if(SD.livello>=2 || !gira()) return basta();
+        var c=conti(), limite=SD.livello?1.5:2.5;
+        if(c.sicuro){ basta(); if(f.paused) f.play().catch(function(){}); return; }
+        if(!f.paused && f.currentTime>0) f.pause();   /* già partito ma la rete non basta: si trattiene */
+        if(c.s>limite || (c.misurato && c.attesa>limite)){
+          basta();
+          /* la media va bene se, con la velocità misurata, partirebbe entro un secondo circa */
+          var w=PESO[f.getAttribute('data-formato')]||PESO.h264, vm=c.v/w[1]*.85;
+          SD.passa(SD.livello===0 && vm>0 && 7*(1-Math.min(1,vm))/(vm/.85)<=1.2 ? 1 : 2);
+        }
+      }
+      SD.avvia=function(){
+        var p=f.play();
+        basta();
+        if(SD.livello>=2) return p;
+        t0=performance.now(); b0=scaricato(); t1=0;   /* da qui si misura la velocità vera */
+        f.addEventListener('playing',guarda);
+        giro=setInterval(guarda,100);
+        return p;
+      };
+      f.addEventListener('waiting',function(){   /* si è fermato a metà per aspettare la rete */
+        if(f.currentTime>.05 && f.duration && f.currentTime<f.duration-1) SD.passa();
+      });
+      if(SD.gira) SD.primo=SD.carica().then(function(){ return SD.avvia(); });
       else SD.ultima();
     })();
     </script>
@@ -375,7 +468,7 @@ html:not(.js) .comando{display:none}
 
   function parti(){
     var p=SD.primo; SD.primo=null;      /* la prima volta il filmato è già stato avviato più in alto nella pagina */
-    if(!p) p=SD.carica().then(function(){ try{ film.currentTime=0; }catch(e){} return film.play(); });
+    if(!p) p=SD.carica().then(function(){ try{ film.currentTime=0; }catch(e){} return SD.avvia(); });
     radice.classList.add('gira');
     comando.textContent='Salta';
     avanza.style.transform='scaleX(0)';

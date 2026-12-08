@@ -39,12 +39,17 @@ La villa del film non esiste: è un filmato illustrativo, e sulla pagina c'è sc
 ## Cosa c'è nella cartella 2026-12-08-presentazione
 
 - `index.html`: l'apertura con il filmato che parte da solo e, alla fine, le tre scelte. Sotto, le tre sezioni a cui portano (geometri, vendere, case in vendita), poi aziende e contatti.
-- `film/presentazione-<orizzontale|verticale>-v3-<formato>.mp4`: il filmato di 7 secondi, senza audio, 1920 × 1080 (orizzontale) e 1080 × 1920 (verticale). Sono gli stessi spezzoni del film che scorre, uniti e accelerati una volta per tutte nel file (210 fotogrammi a 30 al secondo): la pagina non deve più accelerarli. Ogni filmato esiste in due formati, e la pagina sceglie da sola:
-  - **AV1**, il più leggero: orizzontale 2,3 MB, verticale 1,9 MB. Va ai dispositivi che lo leggono senza fatica.
-  - **H.264**, che leggono tutti: orizzontale 3,7 MB, verticale 3,2 MB.
-  - **Versione leggera a 720p** (`-leggera-av1` 1,0 / 0,75 MB e `-leggera-h264` 1,3 / 1,05 MB): solo quando il browser dice che la rete è lenta (meno di 3 Mbit/s). Si vede un po' più morbida, ma scorre senza fermarsi. Safari, quindi l'iPhone, questa informazione non la dà: lì si usa sempre la versione piena.
-- Prima i filmati erano due file H.264 da 7,5 MB e 5,9 MB, fatti andare più svelti dalla pagina. La qualità dei nuovi è stata misurata contro l'originale senza perdite: circa 40–41 dB di PSNR, lo stesso livello dei vecchi. Il formato HEVC è stato provato e scartato (vedi [../CREDITI.md](../CREDITI.md)).
-- `film/inizio-*-v3.webp` (1280 px, 76 e 58 KB): la prima immagine del filmato, che si vede finché il filmato non parte. Sotto c'è anche una sua versione minuscola scritta dentro la pagina, così lo schermo non è mai vuoto.
+- `film/presentazione-<orizzontale|verticale>-<livello>-<formato>.mp4`: il filmato di 7 secondi, senza audio, 1920 × 1080 (orizzontale) e 1080 × 1920 (verticale). Sono gli stessi spezzoni del film che scorre, uniti e accelerati una volta per tutte nel file (210 fotogrammi a 30 al secondo). Ogni filmato esiste in due formati (**AV1**, più leggero, per i dispositivi che lo leggono senza fatica; **H.264**, che leggono tutti) e in tre livelli:
+
+  | Livello | File | AV1 orizz. / vert. | H.264 orizz. / vert. | Qualità (PSNR contro l'originale senza perdite) |
+  |---|---|---|---|---|
+  | Alta | `-v4-` | 4,8 / 4,1 MB | 7,3 / 6,5 MB | 43–44 dB |
+  | Media | `-v4-media-` | 3,0 / 2,5 MB | 2,9 / 2,4 MB | AV1 41–42 dB, H.264 38–39 dB |
+  | Leggera (720p) | `-v3-leggera-` | 0,97 / 0,75 MB | 1,3 / 1,05 MB | 36–38 dB |
+
+  **Come si sceglie il livello.** La prima immagine del filmato si scarica comunque subito: la pagina misura quanto ci mette (contando anche i caratteri che arrivano insieme) e da lì sa quanta rete c'è davvero. Sceglie il livello più alto che può partire entro circa un secondo e mezzo senza fermarsi. Se la rete non si riesce a misurare (per esempio l'immagine era già in memoria) si parte dall'alta. Poi, mentre scarica, la pagina continua a guardare: lascia correre il filmato solo quando il resto arriverà in tempo (intanto resta ferma la prima immagine, già nitida), e se la rete cala scende di livello da sola, dallo stesso punto. Vale per tutti, iPhone compreso. Fa eccezione solo la rete 2G o 3G dichiarata dal browser: lì si parte subito dalla leggera. Non si usa la velocità stimata dal browser, perché Chrome a volte la sottostima e si toglierebbe qualità a chi non serve.
+- Prima i filmati erano due file H.264 da 7,5 MB e 5,9 MB, fatti andare più svelti dalla pagina. Il formato HEVC è stato provato e scartato (vedi [../CREDITI.md](../CREDITI.md)).
+- `film/inizio-*-v4.webp` (risoluzione piena, 199 e 155 KB): la prima immagine del filmato, che si vede finché il filmato non parte. Sotto c'è anche una sua versione minuscola scritta dentro la pagina, così lo schermo non è mai vuoto.
 - `film/fine-*.webp`: l'ultima immagine, sotto le tre scelte. Si carica solo dopo che il filmato è partito, per non rubargli rete.
 - `fonts/`: Barlow (testi) e Barlow Condensed (titoli).
 
@@ -59,22 +64,24 @@ Grafica: linea guida «Cinema» (soluzione 07, scelta l'8 dicembre 2026), su tut
 - Nella prova delle dieci soluzioni dietro il titolo c'era la villa da fuori; qui resta l'ultima immagine del filmato (il salotto), perché l'idea di «Cinema» è proprio continuare il filmato invece di interromperlo. Se si preferisce la villa, è una riga da cambiare.
 - Contrasto misurato sullo sfondo vero, foto compresa, a 1440 × 900, 390 × 844 e 375 × 667: il valore più basso è 5,2 (la soglia è 4,5). Per arrivarci il velo scuro dietro il titolo è più forte che nella prova.
 
-Come parte così in fretta: la scelta del file (orizzontale o verticale, AV1 o H.264, piena o leggera) avviene nelle prime righe della pagina, e il filmato comincia a scaricarsi subito, prima di tutto il resto. Prima, invece, il filmato si chiedeva solo alla fine della pagina, dopo due immagini grandi. Su Vercel i filmati restano in memoria nel browser per un anno: il nome contiene la versione (`-v3`), quindi se un giorno cambiano si cambia nome.
+Come parte così in fretta: la scelta del file (orizzontale o verticale, AV1 o H.264, livello) avviene nelle prime righe della pagina, e il filmato comincia a scaricarsi subito, prima di tutto il resto. Prima, invece, il filmato si chiedeva solo alla fine della pagina, dopo due immagini grandi. Su Vercel i filmati restano in memoria nel browser per un anno: il nome contiene la versione (`-v3`, `-v4`), quindi se un giorno cambiano si cambia nome.
 
 Prove fatte l'8 dicembre 2026 in Chromium, a 1440 × 900, 390 × 844 e 375 × 667: il filmato parte, finisce in 7 secondi, «Salta» e «Rivedi» funzionano, se il file AV1 non arriva si passa da solo all'H.264, se il telefono non fa partire i filmati da soli si vedono subito le tre scelte; nessun errore, nessuno scorrimento orizzontale.
 
-Tempi misurati l'8 dicembre 2026 (Chromium, rete rallentata in prova, mediana di 3 giri; «parte» = primo fotogramma in movimento, «finisce» = fine del filmato, contando dall'apertura della pagina):
+Qualità ritrovata (8 dicembre 2026, sera). Dopo la prima compressione il giudizio è stato «mi sembra che abbia riperso di qualità», ed era vero: per farlo partire in fretta il filmato era stato compresso troppo (circa 40–41 dB; ingrandendo, l'erba, i sassi e l'ulivo si impastavano). In più Chrome, che a volte sottostima la rete, faceva scattare la versione leggera anche a chi non serviva. Ora la versione alta ha circa 3 dB in più (43–44 dB), la prima immagine è a risoluzione piena, e il livello si sceglie misurando la rete davvero, come spiegato sopra.
 
-| Rete | Schermo | Prima: parte / finisce / fermate | Ora: parte / finisce / fermate |
-|---|---|---|---|
-| Lenta (1,6 Mbit/s) | telefono | 2,8 s / 31,9 s / 25 | 1,4 s / 8,4 s / 0 (leggera) · 1,8 s / 11,6 s / 13 (piena) |
-| Lenta (1,6 Mbit/s) | computer | 3,8 s / 40,6 s / 27 | 1,8 s / 8,8 s / 0 (leggera) · 2,3 s / 14,2 s / 18 (piena) |
-| Media (4 Mbit/s) | telefono | 1,2 s / 13,0 s / 13 | 0,8 s / 7,8 s / 0 |
-| Media (4 Mbit/s) | computer | 1,6 s / 16,6 s / 18 | 1,0 s / 8,0 s / 0 |
-| Buona (12 Mbit/s) | telefono | 0,4 s / 7,5 s / 0 | 0,3 s / 7,4 s / 0 |
-| Buona (12 Mbit/s) | computer | 0,6 s / 7,6 s / 0 | 0,4 s / 7,4 s / 0 |
+Tempi misurati l'8 dicembre 2026 (Chromium, rete rallentata in prova, mediana di 3 giri; «parte» = quando il filmato comincia a scorrere per davvero, «finisce» = fine del filmato, contando dall'apertura della pagina; «H.264» è il caso dell'iPhone):
 
-Sulla rete lenta la versione piena si ferma ancora: è per questo che c'è quella leggera, che però scatta solo dove il browser dice com'è la rete. Limiti: provato solo in Chromium; non ancora su un iPhone vero; la rete di prova è simulata, non una rete mobile reale.
+| Rete | Schermo | Livello scelto | AV1: parte / finisce / fermate | H.264: parte / finisce / fermate | Prima della prima compressione |
+|---|---|---|---|---|---|
+| Lenta (1,6 Mbit/s) | telefono | leggera | 2,0 s / 9,0 s / 0 | 2,0 s / 9,0 s / 0 | 2,8 s / 31,9 s / 25 |
+| Lenta (1,6 Mbit/s) | computer | leggera | 2,4 s / 9,4 s / 0 | 2,2 s / 9,5 s / 2 | 3,8 s / 40,6 s / 27 |
+| Media (4 Mbit/s) | telefono | media | 1,2 s / 8,2 s / 0 | 1,1 s / 8,1 s / 0 | 1,2 s / 13,0 s / 13 |
+| Media (4 Mbit/s) | computer | media | 1,5 s / 8,5 s / 0 | 1,4 s / 8,4 s / 0 | 1,6 s / 16,6 s / 18 |
+| Buona (12 Mbit/s) | telefono | alta | 0,5 s / 7,5 s / 0 | 0,6 s / 7,6 s / 0 | 0,4 s / 7,5 s / 0 |
+| Buona (12 Mbit/s) | computer | alta | 0,6 s / 7,6 s / 0 | 0,6 s / 7,6 s / 0 | 0,6 s / 7,6 s / 0 |
+
+Rispetto alla versione compressa troppo, sulla rete buona si parte circa 0,2 secondi dopo (0,5 invece di 0,3) ma con il filmato pieno di dettagli; sulla rete media si parte circa 0,4 secondi dopo, con qualità più alta di prima. L'unico caso con due fermate brevi è il computer senza AV1 su rete lenta: lì nemmeno la versione leggera ci sta tutta in 7 secondi. Limiti: provato solo in Chromium; non ancora su un iPhone vero; la rete di prova è simulata, non una rete mobile reale.
 
 Storia: la prima versione durava circa 13 secondi a 1600 × 900. Lo stesso giorno è stata rifatta più veloce e a risoluzione piena, dopo il giudizio «troppo lento». Crediti Higgsfield spesi: nessuno. Il modello usato arriva al massimo a 1080p, quindi i crediti non avrebbero dato più risoluzione; per andare oltre servirebbe un ingrandimento a parte, da valutare prima.
 
