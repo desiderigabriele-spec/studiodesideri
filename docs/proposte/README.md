@@ -34,6 +34,14 @@ Prove fatte l'8 dicembre 2026 in Chromium, a 1440 × 900 e a 390 × 844: nessun 
 
 La villa del film non esiste: è un filmato illustrativo, e sulla pagina c'è scritto. Origine e licenza in [../CREDITI.md](../CREDITI.md).
 
+## Anteprima su Vercel
+
+- Indirizzo: https://studiodesideri.vercel.app (progetto Vercel `studiodesideri`, collegato a questo repository l'8 dicembre 2026).
+- Cosa mostra, per ora: l'apertura con il film (cartella `2026-12-08-esperienza`). Lo decide il file `vercel.json` nella cartella principale. Quando ci sarà il sito vero, si cambia lì.
+- È nascosta ai motori di ricerca: ogni pagina esce con l'indicazione `noindex`, sia nel file `vercel.json` sia dentro la pagina.
+- Si aggiorna da sola a ogni modifica unita al ramo `main`.
+- Il dominio vero dello studio non è collegato.
+
 ## Documenti non ancora scritti
 
 - `AUDIT-SITO-ATTUALE.md` e `REDIRECT-301.md`: non servono, non esiste un sito precedente.
