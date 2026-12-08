@@ -77,3 +77,7 @@ Se nel sito definitivo servirà una libreria, entra qui prima di essere usata. G
 ## Fonti della ricerca
 
 Ogni numero e ogni citazione ha il suo link nei file in [ricerca/](ricerca/) e nel [dossier](DOSSIER.md).
+
+## Bozze del logo (8 dicembre 2026)
+
+- `proposte/2026-12-08-logo/img/`: un foglio con dieci bozze di logo, generato con Higgsfield (modello GPT Image 2.6) dal prompt scritto per questo progetto. Account Higgsfield del progetto, 4 crediti. Sono bozze: il logo scelto va ridisegnato a mano in vettoriale. Sui diritti di un'immagine generata così va sentito un consulente in marchi prima di registrarlo.
