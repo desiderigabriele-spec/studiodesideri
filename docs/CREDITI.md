@@ -80,4 +80,6 @@ Ogni numero e ogni citazione ha il suo link nei file in [ricerca/](ricerca/) e n
 
 ## Bozze del logo (8 dicembre 2026)
 
-- `proposte/2026-12-08-logo/img/`: un foglio con dieci bozze di logo, generato con Higgsfield (modello GPT Image 2.6) dal prompt scritto per questo progetto. Account Higgsfield del progetto, 4 crediti. Sono bozze: il logo scelto va ridisegnato a mano in vettoriale. Sui diritti di un'immagine generata così va sentito un consulente in marchi prima di registrarlo.
+- `proposte/2026-12-08-logo/img/`: un foglio con dieci bozze di logo, generato con Higgsfield (modello GPT Image 2.6) dal prompt scritto per questo progetto. Account Higgsfield del progetto: 4 crediti nel primo giro, 4 nel secondo (stile «Pietra, mattone e misura»). Sono bozze: il logo scelto va ridisegnato a mano in vettoriale. Sui diritti di un'immagine generata così va sentito un consulente in marchi prima di registrarlo.
+- `proposte/2026-12-08-logo/img/riferimento-dieci-tuoi.png`: foglio di dieci loghi fatto e mandato dal cliente, tenuto solo come riferimento.
+- Caratteri proposti per il logo definitivo, non ancora usati: Cormorant Garamond e Montserrat, tutti e due con licenza SIL OFL 1.1.
