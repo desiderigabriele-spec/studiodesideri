@@ -61,9 +61,10 @@ I riferimenti di legge sono in [ricerca/01-regole.md](ricerca/01-regole.md).
 | 30 | Testi definitivi delle cinque tappe del film | Provvisori. Li scriviamo insieme |
 | 31 | Elenco delle aziende con cui lo studio lavora: nome, mestiere, da quanto tempo, e permesso scritto di nominarle (e di usare il loro marchio) | Manca |
 | 32 | Copia degli originali del film scaricata dalla libreria Higgsfield | Da fare |
-| 33 | Testi definitivi delle tre scelte dopo la presentazione («Mi serve un geometra», «Voglio vendere casa», «Voglio vedere le case») | Provvisori. Li scriviamo insieme |
+| 33 | Testi definitivi delle tre scelte dopo la presentazione («Mi serve un geometra», «Voglio vendere casa», «Voglio vedere le case»; nelle dieci soluzioni la terza è diventata «Cerco casa») e delle tre righe sotto («Catasto, successioni, pratiche edilizie, misure», «Prima controlliamo le carte, poi si vende», «Le case che seguiamo noi, con le carte controllate prima») | Provvisori. Li scriviamo insieme |
 | 34 | Le scelte «Voglio vendere casa» e «Voglio vedere le case» si possono mostrare solo quando l'agenzia è aperta e in regola. Prima di allora: si nascondono, oppure portano a «Avvisami quando apre»? | Da decidere |
 | 35 | Elenco vero dei servizi dei geometri da mettere sotto «Mi serve un geometra» | Manca. In anteprima ci sono tre esempi segnati in giallo |
+| 36 | Quale delle dieci soluzioni per la schermata di scelta, e quindi quale linea guida (colori, caratteri, segno) per tutto il sito | Da scegliere. Proposta in `proposte/2026-12-08-dieci-soluzioni/` |
 
 ---
 
