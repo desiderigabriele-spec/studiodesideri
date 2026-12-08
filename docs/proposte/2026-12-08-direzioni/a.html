@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Direzione A · L'Archivio</title>
+<style>
+/* Caratteri: Besley e Libre Franklin, licenza SIL OFL 1.1 (vedi docs/CREDITI.md) */
+@font-face{font-family:"Besley";src:url(fonts/besley-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Libre Franklin";src:url(fonts/libre-franklin-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Libre Franklin";src:url(fonts/libre-franklin-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Libre Franklin";src:url(fonts/libre-franklin-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+
+:root{
+  /* Idea di impaginazione: la scheda d'archivio. Righe sottili, campi con etichetta, un solo timbro verde registro. */
+  --carta:#F3F1EA;        /* fondo: carta d'archivio */
+  --inchiostro:#1C1B19;   /* testi e righe */
+  --grafite:#5F5B53;      /* testi secondari */
+  --cartoncino:#E3D9C3;   /* schede e faldoni */
+  --timbro:#1F4D3B;       /* accento "verde registro": timbro, pulsante principale, link */
+  --giallo:#F2C230;       /* solo segnaposto "da confermare" */
+
+  --t1:.75rem; --t2:.875rem; --t3:1.0625rem; --t4:1.25rem; --t5:1.625rem;
+  --t6:clamp(2rem,1.35rem + 2.9vw,3.5rem);
+  --t7:clamp(2.5rem,1.5rem + 4.4vw,4.75rem);
+
+  --titoli:"Besley",Georgia,"Times New Roman",serif;
+  --testo:"Libre Franklin","Helvetica Neue",Arial,sans-serif;
+  --bordo:1px solid var(--inchiostro);
+  --gola:clamp(1.25rem,4vw,4rem);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--carta);color:var(--inchiostro);font-family:var(--testo);font-size:var(--t3);line-height:1.55}
+a{color:inherit}
+h1,h2,h3{font-family:var(--titoli);font-weight:600;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+.etichetta{font-size:var(--t1);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--grafite)}
+.dc{background:var(--giallo);color:var(--inchiostro);font-size:var(--t1);font-weight:600;padding:.15em .5em;border-radius:2px;white-space:nowrap}
+:focus-visible{outline:3px solid var(--timbro);outline-offset:3px}
+
+/* Testata */
+.testata{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem var(--gola);border-bottom:var(--bordo)}
+.marchio{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.marchio svg{width:44px;height:44px;flex:none}
+.marchio b{font-family:var(--titoli);font-weight:700;font-size:var(--t4);letter-spacing:-.01em;line-height:1}
+.marchio span{display:block;font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;color:var(--grafite);margin-top:.25rem;font-weight:500}
+.menu{display:none;gap:1.75rem;font-size:var(--t2);font-weight:500}
+.menu a{text-decoration:none}
+.menu a:hover{text-decoration:underline;text-underline-offset:.3em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.7rem 1.3rem;background:var(--timbro);color:#fff;font-weight:600;font-size:var(--t3);text-decoration:none;border:0;border-radius:3px;cursor:pointer;font-family:var(--testo)}
+.btn:hover{background:#173A2C}
+.btn.piccolo{min-height:44px;padding:.5rem 1rem;font-size:var(--t2)}
+.btn.secondo{background:transparent;color:var(--inchiostro);box-shadow:inset 0 0 0 1px var(--inchiostro)}
+.btn.secondo:hover{background:var(--cartoncino)}
+
+/* Apertura */
+.apertura{display:grid;gap:2.5rem;padding:clamp(2rem,6vw,5rem) var(--gola) clamp(2.5rem,6vw,5rem)}
+.apertura h1{font-size:var(--t6);margin:.9rem 0 1.1rem}
+.apertura h1 em{font-style:normal;color:var(--timbro)}
+.sotto{font-size:var(--t4);line-height:1.45;max-width:34rem;color:var(--inchiostro)}
+.azioni{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
+.rassicura{font-size:var(--t2);color:var(--grafite);margin-top:.8rem;max-width:30rem}
+
+/* Scheda dello studio */
+.scheda{position:relative;background:var(--cartoncino);border:var(--bordo);padding:1.25rem 1.25rem 1.1rem;align-self:start}
+.scheda::before{content:"";position:absolute;left:0;right:0;top:2.9rem;border-top:1px solid var(--timbro);opacity:.55}
+.scheda h2{font-size:var(--t4);font-family:var(--testo);font-weight:600;letter-spacing:0;margin-bottom:1.25rem}
+.scheda dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:0}
+.scheda dt,.scheda dd{padding:.55rem 0;border-top:1px solid rgba(28,27,25,.28);margin:0;font-size:var(--t2)}
+.scheda dt{padding-right:1rem;color:var(--grafite);font-weight:500}
+.scheda dd{font-weight:600}
+.timbro{position:absolute;right:-.6rem;bottom:-2.4rem;width:128px;height:128px;transform:rotate(-9deg);color:var(--timbro)}
+
+/* Momento firma: la verifica timbrata */
+.firma{background:var(--inchiostro);color:var(--carta);padding:clamp(2.5rem,7vw,5.5rem) var(--gola);display:grid;gap:2.25rem}
+.firma .etichetta{color:#C9C4B6}
+.firma h2{font-size:var(--t6);margin:.8rem 0 1rem}
+.firma p.sotto{color:#E9E5DA;font-size:var(--t3)}
+.pratica{position:relative;background:var(--carta);color:var(--inchiostro);padding:1.25rem;border-radius:2px;align-self:start}
+.pratica .riga-alta{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;border-bottom:var(--bordo);padding-bottom:.7rem;margin-bottom:.4rem}
+.pratica h3{font-size:var(--t4)}
+.controlli{list-style:none;margin:0;padding:0}
+.controlli li{display:grid;grid-template-columns:1.5rem 1fr;gap:.6rem;align-items:start;padding:.7rem 0;border-bottom:1px solid rgba(28,27,25,.22);font-size:var(--t2)}
+.controlli li b{display:block;font-size:var(--t3);font-weight:600}
+.spunta{width:1.25rem;height:1.25rem;margin-top:.2rem;color:var(--timbro)}
+.pratica .timbro{right:.5rem;bottom:3.4rem;width:140px;height:140px}
+.pratica .nota{font-size:var(--t1);color:var(--grafite);margin-top:.9rem;padding-right:9rem}
+.rifai{margin-top:1rem}
+@media (prefers-reduced-motion:no-preference){
+  .pratica.batti .timbro{animation:batti .55s cubic-bezier(.2,.9,.25,1) both}
+  .pratica.batti .controlli li{animation:entra .35s ease both}
+  .pratica.batti .controlli li:nth-child(2){animation-delay:.12s}
+  .pratica.batti .controlli li:nth-child(3){animation-delay:.24s}
+  .pratica.batti .controlli li:nth-child(4){animation-delay:.36s}
+  .pratica.batti .timbro{animation-delay:.6s}
+}
+@keyframes batti{0%{opacity:0;transform:rotate(-2deg) scale(1.7)}60%{opacity:1;transform:rotate(-10deg) scale(.96)}100%{opacity:1;transform:rotate(-9deg) scale(1)}}
+@keyframes entra{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+
+/* Archivio per decenni */
+.archivio{padding:clamp(2.5rem,7vw,5.5rem) 0 clamp(2.5rem,7vw,5rem)}
+.archivio header{padding:0 var(--gola);display:flex;flex-wrap:wrap;gap:.75rem 2rem;justify-content:space-between;align-items:end;margin-bottom:1.5rem}
+.archivio h2{font-size:var(--t6);margin-top:.8rem}
+.conta{font-size:var(--t2);color:var(--grafite);font-variant-numeric:tabular-nums}
+.cassetto{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gola) 1rem;scroll-padding-left:var(--gola);-webkit-overflow-scrolling:touch}
+.cartella{flex:0 0 min(78vw,19rem);scroll-snap-align:start;background:var(--cartoncino);border:var(--bordo);padding:1rem 1rem 1.1rem;position:relative;min-height:13.5rem;display:flex;flex-direction:column;gap:.6rem}
+.cartella::before{content:attr(data-anni);position:absolute;top:-1px;left:-1px;transform:translateY(-100%);background:var(--cartoncino);border:var(--bordo);border-bottom:0;padding:.2rem .7rem;font-size:var(--t1);font-weight:600;letter-spacing:.08em}
+.cassetto{padding-top:1.9rem}
+.cartella h3{font-size:var(--t5)}
+.cartella p{font-size:var(--t2);color:var(--inchiostro)}
+.cartella .dc{align-self:flex-start;margin-top:auto;white-space:normal}
+
+/* Chiusura */
+.chiusura{border-top:var(--bordo);padding:clamp(2rem,6vw,4rem) var(--gola);display:grid;gap:1.25rem}
+.chiusura h2{font-size:var(--t5)}
+
+@media (min-width:860px){
+  .menu{display:flex}
+  .apertura{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:4rem;align-items:start}
+  .scheda{margin-top:1.9rem}
+  .firma{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4rem;align-items:center}
+  .chiusura{grid-template-columns:1fr auto;align-items:center}
+}
+@media (max-width:859px){
+  .testata .btn{display:none}
+  .timbro{width:104px;height:104px;bottom:-2rem}
+  .scheda{margin-bottom:1.5rem}
+  .pratica .timbro{width:104px;height:104px;bottom:.5rem;right:.4rem}
+  .pratica .nota{padding-right:7rem;min-height:5.6rem}
+}
+</style>
+</head>
+<body>
+
+<header class="testata">
+  <a class="marchio" href="#" aria-label="Studio Desideri, inizio pagina">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20.5" fill="none" stroke="#1F4D3B" stroke-width="1.6"/><circle cx="22" cy="22" r="17" fill="none" stroke="#1F4D3B" stroke-width=".8"/><text x="22" y="29.5" text-anchor="middle" font-family="Besley,Georgia,serif" font-weight="700" font-size="21" fill="#1F4D3B">D</text></svg>
+    <div><b>Studio Desideri</b><span>Geometri &amp; Immobiliare · dal 1985</span></div>
+  </a>
+  <nav class="menu" aria-label="Sezioni">
+    <a href="#">Servizi tecnici</a><a href="#">Immobili in vendita</a><a href="#">Lo studio</a><a href="#">Lavori</a>
+  </nav>
+  <a class="btn piccolo" href="#">Chiama lo studio</a>
+</header>
+
+<main>
+<section class="apertura">
+  <div>
+    <p class="etichetta">Geometri e agenzia immobiliare · Lamporecchio (PT)</p>
+    <h1>Dal 1985 mettiamo in regola le case. <em>Adesso le vendiamo anche.</em></h1>
+    <p class="sotto">Catasto, pratiche edilizie, stime e compravendite nello stesso studio. Prima controlliamo carte e misure, poi mettiamo in vendita.</p>
+    <div class="azioni">
+      <a class="btn" href="#">Chiama lo studio</a>
+      <a class="btn secondo" href="#">Scrivi su WhatsApp</a>
+    </div>
+    <p class="rassicura">Ti risponde una persona dello studio. <span class="dc">orari da confermare</span></p>
+  </div>
+
+  <aside class="scheda" aria-label="Scheda dello studio">
+    <h2>Scheda dello studio</h2>
+    <dl>
+      <dt>Aperto dal</dt><dd>1985</dd>
+      <dt>Sede</dt><dd>Lamporecchio (Pistoia)</dd>
+      <dt>Dove lavoriamo</dt><dd>Tutta la Toscana</dd>
+      <dt>Cosa facciamo</dt><dd>Catasto, pratiche edilizie, stime, compravendite</dd>
+      <dt>Pratiche seguite</dt><dd><span class="dc">numero da confermare</span></dd>
+      <dt>Albo e iscrizioni</dt><dd><span class="dc">da confermare</span></dd>
+    </dl>
+    <svg class="timbro" viewBox="0 0 200 200" aria-hidden="true">
+      <defs>
+        <path id="a-su" d="M30 100 A70 70 0 0 1 170 100"/>
+        <path id="a-giu" d="M20 100 A80 80 0 0 0 180 100"/>
+      </defs>
+      <g fill="none" stroke="currentColor"><circle cx="100" cy="100" r="96" stroke-width="3"/><circle cx="100" cy="100" r="90" stroke-width="1"/><circle cx="100" cy="100" r="60" stroke-width="1"/></g>
+      <g fill="currentColor" font-family="'Libre Franklin',Arial,sans-serif" font-weight="600" font-size="13.5" letter-spacing="2.2">
+        <text><textPath href="#a-su" startOffset="50%" text-anchor="middle">STUDIO DESIDERI</textPath></text>
+        <text font-size="10.5" letter-spacing="1.6"><textPath href="#a-giu" startOffset="50%" text-anchor="middle">GEOMETRI &amp; IMMOBILIARE</textPath></text>
+        <circle cx="25" cy="100" r="2.4"/><circle cx="175" cy="100" r="2.4"/>
+        <text x="100" y="88" text-anchor="middle" font-size="10" letter-spacing="3">DAL</text>
+        <text x="100" y="122" text-anchor="middle" font-family="Besley,Georgia,serif" font-weight="700" font-size="34" letter-spacing="0">1985</text>
+      </g>
+    </svg>
+  </aside>
+</section>
+
+<section class="firma" aria-labelledby="a-firma">
+  <div>
+    <p class="etichetta">Come vendiamo una casa</p>
+    <h2 id="a-firma">Prima del cartello «Vendesi» c'è il nostro timbro.</h2>
+    <p class="sotto">Ogni casa che prendiamo in vendita passa dai nostri geometri. Controlliamo quattro cose e ti consegniamo l'esito scritto. Se una non torna, te lo diciamo prima di pubblicare l'annuncio, con costi e tempi per sistemarla.</p>
+    <button class="btn secondo rifai" type="button" style="color:#F3F1EA;box-shadow:inset 0 0 0 1px #F3F1EA" onclick="var p=document.querySelector('.pratica');p.classList.remove('batti');void p.offsetWidth;p.classList.add('batti')">Rivedi il timbro</button>
+  </div>
+  <div class="pratica batti">
+    <div class="riga-alta"><h3>Scheda di verifica</h3><span class="etichetta">Esempio</span></div>
+    <ul class="controlli">
+      <li><svg class="spunta" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span><b>Planimetria catastale</b>Corrisponde alla casa com'è oggi.</span></li>
+      <li><svg class="spunta" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span><b>Permessi edilizi</b>Ogni lavoro fatto ha il suo titolo in Comune.</span></li>
+      <li><svg class="spunta" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span><b>Intestazione e visure</b>Proprietari e dati al Catasto sono giusti.</span></li>
+      <li><svg class="spunta" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span><b>Attestato energetico</b>C'è ed è valido per l'annuncio.</span></li>
+    </ul>
+    <svg class="timbro" viewBox="0 0 200 200" aria-hidden="true">
+      <defs><path id="a-su2" d="M30 100 A70 70 0 0 1 170 100"/><path id="a-giu2" d="M20 100 A80 80 0 0 0 180 100"/></defs>
+      <g fill="none" stroke="currentColor"><circle cx="100" cy="100" r="96" stroke-width="3"/><circle cx="100" cy="100" r="90" stroke-width="1"/><circle cx="100" cy="100" r="60" stroke-width="1"/></g>
+      <g fill="currentColor" font-family="'Libre Franklin',Arial,sans-serif" font-weight="600" font-size="13.5" letter-spacing="2.2">
+        <text><textPath href="#a-su2" startOffset="50%" text-anchor="middle">STUDIO DESIDERI</textPath></text>
+        <text font-size="10.5" letter-spacing="1.6"><textPath href="#a-giu2" startOffset="50%" text-anchor="middle">DAI GEOMETRI DELLO STUDIO</textPath></text>
+        <circle cx="25" cy="100" r="2.4"/><circle cx="175" cy="100" r="2.4"/>
+        <text x="100" y="107" text-anchor="middle" font-family="Besley,Georgia,serif" font-weight="700" font-size="17" letter-spacing=".3">CONTROLLATO</text>
+      </g>
+    </svg>
+    <p class="nota">Esempio. Il controllo riguarda i documenti trovati alla data indicata e non sostituisce l'atto del notaio.</p>
+  </div>
+</section>
+
+<section class="archivio" aria-labelledby="a-arch">
+  <header>
+    <div>
+      <p class="etichetta">Lo storico</p>
+      <h2 id="a-arch">Quarant'anni di pratiche, un decennio per cartella.</h2>
+    </div>
+    <p class="conta" aria-hidden="true">5 cartelle · scorri →</p>
+  </header>
+  <div class="cassetto" tabindex="0" aria-label="Lavori per decennio, scorri in orizzontale">
+    <article class="cartella" data-anni="1985 – 1994"><h3>Gli inizi</h3><p>Il primo studio, i primi rilievi, il catasto ancora su carta.</p><span class="dc">lavoro e foto da inserire</span></article>
+    <article class="cartella" data-anni="1995 – 2004"><h3>La crescita</h3><p>Un lavoro di questi anni raccontato in tre righe: cosa serviva, cosa abbiamo fatto, com'è finita.</p><span class="dc">lavoro e foto da inserire</span></article>
+    <article class="cartella" data-anni="2005 – 2014"><h3>Il digitale</h3><p>Un lavoro di questi anni raccontato in tre righe.</p><span class="dc">lavoro e foto da inserire</span></article>
+    <article class="cartella" data-anni="2015 – 2024"><h3>I collaboratori</h3><p>Un lavoro di questi anni raccontato in tre righe.</p><span class="dc">lavoro e foto da inserire</span></article>
+    <article class="cartella" data-anni="2025 →"><h3>L'agenzia</h3><p>Lo studio apre le compravendite: le case si vendono dopo averle controllate.</p><span class="dc">data di avvio da confermare</span></article>
+  </div>
+</section>
+
+<section class="chiusura">
+  <div>
+    <h2>Hai una casa da vendere o da sistemare?</h2>
+    <p class="rassicura" style="margin-top:.5rem">Raccontaci la situazione al telefono: ti diciamo cosa serve e da dove si parte.</p>
+  </div>
+  <a class="btn" href="#">Chiama lo studio</a>
+</section>
+</main>
+</body>
+</html>

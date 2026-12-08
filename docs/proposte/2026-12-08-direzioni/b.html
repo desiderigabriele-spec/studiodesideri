@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Direzione B · Stato di fatto</title>
+<style>
+/* Caratteri: Barlow e IBM Plex Mono, licenza SIL OFL 1.1 (vedi docs/CREDITI.md) */
+@font-face{font-family:"Barlow";src:url(fonts/barlow-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+
+:root{
+  /* Idea di impaginazione: la tavola tecnica. Cornice del foglio, cartiglio, linee di quota. Il rosso segna solo il nuovo. */
+  --lucido:#F5F6F4;     /* fondo: carta da lucido */
+  --china:#111417;      /* testi e linee */
+  --grafite:#5A6068;    /* testi secondari, quote */
+  --linea:#C9CDD1;      /* righe sottili, griglia */
+  --rosso:#C8251C;      /* accento: "il nuovo". Pulsante principale e segni rossi */
+  --giallo:#F2C230;     /* "il demolito" e i dati da confermare */
+
+  --t1:.75rem; --t2:.875rem; --t3:1.0625rem; --t4:1.25rem; --t5:1.625rem;
+  --t6:clamp(2rem,1.3rem + 3vw,3.25rem);
+  --t7:clamp(2.75rem,1.2rem + 7vw,6.5rem);
+
+  --testo:"Barlow","Helvetica Neue",Arial,sans-serif;
+  --quote:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --gola:clamp(1.25rem,4vw,3.5rem);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--lucido);color:var(--china);font-family:var(--testo);font-size:var(--t3);line-height:1.5}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:600;line-height:1;text-wrap:balance;letter-spacing:-.015em}
+p{margin:0}
+.q{font-family:var(--quote);font-size:var(--t1);letter-spacing:.04em;text-transform:uppercase;color:var(--grafite)}
+.dc{background:var(--giallo);color:var(--china);font-family:var(--quote);font-size:var(--t1);padding:.15em .5em;white-space:nowrap}
+:focus-visible{outline:3px solid var(--rosso);outline-offset:3px}
+
+.testata{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem var(--gola);border-bottom:1px solid var(--china)}
+.marchio{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.marchio svg{width:38px;height:38px;flex:none}
+.marchio b{display:block;font-weight:600;font-size:var(--t4);letter-spacing:.06em;text-transform:uppercase;line-height:1}
+.marchio span{display:block;font-family:var(--quote);font-size:.6875rem;letter-spacing:.06em;text-transform:uppercase;color:var(--grafite);margin-top:.3rem}
+.menu{display:none;gap:1.75rem;font-size:var(--t2);font-weight:500}
+.menu a{text-decoration:none}
+.menu a:hover{text-decoration:underline;text-underline-offset:.35em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.4rem;background:var(--rosso);color:#fff;font-weight:600;font-size:var(--t3);text-decoration:none;border:0;border-radius:0;font-family:var(--testo);cursor:pointer}
+.btn:hover{background:#A51D15}
+.btn.piccolo{min-height:44px;padding:.5rem 1rem;font-size:var(--t2)}
+.btn.secondo{background:transparent;color:var(--china);box-shadow:inset 0 0 0 1px var(--china)}
+.btn.secondo:hover{background:#E8EAE7}
+
+/* Apertura: il foglio */
+.foglio{margin:clamp(.75rem,2vw,1.5rem) clamp(.75rem,2vw,1.5rem) 0;border:1px solid var(--china);position:relative;display:grid}
+.foglio .corpo{padding:clamp(1.5rem,5vw,4rem) clamp(1.1rem,4vw,3.5rem) clamp(1.5rem,4vw,3rem);display:grid;gap:2rem}
+.foglio h1{font-size:var(--t7);margin:1rem 0 0;text-transform:none}
+.foglio h1 span{display:block}
+.foglio h1 .r{color:var(--rosso)}
+.quota{display:grid;grid-template-columns:auto 1fr auto 1fr auto;align-items:center;gap:.6rem;margin:1.5rem 0 1.4rem;max-width:34rem;font-family:var(--quote);font-size:var(--t2);font-variant-numeric:tabular-nums}
+.quota i{height:1px;background:var(--china);position:relative;display:block}
+.quota i::before,.quota i::after{content:"";position:absolute;top:-5px;width:1px;height:11px;background:var(--china);transform:rotate(35deg)}
+.quota i:first-of-type::before{left:0}.quota i:first-of-type::after{display:none}
+.quota i:last-of-type::after{right:0}.quota i:last-of-type::before{display:none}
+.quota b{font-weight:500}
+.sotto{font-size:var(--t4);line-height:1.42;max-width:33rem}
+.azioni{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.6rem}
+.rassicura{font-size:var(--t2);color:var(--grafite);margin-top:.8rem}
+.pianta{width:100%;height:auto;max-width:30rem;justify-self:center;align-self:center}
+.cartiglio{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--china);font-family:var(--quote);font-size:var(--t1)}
+.cartiglio div{padding:.55rem .8rem;border-right:1px solid var(--china);border-bottom:1px solid var(--china);min-width:0}
+.cartiglio div:nth-child(2n){border-right:0}
+.cartiglio div:nth-last-child(-n+2){border-bottom:0}
+.cartiglio small{display:block;color:var(--grafite);font-size:.6875rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.15rem}
+.cartiglio strong{font-weight:500;font-size:var(--t2)}
+
+/* Momento firma: sulle carte / com'è davvero */
+.firma{padding:clamp(2.5rem,7vw,5.5rem) var(--gola);display:grid;gap:2rem}
+.firma h2{font-size:var(--t6);margin:.9rem 0 1rem}
+.firma p.testo{max-width:32rem}
+.legenda{list-style:none;margin:1.3rem 0 0;padding:0;display:grid;gap:.6rem;font-size:var(--t2)}
+.legenda li{display:grid;grid-template-columns:2.25rem 1fr;gap:.7rem;align-items:center}
+.legenda i{display:block;height:0;border-top:4px solid var(--china)}
+.legenda .lr i{border-color:var(--rosso)}
+.legenda .lg i{border-color:var(--giallo);border-top-style:dashed}
+.confronto{position:relative;border:1px solid var(--china);background:#fff;--p:55}
+.confronto svg{display:block;width:100%;height:auto}
+.confronto .sopra{position:absolute;inset:0;clip-path:inset(0 calc((100 - var(--p))*1%) 0 0)}
+.confronto .sopra svg{background:#fff}
+.confronto .filo{position:absolute;top:0;bottom:0;left:calc(var(--p)*1%);width:2px;background:var(--china);transform:translateX(-1px);pointer-events:none}
+.confronto .filo::after{content:"";position:absolute;top:50%;left:50%;width:36px;height:36px;margin:-18px;border-radius:50%;background:var(--china);box-shadow:0 0 0 3px #fff}
+.confronto .filo::before{content:"‹ ›";position:absolute;z-index:1;top:50%;left:50%;transform:translate(-50%,-52%);color:#fff;font-family:var(--quote);font-size:.8rem;letter-spacing:.1em;white-space:nowrap}
+.confronto input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.confronto input:focus-visible + .filo{outline:3px solid var(--rosso)}
+.etich{position:absolute;top:.6rem;font-family:var(--quote);font-size:.6875rem;letter-spacing:.06em;text-transform:uppercase;background:var(--china);color:#fff;padding:.2rem .5rem;pointer-events:none}
+.etich.sx{left:.6rem}.etich.dx{right:.6rem;background:var(--rosso)}
+.sottoconfronto{display:flex;justify-content:space-between;gap:1rem;margin-top:.6rem}
+
+/* Servizi come legenda della tavola */
+.servizi{border-top:1px solid var(--china);padding:clamp(2.5rem,7vw,5rem) var(--gola)}
+.servizi h2{font-size:var(--t6);margin:.9rem 0 1.75rem}
+.voci{list-style:none;margin:0;padding:0;border-top:1px solid var(--china)}
+.voci li{display:grid;grid-template-columns:2.5rem 1fr;gap:.25rem 1rem;padding:1rem 0;border-bottom:1px solid var(--linea);align-items:baseline}
+.voci .n{font-family:var(--quote);font-size:var(--t2);color:var(--grafite)}
+.voci b{font-size:var(--t5);font-weight:600;letter-spacing:-.01em;line-height:1.1}
+.voci p{grid-column:2;color:var(--grafite);font-size:var(--t3)}
+.voci .nuovo b{color:var(--rosso)}
+.chiusura{border-top:1px solid var(--china);padding:clamp(2rem,6vw,4rem) var(--gola);display:grid;gap:1.25rem}
+.chiusura h2{font-size:var(--t6)}
+
+@media (min-width:860px){
+  .menu{display:flex}
+  .foglio .corpo{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:3rem;align-items:center}
+  .cartiglio{grid-template-columns:repeat(4,1fr)}
+  .cartiglio div{border-bottom:0}
+  .cartiglio div:nth-child(2n){border-right:1px solid var(--china)}
+  .cartiglio div:last-child{border-right:0}
+  .firma{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:4rem;align-items:center}
+  .voci li{grid-template-columns:3.5rem minmax(0,1fr) minmax(0,1.3fr)}
+  .voci p{grid-column:3}
+  .chiusura{grid-template-columns:1fr auto;align-items:center}
+}
+@media (max-width:859px){.testata .btn{display:none}}
+@media (prefers-reduced-motion:no-preference){
+  .quota i{transform-origin:left center;animation:tira .9s cubic-bezier(.2,.7,.2,1) both}
+  .quota i:last-of-type{transform-origin:right center}
+}
+@keyframes tira{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+</style>
+</head>
+<body>
+
+<header class="testata">
+  <a class="marchio" href="#" aria-label="Studio Desideri, inizio pagina">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M26 16v88h84" fill="none" stroke="#111417" stroke-width="13"/><path d="M26 22a82 82 0 0 1 82 82" fill="none" stroke="#C8251C" stroke-width="5"/></svg>
+    <div><b>Studio Desideri</b><span>Geometri &amp; Immobiliare / 1985</span></div>
+  </a>
+  <nav class="menu" aria-label="Sezioni">
+    <a href="#">Servizi tecnici</a><a href="#">Immobili in vendita</a><a href="#">Come lavoriamo</a><a href="#">Lo studio</a>
+  </nav>
+  <a class="btn piccolo" href="#">Fai controllare la tua casa</a>
+</header>
+
+<main>
+<section class="foglio">
+  <div class="corpo">
+    <div>
+      <p class="q">Geometri e agenzia immobiliare, nello stesso studio</p>
+      <h1><span>Prima misuriamo.</span><span class="r">Poi vendiamo.</span></h1>
+      <div class="quota" aria-label="Dal 1985 a oggi: 41 anni"><b>1985</b><i></i><span>41 anni</span><i></i><b>2026</b></div>
+      <p class="sotto">Ogni casa che mettiamo in vendita ha già planimetria, catasto e permessi controllati dai nostri geometri. Così chi compra sa cosa compra, e chi vende non scopre problemi all'ultimo.</p>
+      <div class="azioni">
+        <a class="btn" href="#">Fai controllare la tua casa</a>
+        <a class="btn secondo" href="#">Vedi le case in vendita</a>
+      </div>
+      <p class="rassicura">La prima telefonata serve a capire cosa ti occorre. <span class="dc">gratuita? da confermare</span></p>
+    </div>
+    <svg class="pianta" viewBox="0 0 360 300" role="img" aria-label="Disegno di una pianta di casa: la porta d'ingresso è segnata in rosso">
+      <g fill="none" stroke="#111417">
+        <path d="M40 40h280v200H212M168 240H40V40" stroke-width="6"/>
+        <path d="M190 40v92M190 168v72M40 140h62M138 140h52" stroke-width="3"/>
+        <path d="M250 37v6M290 37v6M37 80h6M37 110h6" stroke-width="2" stroke="#F5F6F4"/>
+        <g stroke-width="1">
+          <path d="M40 270h280M40 264v12M320 264v12M36 274l8-8M316 274l8-8"/>
+          <path d="M344 40v200M338 40h12M338 240h12M340 44l8-8M340 244l8-8"/>
+          <path d="M102 140a36 36 0 0 1 36 36M138 140v36" stroke-dasharray="3 3"/>
+          <path d="M190 132a36 36 0 0 1 36 36M190 168h36" stroke-dasharray="3 3"/>
+        </g>
+      </g>
+      <g fill="none" stroke="#C8251C"><path d="M168 240v-44" stroke-width="3"/><path d="M168 196a44 44 0 0 1 44 44" stroke-width="1.6"/></g>
+      <g font-family="'IBM Plex Mono',monospace" font-size="10" fill="#5A6068" text-anchor="middle">
+        <text x="180" y="288">larghezza</text>
+        <text x="330" y="144" transform="rotate(-90 330 144)">profondità</text>
+        <text x="112" y="96">cucina</text><text x="258" y="120">soggiorno</text><text x="100" y="204">camera</text>
+        <text x="190" y="258" fill="#C8251C">ingresso</text>
+      </g>
+      <g transform="translate(60 62)" stroke="#111417" fill="none" stroke-width="1"><circle r="11"/><path d="M0 9V-9M-4-3l4-6 4 6"/></g>
+    </svg>
+  </div>
+  <div class="cartiglio" aria-label="Dati dello studio">
+    <div><small>Studio</small><strong>Studio Desideri</strong></div>
+    <div><small>Sede</small><strong>Lamporecchio (PT)</strong></div>
+    <div><small>Opera in</small><strong>Tutta la Toscana</strong></div>
+    <div><small>Dal</small><strong>1985</strong></div>
+  </div>
+</section>
+
+<section class="firma" aria-labelledby="b-firma">
+  <div>
+    <p class="q">Il controllo che facciamo</p>
+    <h2 id="b-firma">La casa sulle carte e la casa com'è davvero.</h2>
+    <p class="testo">Negli anni una casa cambia: una veranda chiusa, un muro tolto. Se le carte non sono state aggiornate, la differenza salta fuori quando si vende. Noi la cerchiamo prima. Sposta la linea per vederla.</p>
+    <ul class="legenda">
+      <li><i></i><span>Com'è registrata al Catasto e in Comune</span></li>
+      <li class="lr"><i></i><span>Costruito dopo e mai dichiarato</span></li>
+      <li class="lg"><i></i><span>Demolito e mai dichiarato</span></li>
+    </ul>
+  </div>
+  <div>
+    <div class="confronto" id="confronto">
+      <!-- sotto: com'è davvero (con rossi e gialli) -->
+      <svg viewBox="0 0 400 280" role="img" aria-label="Pianta della casa com'è davvero: la veranda è stata chiusa e un muro interno è stato tolto">
+        <g fill="none" stroke="#111417"><path d="M40 40h230v200H40z" stroke-width="6"/><path d="M40 150h70M146 150h124" stroke-width="3"/></g>
+        <path d="M160 40v110" fill="none" stroke="#F2C230" stroke-width="5" stroke-dasharray="9 6"/>
+        <g fill="none" stroke="#C8251C" stroke-width="6"><path d="M270 110h90v130h-90"/></g>
+        <g font-family="'IBM Plex Mono',monospace" font-size="10" fill="#5A6068" text-anchor="middle">
+          <text x="155" y="100">soggiorno unico</text><text x="150" y="204">camera</text><text x="316" y="180" fill="#C8251C">veranda chiusa</text>
+        </g>
+      </svg>
+      <!-- sopra: sulle carte -->
+      <div class="sopra">
+        <svg viewBox="0 0 400 280" aria-hidden="true">
+          <g fill="none" stroke="#111417"><path d="M40 40h230v200H40z" stroke-width="6"/><path d="M40 150h70M146 150h124M160 40v110" stroke-width="3"/><path d="M270 110h90v130h-90" stroke-width="1.2" stroke-dasharray="5 4"/></g>
+          <g font-family="'IBM Plex Mono',monospace" font-size="10" fill="#5A6068" text-anchor="middle">
+            <text x="100" y="100">cucina</text><text x="216" y="100">soggiorno</text><text x="150" y="204">camera</text><text x="316" y="180">portico aperto</text>
+          </g>
+        </svg>
+      </div>
+      <span class="etich sx">Sulle carte</span><span class="etich dx">Com'è davvero</span>
+      <input type="range" min="8" max="92" value="55" id="b-linea" aria-label="Sposta la linea tra la casa sulle carte e la casa com'è davvero" oninput="this.parentNode.style.setProperty('--p',this.value)">
+      <span class="filo"></span>
+    </div>
+    <div class="sottoconfronto"><span class="q">Disegno di esempio</span><span class="q">← sposta la linea →</span></div>
+  </div>
+</section>
+
+<section class="servizi" aria-labelledby="b-serv">
+  <p class="q">Legenda dei servizi</p>
+  <h2 id="b-serv">Cosa facciamo, voce per voce.</h2>
+  <ul class="voci">
+    <li><span class="n">01</span><b>Catasto</b><p>Visure, planimetrie, variazioni: i dati della casa tornano giusti.</p></li>
+    <li><span class="n">02</span><b>Pratiche edilizie</b><p>Il permesso giusto per il lavoro che vuoi fare, o per quello già fatto.</p></li>
+    <li><span class="n">03</span><b>Stime e perizie</b><p>Quanto vale, scritto e motivato da un tecnico.</p></li>
+    <li><span class="n">04</span><b>Successioni</b><p>Dalla dichiarazione alla divisione tra eredi.</p></li>
+    <li class="nuovo"><span class="n">05</span><b>Compravendita</b><p>Valutazione, annuncio e trattativa, su case già controllate.</p></li>
+  </ul>
+  <p class="rassicura" style="margin-top:1rem"><span class="dc">elenco dei servizi da confermare con lo studio</span></p>
+</section>
+
+<section class="chiusura">
+  <div>
+    <h2>Partiamo dalle misure.</h2>
+    <p class="rassicura" style="margin-top:.6rem">Raccontaci la casa al telefono: ti diciamo cosa va controllato e quanto costa saperlo.</p>
+  </div>
+  <a class="btn" href="#">Fai controllare la tua casa</a>
+</section>
+</main>
+</body>
+</html>

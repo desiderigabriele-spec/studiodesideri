@@ -1,0 +1,100 @@
+# Dati da confermare
+
+Data: 8 dicembre 2026.
+Finché un dato è qui, nel sito resta un segnaposto giallo e la versione pubblica non esce.
+
+## Dati dello studio
+
+| # | Dato | Dove serve | Stato |
+|---|---|---|---|
+| 1 | Nome definitivo del marchio | Ovunque | Ipotesi: «Studio Desideri · Geometri & Immobiliare · dal 1985» |
+| 2 | Indirizzo completo della sede | Contatti, piè di pagina | Manca |
+| 3 | Telefono, WhatsApp, email dello studio | Pulsanti principali | Manca |
+| 4 | Orari in cui qualcuno risponde | Home, contatti | Manca |
+| 5 | Partita IVA e ragione sociale (studio e agenzia) | Piè di pagina, obbligo di legge | Manca |
+| 6 | Nome del geometra iscritto, Collegio e numero d'Albo | Pagina studio, obbligo di legge | Manca |
+| 7 | Come presentare il fondatore (non più iscritto) | Pagina studio | Proposta: «il fondatore» |
+| 8 | Elenco vero dei servizi tecnici | Pagina servizi | Bozza: catasto, pratiche edilizie, stime e perizie, successioni |
+| 9 | Numero di pratiche seguite dal 1985, o un dato vero simile | Home | Manca. Se non c'è un conto vero, non lo scriviamo |
+| 10 | Continuità dal 1985 (stesso studio, stessa sede?) | Uso di «dal 1985» | Da confermare |
+| 11 | La prima telefonata o il primo incontro sono gratuiti? | Home | Manca |
+| 12 | Prezzi o fasce di prezzo da pubblicare | Pagina servizi | Manca |
+| 13 | Tempi tipici per tipo di pratica | Pagina servizi | Manca |
+| 14 | Comuni dove lo studio ha lavorato | Home, eventuale mappa | Manca |
+| 15 | Lavori da mostrare, con permesso dei clienti | Pagina lavori | In arrivo |
+| 16 | Recensioni vere (Google) | Home | In arrivo |
+
+## Dati dell'agenzia
+
+| # | Dato | Dove serve | Stato |
+|---|---|---|---|
+| 17 | Data prevista del patentino | Data di lancio | Manca |
+| 18 | Forma dell'agenzia: ditta della cugina, società, altro | Piè di pagina, testi | Da decidere con il commercialista |
+| 19 | Iscrizione al REA e numero | Obbligo di legge | Dopo il patentino |
+| 20 | Provvigione e se pubblicarla | Pagina agenzia | Manca |
+| 21 | Primi immobili in vendita, con classe energetica | Pagina immobili | Dopo il lancio |
+
+## Domande di legge (prima del lancio)
+
+| # | Domanda | A chi |
+|---|---|---|
+| 22 | Si può usare un solo marchio per studio tecnico e agenzia, con due soggetti distinti? Come vanno scritti i dati sul sito? | Commercialista, Camera di Commercio Pistoia-Prato |
+| 23 | Il geometra che controlla una casa può lavorare sotto lo stesso marchio dell'agenzia che la vende? Quali limiti? | Collegio dei Geometri di Pistoia, Camera di Commercio |
+| 24 | Si può scrivere «controllato dai geometri dello studio» sugli annunci? Con quale nota sui limiti? | Collegio dei Geometri, eventualmente un avvocato |
+| 25 | Come si può nominare sul sito un geometra non più iscritto? | Collegio dei Geometri di Pistoia |
+| 26 | La parola «Studio» nel nome va bene anche per l'agenzia? | Camera di Commercio |
+
+I riferimenti di legge sono in [ricerca/01-regole.md](ricerca/01-regole.md).
+
+## Per il 3D
+
+| # | Cosa | Stato |
+|---|---|---|
+| 27 | Una pianta vera di una casa seguita dallo studio, con permesso scritto del proprietario | Manca |
+| 28 | Dati liberi di altitudine per il plastico del Montalbano (licenza da verificare) | Da cercare, solo se scegli quell'idea |
+
+---
+
+## Messaggio pronto per il babbo
+
+> Ciao babbo, per il sito mi servono alcune cose. Rispondi pure a voce, me le segno io.
+>
+> 1. L'indirizzo preciso dello studio, il telefono da mettere sul sito e gli orari in cui rispondi tu o qualcuno.
+> 2. Lo studio è sempre stato lo stesso dal 1985? Stessa sede, stesso nome?
+> 3. Il nome completo del geometra che firma oggi, il suo numero d'Albo e il Collegio.
+> 4. L'elenco dei lavori che fate davvero oggi: catasto, pratiche in Comune, stime, successioni, altro?
+> 5. Hai un'idea di quante pratiche avete seguito in tutti questi anni? Anche solo un conto dai registri. Se non c'è un numero vero non lo scriviamo.
+> 6. In quali comuni avete lavorato di più?
+> 7. La prima chiacchierata con un cliente nuovo la fate pagare o no?
+> 8. Hai tre o quattro clienti storici a cui chiedere una recensione su Google?
+> 9. Hai una pianta di una casa che avete seguito, con un proprietario disposto a farcela usare? Serve per un disegno sul sito, senza nomi.
+> 10. Ci sono foto vecchie dello studio, dei cantieri, degli strumenti? Anche di carta, le scansioniamo.
+
+## Messaggio pronto per la cugina
+
+> Ciao, sto preparando il sito che unisce lo studio e l'agenzia. Mi servono tre cose:
+>
+> 1. Quando pensi di avere il patentino?
+> 2. Hai già deciso con il commercialista come aprire: ditta tua, società con lo studio, altro?
+> 3. Che provvigione pensi di chiedere, e la vuoi scrivere sul sito oppure no?
+
+## Messaggio pronto per il commercialista
+
+> Buongiorno, stiamo preparando un sito con un marchio unico per lo studio di geometri di famiglia (attivo dal 1985) e per una nuova agenzia immobiliare che aprirà una parente appena avrà l'abilitazione.
+>
+> Vorremmo sapere:
+> 1. Possiamo usare un solo nome e un solo sito per due soggetti distinti (studio tecnico e agenzia)? Come vanno indicati partita IVA, REA e dati di ciascuno?
+> 2. L'articolo 5, comma 3, della legge 39/1989 parla di incompatibilità e conflitto di interessi tra mediazione e professioni dello stesso settore. Nel nostro caso geometra e agente sono due persone diverse: ci sono limiti da rispettare se lavorano sotto lo stesso marchio?
+> 3. Il fondatore dello studio non è più iscritto all'Albo. Può avere un ruolo nella nuova struttura? Quale?
+>
+> Grazie.
+
+## Messaggio pronto per il Collegio dei Geometri di Pistoia
+
+> Buongiorno, stiamo preparando il sito di uno studio di geometri della provincia. Avremmo tre domande sulla comunicazione:
+>
+> 1. Sul sito possiamo indicare come «fondatore» un geometra non più iscritto all'Albo, chiarendo che le pratiche sono firmate da un collega iscritto?
+> 2. Lo studio collaborerà con un'agenzia immobiliare sotto lo stesso marchio. Possiamo scrivere sugli annunci «documenti controllati dai geometri dello studio», con una nota sui limiti del controllo? Ci sono indicazioni deontologiche?
+> 3. Ci sono regole sull'uso della parola «Studio» in un marchio che comprende anche l'agenzia?
+>
+> Grazie.
