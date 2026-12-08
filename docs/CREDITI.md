@@ -17,6 +17,21 @@ Tutti con licenza SIL Open Font License 1.1 (uso libero, anche commerciale). Fil
 
 Nel sito definitivo restano solo i caratteri della direzione scelta.
 
+Per le dieci soluzioni della schermata di scelta (`proposte/2026-12-08-dieci-soluzioni/fonts/`), stessa licenza SIL Open Font License 1.1 e stessi pacchetti Fontsource, versione 5.3.1:
+
+| Carattere | Dove | Pacchetto |
+|---|---|---|
+| Fraunces | Soluzioni 01 e 08, titoli e frasi | `@fontsource-variable/fraunces` |
+| Instrument Serif | Soluzione 02, titoli | `@fontsource/instrument-serif` |
+| Instrument Sans | Soluzioni 01, 02, 04, 06 e 08, testi | `@fontsource-variable/instrument-sans` |
+| Cormorant Garamond | Soluzione 04, titoli | `@fontsource/cormorant-garamond` |
+| Archivo | Soluzioni 05 e 10, titoli e testi | `@fontsource-variable/archivo` |
+| Newsreader | Soluzione 06, titoli | `@fontsource-variable/newsreader` |
+| Barlow Condensed | Soluzione 07, titoli | `@fontsource/barlow-condensed` |
+| Barlow e IBM Plex Mono | Soluzioni 03, 07 e 09; pagina delle proposte | già in elenco sopra |
+
+Quando viene scelta una soluzione, gli altri caratteri si tolgono.
+
 ## Riferimenti grafici
 
 Schermate piccole usate solo nella pagina delle proposte, per mostrare da dove vengono le idee. Non entrano nel sito. Nessun codice, testo o immagine è stato copiato da questi siti.
@@ -40,7 +55,7 @@ Schermate piccole usate solo nella pagina delle proposte, per mostrare da dove v
 
 ## Filmato di apertura
 
-Usato in `proposte/2026-12-08-esperienza/film/` (fotogrammi) e in `proposte/2026-12-08-presentazione/film/` (gli stessi spezzoni uniti in due filmati senza audio, con ffmpeg).
+Usato in `proposte/2026-12-08-esperienza/film/` (fotogrammi), in `proposte/2026-12-08-presentazione/film/` (gli stessi spezzoni uniti in due filmati senza audio, con ffmpeg) e in `proposte/2026-12-08-dieci-soluzioni/img/` (sei immagini ferme prese da quei filmati).
 
 | Cosa | Come è fatto | Licenza |
 |---|---|---|
@@ -55,7 +70,7 @@ Da sapere:
 
 ## Codice di terzi
 
-Nessuno, per ora. Le proposte sono HTML, CSS e poco JavaScript scritti a mano, compresi il film che avanza con lo scorrimento e la presentazione che parte da sola.
+Nessuno, per ora. Le proposte sono HTML, CSS e poco JavaScript scritti a mano, compresi il film che avanza con lo scorrimento, la presentazione che parte da sola e le dieci schermate di scelta.
 Se nel sito definitivo servirà una libreria, entra qui prima di essere usata. GSAP si usa solo dopo il tuo sì.
 
 ## Fonti della ricerca

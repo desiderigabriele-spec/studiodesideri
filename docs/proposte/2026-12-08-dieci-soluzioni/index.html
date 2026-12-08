@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dieci soluzioni per la schermata di scelta · Studio Desideri</title>
+<meta name="claude:search" content="Pagina di proposta grafica con dieci versioni della schermata di scelta di un sito: tre porte, indice, cartiglio, targa, banda, fotogrammi, cinema, frase, pianta, numeri. Ogni versione è una schermata intera da provare su telefono e computer, con la sua linea guida: colori, caratteri e un segno che torna. Si scorre, si confrontano e si sceglie.">
+<style>
+/* Caratteri: tutti con licenza SIL Open Font License 1.1, presi dai pacchetti Fontsource. Elenco in docs/CREDITI.md */
+@font-face{font-family:"Barlow";src:url(fonts/barlow-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Barlow";src:url(fonts/barlow-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces-latin-wght-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(fonts/newsreader-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Archivo";src:url(fonts/archivo-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+
+/* ===== La pagina che presenta le soluzioni (direzione B: Barlow, IBM Plex Mono) ===== */
+:root{--lucido:#F5F6F4;--china:#111417;--grafite:#5A6068;--linea:#C9CDD1;--rosso:#C8251C;--giallo:#F2C230;--foglio:#FFFFFF;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--lucido);color:var(--china);font:400 17px/1.5 "Barlow",system-ui,sans-serif}
+.dentro{max-width:820px;margin:0 auto;padding:0 20px}
+.capo{padding:40px 0 28px}
+.occhiello{margin:0 0 10px;font:500 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--grafite)}
+h1{margin:0 0 16px;font-weight:600;font-size:clamp(34px,6vw,56px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+.capo p{margin:0 0 14px;max-width:62ch}
+.blocco{margin:24px 0 0;padding:20px;background:var(--foglio);border:1px solid var(--linea)}
+.blocco h2{margin:0 0 12px;font-size:21px;font-weight:600;line-height:1.2}
+.blocco ol{margin:0 0 14px;padding-left:22px}
+.blocco li{margin:0 0 8px}
+.blocco p{margin:0 0 12px}
+.blocco p:last-child{margin-bottom:0}
+.dc{display:inline-block;background:var(--giallo);color:var(--china);font:500 12px/1.3 var(--mono);letter-spacing:.04em;padding:5px 8px}
+.indice{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.indice a{display:flex;align-items:baseline;gap:10px;min-height:48px;padding:12px 12px;background:var(--foglio);border:1px solid var(--linea);color:var(--china);text-decoration:none;font-weight:600;line-height:1.2}
+.indice a span{font:500 12px var(--mono);color:var(--grafite)}
+.indice a b{margin-left:auto;font:500 11px var(--mono);letter-spacing:.04em;color:var(--rosso);text-transform:uppercase;white-space:nowrap}
+.indice a:hover{border-color:var(--china)}
+a:focus-visible{outline:3px solid var(--rosso);outline-offset:3px}
+@media (min-width:720px){.indice{grid-template-columns:repeat(5,1fr)}.indice a{flex-direction:column;gap:4px}.indice a b{margin-left:0}}
+
+.sol{padding-top:44px}
+.scheda{padding-bottom:20px}
+.scheda .num{margin:0 0 6px;font:500 12px var(--mono);letter-spacing:.08em;color:var(--grafite)}
+.scheda h2{margin:0 0 10px;font-size:clamp(30px,5vw,44px);font-weight:600;line-height:1.05;letter-spacing:-.015em}
+.scheda h2 em{font-style:normal;font:500 12px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--foglio);background:var(--rosso);padding:4px 8px;vertical-align:middle;margin-left:8px;white-space:nowrap}
+.scheda p{margin:0 0 8px;max-width:64ch}
+.scheda .etich{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.scheda .etich li{font:500 11px var(--mono);letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--china);padding:4px 7px}
+
+.guida{display:grid;gap:16px;padding-top:18px;padding-bottom:8px}
+.camp{background:var(--f);color:var(--i);padding:22px 20px;display:grid;gap:8px;align-content:center;justify-items:start;border:1px solid var(--linea)}
+.camp .ct{margin:0;font-family:var(--ft);font-weight:var(--tw,500);font-size:30px;line-height:1.05;letter-spacing:var(--ts,-.01em);text-transform:var(--tt,none)}
+.camp .cx{margin:0;font-family:var(--fx);font-size:16px;color:var(--s)}
+.camp .cb{margin-top:6px;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;font-family:var(--fx);font-weight:600;font-size:15px;background:var(--bb);color:var(--bi);border:1px solid var(--bo,transparent);border-radius:var(--br,0)}
+.dati p{margin:0 0 8px;font-size:16px}
+.tinte{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.tinte li{display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:center;font-size:14px;line-height:1.25}
+.tinte li::before{content:"";width:28px;height:28px;background:var(--c);border:1px solid var(--linea)}
+.tinte b{display:block;font-weight:600}
+.tinte span{font:400 11px var(--mono);color:var(--grafite)}
+.giu-su{display:flex;justify-content:space-between;gap:12px;padding:10px 0 0;font:500 13px var(--mono)}
+.giu-su a{color:var(--china);min-height:44px;display:inline-flex;align-items:center}
+@media (min-width:720px){.guida{grid-template-columns:320px 1fr;gap:28px}.tinte{grid-template-columns:repeat(3,1fr)}}
+
+.fine{padding:56px 0 64px}
+.fine h2{margin:0 0 14px;font-size:clamp(28px,4.4vw,40px);font-weight:600;line-height:1.08;letter-spacing:-.015em}
+.fine h3{margin:22px 0 6px;font-size:20px;font-weight:600}
+.fine p,.fine li{max-width:64ch}
+.fine p{margin:0 0 12px}
+.fine ol,.fine ul{margin:0 0 12px;padding-left:22px}
+.fine li{margin-bottom:8px}
+
+/* ===== Parti comuni delle dieci schermate ===== */
+.schermo{position:relative;height:100vh;height:100svh;min-height:640px;max-height:1040px;overflow:hidden;isolation:isolate;
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;scroll-margin-top:0;font-size:16px;line-height:1.4;background:var(--f);color:var(--i);font-family:var(--fx)}
+.schermo a{color:inherit;text-decoration:none}
+.schermo ul,.schermo ol{list-style:none;margin:0;padding:0}
+.schermo p{margin:0}
+.schermo>*{min-width:0}
+.schermo a:focus-visible{outline:3px solid currentColor;outline-offset:-3px}
+.t{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px}
+.logo{display:inline-flex;align-items:center;gap:9px;min-height:44px;white-space:nowrap}
+.logo svg{width:28px;height:28px;flex:none;overflow:visible}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;white-space:nowrap}
+.p{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 20px;min-height:36px;font-size:12px;line-height:1.2}
+.p a{text-decoration:underline;text-underline-offset:3px}
+.fr{width:22px;height:22px;flex:none}
+@media (min-width:820px){.t{padding:16px 40px}.p{padding:8px 40px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.schermo *,.schermo *::before,.schermo *::after{transition:none!important}}
+
+/* ---------- 01 · Tre porte ---------- */
+#s01{--f:#141A17;--i:#F5F0E6;--a:#E69468;--s:#CFC6B6;--arco:#E69468;--ft:"Fraunces",Georgia,serif;--fx:"Instrument Sans",system-ui,sans-serif;--bb:#F5F0E6;--bi:#141A17;--br:999px}
+.s01 .logo{font:500 20px var(--ft)}
+.s01 .cta{background:var(--i);color:var(--f);border-radius:999px;font-weight:600;font-size:15px}
+.s01 .m{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.s01 .dom{padding:0 20px 12px;font:italic 400 21px/1.2 var(--ft)}
+.s01 .dom span{font:600 12px var(--fx);letter-spacing:.14em;text-transform:uppercase;color:var(--s);margin-left:10px}
+.s01 .porte{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:1px;background:rgba(245,240,230,.3)}
+.s01 .porta{position:relative;overflow:hidden;height:100%;display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:12px;padding:16px 20px;background:var(--f)}
+/* sul telefono: scritte su fondo pieno a sinistra, foto pulita a destra che sfuma */
+.s01 .porta::before{content:"";position:absolute;top:0;bottom:0;right:0;width:48%;background:center/cover no-repeat;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.s01 .porta::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#141A17 54%,rgba(20,26,23,0) 84%)}
+.s01 .porta>*{position:relative;z-index:1}
+.s01 .pa::before{background-image:url(img/carta-v.webp);background-position:center 88%}
+.s01 .pb::before{background-image:url(img/villa-v.webp);background-position:center 60%}
+.s01 .pc::before{background-image:url(img/interno-v.webp);background-position:center 55%}
+.s01 .tx{display:grid;gap:5px;max-width:62vw}
+.s01 .n{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--a)}
+.s01 .h{font:500 28px/1.05 var(--ft);letter-spacing:-.01em}
+.s01 .d{font-size:14px;color:var(--s)}
+.s01 .fr{box-sizing:content-box;padding:10px;border:1px solid var(--i);border-radius:50%;background:rgba(20,26,23,.6)}
+.s01 .porta:hover::before{transform:scale(1.05)}
+.s01 .porta:hover .fr{background:var(--i);color:var(--f)}
+.s01 .p{color:var(--s)}
+@media (min-width:820px){
+  .s01 .dom{padding:0 40px 16px;font-size:24px}
+  .s01 .porte{grid-template-rows:none;grid-template-columns:repeat(3,1fr)}
+  .s01 .porta{padding:36px;grid-template-columns:1fr;align-content:end;row-gap:22px}
+  .s01 .porta::before{width:auto;left:0}
+  .s01 .porta::after{background:linear-gradient(180deg,rgba(20,26,23,.3),rgba(20,26,23,.08) 30%,rgba(20,26,23,.88) 58%,rgba(20,26,23,.96))}
+  .s01 .pa::before{background-size:auto 136%;background-position:50% 128%}
+  .s01 .pb::before{background-position:center}
+  .s01 .pc::before{background-position:center}
+  .s01 .tx{gap:10px;max-width:none}
+  .s01 .h{font-size:clamp(34px,3.3vw,50px);min-height:2.1em;display:flex;align-items:flex-end}
+  .s01 .d{font-size:16px;min-height:2.8em}
+}
+
+/* ---------- 02 · Indice ---------- */
+#s02{--f:#F3EEE4;--i:#1A1A18;--a:#A2371F;--s:#625D55;--arco:#A2371F;--ft:"Instrument Serif",Georgia,serif;--fx:"Instrument Sans",system-ui,sans-serif;--tw:400;--bb:transparent;--bi:#1A1A18;--bo:#1A1A18}
+.s02 .logo{font:400 24px var(--ft)}
+.s02 .cta{border:1px solid var(--i);font-weight:500;font-size:15px}
+.s02 .m{display:grid;grid-template-rows:auto auto minmax(0,1fr);padding:0 20px}
+.s02 .foto{height:13svh;min-height:80px;background:url(img/interno-o.webp) center 58%/cover}
+.s02 .su{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 0 10px}
+.s02 .occ{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--s)}
+.s02 .dom{font:italic 400 24px/1 var(--ft)}
+.s02 .voci{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--i)}
+.s02 .voci a{height:100%;display:grid;grid-template-columns:30px minmax(0,1fr) 30px;align-content:center;column-gap:8px;row-gap:4px;border-top:1px solid var(--i);padding:6px 0}
+.s02 .n{font-size:12px;font-weight:600;color:var(--a);align-self:start;padding-top:10px}
+.s02 .k{font:400 clamp(52px,min(17vw,9.6svh),88px)/.92 var(--ft);letter-spacing:-.02em}
+.s02 .f{grid-column:2;font-size:14px;line-height:1.35;color:var(--s)}
+.s02 .f b{display:block;font-weight:600;color:var(--i)}
+.s02 .fr{grid-row:1/3;grid-column:3;align-self:center;width:28px;height:28px;transition:transform .3s}
+.s02 .voci a:hover .k{font-style:italic;color:var(--a)}
+.s02 .voci a:hover .fr{transform:translateX(6px)}
+.s02 .p{color:var(--s)}
+@media (min-width:820px){
+  .s02 .m{padding:0 40px;grid-template-rows:auto minmax(0,1fr);grid-template-columns:1fr auto;column-gap:40px}
+  .s02 .foto{grid-column:2;grid-row:1;width:300px;height:132px;min-height:0;margin-bottom:18px}
+  .s02 .su{grid-column:1;grid-row:1;align-self:end;display:grid;gap:10px;justify-content:start;padding-bottom:18px}
+  .s02 .dom{font-size:44px}
+  .s02 .voci{grid-column:1/-1}
+  .s02 .voci a{grid-template-columns:64px minmax(0,1fr) 300px 44px;align-items:center;column-gap:24px}
+  .s02 .n{font-size:14px;align-self:center;padding-top:0}
+  .s02 .k{font-size:clamp(72px,min(9.6vw,15.5svh),160px)}
+  .s02 .f{grid-column:3;font-size:16px}
+  .s02 .fr{grid-column:4;grid-row:1;width:36px;height:36px}
+}
+
+/* ---------- 03 · Cartiglio ---------- */
+#s03{--f:#F5F6F4;--i:#111417;--a:#C8251C;--s:#5A6068;--arco:#C8251C;--ft:"Barlow",system-ui,sans-serif;--fx:"Barlow",system-ui,sans-serif;--tw:600;--bb:#111417;--bi:#F5F6F4;--br:2px}
+.s03{display:block;padding:8px}
+.s03 .squadra{height:100%;border:1px solid var(--i);display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
+.s03 .t{padding:8px 12px;border-bottom:1px solid var(--i)}
+.s03 .logo{font-weight:600;font-size:18px}
+.s03 .cta{background:var(--i);color:var(--f);border-radius:2px;font:500 13px var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:0 14px}
+.s03 .vista{position:relative;margin:12px;min-height:60px;border:1px solid var(--i);background:url(img/villa-o.webp) center 45%/cover}
+.s03 .vista i{position:absolute;width:13px;height:13px;background:linear-gradient(var(--i),var(--i)) center/1px 100% no-repeat,linear-gradient(var(--i),var(--i)) center/100% 1px no-repeat}
+.s03 .vista i:nth-child(1){left:-7px;top:-7px}.s03 .vista i:nth-child(2){right:-7px;top:-7px}
+.s03 .vista i:nth-child(3){left:-7px;bottom:-7px}.s03 .vista i:nth-child(4){right:-7px;bottom:-7px}
+.s03 .et{position:absolute;right:-1px;top:-1px;background:var(--f);border:1px solid var(--i);padding:4px 8px;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.s03 .cart{display:grid;border-top:2px solid var(--i)}
+.s03 .c0{padding:10px 14px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.s03 .occ,.s03 .n{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--s)}
+.s03 .dom{font-weight:600;font-size:22px;line-height:1.1}
+.s03 .c{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 44px;column-gap:12px;row-gap:2px;align-items:center;padding:10px 14px;border-top:1px solid var(--i)}
+.s03 .c::before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;background:var(--a);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.s03 .h{font-weight:600;font-size:22px;line-height:1.1}
+.s03 .d{font-size:14px;color:var(--s)}
+.s03 .n,.s03 .h,.s03 .d{grid-column:1}
+.s03 .fr{grid-column:2;grid-row:1/4;box-sizing:content-box;padding:10px;border:1px solid var(--i)}
+.s03 .c:hover{background:var(--i);color:var(--f)}
+.s03 .c:hover .n,.s03 .c:hover .d{color:#C9CDD1}
+.s03 .c:hover .fr{border-color:var(--f)}
+.s03 .c:hover::before{transform:scaleX(1)}
+.s03 .p{border-top:1px solid var(--i);padding:4px 12px;font:400 11px var(--mono);color:var(--s)}
+@media (min-width:820px){
+  .s03{padding:14px}
+  .s03 .t{padding:12px 24px}
+  .s03 .vista{margin:22px 24px}
+  .s03 .cart{grid-template-columns:1.1fr repeat(3,1fr)}
+  .s03 .c0{display:grid;align-content:space-between;gap:16px;padding:22px 24px}
+  .s03 .dom{font-size:clamp(30px,3vw,44px);letter-spacing:-.015em}
+  .s03 .c{border-top:0;border-left:1px solid var(--i);grid-template-columns:1fr;align-content:start;row-gap:8px;padding:22px 24px 74px}
+  .s03 .c::before{top:-2px}
+  .s03 .h{font-size:clamp(24px,2.1vw,32px)}
+  .s03 .d{font-size:16px}
+  .s03 .fr{position:absolute;right:24px;bottom:20px;grid-column:auto;grid-row:auto}
+  .s03 .p{padding:6px 24px}
+}
+
+/* ---------- 04 · Targa ---------- */
+#s04{--f:#13221C;--i:#F2ECDD;--a:#C9AE74;--s:#A9B8AD;--arco:#C9AE74;--ft:"Cormorant Garamond",Georgia,serif;--fx:"Instrument Sans",system-ui,sans-serif;--tw:600;--ts:.12em;--tt:uppercase;--bb:transparent;--bi:#C9AE74;--bo:#C9AE74}
+.s04{background:linear-gradient(rgba(19,34,28,.9),rgba(19,34,28,.96)),url(img/interno-o.webp) center/cover}
+.s04 .logo{color:var(--a);font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+.s04 .cta{border:1px solid var(--a);color:var(--a);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.s04 .m{display:grid;place-items:center;padding:4px 16px 8px}
+.s04 .targa{position:relative;width:min(100%,700px);padding:26px 22px 10px;border:1px solid var(--a);text-align:center}
+.s04 .targa::before{content:"";position:absolute;inset:5px;border:1px solid rgba(201,174,116,.45);pointer-events:none}
+.s04 .segno{width:34px;height:34px;color:var(--a);overflow:visible}
+.s04 .nome{margin-top:8px;font:600 clamp(27px,3.3vw,44px)/1.05 var(--ft);letter-spacing:.2em;text-indent:.2em;text-transform:uppercase}
+.s04 .sub{margin-top:6px;font:italic 500 clamp(18px,1.7vw,22px)/1.2 var(--ft);color:var(--a)}
+.s04 .dom{margin:16px 0 10px;font-size:12px;font-weight:500;letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;color:var(--s)}
+.s04 .righe a{position:relative;display:grid;gap:2px;padding:13px 8px 14px;border-top:1px solid rgba(201,174,116,.4)}
+.s04 .n{font:italic 500 17px/1 var(--ft);color:var(--a)}
+.s04 .h{font:600 clamp(27px,2.8vw,36px)/1.08 var(--ft)}
+.s04 .d{font-size:14px;color:var(--s)}
+.s04 .righe a:hover .h{color:var(--a)}
+.s04 .p{color:var(--s)}
+@media (max-width:819px){.s04 .logo{font-size:11px;letter-spacing:.12em}.s04 .cta{padding:0 12px;letter-spacing:.1em}}
+@media (min-width:820px){.s04 .targa{padding:40px 56px 20px}.s04 .righe a{padding:18px 8px}.s04 .dom{margin:26px 0 14px}.s04 .d{font-size:16px}}
+@media (max-height:700px){.s04 .targa{padding-top:18px}.s04 .dom{margin:10px 0 8px}.s04 .righe a{padding:9px 8px 10px}}
+
+/* ---------- 05 · Banda ---------- */
+#s05{--f:#F6F3EC;--i:#121212;--a:#C8251C;--s:#5E5B55;--arco:#C8251C;--ft:"Archivo",system-ui,sans-serif;--fx:"Archivo",system-ui,sans-serif;--tw:800;--ts:-.03em;--bb:#C8251C;--bi:#FFFFFF}
+.s05{grid-template:"t" auto "foto" 24svh "m" minmax(0,1fr) "p" auto / minmax(0,1fr)}
+.s05 .t{grid-area:t}.s05 .foto{grid-area:foto;background:url(img/villa-o.webp) center 42%/cover}.s05 .m{grid-area:m}.s05 .p{grid-area:p;color:var(--s)}
+.s05 .logo{font-weight:700;font-size:18px;letter-spacing:-.01em}
+.s05 .cta{background:var(--a);color:#fff;font-weight:700;font-size:15px}
+.s05 .m{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.s05 .su{padding:18px 20px 16px}
+.s05 .occ{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--a)}
+.s05 .dom{margin-top:6px;font-weight:800;font-size:clamp(40px,min(11.4vw,7svh),60px);line-height:.95;letter-spacing:-.035em}
+.s05 .lista{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));border-bottom:2px solid var(--i)}
+.s05 .lista a{height:100%;display:grid;grid-template-columns:auto minmax(0,1fr) 24px;column-gap:14px;align-content:center;align-items:start;padding:8px 20px;border-top:2px solid var(--i)}
+.s05 .lista .fr{align-self:center}
+.s05 .n{font-size:13px;font-weight:700;color:var(--a);padding-top:6px}
+.s05 .tx{display:grid;gap:3px}
+.s05 .h{font-weight:700;font-size:23px;line-height:1.08;letter-spacing:-.02em}
+.s05 .d{font-size:14px;color:var(--s)}
+.s05 .lista a:hover{background:var(--i);color:var(--f)}
+.s05 .lista a:hover .d{color:#CFCBC2}
+.s05 .lista a:hover .n{color:#FF8A7D}
+@media (min-width:820px){
+  .s05{grid-template:"t foto" auto "m foto" minmax(0,1fr) "p foto" auto / minmax(460px,42%) minmax(0,1fr)}
+  .s05 .foto{background-position:58% center}
+  .s05 .su{padding:5svh 40px 4svh}
+  .s05 .dom{font-size:clamp(52px,4.9vw,80px)}
+  .s05 .lista a{padding:10px 40px}
+  .s05 .h{font-size:clamp(26px,2.2vw,34px)}
+  .s05 .d{font-size:16px}
+  .s05 .n{font-size:15px;padding-top:9px}
+}
+
+/* ---------- 06 · Fotogrammi ---------- */
+#s06{--f:#1B1714;--i:#EDE5D6;--a:#D9A441;--s:#B3A796;--arco:#D9A441;--ft:"Newsreader",Georgia,serif;--fx:"Instrument Sans",system-ui,sans-serif;--bb:#D9A441;--bi:#1B1714;--br:3px}
+.s06 .logo{font:500 21px var(--ft)}
+.s06 .cta{background:var(--a);color:var(--f);border-radius:3px;font-weight:600;font-size:15px}
+.s06 .m{display:grid;grid-template-rows:auto minmax(0,1fr);gap:14px;padding:4px 20px 10px}
+.s06 .su{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.s06 .dom{font:500 32px/1 var(--ft);letter-spacing:-.01em}
+.s06 .occ{display:none;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--s);text-align:right}
+.s06 .tre{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:12px}
+.s06 .tre li{min-height:0}
+.s06 .fg{height:100%;display:grid;grid-template-columns:38% minmax(0,1fr);column-gap:16px;align-items:center}
+.s06 .im{position:relative;height:100%;overflow:hidden;outline:1px solid rgba(237,229,214,.3);outline-offset:-1px}
+.s06 .im::before{content:"";position:absolute;inset:0;background:center/cover no-repeat;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.s06 .ia::before{background-image:url(img/carta-o.webp);background-position:38% 90%}
+.s06 .ib::before{background-image:url(img/villa-o.webp);background-position:62% center}
+.s06 .ic::before{background-image:url(img/interno-o.webp)}
+.s06 .tx{display:grid;gap:5px;padding-top:10px;position:relative}
+.s06 .tx::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--a);transform:scaleX(.18);transform-origin:left;transition:transform .45s}
+.s06 .n{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--a)}
+.s06 .h{font:500 24px/1.08 var(--ft);letter-spacing:-.01em}
+.s06 .d{font-size:14px;color:var(--s)}
+.s06 .fg:hover .im::before{transform:scale(1.06)}
+.s06 .fg:hover .tx::before{transform:scaleX(1)}
+.s06 .p{color:var(--s)}
+@media (min-width:820px){
+  .s06 .m{padding:10px 40px 16px;gap:24px}
+  .s06 .dom{font-size:clamp(44px,4.4vw,68px)}
+  .s06 .occ{display:block}
+  .s06 .tre{grid-template-rows:none;grid-template-columns:repeat(3,1fr);gap:28px}
+  .s06 .fg{grid-template-columns:none;grid-template-rows:minmax(0,1fr) auto;row-gap:18px}
+  .s06 .ia::before{background-position:center 70%}
+  .s06 .tx{gap:8px;padding-top:16px}
+  .s06 .h{font-size:clamp(28px,2.5vw,38px)}
+  .s06 .d{font-size:16px}
+}
+
+/* ---------- 07 · Cinema ---------- */
+#s07{--f:#0A0A0B;--i:#F4F1EA;--a:#F2A77F;--s:#B5B0A7;--arco:#F2A77F;--ft:"Barlow Condensed","Barlow",sans-serif;--fx:"Barlow",system-ui,sans-serif;--tw:700;--ts:0;--tt:uppercase;--bb:transparent;--bi:#F4F1EA;--bo:#F4F1EA}
+.s07 .logo{font:600 21px var(--ft);letter-spacing:.06em;text-transform:uppercase}
+.s07 .cta{border:1px solid var(--i);font:600 17px var(--ft);letter-spacing:.08em;text-transform:uppercase}
+.s07 .m{display:grid;align-content:end;gap:8px;padding:20px;background:linear-gradient(0deg,rgba(10,10,11,.92),rgba(10,10,11,.88) 190px,rgba(10,10,11,.12) 330px),url(img/villa-o.webp) 62% center/cover}
+.s07 .occ{font:600 15px var(--ft);letter-spacing:.2em;text-transform:uppercase;color:var(--a)}
+.s07 .dom{font:700 clamp(64px,min(19vw,12svh),104px)/.86 var(--ft);text-transform:uppercase}
+.s07 .cap a{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr) 22px;column-gap:10px;align-items:center;padding:11px 20px;border-top:1px solid #34343A}
+.s07 .cap a::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--a);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.s07 .n{font:600 17px var(--ft);letter-spacing:.06em;color:var(--a);align-self:start;padding-top:3px}
+.s07 .tx{display:grid;gap:2px}
+.s07 .h{font:600 25px/1.02 var(--ft);letter-spacing:.02em;text-transform:uppercase}
+.s07 .d{font-size:14px;color:var(--s)}
+.s07 .cap a:hover::before{transform:scaleX(1)}
+.s07 .cap a:hover .h{color:var(--a)}
+.s07 .p{color:var(--s);border-top:1px solid #34343A}
+@media (min-width:820px){
+  .s07 .t{padding-top:22px;padding-bottom:22px}
+  .s07 .m{padding:40px;gap:14px;background:linear-gradient(90deg,rgba(10,10,11,.85),rgba(10,10,11,.5) 42%,rgba(10,10,11,.05) 75%),url(img/villa-o.webp) center/cover}
+  .s07 .occ{font-size:18px}
+  .s07 .dom{font-size:clamp(110px,min(12.5vw,25svh),210px)}
+  .s07 .cap{display:grid;grid-template-columns:repeat(3,1fr)}
+  .s07 .cap a{height:100%;grid-template-columns:44px minmax(0,1fr) 24px;align-items:start;padding:24px 28px 22px 40px;border-top:0;border-left:1px solid #34343A}
+  .s07 .cap li:first-child a{border-left:0}
+  .s07 .cap a::before{top:0}
+  .s07 .n{font-size:20px;padding-top:5px}
+  .s07 .h{font-size:clamp(28px,2.4vw,36px)}
+  .s07 .d{font-size:16px}
+}
+
+/* ---------- 08 · Frase ---------- */
+#s08{--f:#9C3C1D;--i:#FBF3E3;--a:#FBF3E3;--s:#F6D5C3;--arco:#F6D5C3;--ft:"Fraunces",Georgia,serif;--fx:"Instrument Sans",system-ui,sans-serif;--tw:400;--bb:#FBF3E3;--bi:#9C3C1D;--br:999px}
+.s08 .logo{font:500 20px var(--ft)}
+.s08 .cta{background:var(--i);color:var(--f);border-radius:999px;font-weight:600;font-size:15px}
+.s08 .m{display:grid;align-content:center;gap:0;padding:8px 20px 16px;font:400 clamp(36px,min(10.4vw,6.4svh),52px)/1.08 var(--ft);letter-spacing:-.02em}
+.s08 .pil{display:inline-block;vertical-align:-.08em;width:1.9em;height:.86em;margin-left:.2em;border-radius:99px;background:url(img/villa-o.webp) 66% 42%/190% no-repeat}
+.s08 .fr2{color:var(--s)}
+.s08 .opz{margin-top:.25em!important}
+.s08 .opz a{display:grid;grid-template-columns:minmax(0,1fr) 28px;align-items:center;column-gap:10px;padding:.16em 0 .22em;border-bottom:1px solid rgba(251,243,227,.45)}
+.s08 .h{font-style:italic}
+.s08 .d{grid-column:1;font:400 14px/1.35 var(--fx);letter-spacing:0;color:var(--s);margin-top:4px}
+.s08 .fr{grid-column:2;grid-row:1/3;width:28px;height:28px;transition:transform .3s}
+.s08 .opz a:hover .h{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.12em}
+.s08 .opz a:hover .fr{transform:translateX(6px)}
+.s08 .alt{margin-top:18px!important;font:400 15px/1.4 var(--fx);letter-spacing:0;color:var(--s)}
+.s08 .alt a{color:var(--i);text-decoration:underline;text-underline-offset:3px}
+.s08 .p{color:var(--s)}
+@media (min-width:820px){.s08 .m{padding:0 40px 24px;font-size:clamp(48px,min(6vw,8svh),64px)}}
+@media (min-width:1000px){
+  .s08 .m{font-size:clamp(56px,min(6.3vw,10.2svh),104px)}
+  .s08 .opz a{grid-template-columns:minmax(0,1fr) 280px 40px;column-gap:28px;align-items:baseline}
+  .s08 .d{grid-column:2;font-size:16px;margin-top:0}
+  .s08 .fr{grid-column:3;grid-row:1;width:36px;height:36px;align-self:center}
+  .s08 .alt{font-size:17px;margin-top:26px!important}
+}
+
+/* ---------- 09 · Pianta ---------- */
+#s09{--f:#F5F6F4;--i:#111417;--a:#C8251C;--s:#5A6068;--arco:#C8251C;--ft:"Barlow",system-ui,sans-serif;--fx:"Barlow",system-ui,sans-serif;--tw:600;--bb:#111417;--bi:#F5F6F4}
+.s09{background:var(--f) linear-gradient(#E6E9EB 1px,transparent 1px) 0 0/24px 24px;background-image:linear-gradient(#E6E9EB 1px,transparent 1px),linear-gradient(90deg,#E6E9EB 1px,transparent 1px);background-size:24px 24px}
+.s09 .logo{font-weight:600;font-size:18px}
+.s09 .cta{background:var(--i);color:var(--f);font-weight:600;font-size:15px}
+.s09 .m{display:grid;grid-template-rows:auto minmax(0,1fr);gap:14px;padding:4px 24px 20px}
+.s09 .su{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.s09 .dom{font-weight:600;font-size:30px;line-height:1;letter-spacing:-.015em}
+.s09 .occ,.s09 .n,.s09 .entra,.s09 .quota{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--s)}
+.s09 .quota{display:none}
+.s09 .pianta{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));border:7px solid var(--i);background:var(--f)}
+.s09 .st{position:relative;height:100%;display:grid;align-content:center;gap:5px;padding:12px 72px 12px 16px}
+.s09 li+li .st{border-top:4px solid var(--i)}
+.s09 li{min-height:0}
+/* finestra: un'apertura nel muro, con due righe sottili, come nelle piante */
+.s09 .st::before{content:"";position:absolute;left:-7px;top:calc(50% - 22px);width:7px;height:44px;background:var(--f);border-left:1px solid var(--i);border-right:1px solid var(--i)}
+/* porta: un varco nel muro, l'anta e l'arco rosso (lo stesso arco del marchio) */
+.s09 .uscio{position:absolute;right:-7px;top:calc(50% - 26px);width:7px;height:52px;background:var(--f)}
+.s09 .uscio svg{position:absolute;overflow:visible}
+.s09 .um{right:7px;top:0;width:52px;height:52px}
+.s09 .ud{display:none}
+.s09 .anta{stroke:var(--i);stroke-width:2.5;fill:none}
+.s09 .arco{stroke:var(--a);stroke-width:1.5;fill:none;stroke-dasharray:4 4}
+.s09 .h{font-weight:600;font-size:23px;line-height:1.08}
+.s09 .d{font-size:14px;color:var(--s)}
+.s09 .entra{position:absolute;right:10px;bottom:8px;color:var(--a)}
+.s09 .st:hover{background:#fff}
+.s09 .st:hover .arco{stroke-dasharray:none;stroke-width:2.5}
+.s09 .p{color:var(--s);background:var(--f)}
+@media (min-width:820px){
+  .s09 .m{padding:10px 56px 26px;grid-template-rows:auto minmax(0,1fr) auto;gap:20px}
+  .s09 .su .occ{display:none}
+  .s09 .dom{font-size:clamp(40px,4vw,60px)}
+  .s09 .pianta{grid-template-rows:none;grid-template-columns:repeat(3,1fr);border-width:9px;height:100%;max-height:500px;align-self:center}
+  .s09 .quota{display:flex;align-items:center;gap:16px;white-space:nowrap}
+  .s09 .quota::before,.s09 .quota::after{content:"";flex:1;height:13px}
+  .s09 .quota::before{background:linear-gradient(var(--i),var(--i)) left/1px 100% no-repeat,linear-gradient(var(--i),var(--i)) center/100% 1px no-repeat}
+  .s09 .quota::after{background:linear-gradient(var(--i),var(--i)) right/1px 100% no-repeat,linear-gradient(var(--i),var(--i)) center/100% 1px no-repeat}
+  .s09 .st{align-content:center;gap:10px;padding:24px 32px 70px}
+  .s09 li+li .st{border-top:0;border-left:5px solid var(--i)}
+  .s09 .st::before{left:calc(50% - 44px);top:-9px;width:88px;height:9px;border:0;border-top:1px solid var(--i);border-bottom:1px solid var(--i)}
+  .s09 .uscio{right:auto;left:32px;top:auto;bottom:-9px;width:76px;height:9px}
+  .s09 .um{display:none}
+  .s09 .ud{display:block;left:0;bottom:9px;width:76px;height:76px}
+  .s09 .h{font-size:clamp(28px,2.6vw,40px)}
+  .s09 .d{font-size:16px;max-width:26ch}
+  .s09 .entra{right:auto;left:124px;bottom:18px;font-size:12px}
+}
+
+/* ---------- 10 · Numeri ---------- */
+#s10{--f:#0D0D0E;--i:#FFFFFF;--a:#FF5A47;--s:#CFCCC6;--arco:#FF5A47;--ft:"Archivo",system-ui,sans-serif;--fx:"Archivo",system-ui,sans-serif;--tw:700;--ts:-.03em;--bb:#FFFFFF;--bi:#0D0D0E}
+.s10{background:linear-gradient(rgba(13,13,14,.74),rgba(13,13,14,.84)),url(img/villa-o.webp) 62% center/cover}
+.s10 .logo{font-weight:700;font-size:18px;letter-spacing:-.01em}
+.s10 .cta{background:#fff;color:var(--f);font-weight:700;font-size:15px}
+.s10 .m{display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px;padding:6px 20px 8px}
+.s10 .su{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.s10 .dom{font-weight:700;font-size:30px;line-height:1;letter-spacing:-.03em}
+.s10 .occ{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--s);text-align:right}
+.s10 .num{display:grid;grid-template-rows:repeat(3,minmax(0,1fr))}
+.s10 .num li{min-height:0}
+.s10 .num a{height:100%;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:center;border-top:1px solid rgba(255,255,255,.4)}
+.s10 .g{font-weight:800;font-size:clamp(84px,min(27vw,15svh),128px);line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px #fff;font-variant-numeric:tabular-nums}
+.s10 .tx{display:grid;gap:4px}
+.s10 .h{font-weight:700;font-size:22px;line-height:1.08;letter-spacing:-.02em}
+.s10 .d{font-size:14px;color:var(--s)}
+.s10 .num a:hover .g{color:var(--a);-webkit-text-stroke-color:var(--a)}
+.s10 .p{color:var(--s)}
+@media (min-width:820px){
+  .s10 .m{padding:10px 40px 16px;gap:24px}
+  .s10 .dom{font-size:clamp(40px,4vw,60px)}
+  .s10 .num{grid-template-rows:none;grid-template-columns:repeat(3,1fr)}
+  .s10 .num a{grid-template-columns:none;align-content:space-between;align-items:start;padding:24px 28px 12px;border-top:0;border-left:1px solid rgba(255,255,255,.4)}
+  .s10 .num li:first-child a{border-left:0;padding-left:0}
+  .s10 .g{font-size:clamp(150px,min(19vw,38svh),330px);-webkit-text-stroke-width:2px}
+  .s10 .tx{gap:8px}
+  .s10 .h{font-size:clamp(26px,2.3vw,36px)}
+  .s10 .d{font-size:16px;min-height:2.8em}
+}
+</style>
+</head>
+<body>
+
+<!-- Marchio e freccia, disegnati una volta e riusati nelle dieci schermate -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="mk" viewBox="0 0 120 120"><path d="M26 16v88h84" fill="none" stroke="currentColor" stroke-width="13"/><path d="M26 22a82 82 0 0 1 82 82" fill="none" style="stroke:var(--arco,#C8251C)" stroke-width="5"/></symbol>
+  <symbol id="fr" viewBox="0 0 24 24"><path d="M3 12h17M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+</svg>
+
+<header class="capo dentro" id="inizio">
+  <p class="occhiello">Proposta · 8 dicembre 2026 · Studio Desideri</p>
+  <h1>Dieci soluzioni per la schermata di scelta</h1>
+  <p>Il filmato resta com'è, sette secondi. Cambia quello che si vede quando finisce: le tre scelte. Qui sotto ci sono dieci soluzioni vere, ognuna a schermo intero, da guardare sul telefono e sul computer.</p>
+  <p>Ogni soluzione porta con sé una <strong>linea guida</strong> per tutto il sito: i colori, i caratteri e un segno che torna in ogni pagina. Scegliendo la schermata si sceglie anche quella.</p>
+
+  <div class="blocco">
+    <h2>Cosa è uguale in tutte e dieci</h2>
+    <ol>
+      <li><strong>Mi serve un geometra</strong>: catasto, successioni, pratiche edilizie, misure.</li>
+      <li><strong>Voglio vendere casa</strong>: prima controlliamo le carte, poi si vende.</li>
+      <li><strong>Cerco casa</strong>: le case che seguiamo noi, con le carte controllate prima.</li>
+    </ol>
+    <p><strong>Perché quest'ordine.</strong> Il geometra viene per primo perché è il lavoro che lo studio fa dal 1985. Vendere viene subito dopo perché è la vostra idea forte: prima le carte, poi la vendita. «Cerco casa» è corto e detto con le parole di chi compra.</p>
+    <p>In alto resta sempre il tasto «Parla con noi», per chi non sa quale scegliere. In basso restano la scritta «Filmato illustrativo» e il tasto per rivedere la presentazione.</p>
+    <p><span class="dc">Testi provvisori</span> L'elenco vero dei servizi e le parole definitive sono ancora da confermare (punti 33, 34 e 35 dell'elenco delle cose da confermare). Toccando le scelte non si va da nessuna parte: sono prove grafiche.</p>
+  </div>
+
+  <ul class="indice">
+    <li><a href="#s01"><span>01</span>Tre porte<b>Consigliata</b></a></li>
+    <li><a href="#s02"><span>02</span>Indice</a></li>
+    <li><a href="#s03"><span>03</span>Cartiglio</a></li>
+    <li><a href="#s04"><span>04</span>Targa</a></li>
+    <li><a href="#s05"><span>05</span>Banda</a></li>
+    <li><a href="#s06"><span>06</span>Fotogrammi</a></li>
+    <li><a href="#s07"><span>07</span>Cinema</a></li>
+    <li><a href="#s08"><span>08</span>Frase</a></li>
+    <li><a href="#s09"><span>09</span>Pianta</a></li>
+    <li><a href="#s10"><span>10</span>Numeri</a></li>
+  </ul>
+</header>
+
+<main>
+
+<!-- ================= 01 ================= -->
+<section class="sol" id="s01">
+  <div class="scheda dentro">
+    <p class="num">01 / 10</p>
+    <h2>Tre porte <em>Consigliata</em></h2>
+    <p><strong>L'idea.</strong> Lo schermo si divide in tre porte, una per scelta. Dietro ogni porta c'è un momento del filmato: il progetto su carta, la casa finita, il salotto.</p>
+    <p><strong>Perché.</strong> Si capisce prima ancora di leggere: tre immagini, tre strade. Tutto lo schermo è la scelta, non c'è altro che distrae.</p>
+    <p><strong>Da sapere.</strong> Usa tre immagini del filmato. Quando ci saranno le foto vere dello studio e delle case, si mettono quelle.</p>
+    <ul class="etich"><li>Scura</li><li>Molta foto</li><li>Cambia colori e caratteri</li></ul>
+  </div>
+  <div class="schermo s01" id="v01">
+    <div class="t"><a class="logo" href="#v01"><svg aria-hidden="true"><use href="#mk"/></svg>Studio Desideri</a><a class="cta" href="#v01">Parla con noi</a></div>
+    <div class="m">
+      <p class="dom">Cosa ti serve? <span>Scegli una porta</span></p>
+      <ul class="porte">
+        <li><a class="porta pa" href="#v01"><span class="tx"><span class="n">01 · Geometri</span><span class="h">Mi serve un geometra</span><span class="d">Catasto, successioni, pratiche edilizie, misure.</span></span><svg class="fr" aria-hidden="true"><use href="#fr"/></svg></a></li>
+        <li><a class="porta pb" href="#v01"><span class="tx"><span class="n">02 · Vendere</span><span class="h">Voglio vendere casa</span><span class="d">Prima controlliamo le carte, poi si vende.</span></span><svg class="fr" aria-hidden="true"><use href="#fr"/></svg></a></li>
+        <li><a class="porta pc" href="#v01"><span class="tx"><span class="n">03 · Comprare</span><span class="h">Cerco casa</span><span class="d">Le case che seguiamo noi, con le carte controllate prima.</span></span><svg class="fr" aria-hidden="true"><use href="#fr"/></svg></a></li>
+      </ul>
+    </div>
+    <div class="p"><span>Filmato illustrativo</span><a href="#v01">Rivedi la presentazione</a></div>
+  </div>
+  <div class="guida dentro">
+    <div class="camp"><p class="ct">Dal 1985 a Lamporecchio</p><p class="cx">Geometri e immobiliare, in tutta la Toscana.</p><span class="cb">Parla con noi</span></div>
+    <div class="dati">
+      <ul class="tinte">
+        <li style="--c:#141A17"><div><b>Notte</b><span>fondo</span></div></li>
+        <li style="--c:#F5F0E6"><div><b>Calce</b><span>scritte</span></div></li>
+        <li style="--c:#E69468"><div><b>Cotto</b><span>etichette, arco</span></div></li>
+        <li style="--c:#CFC6B6"><div><b>Pietra</b><span>testi piccoli</span></div></li>
+      </ul>
+      <p><strong>Caratteri.</strong> Fraunces per i titoli, Instrument Sans per i testi.</p>
+      <p><strong>Il segno che torna.</strong> La porta: riquadri alti con la foto dietro e il titolo in basso. Nel sito diventano le schede delle case e dei servizi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 ================= -->
+<section class="sol" id="s02">
+  <div class="scheda dentro">
+    <p class="num">02 / 10</p>
+    <h2>Indice</h2>
+    <p><strong>L'idea.</strong> Come l'indice di una rivista: tre parole enormi, una riga sottile tra l'una e l'altra.</p>
+    <p><strong>Perché.</strong> È seria ed elegante. Tre parole si leggono in un secondo, anche da lontano e anche senza occhiali.</p>
+    <p><strong>Da sapere.</strong> Qui conta la scrittura, la foto è piccola. Le parole grandi sono «Geometri», «Vendere», «Comprare»; la frase intera sta accanto.</p>
+    <ul class="etich"><li>Chiara</li><li>Poca foto</li><li>Cambia colori e caratteri</li></ul>
+  </div>
+  <div class="schermo s02" id="v02">
+    <div class="t"><a class="logo" href="#v02"><svg aria-hidden="true"><use href="#mk"/></svg>Studio Desideri</a><a class="cta" href="#v02">Parla con noi</a></div>
+    <div class="m">
+      <div class="foto" role="img" aria-label="Il salotto della casa, dal filmato"></div>
+      <div class="su"><p class="occ">Scegli da dove partire</p><p class="dom">Cosa ti serve?</p></div>
+      <ol class="voci">
+        <li><a href="#v02"><span class="n">01</span><span class="k">Geometri</span><span class="f"><b>Mi serve un geometra</b>Catasto, successioni, pratiche edilizie, misure.</span><svg class="fr" aria-hidden="true"><use href="#fr"/></svg></a></li>
+        <li><a href="#v02"><span class="n">02</span><span class="k">Vendere</span><span class="f"><b>Voglio vendere casa</b>Prima controlliamo le carte, poi si vende.</span><svg class="fr" aria-hidden="true"><use href="#fr"/></svg></a></li>
+        <li><a href="#v02"><span class="n">03</span><span class="k">Comprare</span><span class="f"><b>Cerco casa</b>Le case che seguiamo noi, con le carte controllate prima.</span><svg class="fr" aria-hidden="true"><use href="#fr"/></svg></a></li>
+      </ol>
+    </div>
+    <div class="p"><span>Filmato illustrativo</span><a href="#v02">Rivedi la presentazione</a></div>
+  </div>
+  <div class="guida dentro">
+    <div class="camp"><p class="ct">Dal 1985 a Lamporecchio</p><p class="cx">Geometri e immobiliare, in tutta la Toscana.</p><span class="cb">Parla con noi</span></div>
+    <div class="dati">
+      <ul class="tinte">
+        <li style="--c:#F3EEE4"><div><b>Carta</b><span>fondo</span></div></li>
+        <li style="--c:#1A1A18"><div><b>Inchiostro</b><span>scritte, righe</span></div></li>
+        <li style="--c:#A2371F"><div><b>Mattone</b><span>numeri, arco</span></div></li>
+        <li style="--c:#625D55"><div><b>Fumo</b><span>testi piccoli</span></div></li>
+      </ul>
+      <p><strong>Caratteri.</strong> Instrument Serif per i titoli, Instrument Sans per i testi.</p>
+      <p><strong>Il segno che torna.</strong> Parole grandi e righe sottili. Nel sito ogni pagina si apre con una parola sola, grande.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 ================= -->
+<section class="sol" id="s03">
+  <div class="scheda dentro">
+    <p class="num">03 / 10</p>
+    <h2>Cartiglio</h2>
+    <p><strong>L'idea.</strong> Il cartiglio è il riquadro in basso nelle tavole dei geometri, con il titolo e il numero della tavola. Qui diventa il menu: tre caselle, tre tavole.</p>
+    <p><strong>Perché.</strong> È il segno più «da geometra» che esista: chi ha visto una pratica lo riconosce. E resta dentro la direzione B che avevi scelto, con gli stessi colori e caratteri.</p>
+    <p><strong>Da sapere.</strong> Più tecnica, meno emozione. La foto resta a colori pieni, dentro la sua cornice.</p>
+    <ul class="etich"><li>Chiara</li><li>Foto in cornice</li><li>Resta nella direzione B</li></ul>
+  </div>
+  <div class="schermo s03" id="v03">
+    <div class="squadra">
+      <div class="t"><a class="logo" href="#v03"><svg aria-hidden="true"><use href="#mk"/></svg>Studio Desideri</a><a class="cta" href="#v03">Parla con noi</a></div>
+      <div class="vista" role="img" aria-label="La casa finita, dal filmato"><i></i><i></i><i></i><i></i><span class="et">Filmato illustrativo</span></div>
+      <div class="cart">
+        <div class="c0"><p class="occ">Lamporecchio · dal 1985</p><p class="dom">Cosa ti serve?</p></div>
+        <a class="c" href="#v03"><span class="n">Tav. 01 · Geometri</span><span class="h">Mi serve un geometra</span><span class="d">Catasto, successioni, pratiche edilizie, misure.</span><svg class="fr" aria-hidden="true"><use href="#fr"/></svg></a>
+        <a class="c" href="#v03"><span class="n">Tav. 02 · Vendere</span><span class="h">Voglio vendere casa</span><span class="d">Prima controlliamo le carte, poi si vende.</span><svg class="fr" aria-hidden="true"><use href="#fr"/></svg></a>
+        <a class="c" href="#v03"><span class="n">Tav. 03 · Comprare</span><span class="h">Cerco casa</span><span class="d">Le case che seguiamo noi, con le carte controllate prima.</span><svg class="fr" aria-hidden="true"><use href="#fr"/></svg></a>
+      </div>
+      <div class="p"><span>Geometri &amp; Immobiliare</span><a href="#v03">Rivedi la presentazione</a></div>
+    </div>
+  </div>
+  <div class="guida dentro">
+    <div class="camp"><p class="ct">Dal 1985 a Lamporecchio</p><p class="cx">Geometri e immobiliare, in tutta la Toscana.</p><span class="cb">Parla con noi</span></div>
+    <div class="dati">
+      <ul class="tinte">
+        <li style="--c:#F5F6F4"><div><b>Lucido</b><span>fondo</span></div></li>
+        <li style="--c:#111417"><div><b>China</b><span>scritte, righe</span></div></li>
+        <li style="--c:#C8251C"><div><b>Rosso</b><span>arco, scelta attiva</span></div></li>
+        <li style="--c:#5A6068"><div><b>Grafite</b><span>testi piccoli</span></div></li>
+      </ul>
+      <p><strong>Caratteri.</strong> Barlow per titoli e testi, IBM Plex Mono per le etichette.</p>
+      <p><strong>Il segno che torna.</strong> La cornice della tavola e le caselle del cartiglio. Nel sito ogni pagina è una tavola numerata.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 ================= -->
+<section class="sol" id="s04">
+  <div class="scheda dentro">
+    <p class="num">04 / 10</p>
+    <h2>Targa</h2>
+    <p><strong>L'idea.</strong> Come la targa di ottone accanto alla porta dello studio: verde scuro, lettere classiche, tutto al centro.</p>
+    <p><strong>Perché.</strong> Dà subito l'idea di uno studio serio, che c'è da tanto. È la più vicina al mondo di notai e professionisti.</p>
+    <p><strong>Da sapere.</strong> È la più classica: elegante, ma meno moderna delle altre. La foto quasi non si vede.</p>
+    <ul class="etich"><li>Scura</li><li>Quasi senza foto</li><li>Cambia colori e caratteri</li></ul>
+  </div>
+  <div class="schermo s04" id="v04">
+    <div class="t"><a class="logo" href="#v04">Lamporecchio · Toscana</a><a class="cta" href="#v04">Parla con noi</a></div>
+    <div class="m">
+      <div class="targa">
+        <svg class="segno" aria-hidden="true"><use href="#mk"/></svg>
+        <p class="nome">Studio Desideri</p>
+        <p class="sub">Geometri &amp; Immobiliare, dal 1985</p>
+        <p class="dom">Cosa ti serve?</p>
+        <ul class="righe">
+          <li><a href="#v04"><span class="n">I</span><span class="h">Mi serve un geometra</span><span class="d">Catasto, successioni, pratiche edilizie, misure.</span></a></li>
+          <li><a href="#v04"><span class="n">II</span><span class="h">Voglio vendere casa</span><span class="d">Prima controlliamo le carte, poi si vende.</span></a></li>
+          <li><a href="#v04"><span class="n">III</span><span class="h">Cerco casa</span><span class="d">Le case che seguiamo noi, con le carte controllate prima.</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="p"><span>Filmato illustrativo</span><a href="#v04">Rivedi la presentazione</a></div>
+  </div>
+  <div class="guida dentro">
+    <div class="camp"><p class="ct">Dal 1985 a Lamporecchio</p><p class="cx">Geometri e immobiliare, in tutta la Toscana.</p><span class="cb">Parla con noi</span></div>
+    <div class="dati">
+      <ul class="tinte">
+        <li style="--c:#13221C"><div><b>Verde bottiglia</b><span>fondo</span></div></li>
+        <li style="--c:#F2ECDD"><div><b>Avorio</b><span>scritte</span></div></li>
+        <li style="--c:#C9AE74"><div><b>Ottone</b><span>cornici, numeri, arco</span></div></li>
+        <li style="--c:#A9B8AD"><div><b>Salvia</b><span>testi piccoli</span></div></li>
+      </ul>
+      <p><strong>Caratteri.</strong> Cormorant Garamond per i titoli, Instrument Sans per i testi.</p>
+      <p><strong>Il segno che torna.</strong> La doppia cornice sottile color ottone, e i numeri romani.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 ================= -->
+<section class="sol" id="s05">
+  <div class="scheda dentro">
+    <p class="num">05 / 10</p>
+    <h2>Banda</h2>
+    <p><strong>L'idea.</strong> Da una parte una pagina chiara con le tre scelte, dall'altra la foto, pulita, senza niente sopra.</p>
+    <p><strong>Perché.</strong> Le scritte non coprono mai la foto e si leggono benissimo. Semplice, forte, difficile da sbagliare.</p>
+    <p><strong>Da sapere.</strong> È la più facile da tenere uguale in tutte le pagine del sito. Usa un carattere solo.</p>
+    <ul class="etich"><li>Chiara</li><li>Metà foto</li><li>Tiene il rosso della direzione B</li></ul>
+  </div>
+  <div class="schermo s05" id="v05">
+    <div class="t"><a class="logo" href="#v05"><svg aria-hidden="true"><use href="#mk"/></svg>Studio Desideri</a><a class="cta" href="#v05">Parla con noi</a></div>
+    <div class="foto" role="img" aria-label="La casa finita, dal filmato"></div>
+    <div class="m">
+      <div class="su"><p class="occ">Scegli da dove partire</p><p class="dom">Cosa ti serve?</p></div>
+      <ul class="lista">
+        <li><a href="#v05"><span class="n">01</span><span class="tx"><span class="h">Mi serve un geometra</span><span class="d">Catasto, successioni, pratiche edilizie, misure.</span></span><svg class="fr" aria-hidden="true"><use href="#fr"/></svg></a></li>
+        <li><a href="#v05"><span class="n">02</span><span class="tx"><span class="h">Voglio vendere casa</span><span class="d">Prima controlliamo le carte, poi si vende.</span></span><svg class="fr" aria-hidden="true"><use href="#fr"/></svg></a></li>
+        <li><a href="#v05"><span class="n">03</span><span class="tx"><span class="h">Cerco casa</span><span class="d">Le case che seguiamo noi, con le carte controllate prima.</span></span><svg class="fr" aria-hidden="true"><use href="#fr"/></svg></a></li>
+      </ul>
+    </div>
+    <div class="p"><span>Filmato illustrativo</span><a href="#v05">Rivedi la presentazione</a></div>
+  </div>
+  <div class="guida dentro">
+    <div class="camp"><p class="ct">Dal 1985 a Lamporecchio</p><p class="cx">Geometri e immobiliare, in tutta la Toscana.</p><span class="cb">Parla con noi</span></div>
+    <div class="dati">
+      <ul class="tinte">
+        <li style="--c:#F6F3EC"><div><b>Calce</b><span>fondo</span></div></li>
+        <li style="--c:#121212"><div><b>Nero</b><span>scritte, righe</span></div></li>
+        <li style="--c:#C8251C"><div><b>Rosso</b><span>tasto, numeri, arco</span></div></li>
+        <li style="--c:#5E5B55"><div><b>Grigio</b><span>testi piccoli</span></div></li>
+      </ul>
+      <p><strong>Caratteri.</strong> Archivo, uno solo: grosso per i titoli, normale per i testi.</p>
+      <p><strong>Il segno che torna.</strong> La banda: ogni pagina è divisa in due, una parte scritta e una parte foto.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 ================= -->
+<section class="sol" id="s06">
+  <div class="scheda dentro">
+    <p class="num">06 / 10</p>
+    <h2>Fotogrammi</h2>
+    <p><strong>L'idea.</strong> Tre fotografie con la didascalia sotto, come in una mostra: il progetto su carta, la casa finita, il salotto.</p>
+    <p><strong>Perché.</strong> Ogni scelta ha la sua immagine e chi guarda riconosce subito la propria. È più calma delle Tre porte, più da galleria.</p>
+    <p><strong>Da sapere.</strong> Sul telefono le foto diventano piccole, accanto al testo. Sul computer rende di più.</p>
+    <ul class="etich"><li>Scura</li><li>Tre foto</li><li>Cambia colori e caratteri</li></ul>
+  </div>
+  <div class="schermo s06" id="v06">
+    <div class="t"><a class="logo" href="#v06"><svg aria-hidden="true"><use href="#mk"/></svg>Studio Desideri</a><a class="cta" href="#v06">Parla con noi</a></div>
+    <div class="m">
+      <div class="su"><p class="dom">Cosa ti serve?</p><p class="occ">Scegli da dove partire</p></div>
+      <ul class="tre">
+        <li><a class="fg" href="#v06"><span class="im ia"></span><span class="tx"><span class="n">01 · Geometri</span><span class="h">Mi serve un geometra</span><span class="d">Catasto, successioni, pratiche edilizie, misure.</span></span></a></li>
+        <li><a class="fg" href="#v06"><span class="im ib"></span><span class="tx"><span class="n">02 · Vendere</span><span class="h">Voglio vendere casa</span><span class="d">Prima controlliamo le carte, poi si vende.</span></span></a></li>
+        <li><a class="fg" href="#v06"><span class="im ic"></span><span class="tx"><span class="n">03 · Comprare</span><span class="h">Cerco casa</span><span class="d">Le case che seguiamo noi, con le carte controllate prima.</span></span></a></li>
+      </ul>
+    </div>
+    <div class="p"><span>Filmato illustrativo</span><a href="#v06">Rivedi la presentazione</a></div>
+  </div>
+  <div class="guida dentro">
+    <div class="camp"><p class="ct">Dal 1985 a Lamporecchio</p><p class="cx">Geometri e immobiliare, in tutta la Toscana.</p><span class="cb">Parla con noi</span></div>
+    <div class="dati">
+      <ul class="tinte">
+        <li style="--c:#1B1714"><div><b>Terra d'ombra</b><span>fondo</span></div></li>
+        <li style="--c:#EDE5D6"><div><b>Sabbia</b><span>scritte</span></div></li>
+        <li style="--c:#D9A441"><div><b>Ocra</b><span>tasto, righe, arco</span></div></li>
+        <li style="--c:#B3A796"><div><b>Tortora</b><span>testi piccoli</span></div></li>
+      </ul>
+      <p><strong>Caratteri.</strong> Newsreader per i titoli, Instrument Sans per i testi.</p>
+      <p><strong>Il segno che torna.</strong> La foto con la didascalia e la riga ocra sopra il titolo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 07 ================= -->
+<section class="sol" id="s07">
+  <div class="scheda dentro">
+    <p class="num">07 / 10</p>
+    <h2>Cinema</h2>
+    <p><strong>L'idea.</strong> Il filmato finisce e resta lo schermo del cinema: bande nere sopra e sotto, un titolo grande, e in basso i tre capitoli.</p>
+    <p><strong>Perché.</strong> Continua il filmato invece di interromperlo. È la più spettacolare, e il colore dell'accento è preso dal cielo al tramonto.</p>
+    <p><strong>Da sapere.</strong> Lettere tutte maiuscole: forti, ma meno calde. Tiene la famiglia Barlow della direzione B, nella versione stretta.</p>
+    <ul class="etich"><li>Scura</li><li>Molta foto</li><li>Vicina alla direzione B</li></ul>
+  </div>
+  <div class="schermo s07" id="v07">
+    <div class="t"><a class="logo" href="#v07"><svg aria-hidden="true"><use href="#mk"/></svg>Studio Desideri</a><a class="cta" href="#v07">Parla con noi</a></div>
+    <div class="m">
+      <p class="occ">Dal 1985 · Lamporecchio, Toscana</p>
+      <p class="dom">Cosa<br>ti serve?</p>
+    </div>
+    <div class="giu">
+      <ul class="cap">
+        <li><a href="#v07"><span class="n">01</span><span class="tx"><span class="h">Mi serve un geometra</span><span class="d">Catasto, successioni, pratiche edilizie, misure.</span></span><svg class="fr" aria-hidden="true"><use href="#fr"/></svg></a></li>
+        <li><a href="#v07"><span class="n">02</span><span class="tx"><span class="h">Voglio vendere casa</span><span class="d">Prima controlliamo le carte, poi si vende.</span></span><svg class="fr" aria-hidden="true"><use href="#fr"/></svg></a></li>
+        <li><a href="#v07"><span class="n">03</span><span class="tx"><span class="h">Cerco casa</span><span class="d">Le case che seguiamo noi, con le carte controllate prima.</span></span><svg class="fr" aria-hidden="true"><use href="#fr"/></svg></a></li>
+      </ul>
+      <div class="p"><span>Filmato illustrativo</span><a href="#v07">Rivedi la presentazione</a></div>
+    </div>
+  </div>
+  <div class="guida dentro">
+    <div class="camp"><p class="ct">Dal 1985 a Lamporecchio</p><p class="cx">Geometri e immobiliare, in tutta la Toscana.</p><span class="cb">Parla con noi</span></div>
+    <div class="dati">
+      <ul class="tinte">
+        <li style="--c:#0A0A0B"><div><b>Nero</b><span>fondo, bande</span></div></li>
+        <li style="--c:#F4F1EA"><div><b>Bianco caldo</b><span>scritte</span></div></li>
+        <li style="--c:#F2A77F"><div><b>Tramonto</b><span>numeri, righe, arco</span></div></li>
+        <li style="--c:#B5B0A7"><div><b>Grigio</b><span>testi piccoli</span></div></li>
+      </ul>
+      <p><strong>Caratteri.</strong> Barlow Condensed per i titoli, Barlow per i testi.</p>
+      <p><strong>Il segno che torna.</strong> Le due bande nere e i titoli stretti in maiuscolo, come nei titoli di testa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 08 ================= -->
+<section class="sol" id="s08">
+  <div class="scheda dentro">
+    <p class="num">08 / 10</p>
+    <h2>Frase</h2>
+    <p><strong>L'idea.</strong> Niente menu: una frase da completare. «Buongiorno. Sono qui perché…» e le tre risposte.</p>
+    <p><strong>Perché.</strong> Parla come parlano le persone quando telefonano allo studio. Il fondo è color cotto, come i tetti e i pavimenti della casa nel filmato.</p>
+    <p><strong>Da sapere.</strong> È la più originale e la più rischiosa: di solito o piace molto o non piace.</p>
+    <ul class="etich"><li>Colorata</li><li>Quasi senza foto</li><li>Cambia colori e caratteri</li></ul>
+  </div>
+  <div class="schermo s08" id="v08">
+    <div class="t"><a class="logo" href="#v08"><svg aria-hidden="true"><use href="#mk"/></svg>Studio Desideri</a><a class="cta" href="#v08">Parla con noi</a></div>
+    <div class="m">
+      <p class="fr1">Buongiorno.<span class="pil" role="img" aria-label="La casa finita, dal filmato"></span></p>
+      <p class="fr2">Sono qui perché</p>
+      <ul class="opz">
+        <li><a href="#v08"><span class="h">mi serve un geometra</span><span class="d">Catasto, successioni, pratiche edilizie, misure.</span><svg class="fr" aria-hidden="true"><use href="#fr"/></svg></a></li>
+        <li><a href="#v08"><span class="h">voglio vendere casa</span><span class="d">Prima controlliamo le carte, poi si vende.</span><svg class="fr" aria-hidden="true"><use href="#fr"/></svg></a></li>
+        <li><a href="#v08"><span class="h">cerco casa</span><span class="d">Le case che seguiamo noi, con le carte controllate prima.</span><svg class="fr" aria-hidden="true"><use href="#fr"/></svg></a></li>
+      </ul>
+      <p class="alt">Non sai quale scegliere? <a href="#v08">Parla con noi</a>.</p>
+    </div>
+    <div class="p"><span>Filmato illustrativo</span><a href="#v08">Rivedi la presentazione</a></div>
+  </div>
+  <div class="guida dentro">
+    <div class="camp"><p class="ct">Dal 1985 a Lamporecchio</p><p class="cx">Geometri e immobiliare, in tutta la Toscana.</p><span class="cb">Parla con noi</span></div>
+    <div class="dati">
+      <ul class="tinte">
+        <li style="--c:#9C3C1D"><div><b>Cotto</b><span>fondo</span></div></li>
+        <li style="--c:#FBF3E3"><div><b>Avorio</b><span>scritte, tasto</span></div></li>
+        <li style="--c:#F6D5C3"><div><b>Rosa antico</b><span>testi piccoli, arco</span></div></li>
+      </ul>
+      <p><strong>Caratteri.</strong> Fraunces per le frasi, Instrument Sans per i testi piccoli.</p>
+      <p><strong>Il segno che torna.</strong> La frase: ogni pagina comincia con una frase detta da chi entra, e la risposta dello studio.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 09 ================= -->
+<section class="sol" id="s09">
+  <div class="scheda dentro">
+    <p class="num">09 / 10</p>
+    <h2>Pianta</h2>
+    <p><strong>L'idea.</strong> Una piccola pianta disegnata: tre stanze, una per scelta. Ogni stanza ha la sua porta con l'arco rosso, lo stesso arco del marchio.</p>
+    <p><strong>Perché.</strong> Usa il disegno tecnico in modo semplice: si entra nella stanza che serve. Resta dentro la direzione B, con gli stessi colori e caratteri.</p>
+    <p><strong>Da sapere.</strong> Niente foto: è tutto disegno. Dopo un filmato così ricco, lo stacco è netto.</p>
+    <ul class="etich"><li>Chiara</li><li>Senza foto</li><li>Resta nella direzione B</li></ul>
+  </div>
+  <div class="schermo s09" id="v09">
+    <div class="t"><a class="logo" href="#v09"><svg aria-hidden="true"><use href="#mk"/></svg>Studio Desideri</a><a class="cta" href="#v09">Parla con noi</a></div>
+    <div class="m">
+      <div class="su"><p class="dom">Cosa ti serve?</p><p class="occ">Scegli la stanza</p></div>
+      <ul class="pianta">
+        <li><a class="st" href="#v09"><span class="n">Stanza 01 · Geometri</span><span class="h">Mi serve un geometra</span><span class="d">Catasto, successioni, pratiche edilizie, misure.</span><span class="uscio" aria-hidden="true"><svg class="um" viewBox="0 0 52 52"><path class="anta" d="M52 0H0"/><path class="arco" d="M0 0A52 52 0 0 0 52 52"/></svg><svg class="ud" viewBox="0 0 76 76"><path class="anta" d="M0 76V0"/><path class="arco" d="M0 0A76 76 0 0 1 76 76"/></svg></span><span class="entra">Entra</span></a></li>
+        <li><a class="st" href="#v09"><span class="n">Stanza 02 · Vendere</span><span class="h">Voglio vendere casa</span><span class="d">Prima controlliamo le carte, poi si vende.</span><span class="uscio" aria-hidden="true"><svg class="um" viewBox="0 0 52 52"><path class="anta" d="M52 0H0"/><path class="arco" d="M0 0A52 52 0 0 0 52 52"/></svg><svg class="ud" viewBox="0 0 76 76"><path class="anta" d="M0 76V0"/><path class="arco" d="M0 0A76 76 0 0 1 76 76"/></svg></span><span class="entra">Entra</span></a></li>
+        <li><a class="st" href="#v09"><span class="n">Stanza 03 · Comprare</span><span class="h">Cerco casa</span><span class="d">Le case che seguiamo noi, con le carte controllate prima.</span><span class="uscio" aria-hidden="true"><svg class="um" viewBox="0 0 52 52"><path class="anta" d="M52 0H0"/><path class="arco" d="M0 0A52 52 0 0 0 52 52"/></svg><svg class="ud" viewBox="0 0 76 76"><path class="anta" d="M0 76V0"/><path class="arco" d="M0 0A76 76 0 0 1 76 76"/></svg></span><span class="entra">Entra</span></a></li>
+      </ul>
+      <p class="quota">Scegli la stanza</p>
+    </div>
+    <div class="p"><span>Geometri &amp; Immobiliare · dal 1985</span><a href="#v09">Rivedi la presentazione</a></div>
+  </div>
+  <div class="guida dentro">
+    <div class="camp"><p class="ct">Dal 1985 a Lamporecchio</p><p class="cx">Geometri e immobiliare, in tutta la Toscana.</p><span class="cb">Parla con noi</span></div>
+    <div class="dati">
+      <ul class="tinte">
+        <li style="--c:#F5F6F4"><div><b>Lucido</b><span>fondo</span></div></li>
+        <li style="--c:#111417"><div><b>China</b><span>muri, scritte</span></div></li>
+        <li style="--c:#C8251C"><div><b>Rosso</b><span>arco delle porte</span></div></li>
+        <li style="--c:#5A6068"><div><b>Grafite</b><span>testi piccoli</span></div></li>
+      </ul>
+      <p><strong>Caratteri.</strong> Barlow per titoli e testi, IBM Plex Mono per le etichette.</p>
+      <p><strong>Il segno che torna.</strong> Il muro spesso e l'arco rosso della porta. Nel sito ogni tasto importante è una porta che si apre.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 10 ================= -->
+<section class="sol" id="s10">
+  <div class="scheda dentro">
+    <p class="num">10 / 10</p>
+    <h2>Numeri</h2>
+    <p><strong>L'idea.</strong> Tre numeri giganti, solo il contorno, sopra la foto scurita. Sotto ogni numero la sua scelta.</p>
+    <p><strong>Perché.</strong> Ordine e colpo d'occhio insieme: 01, 02, 03 si vedono subito, e la foto resta sullo sfondo senza disturbare.</p>
+    <p><strong>Da sapere.</strong> Molto moderna, da studio di architettura. Può sembrare fredda a chi cerca calore.</p>
+    <ul class="etich"><li>Scura</li><li>Foto sullo sfondo</li><li>Cambia colori e caratteri</li></ul>
+  </div>
+  <div class="schermo s10" id="v10">
+    <div class="t"><a class="logo" href="#v10"><svg aria-hidden="true"><use href="#mk"/></svg>Studio Desideri</a><a class="cta" href="#v10">Parla con noi</a></div>
+    <div class="m">
+      <div class="su"><p class="dom">Cosa ti serve?</p><p class="occ">Tre strade</p></div>
+      <ul class="num">
+        <li><a href="#v10"><span class="g" aria-hidden="true">01</span><span class="tx"><span class="h">Mi serve un geometra</span><span class="d">Catasto, successioni, pratiche edilizie, misure.</span></span></a></li>
+        <li><a href="#v10"><span class="g" aria-hidden="true">02</span><span class="tx"><span class="h">Voglio vendere casa</span><span class="d">Prima controlliamo le carte, poi si vende.</span></span></a></li>
+        <li><a href="#v10"><span class="g" aria-hidden="true">03</span><span class="tx"><span class="h">Cerco casa</span><span class="d">Le case che seguiamo noi, con le carte controllate prima.</span></span></a></li>
+      </ul>
+    </div>
+    <div class="p"><span>Filmato illustrativo</span><a href="#v10">Rivedi la presentazione</a></div>
+  </div>
+  <div class="guida dentro">
+    <div class="camp"><p class="ct">Dal 1985 a Lamporecchio</p><p class="cx">Geometri e immobiliare, in tutta la Toscana.</p><span class="cb">Parla con noi</span></div>
+    <div class="dati">
+      <ul class="tinte">
+        <li style="--c:#0D0D0E"><div><b>Nero</b><span>fondo</span></div></li>
+        <li style="--c:#FFFFFF"><div><b>Bianco</b><span>scritte, contorni</span></div></li>
+        <li style="--c:#FF5A47"><div><b>Rosso vivo</b><span>scelta attiva, arco</span></div></li>
+        <li style="--c:#CFCCC6"><div><b>Grigio chiaro</b><span>testi piccoli</span></div></li>
+      </ul>
+      <p><strong>Caratteri.</strong> Archivo, uno solo: molto grosso per i numeri, normale per i testi.</p>
+      <p><strong>Il segno che torna.</strong> Il numero gigante col solo contorno: ogni sezione del sito ha il suo.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<section class="fine dentro" id="consiglio">
+  <h2>Quale consiglio</h2>
+  <ol>
+    <li><strong>01 · Tre porte.</strong> È la più d'impatto e la più chiara: si capisce senza leggere, e sul telefono funziona bene quanto sul computer. Il carattere con le grazie e i colori presi dal filmato la rendono seria senza essere fredda.</li>
+    <li><strong>05 · Banda.</strong> Se preferisci una cosa più asciutta: leggibilissima, facile da ripetere uguale in tutte le pagine.</li>
+    <li><strong>03 · Cartiglio.</strong> Se vuoi restare nella direzione B già scelta: è la più «da geometra».</li>
+  </ol>
+  <h3>Si possono mescolare</h3>
+  <p>La forma di una e i colori di un'altra. Per esempio le Tre porte con il nero e il rosso della Banda, oppure la Banda con il carattere della Targa. Basta dirmi i due numeri.</p>
+  <h3>Cosa non è ancora deciso</h3>
+  <ul>
+    <li>I testi delle tre scelte sono provvisori.</li>
+    <li>«Vendere» e «Cerco casa» si potranno mostrare così solo quando l'agenzia sarà aperta. Prima va deciso se nasconderle o scrivere «Avvisami quando apre».</li>
+    <li>Le immagini vengono dal filmato illustrativo: la casa non esiste. Per gli immobili in vendita si useranno solo foto vere.</li>
+  </ul>
+  <p class="giu-su"><a href="#inizio">Torna all'elenco</a></p>
+</section>
+
+</body>
+</html>
