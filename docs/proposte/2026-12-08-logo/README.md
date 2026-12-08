@@ -37,3 +37,14 @@ Il testo completo è nella cronologia di Higgsfield (lavoro del 8 dicembre 2026,
 - **Crediti Higgsfield:** nessuno.
 - **Consiglio:** 04 · Il quarto angolo; seconda scelta 06 · Tetto sul nome.
 - **Scelta:** in attesa.
+
+## Quarto giro (8 dicembre 2026, sera)
+
+- **Richiesta:** «Altri», cioè altre varianti nella stessa direzione (7 e 3).
+- **Come:** stesso metodo del terzo giro (vettoriale, caratteri veri, misure in U). Numerate 11–20 per non confonderle con le 01–10.
+- **Le dieci:** dagli angoli: 11 A sinistra, 12 Cornice sul cognome, 13 Timbro con le iniziali, 14 I capisaldi, 15 La targa (carta su mattone, 7,25 : 1). Dal tetto: 16 Casa a tratti (tetto più angoli), 17 La tettoia (falda unica, pendenza calcolata perché STUDIO stia sotto), 18 Casetta su STUDIO (30°), 19 Casa Desideri (tetto solo sul cognome, 18°), 20 L'insegna (icona, filetto, nome). Più l'icona «timbro» (SD su quadrato mattone).
+- **File:** `giro-4.html`, `img/g4/*.svg` (44 file), `strumenti/costruisci2.py`, `strumenti/modello4.html`. Montaggio della pagina: `python3 pagina.py out4 modello4.html giro-4.html 11 e3 g4`.
+- **Pagina pubblicata:** https://claude.ai/artifact/Vzrj6RCNErEmpxYUCVQose
+- **Crediti Higgsfield:** nessuno.
+- **Consiglio:** 13 · Timbro con le iniziali; seconda scelta 15 · La targa; per il tetto 16 · Casa a tratti. Tra terzo e quarto giro: 04 e 13.
+- **Scelta:** in attesa.
