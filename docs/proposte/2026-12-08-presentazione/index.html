@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A0A0B">
 <title>Studio Desideri · presentazione e tre scelte</title>
 <meta name="claude:search" content="Prova dell'apertura del sito di Studio Desideri, geometri e immobiliare: un filmato senza scritte che parte da solo, dal progetto su carta alla casa finita, e alla fine tre scelte: mi serve un geometra, voglio vendere casa, voglio vedere le case in vendita.">
 <script>
@@ -44,69 +45,71 @@
 })();
 </script>
 <style>
-/* Caratteri: Barlow e IBM Plex Mono, licenza SIL OFL 1.1 (vedi docs/CREDITI.md) */
+/* Linea guida «Cinema» (soluzione 07, scelta l'8 dicembre 2026).
+   Caratteri: Barlow e Barlow Condensed, licenza SIL OFL 1.1 (vedi docs/CREDITI.md) */
 @font-face{font-family:"Barlow";src:url(fonts/barlow-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Barlow";src:url(fonts/barlow-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Barlow";src:url(fonts/barlow-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 
 :root{
-  /* Colori della direzione B, ognuno con un compito */
-  --lucido:#F5F6F4;   /* fondo: carta da lucido */
-  --china:#111417;    /* testo e linee: inchiostro */
-  --grafite:#5A6068;  /* testo secondario */
-  --linea:#C9CDD1;    /* linee leggere */
-  --rosso:#C8251C;    /* azione e segni di misura */
-  --giallo:#F2C230;   /* solo per i dati ancora da confermare */
-  --foglio:#FFFFFF;
+  /* Colori: ognuno ha un compito */
+  --nero:#0A0A0B;      /* fondo e bande */
+  --bianco:#F4F1EA;    /* scritte */
+  --tramonto:#F2A77F;  /* numeri, righe, arco del marchio, azione: preso dal cielo del filmato */
+  --grigio:#B5B0A7;    /* testi piccoli */
+  --riga:#34343A;      /* linee di separazione */
+  --giallo:#F2C230;    /* solo per i dati ancora da confermare */
   --testo:"Barlow",system-ui,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,monospace;
-  /* Una sola scala: etichetta, testo, intro, scheda, sottotitolo, sezione, display */
-  --t1:.75rem; --t2:1rem; --t3:1.125rem; --t4:1.25rem;
-  --t5:clamp(1.375rem,1.1rem + 1.2vw,2rem);
-  --t6:clamp(1.875rem,1.3rem + 2.4vw,3.5rem);
-  --t7:clamp(2.75rem,1.5rem + 5.4vw,6rem);
-  --testata:64px;
-  --bordo:clamp(1rem,4vw,3rem);
+  --titoli:"Barlow Condensed","Barlow",system-ui,sans-serif;
+  /* Una sola scala: nota, testo, introduzione, voce, capitolo, sezione, titolo di testa */
+  --t1:.875rem; --t2:1rem; --t3:1.1875rem; --t4:1.5rem;
+  --t5:clamp(1.5625rem,1.2rem + 1vw,2.25rem);
+  --t6:clamp(2.5rem,1.6rem + 3.6vw,4.75rem);
+  --t7:clamp(4rem,min(19vw,12svh),6.5rem);
+  --testata:68px;   /* banda nera in alto */
+  --banda:52px;     /* banda nera in basso */
+  --bordo:clamp(1.25rem,3.5vw,2.5rem);
+}
+@media (min-width:51.25rem){
+  :root{--testata:88px; --t7:clamp(6.875rem,min(12.5vw,25svh),13rem)}
 }
 
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:var(--testata)}
-body{margin:0;background:var(--lucido);color:var(--china);font-family:var(--testo);font-size:var(--t2);line-height:1.5}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:var(--testata);background:var(--nero)}
+body{margin:0;background:var(--nero);color:var(--bianco);font-family:var(--testo);font-size:var(--t2);line-height:1.5}
 a{color:inherit}
 img,video{max-width:100%}
-:focus-visible{outline:3px solid var(--rosso);outline-offset:3px}
-.m{font-family:var(--mono);font-size:var(--t1);letter-spacing:.08em;text-transform:uppercase;margin:0}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.4rem;background:var(--rosso);color:#fff;font-weight:600;font-size:var(--t3);text-decoration:none}
-.btn:hover{background:#A51D15}
-.btn.piccolo{min-height:44px;padding:.5rem 1rem;font-size:var(--t2)}
-.btn.secondo{background:transparent;color:var(--china);box-shadow:inset 0 0 0 1px var(--china)}
-.dc{display:inline-block;background:var(--giallo);color:var(--china);font-family:var(--mono);font-size:var(--t1);letter-spacing:0;text-transform:none;padding:.1rem .4rem}
-.salta{position:absolute;left:var(--bordo);top:-100px;z-index:30;background:var(--china);color:#fff;padding:.7rem 1rem}
+:focus-visible{outline:3px solid var(--tramonto);outline-offset:3px}
+/* etichetta: stretta, maiuscola, spaziata, color tramonto */
+.m{font-family:var(--titoli);font-weight:600;font-size:var(--t1);letter-spacing:.2em;text-transform:uppercase;color:var(--tramonto);margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.6rem 1.4rem;background:var(--tramonto);color:var(--nero);font-family:var(--titoli);font-weight:600;font-size:var(--t3);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:background-color .2s ease,color .2s ease}
+.btn:hover{background:var(--bianco)}
+.btn.secondo,.btn.piccolo{background:transparent;color:var(--bianco);box-shadow:inset 0 0 0 1px var(--bianco)}
+.btn.secondo:hover,.btn.piccolo:hover{background:var(--bianco);color:var(--nero)}
+.btn.piccolo{min-height:44px;padding:.4rem 1.1rem;font-size:1.0625rem;white-space:nowrap}
+.dc{display:inline-block;background:var(--giallo);color:var(--nero);font-family:var(--testo);font-size:var(--t1);font-weight:400;letter-spacing:0;text-transform:none;line-height:1.35;padding:.05rem .4rem}
+.salta{position:absolute;left:var(--bordo);top:-100px;z-index:30;background:var(--bianco);color:var(--nero);padding:.7rem 1rem}
 .salta:focus{top:.5rem}
 
-/* Testata: bianca sopra la scelta, scura sopra il cielo del filmato, barra piena dopo l'apertura */
-.testata{position:fixed;top:0;left:0;right:0;z-index:20;height:var(--testata);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 var(--bordo);color:#fff;transition:color .3s ease}
-.testata::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--lucido);border-bottom:1px solid var(--china);opacity:0;transition:opacity .3s ease}
-.oltre .testata{color:var(--china)}
-.oltre .testata::before{opacity:1}
-.gira:not(.dentro) body:not(.oltre) .testata{color:var(--china)}
-.marchio{display:flex;align-items:center;gap:.7rem;text-decoration:none}
-.marchio svg{width:34px;height:34px;flex:none}
-.marchio b{display:block;font-weight:600;letter-spacing:.06em;text-transform:uppercase;line-height:1.1}
-.marchio span{display:block;font-family:var(--mono);font-size:.625rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
-.voci{display:none;gap:1.5rem;margin-left:auto;font-weight:500}
+/* Testata: la banda nera in alto, sempre uguale */
+.testata{position:fixed;top:0;left:0;right:0;z-index:20;height:var(--testata);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 var(--bordo);background:var(--nero);border-bottom:1px solid transparent;transition:border-color .3s ease}
+.oltre .testata{border-bottom-color:var(--riga)}
+.marchio{display:flex;align-items:center;gap:.6rem;text-decoration:none;min-height:44px}
+.marchio svg{width:28px;height:28px;flex:none;overflow:visible}
+.marchio b{display:block;white-space:nowrap;font-family:var(--titoli);font-weight:600;font-size:1.3125rem;letter-spacing:.06em;text-transform:uppercase;line-height:1}
+.marchio span{display:block;margin-top:.2rem;font-family:var(--titoli);font-weight:600;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--grigio)}
+.voci{display:none;gap:1.75rem;margin-left:auto;font-family:var(--titoli);font-weight:600;font-size:1.0625rem;letter-spacing:.08em;text-transform:uppercase}
 .voci a{text-decoration:none;padding:.6rem 0}
-.voci a:hover{text-decoration:underline;text-underline-offset:.3em}
+.voci a:hover{color:var(--tramonto)}
 @media (min-width:60rem){ .voci{display:flex} }
 
 /* ---------- APERTURA ----------
-   Senza JavaScript, con «riduci movimento» o con il risparmio dati: subito le tre scelte sull'ultima immagine.
-   Altrimenti il filmato parte da solo, senza scritte, e le tre scelte arrivano alla fine. */
-.apertura{position:relative;height:100vh;height:100svh;min-height:34rem;overflow:hidden;background:var(--china);color:#fff}
-.quadro,.quadro img,.quadro video{position:absolute;inset:0;width:100%;height:100%}
-.quadro img,.quadro video{object-fit:cover;object-position:38% 50%;display:block}
+   Come al cinema: il filmato sta tra due bande nere. Quando finisce (o si salta), sopra l'ultima immagine
+   arriva il titolo e la banda di sotto si alza con i tre capitoli.
+   Senza JavaScript, con «riduci movimento» o con il risparmio dati: subito le tre scelte. */
+.apertura{position:relative;height:100vh;height:100svh;min-height:36rem;overflow:hidden;background:var(--nero)}
+.quadro{position:absolute;left:0;right:0;top:var(--testata);bottom:calc(var(--banda) + env(safe-area-inset-bottom,0px));overflow:hidden}
+.quadro img,.quadro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% 50%;display:block}
 /* prima ancora del filmato: una versione minuscola e sfocata della prima immagine, scritta dentro la pagina (meno di 1 kB) */
 .gira .quadro{background:#8A7F78 url(data:image/webp;base64,UklGRgwBAABXRUJQVlA4IAABAAAwBwCdASowABsAPsFMn0snpCKhsAgA8BgJQBOmX9eF+kAiuj9I6g1g/S8kPTAR0R0dpDzz0tBwDY9xHNUdfdj55jAA/vOayIncYAgtx981wTlAlwPnc7PzKBdJpr/G2jML0sIcjcXJNEzZcScXU7vWwlT8rHI30BxSGZb2PujO12qEctzBpbLT3+qwa7PhCHhsixwhZs/Ci9xk2NU6GiJnfmY+O+FZ0EuNS/kVxH1CbK1peowxoW1cgO6oK3MPYT5w/pnnhmwCkMKxOMreYY29j26VEMpAOfAdW+IvLzfxfmFSS68VB4zfvynVS76SItWmFb+BKTpoK06TmXMpwAAA) 38% 50%/cover no-repeat}
 .quadro video{opacity:0}
@@ -114,80 +117,98 @@ img,video{max-width:100%}
 .quadro .fine:not([src]){visibility:hidden}
 .gira .quadro video{opacity:1}
 .gira .quadro .fine{opacity:0}
-.velo{position:absolute;left:0;right:0;pointer-events:none;background-repeat:no-repeat;transition:opacity .6s ease}
-/* velo chiaro in alto: per leggere la testata sopra il cielo, solo mentre il filmato gira */
-.velo.carta{top:0;height:22%;background-image:linear-gradient(to bottom,rgba(245,246,244,.88) 0%,rgba(245,246,244,.5) 45%,rgba(245,246,244,0) 96%);opacity:0}
-.gira:not(.dentro) .velo.carta{opacity:1}
-/* quando si entra in casa il velo in alto diventa scuro, per la testata bianca */
-.quadro::after{content:"";position:absolute;left:0;right:0;top:0;height:22%;pointer-events:none;opacity:0;transition:opacity .6s ease;background-image:linear-gradient(to bottom,rgba(17,20,23,.72) 0%,rgba(17,20,23,0) 96%);background-repeat:no-repeat}
-.gira.dentro .quadro::after{opacity:1}
-/* velo scuro: leggero in basso durante il filmato, pieno dietro le tre scelte */
-.velo.basso{bottom:0;height:24%;background-image:linear-gradient(to top,rgba(17,20,23,.8) 0%,rgba(17,20,23,0) 96%)}
-.velo.pieno{top:0;bottom:0;background-image:linear-gradient(to top,rgba(17,20,23,.94) 0%,rgba(17,20,23,.8) 50%,rgba(17,20,23,.5) 100%)}
-.gira .velo.pieno{opacity:0}
+/* velo scuro dietro il titolo, solo alla fine */
+.velo{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(10,10,11,.95) 0,rgba(10,10,11,.88) 42%,rgba(10,10,11,.8) 62%,rgba(10,10,11,.42) 80%,rgba(10,10,11,.1) 94%);transition:opacity .7s ease}
+.gira .velo{opacity:0}
 
-/* Le tre scelte */
-.scelta{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(1rem,3vh,2rem);padding:calc(var(--testata) + 1rem) var(--bordo) 4.75rem;transition:opacity .7s ease,transform .7s ease,visibility 0s}
-.gira .scelta{opacity:0;visibility:hidden;transform:translateY(16px);pointer-events:none;transition:opacity .3s ease,transform .3s ease,visibility 0s .3s}
-.scelta h1{margin:.5rem 0 0;font-size:var(--t7);font-weight:600;line-height:1;letter-spacing:-.01em}
-.porte{list-style:none;margin:0;padding:0;display:grid;gap:.75rem;grid-template-columns:repeat(3,minmax(0,1fr))}
-.porta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem 1rem;align-items:end;min-height:100%;padding:clamp(1rem,2vw,1.5rem);text-decoration:none;color:#fff;background:rgba(17,20,23,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9);transition:background-color .2s ease,color .2s ease}
-.porta:hover,.porta:focus-visible{background:#fff;color:var(--china)}
-.porta .m{grid-column:1 / -1;opacity:.9}
-.porta b{font-size:var(--t5);font-weight:600;line-height:1.1}
-.porta .cosa{grid-column:1;font-size:var(--t2)}
-.porta .freccia{grid-column:2;grid-row:2 / span 2;align-self:end;font-size:var(--t5);line-height:1}
+/* Titolo e tre capitoli */
+.scelta{position:absolute;left:0;right:0;top:var(--testata);bottom:calc(var(--banda) + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;justify-content:flex-end}
+.titolo{padding:0 var(--bordo) clamp(1.25rem,3svh,2.25rem);transition:opacity .7s ease .25s,transform .7s cubic-bezier(.2,.7,.2,1) .25s}
+.titolo .m{font-size:.9375rem;margin-bottom:.6rem}
+.scelta h1{margin:0;font-family:var(--titoli);font-weight:700;font-size:var(--t7);line-height:.86;text-transform:uppercase;letter-spacing:0}
+.capitoli{list-style:none;margin:0;padding:0;background:var(--nero);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.gira .scelta{visibility:hidden;pointer-events:none;transition:visibility 0s .5s}
+.gira .titolo{opacity:0;transform:translateY(20px);transition:opacity .3s ease,transform .3s ease}
+.gira .capitoli{transform:translateY(100%);transition:transform .45s ease}
+.capitolo{position:relative;display:grid;grid-template-columns:2.25rem minmax(0,1fr) 1.5rem;column-gap:.6rem;align-items:center;padding:.7rem var(--bordo);border-top:1px solid var(--riga);text-decoration:none}
+.capitolo::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--tramonto);transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+.capitolo:hover::before,.capitolo:focus-visible::before{transform:scaleX(1)}
+.capitolo:focus-visible{outline-offset:-3px}
+.capitolo .n{align-self:start;padding-top:.2rem;font-family:var(--titoli);font-weight:600;font-size:1.0625rem;letter-spacing:.06em;color:var(--tramonto)}
+.capitolo b{display:block;font-family:var(--titoli);font-weight:600;font-size:var(--t5);line-height:1.02;letter-spacing:.02em;text-transform:uppercase;transition:color .2s ease}
+.capitolo:hover b{color:var(--tramonto)}
+.capitolo .cosa{display:block;margin-top:.15rem;font-size:var(--t1);color:var(--grigio)}
+.capitolo svg{width:22px;height:22px;justify-self:end}
 
-/* Riga in basso: nota e comando del filmato */
-.sotto{position:absolute;left:var(--bordo);right:var(--bordo);bottom:calc(1rem + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.sotto .m{opacity:.9}
-.comando{font:inherit;font-family:var(--mono);font-size:var(--t1);letter-spacing:.08em;text-transform:uppercase;min-height:44px;padding:.4rem .9rem;background:var(--china);color:#fff;border:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);cursor:pointer}
-.comando:hover{background:#fff;color:var(--china)}
+/* Banda in basso: nota, comando del filmato e linea che avanza */
+.sotto{position:absolute;left:0;right:0;bottom:0;z-index:2;height:calc(var(--banda) + env(safe-area-inset-bottom,0px));padding:0 var(--bordo) env(safe-area-inset-bottom,0px);display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--nero);border-top:1px solid var(--riga)}
+.sotto p{margin:0;font-size:.8125rem;color:var(--grigio)}
+.comando{font-family:var(--titoli);font-weight:600;font-size:.9375rem;letter-spacing:.1em;text-transform:uppercase;min-height:44px;padding:.3rem .9rem;background:transparent;color:var(--bianco);border:0;box-shadow:inset 0 0 0 1px rgba(244,241,234,.55);cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.comando:hover{background:var(--bianco);color:var(--nero)}
 html:not(.js) .comando{display:none}
-.avanza{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--rosso);transform-origin:0 50%;transform:scaleX(0);will-change:transform;opacity:0}
+.avanza{position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--tramonto);transform-origin:0 50%;transform:scaleX(0);will-change:transform;opacity:0}
 .gira .avanza{opacity:1}
 
 @media (max-aspect-ratio:1/1){
   .quadro img,.quadro video{object-position:50% 50%}
   .gira .quadro{background-image:url(data:image/webp;base64,UklGRvAAAABXRUJQVlA4IOQAAADQBgCdASobADAAPr1In0qnJCKhurM4AOAXiUATpmAA5Ahm/oOhCeElub1sUZrsv9itl+onVj2As5ym/ZKgDAAA/vT5fSk+OC3UPuHRcjTMZ4BUpmfdOrJ8NduzgykjLZqXGlvb7vyjX0p3q36n1ru7ibg3nuJqHYRPxh/9wSNaCqggWe6gkNN/w0sJthm4izZ/xDKy4RJ/sqMYeIT8Br8y32iE83cy6KjOaYZyIS/8HOJ+ctDVbxZVET/3kGaW8wgoxPFd/ffeM72Y4Buj+bXSW+j/G8x2bx2GuG638TnxzAAeIAA=);background-position:50% 50%}
 }
-@media (max-width:47.99rem){
-  .porte{grid-template-columns:1fr;gap:.5rem}
-  .porta{padding:.9rem 1rem}
+@media (max-width:51.24rem){
   .marchio span{display:none}
-  .testata .btn{padding:.5rem .8rem}
 }
-@media (max-width:47.99rem) and (max-height:43rem){
-  .porta .cosa{display:none}
-  .porta .freccia{grid-row:2}
+/* telefoni stretti: testata più compatta, sempre su una riga */
+@media (max-width:24rem){
+  .marchio{gap:.5rem}
+  .marchio svg{width:24px;height:24px}
+  .marchio b{font-size:1.125rem;letter-spacing:.04em}
+  .btn.piccolo{padding:.35rem .75rem;font-size:.9375rem;letter-spacing:.06em}
+}
+/* telefoni bassi: le descrizioni dei capitoli si tolgono, per far stare tutto nello schermo */
+@media (max-width:51.24rem) and (max-height:42rem){
+  .capitolo .cosa{display:none}
+  .capitolo{padding-top:.75rem;padding-bottom:.75rem}
+}
+@media (min-width:51.25rem){
+  .titolo .m{font-size:1.125rem}
+  .velo{background:linear-gradient(90deg,rgba(10,10,11,.9) 0,rgba(10,10,11,.72) 34%,rgba(10,10,11,.3) 60%,rgba(10,10,11,.04) 80%),linear-gradient(0deg,rgba(10,10,11,.6) 0,rgba(10,10,11,0) 40%)}
+  .capitoli{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--riga)}
+  .capitoli li+li .capitolo{border-left:1px solid var(--riga)}
+  .capitolo{height:100%;grid-template-columns:2.75rem minmax(0,1fr) 1.5rem;align-items:start;padding:1.5rem 1.75rem 1.4rem var(--bordo);border-top:0}
+  .capitoli li+li .capitolo{padding-left:2.5rem}
+  .capitolo::before{top:0}
+  .capitolo .n{font-size:1.25rem;padding-top:.3rem}
+  .capitolo .cosa{font-size:var(--t2)}
+  .capitolo svg{margin-top:.35rem}
 }
 
 /* ---------- DOPO L'APERTURA: il sito che spiega ---------- */
-.blocco{padding:clamp(3rem,8vw,6rem) var(--bordo);border-top:1px solid var(--china)}
-.blocco > .m{color:var(--grafite)}
-.blocco h2{font-size:var(--t6);font-weight:600;line-height:1.05;margin:.5rem 0 1.5rem;max-width:20ch;text-wrap:balance}
-.blocco .intro{font-size:var(--t3);max-width:52ch;margin:0 0 2rem}
-.torna{display:inline-block;margin-top:2rem;font-weight:600;text-underline-offset:.2em}
-.quattro{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));border-top:1px solid var(--china);border-left:1px solid var(--china)}
-.quattro li{border-right:1px solid var(--china);border-bottom:1px solid var(--china);background:var(--foglio)}
-.quattro a{display:flex;flex-direction:column;gap:.5rem;min-height:100%;padding:1.25rem;text-decoration:none}
-.quattro a:hover b{color:var(--rosso)}
-.quattro .m{color:var(--grafite)}
-.quattro b{font-size:var(--t5);font-weight:600;line-height:1.1}
-.quattro span.v{margin-top:auto;padding-top:1rem;font-weight:600;text-decoration:underline;text-underline-offset:.2em}
+.blocco{padding:clamp(3.5rem,9vw,7rem) var(--bordo);border-top:1px solid var(--riga)}
+.blocco h2{font-family:var(--titoli);font-size:var(--t6);font-weight:700;line-height:.92;text-transform:uppercase;margin:.75rem 0 1.5rem;max-width:22ch;text-wrap:balance}
+.blocco .intro{font-size:var(--t3);max-width:52ch;margin:0 0 2.25rem;color:var(--bianco)}
+.torna{display:inline-flex;align-items:center;min-height:44px;margin-top:1.5rem;font-family:var(--titoli);font-weight:600;font-size:1.0625rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;text-decoration-color:var(--tramonto);text-underline-offset:.35em}
+.torna:hover{color:var(--tramonto)}
+.quattro{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));border-top:1px solid var(--riga)}
+.quattro a{position:relative;display:flex;flex-direction:column;gap:.5rem;min-height:100%;padding:1.5rem 1.25rem 1.5rem 0;border-bottom:1px solid var(--riga);text-decoration:none}
+.quattro a::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--tramonto);transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+.quattro a:hover::before{transform:scaleX(1)}
+.quattro b{font-family:var(--titoli);font-size:var(--t4);font-weight:600;line-height:1.05;letter-spacing:.02em;text-transform:uppercase}
+.quattro span:not(.m){color:var(--grigio)}
+.quattro span.v{margin-top:auto;padding-top:1rem;color:var(--bianco);font-family:var(--titoli);font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;text-decoration-color:var(--tramonto);text-underline-offset:.35em}
+@media (min-width:51.25rem){
+  .quattro li+li a{padding-left:1.5rem;border-left:1px solid var(--riga)}
+}
 .case{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.25rem}
-.casa{border:1px solid var(--china);background:var(--foglio);display:flex;flex-direction:column}
-.casa .foto{aspect-ratio:4/3;border-bottom:1px solid var(--china);background:repeating-linear-gradient(45deg,transparent 0 9px,var(--linea) 9px 10px);display:flex;align-items:flex-start;padding:.75rem}
-.casa .dati{padding:1rem;display:grid;gap:.4rem}
-.casa .m{color:var(--grafite)}
-.rete{list-style:none;margin:0;padding:0;border-top:1px solid var(--china)}
-.rete li{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:1rem;padding:1rem 0;border-bottom:1px solid var(--linea);align-items:baseline}
-.rete .m{color:var(--grafite)}
-.contatti{background:var(--china);color:#fff}
-.contatti > .m{color:#C9CDD1}
-.contatti .btn.secondo{color:#fff;box-shadow:inset 0 0 0 1px #fff}
+.casa{border:1px solid var(--riga);display:flex;flex-direction:column}
+/* finché non ci sono foto vere: un riquadro con le bande del cinema e il posto per la foto */
+.casa .foto{aspect-ratio:4/3;border-bottom:1px solid var(--riga);background:repeating-linear-gradient(45deg,transparent 0 9px,var(--riga) 9px 10px);box-shadow:inset 0 14px 0 var(--nero),inset 0 -14px 0 var(--nero);display:flex;align-items:flex-start;padding:1.5rem .75rem}
+.casa .dati{padding:1rem;display:grid;gap:.5rem;justify-items:start}
+.rete{list-style:none;margin:0;padding:0;border-top:1px solid var(--riga)}
+.rete li{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--riga);align-items:baseline}
+.rete li .m{font-size:1.0625rem;letter-spacing:.06em}
+.contatti h2{max-width:none}
 .azioni{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
-.piede{padding:1.5rem var(--bordo);border-top:1px solid var(--china);display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between;color:var(--grafite)}
+.piede{padding:1.25rem var(--bordo) calc(1.25rem + env(safe-area-inset-bottom,0px));border-top:1px solid var(--riga);display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between;font-size:.8125rem;color:var(--grigio)}
+.piede .m{font-size:.8125rem;color:var(--grigio)}
 
 @media (prefers-reduced-motion:reduce){ *{transition:none !important} html{scroll-behavior:auto} }
 </style>
@@ -197,13 +218,13 @@ html:not(.js) .comando{display:none}
 
 <header class="testata">
   <a class="marchio" href="#" aria-label="Studio Desideri, inizio pagina">
-    <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M26 16v88h84" fill="none" stroke="currentColor" stroke-width="13"/><path d="M26 22a82 82 0 0 1 82 82" fill="none" stroke="#C8251C" stroke-width="5"/></svg>
+    <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M26 16v88h84" fill="none" stroke="currentColor" stroke-width="13"/><path d="M26 22a82 82 0 0 1 82 82" fill="none" stroke="#F2A77F" stroke-width="5"/></svg>
     <div><b>Studio Desideri</b><span>Geometri &amp; Immobiliare · dal 1985</span></div>
   </a>
   <nav class="voci" aria-label="Sezioni">
     <a href="#geometri">Geometri</a>
     <a href="#vendere">Vendere</a>
-    <a href="#case">Case in vendita</a>
+    <a href="#case">Case</a>
   </nav>
   <a class="btn piccolo" href="#contatti">Parla con noi</a>
 </header>
@@ -237,29 +258,27 @@ html:not(.js) .comando{display:none}
       else SD.ultima();
     })();
     </script>
-    <div class="velo carta"></div>
-    <div class="velo basso"></div>
-    <div class="velo pieno"></div>
+    <div class="velo"></div>
   </div>
 
   <!-- Testi provvisori: i definitivi arrivano dopo -->
   <div class="scelta" id="scelta">
-    <div>
-      <p class="m">Scegli da dove partire <span class="dc">testi provvisori</span></p>
-      <h1>Cosa ti serve?</h1>
+    <div class="titolo">
+      <p class="m">Dal 1985 · Lamporecchio, Toscana <span class="dc">testi provvisori</span></p>
+      <h1>Cosa<br>ti serve?</h1>
     </div>
-    <ul class="porte">
-      <li><a class="porta" href="#geometri"><span class="m">01 · Geometri</span><b>Mi serve un geometra</b><span class="cosa">Pratiche, catasto, misure, successioni.</span><span class="freccia" aria-hidden="true">→</span></a></li>
-      <li><a class="porta" href="#vendere"><span class="m">02 · Vendere</span><b>Voglio vendere casa</b><span class="cosa">Prima le carte a posto, poi la vendita.</span><span class="freccia" aria-hidden="true">→</span></a></li>
-      <li><a class="porta" href="#case"><span class="m">03 · Comprare</span><b>Voglio vedere le case</b><span class="cosa">Gli immobili che seguiamo noi.</span><span class="freccia" aria-hidden="true">→</span></a></li>
+    <ul class="capitoli">
+      <li><a class="capitolo" href="#geometri"><span class="n">01</span><span><b>Mi serve un geometra</b><span class="cosa">Catasto, successioni, pratiche edilizie, misure.</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+      <li><a class="capitolo" href="#vendere"><span class="n">02</span><span><b>Voglio vendere casa</b><span class="cosa">Prima controlliamo le carte, poi si vende.</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+      <li><a class="capitolo" href="#case"><span class="n">03</span><span><b>Cerco casa</b><span class="cosa">Le case che seguiamo noi, con le carte controllate prima.</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
     </ul>
   </div>
 
   <div class="sotto">
-    <p class="m">Filmato illustrativo</p>
+    <p>Filmato illustrativo</p>
     <button type="button" class="comando" id="comando">Guarda la presentazione</button>
+    <div class="avanza" id="avanza" aria-hidden="true"></div>
   </div>
-  <div class="avanza" id="avanza" aria-hidden="true"></div>
 </section>
 
 <section class="blocco" id="geometri">
@@ -287,7 +306,7 @@ html:not(.js) .comando{display:none}
 </section>
 
 <section class="blocco" id="case">
-  <p class="m">03 · Case in vendita</p>
+  <p class="m">03 · Cerco casa</p>
   <h2>Ogni casa con la sua scheda di controllo.</h2>
   <p class="intro">Qui arrivano gli immobili veri, con foto vere. <span class="dc">dopo l'apertura dell'agenzia</span></p>
   <div class="case">
@@ -324,7 +343,7 @@ html:not(.js) .comando{display:none}
 
 <script>
 /* Presentazione che parte da sola. Scritto a mano per questo progetto, nessuna libreria.
-   Il filmato è illustrativo (vedi docs/CREDITI.md), in due versioni: orizzontale e verticale.
+   Il filmato è illustrativo (vedi docs/CREDITI.md): orizzontale o verticale, in AV1 o H.264.
    Alla fine, o quando si preme «Salta», restano le tre scelte. */
 (function(){
   'use strict';
@@ -332,10 +351,9 @@ html:not(.js) .comando{display:none}
   var apertura=d.getElementById('apertura'), film=d.getElementById('filmato');
   var comando=d.getElementById('comando'), avanza=d.getElementById('avanza'), salta=d.getElementById('salta-film');
   var SD=window.SD;   /* preparato in testa alla pagina: formato scelto e primo avvio */
-  var DENTRO=.86;     /* da qui in poi si entra in casa: la testata diventa bianca */
   var giro=null, visto=false;
 
-  /* Fine dell'apertura: la testata diventa una barra piena */
+  /* Dopo l'apertura la testata prende una riga sotto */
   function testata(){ corpo.classList.toggle('oltre', apertura.getBoundingClientRect().bottom<=72); }
   window.addEventListener('scroll',testata,{passive:true}); testata();
 
@@ -344,14 +362,13 @@ html:not(.js) .comando{display:none}
     if(!radice.classList.contains('gira')) return;
     var t=film.duration?film.currentTime/film.duration:0;
     avanza.style.transform='scaleX('+t.toFixed(4)+')';
-    radice.classList.toggle('dentro', t>DENTRO);
     giro=requestAnimationFrame(passo);
   }
 
   /* Mostra le tre scelte */
   function scelta(){
     SD.ultima();
-    radice.classList.remove('gira','dentro');
+    radice.classList.remove('gira');
     film.pause();
     comando.textContent=visto?'Rivedi la presentazione':'Guarda la presentazione';
   }
