@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Studio Desideri · logo, blu e terracotta</title>
+<meta name="claude:search" content="Logo di uno studio di geometri e immobiliare su fondo blu quasi nero con tetto e linea in terracotta: dieci tonalità di terracotta dalla più accesa al rosso, con contrasti, versione chiara per la carta e uno strumento per provare fondo, colore e spessore.">
+<style>
+/* Pagina di presentazione. I loghi sono file SVG disegnati con i caratteri veri (Playfair Display e Raleway, licenza OFL),
+   trasformati in tracciati: la pagina non carica caratteri esterni. */
+:root{--inchiostro:#1E2724;--mattone:#8E2B11;--carta:#F3EEE4;--riga:#DDD5C6;--grigio:#5E6663}
+*{box-sizing:border-box}
+body{margin:0;background:var(--carta);color:var(--inchiostro);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+header,main,.cfg{border:1px solid var(--riga);background:#fff;padding:1rem}
+.cfg-vista{--t:#1E2724;--a:#C29A64;--f:#F3EEE4;background:var(--f);border:1px solid var(--riga);padding:1.25rem;min-height:9rem;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.cfg-vista svg{width:100%;height:auto;max-height:14rem}
+fieldset{border:0;padding:0;margin:1rem 0 0}
+legend{font-weight:600;font-size:.9375rem;margin-bottom:.4rem}
+.opz{display:flex;flex-wrap:wrap;gap:.4rem}
+.opz button{min-height:44px;padding:.5rem .8rem;border:1px solid var(--riga);background:var(--carta);color:var(--inchiostro);font:inherit;font-size:.875rem;border-radius:2rem;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem}
+.opz button[aria-pressed=true]{background:var(--inchiostro);color:#fff;border-color:var(--inchiostro)}
+.opz button:focus-visible,#cfg-copia:focus-visible{outline:2px solid var(--mattone);outline-offset:2px}
+.opz i{width:.9rem;height:.9rem;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.cfg-scelta{margin:1rem 0 0;font-size:.9375rem}
+#cfg-copia{min-height:44px;padding:.5rem 1rem;border:1px solid var(--mattone);background:#fff;color:var(--mattone);font:inherit;font-weight:600;border-radius:2rem;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.cfg-vista{transition:none}}
+footer{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+header{padding-top:2.25rem}
+.m{font-size:.8125rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mattone);margin:0 0 .5rem;font-weight:600}
+h1,h2{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:clamp(2rem,6vw,3.25rem);line-height:1.05;margin:0 0 1rem}
+h2{font-size:1.5rem;margin:2.75rem 0 1rem;padding-top:1.5rem;border-top:1px solid var(--riga)}
+h3{font-size:1.0625rem;margin:1.75rem 0 .75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--grigio)}
+p{margin:0 0 1rem;max-width:44rem}
+.nota{color:var(--grigio);font-size:.9375rem}
+img{display:block;max-width:100%;height:auto}
+/* foglio 10 in 1 */
+.foglio{display:grid;grid-template-columns:repeat(2,1fr);gap:0;background:#fff;border:1px solid var(--riga)}
+.foglio .f{position:relative;margin:0;padding:1.25rem .9rem .75rem;border:0 solid var(--riga);border-width:0 1px 1px 0;display:flex;flex-direction:column;justify-content:space-between;gap:.5rem}
+.foglio .f:nth-child(2n){border-right:0}
+.foglio .f img{width:100%;aspect-ratio:16/10;object-fit:contain}
+.foglio .n{position:absolute;top:.5rem;left:.6rem;font-size:.75rem;font-weight:700;color:var(--mattone);letter-spacing:.08em}
+.foglio figcaption{font-size:.8125rem;color:var(--grigio);text-align:center}
+.foglio .cons{background:#FBF6EC}
+@media (min-width:52rem){.foglio{grid-template-columns:repeat(5,1fr)}.foglio .f:nth-child(2n){border-right:1px solid var(--riga)}.foglio .f:nth-child(5n){border-right:0}}
+/* schede */
+.lista{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+.logo{border:1px solid var(--riga);background:#fff}
+.logo .vista{background:var(--carta);padding:1.5rem 1rem;border-bottom:1px solid var(--riga)}
+.logo .vista img{width:100%;aspect-ratio:16/9;object-fit:contain}
+.logo .t{padding:.9rem 1rem 1rem}
+.logo b{display:block;font-size:1.0625rem}
+.logo span{display:block;color:var(--grigio);font-size:.9375rem}
+.logo.consiglio{outline:2px solid var(--mattone)}
+.logo.consiglio b::after{content:"  · consigliato";color:var(--mattone)}
+details{margin-top:.75rem}
+summary{cursor:pointer;color:var(--mattone);font-weight:600;font-size:.9375rem;padding:.35rem 0}
+details img{margin-top:.5rem;background:var(--carta);border:1px solid var(--riga)}
+/* prove */
+.griglia{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));padding:1rem;border:1px solid var(--riga)}
+.griglia figure{margin:0}
+.griglia img{width:100%;aspect-ratio:16/10;object-fit:contain}
+.griglia figcaption{font-size:.75rem;text-align:center;margin-top:.25rem}
+.scuro{background:var(--inchiostro);color:#C9CFC9}
+.chiaro{background:#fff;color:var(--grigio)}
+.piccoli{background:#fff;border:1px solid var(--riga);padding:.5rem 1rem;overflow-x:auto}
+.riga-p{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center;padding:.75rem 0;border-bottom:1px solid var(--riga)}
+.riga-p:last-child{border-bottom:0}
+.riga-p b{width:100%;color:var(--mattone);font-size:.8125rem}
+.icone{display:flex;flex-wrap:wrap;gap:2rem;align-items:flex-end;background:#fff;border:1px solid var(--riga);padding:1rem}
+.icone figure{margin:0;display:flex;gap:1rem;align-items:flex-end}
+.icone figcaption{font-size:.8125rem;color:var(--grigio)}
+.tab{background:#E9E4DA;border-radius:.6rem .6rem 0 0;display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .8rem;font-size:.8125rem;color:#333}
+/* biglietti */
+.biglietti{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+.bv{aspect-ratio:85/55;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.12),0 6px 18px rgba(30,39,36,.12);display:flex;align-items:center;justify-content:center;padding:9%}
+.bv.fronte{background:var(--carta)}
+.bv.retro{background:var(--inchiostro)}
+.bv img{max-height:100%;width:auto}
+.bv.retro img{height:52%}
+.bvc{font-size:.875rem;color:var(--grigio);margin:.4rem 0 1rem}
+.cfg{border:1px solid var(--riga);background:#fff;padding:1rem}
+.cfg-vista{--t:#1E2724;--a:#C29A64;--f:#F3EEE4;background:var(--f);border:1px solid var(--riga);padding:1.25rem;min-height:9rem;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.cfg-vista svg{width:100%;height:auto;max-height:14rem}
+fieldset{border:0;padding:0;margin:1rem 0 0}
+legend{font-weight:600;font-size:.9375rem;margin-bottom:.4rem}
+.opz{display:flex;flex-wrap:wrap;gap:.4rem}
+.opz button{min-height:44px;padding:.5rem .8rem;border:1px solid var(--riga);background:var(--carta);color:var(--inchiostro);font:inherit;font-size:.875rem;border-radius:2rem;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem}
+.opz button[aria-pressed=true]{background:var(--inchiostro);color:#fff;border-color:var(--inchiostro)}
+.opz button:focus-visible,#cfg-copia:focus-visible{outline:2px solid var(--mattone);outline-offset:2px}
+.opz i{width:.9rem;height:.9rem;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.cfg-scelta{margin:1rem 0 0;font-size:.9375rem}
+#cfg-copia{min-height:44px;padding:.5rem 1rem;border:1px solid var(--mattone);background:#fff;color:var(--mattone);font:inherit;font-weight:600;border-radius:2rem;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.cfg-vista{transition:none}}
+footer{padding:1.5rem 1.25rem 3rem;color:var(--grigio);font-size:.8125rem;border-top:1px solid var(--riga);margin-top:2.75rem}
+.righe{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+.righe figure{margin:0;border:1px solid var(--riga);background:#fff}
+.righe img{background:var(--carta);padding:.75rem;width:100%;aspect-ratio:16/8;object-fit:contain;border-bottom:1px solid var(--riga)}
+.righe figcaption{padding:.7rem .9rem;font-size:.9375rem;color:var(--grigio)}
+.righe b{color:var(--inchiostro)}
+.righe .si{outline:2px solid var(--mattone)}
+.righe .no figcaption b{text-decoration:line-through;text-decoration-color:var(--mattone)}
+.fonti{font-size:.875rem;color:var(--grigio);padding-left:1.1rem}
+.fonti li{margin-bottom:.5rem}
+.fonti a{color:var(--mattone);word-break:break-word}
+main ul{padding-left:1.1rem;max-width:44rem}
+main ul li{margin-bottom:.6rem}
+.top3{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));margin:1rem 0}
+.top3 article{border:1px solid var(--riga);background:#fff;padding:1rem}
+.top3 .pos{font-size:.75rem;font-weight:700;letter-spacing:.12em;color:var(--mattone);text-transform:uppercase}
+.top3 h3{margin:.25rem 0 .5rem;color:var(--inchiostro)}
+.camp{display:flex;gap:.4rem;margin:.5rem 0}
+.camp span{width:2.5rem;height:2.5rem;border-radius:.3rem;border:1px solid rgba(0,0,0,.12)}
+.avviso{background:#FFF6D6;border-left:4px solid #E0B400;padding:.75rem 1rem;margin:1rem 0}
+.scala{display:grid;grid-template-columns:repeat(5,1fr);gap:.35rem;margin:1rem 0}
+.scala div{aspect-ratio:1;border-radius:.4rem;display:flex;align-items:flex-end;justify-content:center;font-size:.75rem;font-weight:700;color:#F3EEE4;padding-bottom:.3rem}
+.gruppo{font-size:.8125rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--grigio);margin:1.75rem 0 .5rem}
+.coppia{border:1px solid var(--riga);background:#fff;margin-bottom:1rem}
+.coppia .s{background:#131B2B;padding:1rem}
+.coppia .c{background:var(--carta);padding:1rem;border-top:1px solid var(--riga)}
+.coppia img{width:100%;height:auto}
+.coppia .t{padding:.75rem 1rem;font-size:.9375rem}
+.coppia .t b{display:block;font-size:1.0625rem}
+.coppia .t i{display:inline-block;width:1rem;height:1rem;border-radius:50%;vertical-align:-2px;margin-right:.35rem}
+.coppia.cons{outline:2px solid var(--mattone)}
+.coppia .bassa{color:#8A5A00}
+.cfg-vista{min-height:10rem}
+@media (min-width:52rem){.coppie{display:grid;grid-template-columns:1fr 1fr;gap:1rem}}
+</style>
+</head>
+<body>
+<header>
+  <p class="m">Logo · blu e terracotta · 9 dicembre 2026</p>
+  <h1>Blu quasi nero e terracotta</h1>
+  <p>La tua scelta: <strong>tetto col comignolo, DESIDERI maiuscolo, data nel tetto, «PROGETTI &amp; REAL ESTATE», nessuna frase</strong>. Fondo <strong>blu quasi nero</strong> (#131B2B), scritte crema, e tetto e linea in terracotta.</p>
+  <p>Qui sotto trovi dieci terracotta (68–77): dal più acceso, verso il rosso, e due «bruciati» che si fermano prima del marrone. Ogni logo è mostrato due volte: sul blu (la versione principale) e sul chiaro (per carta intestata, documenti, timbri).</p>
+  <div class="scala"><div style="background:#E07A45" title="Arancio cotto">68</div><div style="background:#DA6A3A" title="Terracotta accesa">69</div><div style="background:#CF6238" title="Terracotta viva">70</div><div style="background:#C4623B" title="Terracotta classica">71</div><div style="background:#B85A34" title="Coppo">72</div><div style="background:#C95440" title="Terracotta rossiccia">73</div><div style="background:#C24A36" title="Rosso terracotta">74</div><div style="background:#B8432F" title="Mattone rosso">75</div><div style="background:#B8693F" title="Cotto bruciato">76</div><div style="background:#A9603A" title="Terra di Siena">77</div></div>
+  <p class="nota">Ho lasciato fuori due colori: il <strong>rosso pompeiano</strong> (#B03A2E), perché sul blu scuro scende sotto 3 : 1 e il tetto quasi sparisce, e il <strong>marrone</strong> vero, come mi hai detto. Le scritte crema sul blu quasi nero hanno contrasto 14,9 : 1.</p>
+</header>
+<main>
+  <h2>I dieci terracotta</h2>
+  <p class="gruppo">Accesi</p><div class="coppie"><article class="coppia" id="t68"><div class="s"><img src="img/g10/arancio-scuro.svg" alt="Logo 68 su blu quasi nero, dettagli Arancio cotto" loading="lazy"></div><div class="c"><img src="img/g10/arancio-chiaro.svg" alt="Logo 68 su fondo chiaro" loading="lazy"></div><div class="t"><b><i style="background:#E07A45"></i>68 · Arancio cotto</b>#E07A45 · contrasto sul blu 5,8 : 1 · sulla carta 2,6 : 1 <span class="bassa">(sotto 3 : 1: sulla carta si vede poco)</span></div></article><article class="coppia" id="t69"><div class="s"><img src="img/g10/acceso-scuro.svg" alt="Logo 69 su blu quasi nero, dettagli Terracotta accesa" loading="lazy"></div><div class="c"><img src="img/g10/acceso-chiaro.svg" alt="Logo 69 su fondo chiaro" loading="lazy"></div><div class="t"><b><i style="background:#DA6A3A"></i>69 · Terracotta accesa</b>#DA6A3A · contrasto sul blu 5,0 : 1 · sulla carta 3,0 : 1 <span class="bassa">(sotto 3 : 1: sulla carta si vede poco)</span></div></article></div><p class="gruppo">Classici</p><div class="coppie"><article class="coppia" id="t70"><div class="s"><img src="img/g10/viva-scuro.svg" alt="Logo 70 su blu quasi nero, dettagli Terracotta viva" loading="lazy"></div><div class="c"><img src="img/g10/viva-chiaro.svg" alt="Logo 70 su fondo chiaro" loading="lazy"></div><div class="t"><b><i style="background:#CF6238"></i>70 · Terracotta viva</b>#CF6238 · contrasto sul blu 4,5 : 1 · sulla carta 3,3 : 1</div></article><article class="coppia cons" id="t71"><div class="s"><img src="img/g10/classica-scuro.svg" alt="Logo 71 su blu quasi nero, dettagli Terracotta classica" loading="lazy"></div><div class="c"><img src="img/g10/classica-chiaro.svg" alt="Logo 71 su fondo chiaro" loading="lazy"></div><div class="t"><b><i style="background:#C4623B"></i>71 · Terracotta classica · consigliato</b>#C4623B · contrasto sul blu 4,2 : 1 · sulla carta 3,5 : 1</div></article><article class="coppia" id="t72"><div class="s"><img src="img/g10/coppo-scuro.svg" alt="Logo 72 su blu quasi nero, dettagli Coppo" loading="lazy"></div><div class="c"><img src="img/g10/coppo-chiaro.svg" alt="Logo 72 su fondo chiaro" loading="lazy"></div><div class="t"><b><i style="background:#B85A34"></i>72 · Coppo</b>#B85A34 · contrasto sul blu 3,7 : 1 · sulla carta 4,0 : 1</div></article></div><p class="gruppo">Verso il rosso</p><div class="coppie"><article class="coppia" id="t73"><div class="s"><img src="img/g10/rossiccia-scuro.svg" alt="Logo 73 su blu quasi nero, dettagli Terracotta rossiccia" loading="lazy"></div><div class="c"><img src="img/g10/rossiccia-chiaro.svg" alt="Logo 73 su fondo chiaro" loading="lazy"></div><div class="t"><b><i style="background:#C95440"></i>73 · Terracotta rossiccia · seconda scelta</b>#C95440 · contrasto sul blu 4,0 : 1 · sulla carta 3,8 : 1</div></article><article class="coppia" id="t74"><div class="s"><img src="img/g10/rossa-scuro.svg" alt="Logo 74 su blu quasi nero, dettagli Rosso terracotta" loading="lazy"></div><div class="c"><img src="img/g10/rossa-chiaro.svg" alt="Logo 74 su fondo chiaro" loading="lazy"></div><div class="t"><b><i style="background:#C24A36"></i>74 · Rosso terracotta</b>#C24A36 · contrasto sul blu 3,5 : 1 · sulla carta 4,2 : 1</div></article><article class="coppia" id="t75"><div class="s"><img src="img/g10/mattone-scuro.svg" alt="Logo 75 su blu quasi nero, dettagli Mattone rosso" loading="lazy"></div><div class="c"><img src="img/g10/mattone-chiaro.svg" alt="Logo 75 su fondo chiaro" loading="lazy"></div><div class="t"><b><i style="background:#B8432F"></i>75 · Mattone rosso</b>#B8432F · contrasto sul blu 3,2 : 1 · sulla carta 4,7 : 1</div></article></div><p class="gruppo">Bruciati (prima del marrone)</p><div class="coppie"><article class="coppia" id="t76"><div class="s"><img src="img/g10/bruciato-scuro.svg" alt="Logo 76 su blu quasi nero, dettagli Cotto bruciato" loading="lazy"></div><div class="c"><img src="img/g10/bruciato-chiaro.svg" alt="Logo 76 su fondo chiaro" loading="lazy"></div><div class="t"><b><i style="background:#B8693F"></i>76 · Cotto bruciato</b>#B8693F · contrasto sul blu 4,2 : 1 · sulla carta 3,5 : 1</div></article><article class="coppia" id="t77"><div class="s"><img src="img/g10/siena-scuro.svg" alt="Logo 77 su blu quasi nero, dettagli Terra di Siena" loading="lazy"></div><div class="c"><img src="img/g10/siena-chiaro.svg" alt="Logo 77 su fondo chiaro" loading="lazy"></div><div class="t"><b><i style="background:#A9603A"></i>77 · Terra di Siena</b>#A9603A · contrasto sul blu 3,6 : 1 · sulla carta 4,1 : 1</div></article></div>
+
+  <h2>Prova tu</h2>
+  <p>Scegli il fondo, il terracotta e lo spessore di tetto e linea. Con le linee più spesse la differenza tra i colori si vede meglio, e il logo regge meglio in piccolo.</p>
+  <div class="cfg">
+    <div id="cfg-vista" class="cfg-vista" aria-live="polite"></div>
+    <fieldset><legend>Fondo</legend><div class="opz" id="o-fondo"></div></fieldset>
+    <fieldset><legend>Terracotta</legend><div class="opz" id="o-terra"></div></fieldset>
+    <fieldset><legend>Tetto e linea</legend><div class="opz" id="o-spess"></div></fieldset>
+    <p class="cfg-scelta"><span id="cfg-testo"></span> <button type="button" id="cfg-copia">Copia</button></p>
+  </div>
+
+  <h2>Le prove</h2>
+  <h3>Linee normali o più spesse</h3>
+  <div class="coppie">
+    <div class="coppia"><div class="s"><img src="img/g10/classica-scuro.svg" alt="71 con linee normali"></div><div class="t">71 · linee normali (0,9 dello spessore base)</div></div>
+    <div class="coppia"><div class="s"><img src="img/g10/classica-scuro-spesso.svg" alt="71 con linee più spesse"></div><div class="t">71 · linee più spesse (1,4)</div></div>
+  </div>
+  <h3>Sul biglietto da visita</h3>
+  <p class="nota">85 × 55 mm. Davanti il blu, dietro il chiaro. Solo il logo: nomi e contatti quando sono confermati.</p>
+  <div class="biglietti">
+    <div><div class="bv retro" style="background:#131B2B"><img src="img/g10/classica-scuro.svg" alt="Biglietto, fronte su blu: 71" style="height:auto;width:100%"></div><p class="bvc">71 · fronte</p></div>
+    <div><div class="bv fronte"><img src="img/g10/classica-chiaro.svg" alt="Biglietto, retro chiaro: 71"></div><p class="bvc">71 · retro chiaro</p></div>
+    <div><div class="bv retro" style="background:#131B2B"><img src="img/g10/rossiccia-scuro.svg" alt="Biglietto, fronte su blu: 73" style="height:auto;width:100%"></div><p class="bvc">73 · fronte</p></div>
+  </div>
+  <h3>In piccolo</h3>
+  <p class="nota">240, 160 e 110 pixel. A 110 la data nel tetto non si legge: per i formati piccolissimi useremo una versione senza data.</p>
+  <div class="piccoli" style="background:#131B2B">
+    <div class="riga-p" style="border-color:#2A3346"><b style="color:#E0A080">71 · linee normali</b><img src="img/g10/classica-scuro.svg" alt="" style="width:240px"><img src="img/g10/classica-scuro.svg" alt="" style="width:160px"><img src="img/g10/classica-scuro.svg" alt="" style="width:110px"></div>
+    <div class="riga-p" style="border-color:#2A3346"><b style="color:#E0A080">71 · linee più spesse</b><img src="img/g10/classica-scuro-spesso.svg" alt="" style="width:240px"><img src="img/g10/classica-scuro-spesso.svg" alt="" style="width:160px"><img src="img/g10/classica-scuro-spesso.svg" alt="" style="width:110px"></div>
+  </div>
+  <h3>A un colore solo</h3>
+  <p class="nota">Per timbri e fotocopie: tutto in blu quasi nero.</p>
+  <div class="griglia chiaro"><figure><img src="img/g10/uncolore.svg" alt="Logo a un colore solo"></figure></div>
+  <h3>Le misure</h3>
+  <details><summary>Mostra la costruzione</summary><img src="img/g10/costruzione.svg" alt="Costruzione del logo con griglia e misure"></details>
+
+  <h2>Cosa ti consiglio</h2>
+  <p><strong>71 · Terracotta classica (#C4623B).</strong> È quella che funziona bene <strong>su tutti e due i fondi</strong>: 4,2 : 1 sul blu e 3,5 : 1 sulla carta. È il terracotta «vero», né arancione né rosso, e sul blu scuro scalda senza gridare.</p>
+  <p><strong>Seconda scelta: 73 · Terracotta rossiccia (#C95440)</strong>, se lo vuoi più deciso, verso il rosso: anche questa regge su tutti e due i fondi (4,0 e 3,8 : 1).</p>
+  <p>Gli <strong>accesi (68, 69)</strong> sul blu sono i più belli e i più luminosi, ma sulla carta si vedono poco (sotto 3 : 1): per la carta servirebbe una seconda tinta più scura. <strong>Linee più spesse:</strong> le consiglio, il colore si vede di più e il logo regge meglio in piccolo.</p>
+  <p class="nota">Dimmi il numero e lo spessore, oppure copia la combinazione dallo strumento.</p>
+</main>
+<footer>
+  Bozze di proposta, non ancora approvate. Disegnate in vettoriale. Caratteri: Playfair Display e Raleway, con licenza SIL Open Font License 1.1. Contrasti calcolati con la formula WCAG 2.1. Crediti in <code>docs/CREDITI.md</code>.
+</footer>
+<script>
+{
+const D={"terre": [[68, "Arancio cotto", "#E07A45"], [69, "Terracotta accesa", "#DA6A3A"], [70, "Terracotta viva", "#CF6238"], [71, "Terracotta classica", "#C4623B"], [72, "Coppo", "#B85A34"], [73, "Terracotta rossiccia", "#C95440"], [74, "Rosso terracotta", "#C24A36"], [75, "Mattone rosso", "#B8432F"], [76, "Cotto bruciato", "#B8693F"], [77, "Terra di Siena", "#A9603A"]], "fondi": {"notte": ["#1D2A3F", "#F3EEE4", "Blu notte"], "quasi": ["#131B2B", "#F3EEE4", "Blu quasi nero"], "nero": ["#0E1420", "#F3EEE4", "Blu nerissimo"], "chiaro": ["#F3EEE4", "#131B2B", "Chiaro (per la carta)"]}};
+const st={fondo:'quasi',terra:'71',spess:'normale'};
+const SP={normale:'Normali',spesso:'Più spesse'};
+const cache={};
+const vista=document.getElementById('cfg-vista'),testo=document.getElementById('cfg-testo');
+function bottoni(id,voci,chiave){
+  const box=document.getElementById(id);
+  box.innerHTML=voci.map(([k,nome,col])=>`<button type="button" data-k="${k}" aria-pressed="${st[chiave]===k}">${col?`<i style="background:${col}"></i>`:''}${nome}</button>`).join('');
+  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[chiave]=b.dataset.k;
+    box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));aggiorna()});
+}
+async function aggiorna(){
+  const [f,t,nomeF]=D.fondi[st.fondo];const ter=D.terre.find(x=>String(x[0])===st.terra);
+  vista.style.setProperty('--t',t);vista.style.setProperty('--a',ter[2]);vista.style.setProperty('--f',f);
+  testo.textContent=`Fondo: ${nomeF} · Terracotta: ${ter[0]} ${ter[1]} (${ter[2]}) · Tetto e linea: ${SP[st.spess]}`;
+  const k=st.spess==='spesso'?'vivo-spesso':'vivo';
+  try{
+    if(!cache[k]){const r=await fetch('img/g10/'+k+'.svg');if(!r.ok)throw 0;cache[k]=await r.text()}
+    vista.innerHTML=cache[k];
+  }catch(e){vista.textContent='Anteprima non disponibile in questo momento.'}
+}
+bottoni('o-fondo',Object.entries(D.fondi).map(([k,v])=>[k,v[2],v[0]]),'fondo');
+bottoni('o-terra',D.terre.map(x=>[String(x[0]),x[0]+' · '+x[1],x[2]]),'terra');
+bottoni('o-spess',Object.entries(SP).map(([k,v])=>[k,v]),'spess');
+document.getElementById('cfg-copia').addEventListener('click',async e=>{
+  try{await navigator.clipboard.writeText(testo.textContent);e.target.textContent='Copiato'}catch(_){e.target.textContent='Seleziona il testo e copialo'}
+  setTimeout(()=>e.target.textContent='Copia',2000)});
+aggiorna();
+}
+</script>
+</body>
+</html>

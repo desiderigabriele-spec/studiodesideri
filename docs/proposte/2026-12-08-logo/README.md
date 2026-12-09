@@ -124,3 +124,21 @@ Il testo completo è nella cronologia di Higgsfield (lavoro del 8 dicembre 2026,
 - **Crediti Higgsfield:** nessuno.
 - **Consiglio:** 64 · Terracotta, solo tetto e linea; seconda scelta 62 · Blu, solo tetto e linea. Riga «GEOMETRI & REAL ESTATE». Frase «Un solo riferimento per la tua casa».
 - **Scelta:** in attesa.
+
+## Blu quasi nero e dieci terracotta (9 dicembre 2026)
+
+- **Richiesta:** il cliente ha scelto «Riga: PROGETTI & REAL ESTATE · Frase: Nessuna frase». Colori: fondo blu quasi nero, dettagli (tetto e linea) in terracotta, con varianti del terracotta dal più acceso verso il rosso e il marrone, ma senza marrone vero sul blu scuro.
+- **Fondo:** blu quasi nero #131B2B; scritte crema #F3EEE4 (14,9 : 1). Nella prova si possono scegliere anche blu notte #1D2A3F, blu nerissimo #0E1420 e chiaro #F3EEE4 (per carta e documenti, con scritte nel blu del fondo).
+- **I dieci terracotta (contrasto sul blu quasi nero / sulla carta #F3EEE4):**
+  - Accesi: 68 Arancio cotto #E07A45 (5,8 / 2,6); 69 Terracotta accesa #DA6A3A (5,0 / 3,0).
+  - Classici: 70 Terracotta viva #CF6238 (4,5 / 3,3); 71 Terracotta classica #C4623B (4,2 / 3,5); 72 Coppo #B85A34 (3,7 / 4,0).
+  - Verso il rosso: 73 Terracotta rossiccia #C95440 (4,0 / 3,8); 74 Rosso terracotta #C24A36 (3,5 / 4,2); 75 Mattone rosso #B8432F (3,2 / 4,7).
+  - Bruciati, prima del marrone: 76 Cotto bruciato #B8693F (4,2 / 3,5); 77 Terra di Siena #A9603A (3,6 / 4,1).
+- **Lasciati fuori:** rosso pompeiano #B03A2E (2,9 : 1 sul blu, sotto la soglia 3 : 1 della WCAG 2.1, criterio 1.4.11) e marrone/cuoio #9A5A3A (scelta del cliente).
+- **Linee più spesse:** ogni disegno ha anche la versione `-spesso` con tetto e linea a 7,70 invece di 4,95 (×1,4), perché sul fondo scuro una linea sottile colorata si perde nelle misure piccole.
+- **Strumento «Prova tu»:** fondo (4) × terracotta (10) × linee (2) = 80 combinazioni, da `img/g10/vivo.svg` e `vivo-spesso.svg`.
+- **File:** `giro-10.html`, `img/g10/*.svg` (44 file), `strumenti/costruisci8.py`, `strumenti/costruisci_pagina10.py`. Montaggio: `python3 costruisci8.py` e poi `python3 costruisci_pagina10.py`.
+- **Pagina pubblicata:** https://claude.ai/artifact/F6kRuuXq2WmiC9cE4AX7JM
+- **Crediti Higgsfield:** nessuno.
+- **Consiglio:** 71 · Terracotta classica con linee più spesse (regge sia sul blu sia sulla carta); seconda scelta 73 · Terracotta rossiccia. 68 e 69 sono belli sul blu ma sulla carta stanno sotto 3 : 1.
+- **Scelta:** in attesa.
