@@ -109,7 +109,7 @@ Il testo completo è nella cronologia di Higgsfield (lavoro del 8 dicembre 2026,
 - **Ricerca, fonti lette:**
   1. Elliot (2015), Frontiers in Psychology 6:368, doi:10.3389/fpsyg.2015.00368: campo «a uno stadio iniziale», «pazienza e prudenza» (letti riassunto e conclusioni).
   2. Jonauskaite e altri (2020), Psychological Science 31(10):1245–1260, doi:10.1177/0956797620948810: 4.598 persone, 30 paesi (Italia compresa); associazioni forti (probabilità ≥ 0,4): nero–tristezza/paura/odio, rosso–amore/rabbia, rosa–amore/gioia/piacere, grigio–tristezza/delusione, giallo–gioia, arancione–gioia/divertimento, bianco–sollievo; il marrone è il colore meno associato a emozioni in ogni paese (testo completo, versione dell'autore su serval.unil.ch).
-  3. Labrecque e Milne (2012), J. Acad. Mark. Sci. 40:711–729, doi:10.1007/s11747-010-0245-y: testo completo a pagamento, letto il riassunto.
+  3. Labrecque e Milne (2012), J. Acad. Mark. Sci. 40:711–727, doi:10.1007/s11747-010-0245-y: testo completo a pagamento, letto il riassunto.
   4. «The Personality of Visual Elements» (2024), https://edirlei.com/papers/The-personality-of-visual-elements-2024.pdf: tabella che riassume Labrecque e Milne (competenza: blu e marrone; robustezza: marrone e verde; sincerità: bianco, giallo, rosa; raffinatezza: nero, viola, rosa).
   5. Bottomley e Doyle (2006), Marketing Theory 6(1): colori «funzionali» per prodotti funzionali, «sensoriali-sociali» per prodotti sensoriali-sociali (riassunto).
   6. WCAG 2.1, criterio 1.4.11: contrasto minimo 3 : 1 per elementi grafici.
