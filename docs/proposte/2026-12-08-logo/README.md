@@ -87,3 +87,18 @@ Il testo completo è nella cronologia di Higgsfield (lavoro del 8 dicembre 2026,
 - **Crediti Higgsfield:** nessuno.
 - **Consiglio:** data dentro il tetto; 41 · Romana sabbia; seconda scelta 44 · Marcellus verde e terracotta.
 - **Scelta:** in attesa.
+
+## La scelta del cliente, senza effetto sigaretta (9 dicembre 2026)
+
+- **Richiesta:** il cliente ha scelto dallo strumento del giro 7 «Carattere: Playfair Display + Raleway · Colori: Sabbia (come il tuo) · Data: Dentro il tetto». Ha scritto che così sembra il pacchetto delle Marlboro Gold, ma che gli piace; chiede varianti e propone «Geometry e Real Estate» come riga sotto, oppure altro.
+- **Perché ricorda il pacchetto:** tre cose insieme: il tetto a punta (simile alla «V» in cima a quel pacchetto), il colore oro, il nome tutto maiuscolo con le grazie. Le varianti ne cambiano una o due.
+- **Come:** stesso metodo vettoriale. Restano Playfair Display 500 (nome) e Raleway 500 (STUDIO, riga sotto, data), data sotto il colmo. In Raleway ho attivato le cifre allineate (`lnum`): di serie «1985» scende sotto la riga. Numerate 51–60.
+- **Le dieci:** 51 La tua scelta; 52 Coppo (tetto e linea #B4623A); 53 Il comignolo; 54 Casa aperta (parete fino alla linea di terra); 55 Desideri minuscolo; 56 Desideri corsivo; 57 Coppo e comignolo; 58 Casa aperta, coppo, minuscolo; 59 Verde e sabbia (scritte #1F3A2E); 60 Su fondo verde.
+- **Contrasti sul fondo carta #F3EEE4:** scritte inchiostro 13,25 : 1, verde 10,66 : 1; tetto coppo 3,82 : 1, sabbia 2,24 : 1. Su fondo verde: crema 10,66 : 1, sabbia 4,76 : 1. Coppo schiarito #D9774F su inchiostro 4,89 : 1 (solo nel negativo).
+- **Riga sotto, sei prove sulla 57:** GEOMETRI & IMMOBILIARE (consigliata), GEOMETRI · IMMOBILIARE, GEOMETRI E IMMOBILIARE, GEOMETRI & REAL ESTATE, SURVEYORS & REAL ESTATE, GEOMETRY & REAL ESTATE (sconsigliata: in inglese «geometry» è la materia, non il mestiere).
+- **Strumento «Prova tu»:** tetto (3) × nome (3) × riga sotto (6) = 54 disegni in `img/g8/cfg/`, colori (6) messi dalla pagina: 324 combinazioni.
+- **File:** `giro-8.html`, `img/g8/*.svg` (46 file) e `img/g8/cfg/*.svg` (54 file), `strumenti/costruisci6.py`, `strumenti/modello8.html`; `strumenti/costruisci.py` aggiornato (funzioni OpenType in `FEAT`). Montaggio: `python3 pagina.py out8 modello8.html giro-8.html 51 p7 g8`.
+- **Pagina pubblicata:** https://claude.ai/artifact/RDzhJSAQD38JLfENVcUgzz
+- **Crediti Higgsfield:** nessuno.
+- **Consiglio:** 57 · Coppo e comignolo; seconda scelta 53 · Il comignolo (se si vuole tenere il sabbia). Riga sotto: GEOMETRI & IMMOBILIARE.
+- **Scelta:** in attesa.
