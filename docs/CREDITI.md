@@ -97,3 +97,10 @@ Ogni numero e ogni citazione ha il suo link nei file in [ricerca/](ricerca/) e n
 - Varianti 78–95 (`docs/proposte/2026-12-08-logo/img/g11/`): stessi caratteri (Playfair Display, Raleway). Differenza tra colori con la formula CIEDE2000 (Sharma, Wu e Dalal, 2005, Color Research & Application 30(1):21–30), scritta da zero in `strumenti/colori.py`.
 - Logo scelto (`docs/proposte/2026-12-08-logo/finale/`): stessi caratteri (Playfair Display, Raleway), lettere trasformate in tracciati.
 - Strumenti per disegnarle (licenza MIT o simile, usati solo sul computer di lavoro, non nel sito): fontTools (MIT) e uharfbuzz (Apache 2.0).
+
+## Proposte di struttura (9 dicembre 2026)
+
+- `proposte/2026-12-09-struttura/`: nessun codice e nessuna grafica presi da fuori. Caratteri Playfair Display e Raleway (SIL OFL 1.1), gli stessi della pagina iniziale. L'immagine di apertura è l'ultimo fotogramma del filmato v7 del progetto.
+- Le idee prese dal mestiere (cartiglio, tre stati dei disegni, giallo e rosso, linee di quota) non vengono da altri siti. La convenzione dei tre stati e dei colori è nella scheda SUE R03 del Comune di Firenze: https://ediliziaurbanistica.comune.fi.it/export/sites/ediliziaurbanistica/materiali/SUE/scheda_SUEr03_elaborati_digitali.pdf
+- I siti guardati come riferimento sono elencati in `ricerca/06-struttura/disposizioni.md`: usati solo per l'idea, mai per grafica, testi o codice.
+- Studi e leggi citati nella guida e nelle note: link in `ricerca/06-struttura/`.

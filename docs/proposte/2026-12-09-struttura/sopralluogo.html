@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F1E38">
+<title>Studio Desideri · struttura 2 · Il sopralluogo</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* PROPOSTA 2 · IL SOPRALLUOGO
+   L'idea: la pagina fa quello che il geometra fa al primo incontro. Chiede, ascolta, e scrive il verbale.
+   Tre domande in cima; le risposte riscrivono i passi, riordinano i dubbi e compilano il messaggio WhatsApp.
+   Chi non risponde trova comunque tutto: la pagina funziona anche senza toccare niente. */
+
+/* il verbale: un modulo con il margine a sinistra, come i fogli protocollo */
+.verb{position:relative;border-left:2px solid var(--mattone);padding-left:1.1rem;margin-left:.15rem}
+@media (min-width:56rem){ .verb{padding-left:2.5rem;margin-left:5rem} }
+.dom{padding-block:1.6rem;border-bottom:1px solid var(--ln)}
+.dom:first-child{padding-top:0}
+.dom .n{font:600 var(--t1)/1 var(--testo);letter-spacing:.14em;color:var(--et)}
+.dom h3{font:500 var(--t5)/1.15 var(--titoli);margin:.4rem 0 1rem}
+.scelte{display:grid;gap:.55rem}
+.scelte.riga{grid-template-columns:1fr 1fr}
+@media (min-width:56rem){ .scelte{grid-template-columns:1fr 1fr} .scelte.riga{grid-template-columns:repeat(4,1fr)} }
+.sc{display:flex;align-items:center;gap:.7rem;min-height:52px;padding:.6rem .8rem;border:1px solid var(--notte);background:#fff;font-weight:600;line-height:1.25;width:100%}
+.sc .l{flex:none;width:1.6rem;height:1.6rem;border:1px solid var(--notte);display:flex;align-items:center;justify-content:center;font-size:var(--t1)}
+.sc[aria-pressed="true"]{background:var(--notte);color:var(--crema)}
+.sc[aria-pressed="true"] .l{border-color:var(--crema);background:var(--crema);color:var(--notte)}
+.risp{margin-top:.9rem;font-size:var(--t1);color:var(--sec);display:flex;gap:.6rem;align-items:baseline}
+.risp b{flex:1;font:500 var(--t3)/1.3 var(--titoli);color:var(--mattone);border-bottom:1px solid var(--notte);min-height:1.7em;padding-bottom:.1rem}
+
+/* i passi su misura */
+.passi{margin-top:1.75rem;counter-reset:p}
+.passi li{position:relative;display:grid;grid-template-columns:3rem 1fr;gap:0 .4rem;padding:1.05rem 0;border-top:1px solid var(--ln);counter-increment:p}
+.passi li:last-child{border-bottom:1px solid var(--ln)}
+.passi li::before{content:counter(p,decimal-leading-zero);font:500 var(--t5)/1 var(--titoli);color:var(--et)}
+.passi .nome{font:500 var(--t4)/1.2 var(--titoli);display:block}
+.passi .chi{display:inline-block;margin-top:.45rem;font:600 .75rem/1.2 var(--testo);letter-spacing:.08em;text-transform:uppercase;padding:.25rem .5rem;border:1px solid var(--ln);color:var(--sec)}
+.passi .chi.uff{border-style:dashed;color:var(--ink)}
+.senza{margin-top:1.4rem;padding:1rem 1.1rem;background:var(--blu);border-left:3px solid var(--cotto);max-width:36rem}
+
+/* botta e risposta: la domanda con le parole di chi chiama, la risposta nostra */
+.br{margin-top:1.75rem;display:flex;flex-direction:column}
+.br>div{padding:1.4rem 0;border-top:1px solid var(--ln)}
+.br .chi{font:600 .75rem/1 var(--testo);letter-spacing:.14em;text-transform:uppercase;color:var(--sec)}
+.br .q{font:500 var(--t4)/1.25 var(--titoli);margin:.35rem 0 .9rem}
+.br .a{border-left:3px solid var(--mattone);padding-left:1rem;max-width:36rem}
+.br .a .chi{color:var(--mattone);display:block;margin-bottom:.35rem}
+.br .a p+p{margin-top:.5rem}
+@media (min-width:56rem){ .br>div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:3rem} .br .q{margin-bottom:0} }
+.br .poi{display:none}
+.br.tutte .poi{display:block}
+@media (min-width:56rem){ .br.tutte .poi{display:grid} }
+
+/* chi trovi: tre momenti, tre persone */
+.chi3{margin-top:1.5rem;border-top:1px solid var(--notte)}
+.chi3 li{display:grid;grid-template-columns:4.6rem 1fr;gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--filo)}
+.chi3 .foto{aspect-ratio:1;border-radius:50%;background:#fff;border:1px dashed var(--ardesia);display:flex;align-items:center;justify-content:center;font-size:.6875rem;text-align:center;color:var(--ardesia);line-height:1.2;padding:.4rem}
+.chi3 .quando{font:600 var(--t1)/1.2 var(--testo);letter-spacing:.12em;text-transform:uppercase;color:var(--mattone)}
+.chi3 .nome{font:500 var(--t4)/1.2 var(--titoli);display:block;margin:.3rem 0}
+.franco{margin-top:1.75rem;border-left:3px solid var(--mattone);padding:.2rem 0 .2rem 1.1rem;max-width:36rem}
+.franco p+p{margin-top:.5rem}
+
+/* striscia: cosa facciamo, in una riga per voce */
+.striscia{margin-top:1.5rem;display:grid;border-top:1px solid var(--ln)}
+.striscia a{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:56px;padding:.7rem 0;border-bottom:1px solid var(--ln);text-decoration:none;font:500 var(--t4)/1.2 var(--titoli)}
+.striscia a span:last-child{font:600 var(--t1)/1 var(--testo);color:var(--et)}
+@media (min-width:56rem){ .striscia{grid-template-columns:1fr 1fr;gap:0 3rem} }
+
+/* il verbale finale */
+.foglio-v{background:#fff;color:var(--notte);border:1px solid var(--notte);margin-top:2rem;--sec:var(--ardesia);--ln:var(--filo);--et:var(--mattone)}
+.foglio-v>header{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 1rem;border-bottom:1px solid var(--notte);font:600 var(--t1)/1.3 var(--testo);letter-spacing:.12em;text-transform:uppercase}
+.foglio-v dl{margin:0;padding:.4rem 1rem}
+.foglio-v dl div{display:grid;grid-template-columns:7.5rem 1fr;gap:.8rem;padding:.6rem 0;border-bottom:1px solid var(--filo);align-items:baseline}
+.foglio-v dt{font-size:var(--t1);color:var(--ardesia)}
+.foglio-v dd{margin:0;font:500 var(--t3)/1.3 var(--titoli);color:var(--mattone)}
+.foglio-v dd.vuoto{color:var(--ardesia);font:400 var(--t2)/1.4 var(--testo)}
+.foglio-v .porta{padding:1rem}
+.foglio-v .porta h3{font:600 var(--t2)/1.3 var(--testo);margin-bottom:.5rem}
+.foglio-v .porta li{position:relative;padding:.3rem 0 .3rem 1.7rem}
+.foglio-v .porta li::before{content:"";position:absolute;left:.1rem;top:.6rem;width:.9rem;height:.9rem;border:1.5px solid var(--notte)}
+.msg{margin:0 1rem 1rem;padding:.9rem 1rem;background:var(--crema);border-radius:2px 14px 14px 14px;font-size:var(--t2)}
+.msg small{display:block;font:600 .75rem/1 var(--testo);letter-spacing:.1em;text-transform:uppercase;color:var(--ardesia);margin-bottom:.45rem}
+.foglio-v .azioni{display:grid;gap:.7rem;padding:0 1rem 1.1rem}
+.foglio-v .azioni a{width:100%}
+@media (min-width:56rem){ .foglio-v{display:grid;grid-template-columns:1fr 1fr} .foglio-v>header{grid-column:1 / -1} .foglio-v .sin{border-right:1px solid var(--notte)} .foglio-v .azioni{grid-template-columns:1fr 1fr} .foglio-v .azioni .btn{grid-column:1 / -1} .msg{margin-top:1rem} }
+
+/* la barra in basso: il verbale che si compila, e il pulsante */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:50;height:calc(var(--barra) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:#fff;border-top:2px solid var(--notte);display:grid;grid-template-columns:1fr auto}
+.barra .v{display:flex;flex-direction:column;justify-content:center;gap:.3rem;padding:.5rem .9rem;min-width:0;text-decoration:none}
+.barra .v small{display:flex;align-items:center;gap:.5rem;font:600 .6875rem/1 var(--testo);letter-spacing:.14em;text-transform:uppercase;color:var(--mattone)}
+.barra .q{display:inline-flex;gap:3px}
+.barra .q i{width:9px;height:9px;border:1px solid var(--notte)}
+.barra .q i.su{background:var(--notte)}
+.barra .v b{font:500 var(--t2)/1.15 var(--titoli);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barra .btn{border-radius:0;height:100%;padding-inline:1.1rem}
+@media (min-width:56rem){ .barra{left:auto;right:1.5rem;bottom:1.5rem;width:29rem;border:2px solid var(--notte);box-shadow:0 10px 30px rgba(15,30,56,.18)} body{padding-bottom:0} }
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<a class="vai" href="#domande">Vai al contenuto</a>
+<header class="testata"><div class="dentro">
+  <a href="#cima" aria-label="Studio Desideri, inizio pagina"><img src="logo/logo-per-fondi-chiari.svg" alt="Studio Desideri" width="180" height="80"></a>
+  <nav aria-label="Sezioni"><a href="#domande">Tre domande</a><a href="#passi">Cosa faremmo</a><a href="#dubbi">I tuoi dubbi</a><a href="#verbale">Il verbale</a></nav>
+</div></header>
+<button class="note-btn" type="button" aria-pressed="false">Note</button>
+
+<main id="cima">
+<section class="apertura" data-nota="apertura">
+  <span class="film">Qui parte il filmato già approvato</span>
+  <div class="dentro">
+    <p class="et">Dal 1985 · Lamporecchio, Toscana</p>
+    <h1 class="tit7" style="margin-top:.6rem">Dal progetto alla casa.</h1>
+    <p class="sub">Immobiliare e progettazione, con una rete di partner di fiducia.</p>
+    <div class="azioni"><a class="btn" href="#verbale">Chiama lo studio</a><a class="btn-l" href="#domande">Comincia da tre domande</a></div>
+  </div>
+</section>
+
+<section class="sez" id="domande" data-nota="domande"><div class="dentro">
+  <p class="et">Il primo incontro</p>
+  <h2 class="tit6" style="margin-top:.7rem">Tre domande, come le faremmo in studio.</h2>
+  <p class="intro" style="margin-top:1rem">Rispondi toccando: la pagina qui sotto cambia con le tue risposte. Se non ti va, scorri. Trovi tutto lo stesso.</p>
+  <div class="verb" style="margin-top:2.25rem">
+    <div class="dom">
+      <span class="n">Domanda 1 di 3</span>
+      <h3 id="d1">Cosa devi fare con la casa?</h3>
+      <div class="scelte" role="group" aria-labelledby="d1">
+        <button class="sc" type="button" aria-pressed="false" data-d="cosa" data-v="vendo" data-t="Venderla"><span class="l">A</span>Venderla</button>
+        <button class="sc" type="button" aria-pressed="false" data-d="cosa" data-v="compro" data-t="Comprarla"><span class="l">B</span>Comprarla</button>
+        <button class="sc" type="button" aria-pressed="false" data-d="cosa" data-v="carte" data-t="Mettere in regola le carte"><span class="l">C</span>Mettere in regola le carte</button>
+        <button class="sc" type="button" aria-pressed="false" data-d="cosa" data-v="costruisco" data-t="Costruire o ristrutturare"><span class="l">D</span>Costruire o ristrutturare</button>
+      </div>
+      <p class="risp">Risposta <b id="r-cosa" aria-live="polite"></b></p>
+    </div>
+    <div class="dom">
+      <span class="n">Domanda 2 di 3</span>
+      <h3 id="d2">Dov'è la casa?</h3>
+      <div class="scelte riga" role="group" aria-labelledby="d2">
+        <button class="sc" type="button" aria-pressed="false" data-d="dove" data-t="Lamporecchio e dintorni">Lamporecchio e dintorni</button>
+        <button class="sc" type="button" aria-pressed="false" data-d="dove" data-t="Valdinievole">Valdinievole</button>
+        <button class="sc" type="button" aria-pressed="false" data-d="dove" data-t="Montalbano">Montalbano</button>
+        <button class="sc" type="button" aria-pressed="false" data-d="dove" data-t="Altrove in Toscana">Altrove in Toscana</button>
+      </div>
+      <p class="risp">Risposta <b id="r-dove" aria-live="polite"></b></p>
+      <p class="nota-p" style="margin-top:.5rem"><span class="dc">zone da confermare</span></p>
+    </div>
+    <div class="dom" style="border-bottom:0;padding-bottom:0">
+      <span class="n">Domanda 3 di 3</span>
+      <h3 id="d3">Le carte della casa, le hai?</h3>
+      <div class="scelte riga" role="group" aria-labelledby="d3">
+        <button class="sc" type="button" aria-pressed="false" data-d="carte" data-v="si" data-t="Sì, le ho">Sì, le ho</button>
+        <button class="sc" type="button" aria-pressed="false" data-d="carte" data-v="qualcuna" data-t="Qualcuna">Qualcuna</button>
+        <button class="sc" type="button" aria-pressed="false" data-d="carte" data-v="no" data-t="Non lo so">Non lo so</button>
+      </div>
+      <p class="risp">Risposta <b id="r-carte" aria-live="polite"></b></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sez scuro" id="passi" data-nota="passi"><div class="dentro">
+  <p class="et" id="p-et">Cosa faremmo</p>
+  <h2 class="tit6" style="margin-top:.7rem" id="p-tit">Ecco come lavoriamo.</h2>
+  <p class="intro" style="margin-top:1rem" id="p-int">Quattro passi. Accanto a ognuno c'è scritto chi lo fa.</p>
+  <ol class="passi" id="p-lista">
+    <li><span><span class="nome">La telefonata</span>Ci dici cosa devi fare con la casa. Ti diciamo cosa serve per cominciare.<br><span class="chi">La fai tu</span></span></li>
+    <li><span><span class="nome">Il sopralluogo</span>Veniamo a vedere la casa e la misuriamo.<br><span class="chi">Lo facciamo noi</span></span></li>
+    <li><span><span class="nome">Le carte</span>Le chiediamo al Comune e al Catasto.<br><span class="chi uff">Tempi degli uffici</span></span></li>
+    <li><span><span class="nome">La scheda</span>Ti scriviamo cosa c'è, cosa manca e quanto costa sistemarlo.<br><span class="chi">Lo facciamo noi</span></span></li>
+  </ol>
+  <p class="nota-p" style="margin-top:.9rem"><span class="dc">passi da confermare con lo studio</span></p>
+  <div class="senza" id="p-senza" hidden><strong>Non sai se hai le carte? È normale.</strong> Le chiediamo noi al Comune e al Catasto, con una tua delega. <span class="dc">da confermare</span></div>
+</div></section>
+
+<section class="sez" id="scheda" data-nota="scheda"><div class="dentro">
+  <p class="et">Quello che ti resta in mano</p>
+  <h2 class="tit6" style="margin-top:.7rem;max-width:14em">Cosa abbiamo controllato. E anche cosa no.</h2>
+  <p class="intro" style="margin-top:1rem">Dopo il sopralluogo ti lasciamo una scheda di una pagina. Dice quello che abbiamo guardato e quello che non abbiamo guardato.</p>
+  <article class="scheda" style="margin-top:1.75rem">
+    <header><span>Scheda di controllo</span><span class="dc">esempio · voci da confermare</span></header>
+    <div class="gr ok"><h4><span class="segno"></span>Controllato</h4><ul>
+      <li>La planimetria del Catasto, confrontata con la casa</li><li>I permessi trovati in Comune</li><li>Proprietari e dati del Catasto</li></ul></div>
+    <div class="gr da"><h4><span class="segno"></span>Da sistemare</h4><ul>
+      <li>Veranda chiusa senza permesso<small>Cosa serve, quanto tempo, quanto costa: scritto qui.</small></li></ul></div>
+    <div class="gr no"><h4><span class="segno"></span>Non controllato</h4><ul>
+      <li>Impianti<small>Li controlla un impiantista: te lo presentiamo noi.</small></li><li>Strutture e fondazioni<small>Le controlla un ingegnere: te lo presentiamo noi.</small></li><li>Confini sul terreno<small>Serve un rilievo a parte.</small></li></ul></div>
+    <footer>Controllo sui documenti, fatto dal geometra dello studio iscritto all'Albo <span class="dc">nome e numero</span>. Non sostituisce l'atto del notaio.</footer>
+  </article>
+</div></section>
+
+<section class="sez chiaro" id="dubbi" data-nota="dubbi"><div class="dentro">
+  <p class="et">Botta e risposta</p>
+  <h2 class="tit6" style="margin-top:.7rem">Le domande che ci faresti tu.</h2>
+  <p class="intro" style="margin-top:1rem" id="b-int">Le più frequenti, per prime.</p>
+  <div class="br" id="br">
+    <div data-k="tempi"><div><span class="chi">Tu</span><p class="q">«Quanto tempo ci vuole?»</p></div><div class="a"><span class="chi">Noi</span><p>Dipende da due cose. La nostra parte, cioè sopralluogo e scheda: <span class="dc">giorni</span>.</p><p>La parte degli uffici non la decidiamo noi. Te la diciamo prima, per scritto, e ti avvisiamo quando si muove qualcosa.</p></div></div>
+    <div data-k="costi"><div><span class="chi">Tu</span><p class="q">«Quanto mi costa?»</p></div><div class="a"><span class="chi">Noi</span><p>Te lo scriviamo prima di cominciare, riga per riga. Niente lavori senza un preventivo firmato. <span class="dc">prezzi «da», se lo studio li pubblica</span></p></div></div>
+    <div data-k="sorprese"><div><span class="chi">Tu</span><p class="q">«E se dal notaio esce un problema?»</p></div><div class="a"><span class="chi">Noi</span><p>Il controllo serve a farlo uscire prima. La scheda dice cosa abbiamo guardato e cosa no.</p><p>Non è una garanzia: è un controllo sui documenti, firmato da un geometra.</p></div></div>
+    <div data-k="conflitto"><div><span class="chi">Tu</span><p class="q">«Chi controlla la casa è lo stesso che la vende?»</p></div><div class="a"><span class="chi">Noi</span><p>No. Il geometra controlla, l'agente vende: due persone e due incarichi diversi. <span class="dc">da verificare con commercialista e Collegio</span></p></div></div>
+    <div data-k="provvigione" class="poi"><div><span class="chi">Tu</span><p class="q">«Quanto prende l'agenzia?»</p></div><div class="a"><span class="chi">Noi</span><p>È scritto nell'incarico, prima che tu firmi. <span class="dc">percentuale · quando apre l'agenzia</span></p></div></div>
+    <div data-k="fondatore" class="poi"><div><span class="chi">Tu</span><p class="q">«Lo studio c'è ancora?»</p></div><div class="a"><span class="chi">Noi</span><p>Sì. Il fondatore risponde al telefono e segue il lavoro. Le pratiche le firma il geometra iscritto all'Albo. <span class="dc">nome e numero</span></p></div></div>
+    <div data-k="zona" class="poi"><div><span class="chi">Tu</span><p class="q">«Lavorate anche fuori Lamporecchio?»</p></div><div class="a"><span class="chi">Noi</span><p>Sì, in tutta la Toscana. <span class="dc">elenco dei comuni</span></p></div></div>
+    <div data-k="bravura" class="poi"><div><span class="chi">Tu</span><p class="q">«Siete bravi davvero?»</p></div><div class="a"><span class="chi">Noi</span><p>Guarda i lavori e leggi chi ci ha già scelto. <span class="dc">recensioni e lavori veri, in arrivo</span></p></div></div>
+  </div>
+  <p style="margin-top:1.25rem"><button class="btn-l" type="button" id="br-btn" aria-expanded="false">Vedi le altre quattro domande</button></p>
+</div></section>
+
+<section class="sez" id="persone" data-nota="persone"><div class="dentro">
+  <p class="et">Chi trovi</p>
+  <h2 class="tit6" style="margin-top:.7rem">Tre momenti, tre persone.</h2>
+  <ul class="chi3">
+    <li><span class="foto">foto vera da fare</span><span><span class="quando">Al telefono</span><span class="nome">Il fondatore</span>Ha aperto lo studio nel 1985. Ti ascolta e ti dice da dove cominciare. <span class="dc">nome</span></span></li>
+    <li><span class="foto">foto vera da fare</span><span><span class="quando">A casa tua, con il metro</span><span class="nome">Il geometra</span>Iscritto all'Albo: misura, controlla e firma. <span class="dc">nome e numero d'Albo</span></span></li>
+    <li><span class="foto">foto vera da fare</span><span><span class="quando">Alla vendita</span><span class="nome">L'agente immobiliare</span>Segue la vendita, con un incarico separato. <span class="dc">quando apre l'agenzia</span></span></li>
+  </ul>
+  <div class="franco">
+      <p><strong>Chi controlla la casa non è chi la vende.</strong> Te lo diciamo noi per primi. E abbiamo tre regole:</p>
+      <ol class="regole">
+        <li>La scheda è tua. La puoi portare a un'altra agenzia o al tuo notaio.</li>
+        <li>Il controllo ha il suo prezzo, staccato dalla vendita.</li>
+        <li>Non devi decidere niente sul momento.</li>
+      </ol>
+      <p><span class="dc">regole proposte: le decide lo studio, con commercialista e Collegio</span></p>
+    </div>
+</div></section>
+
+<section class="sez scuro" id="facciamo" data-nota="facciamo"><div class="dentro">
+  <p class="et">Quello che facciamo · dal 1985</p>
+  <h2 class="tit5" style="margin-top:.7rem;max-width:20em">Immobiliare e progettazione, nello stesso studio.</h2>
+  <div class="striscia">
+    <a href="#verbale"><span>Vendere casa</span><span>quando apre l'agenzia</span></a>
+    <a href="#verbale"><span>Comprare casa</span><span>scopri come</span></a>
+    <a href="#verbale"><span>Pratiche e Catasto</span><span>scopri come</span></a>
+    <a href="#verbale"><span>Progettare o ristrutturare</span><span>scopri come</span></a>
+    <a href="#verbale"><span>I nostri partner</span><span>chi sono</span></a>
+  </div>
+  <p class="nota-p" style="margin-top:1rem">Qui vanno le due sezioni già fatte: «Quello che facciamo» e «Partner».</p>
+</div></section>
+
+<section class="sez chiaro" id="verbale" data-nota="verbale"><div class="dentro">
+  <p class="et">Il tuo verbale</p>
+  <h2 class="tit6" style="margin-top:.7rem">Ora sappiamo da dove partire.</h2>
+  <p class="intro" style="margin-top:1rem">Mandaci queste righe, oppure chiamaci: non devi spiegare tutto da capo.</p>
+  <div class="foglio-v">
+    <header><span>Verbale del primo incontro</span><span id="v-n">0 di 3</span></header>
+    <div class="sin">
+      <dl>
+        <div><dt>Cosa devi fare</dt><dd class="vuoto" id="v-cosa">Ce lo dici al telefono</dd></div>
+        <div><dt>Dov'è la casa</dt><dd class="vuoto" id="v-dove">Ce lo dici al telefono</dd></div>
+        <div><dt>Le carte</dt><dd class="vuoto" id="v-carte">Ce lo dici al telefono</dd></div>
+      </dl>
+      <div class="porta"><h3>Da tenere a portata di mano <span class="dc">lista da confermare</span></h3><ul id="v-porta">
+        <li>L'indirizzo della casa</li><li>Le carte che trovi, anche vecchie</li><li>Una data, se hai una scadenza</li></ul></div>
+    </div>
+    <div>
+      <p class="msg"><small>Il messaggio, già scritto</small><span id="v-msg">Buongiorno, vi scrivo dal sito. Vorrei parlare con voi di una casa.</span></p>
+      <div class="azioni">
+        <a class="btn" href="#verbale">Manda su WhatsApp <span class="dc">numero</span></a>
+        <a class="btn-l" href="#verbale">Chiama lo studio</a>
+        <a class="btn-l" href="#verbale">Scrivi con il modulo</a>
+      </div>
+    </div>
+  </div>
+  <p class="sotto-btn">Il messaggio lo puoi cambiare prima di mandarlo.</p>
+  <div class="dopo"><h3>Cosa succede dopo</h3><ul>
+    <li>Ti risponde una persona dello studio. <span class="dc">orari · entro quanto</span></li>
+    <li>Ti dice cosa serve per cominciare, e cosa no.</li>
+    <li>Se vuoi, fissate il sopralluogo. Niente impegni prima.</li></ul></div>
+</div></section>
+<footer class="pie"><div class="dentro"><span>Studio Desideri · Lamporecchio (PT) <span class="dc">indirizzo, partita IVA, Albo</span></span><span>Privacy · Cookie</span></div></footer>
+</main>
+
+<div class="barra" role="region" aria-label="Il tuo verbale e contatto rapido">
+  <a class="v" href="#verbale"><small>Verbale <span class="q" aria-hidden="true"><i></i><i></i><i></i></span> <span id="b-n">0 di 3</span></small><b id="b-t">Tre domande per cominciare</b></a>
+  <a class="btn" href="#verbale" id="b-btn">Chiama lo studio</a>
+</div>
+
+<script src="note-testi.js"></script>
+<script src="note.js"></script>
+<script>
+(function(){
+  var R={cosa:null,dove:null,carte:null};
+  /* i passi, riscritti per ogni situazione. Testi provvisori: i passi veri li conferma lo studio. */
+  var P={
+    vendo:{t:'Per vendere: prima le carte, poi il cartello.',i:'Cinque passi. Accanto a ognuno c\'è scritto chi lo fa.',p:[
+      ['La telefonata','Ci dici che casa è e quando vorresti venderla.','La fai tu'],
+      ['Il sopralluogo','Veniamo a vedere la casa e la misuriamo.','Lo facciamo noi'],
+      ['Le carte','Le chiediamo al Comune e al Catasto.','Tempi degli uffici',1],
+      ['La scheda','Ti scriviamo cosa è a posto e cosa va sistemato prima di vendere.','Lo facciamo noi'],
+      ['La vendita','La segue l\'agenzia, con un incarico separato.','Quando apre l\'agenzia']]},
+    compro:{t:'Per comprare: prima di firmare, guardiamo le carte.',i:'Quattro passi. Si fanno prima della proposta d\'acquisto.',p:[
+      ['La telefonata','Ci dici che casa è e quando dovresti firmare.','La fai tu'],
+      ['Le carte di chi vende','Guardiamo quelle che ti hanno dato e chiediamo quelle che mancano.','Lo facciamo noi'],
+      ['Il sopralluogo','Se serve, confrontiamo le carte con la casa vera.','Lo facciamo noi'],
+      ['La scheda','Ti scriviamo cosa stai comprando, prima che tu firmi.','Lo facciamo noi']]},
+    carte:{t:'Per mettere in regola: una cosa alla volta.',i:'Cinque passi, nell\'ordine giusto.',p:[
+      ['La telefonata','Ci dici cosa non torna, con parole tue.','La fai tu'],
+      ['Il sopralluogo','Veniamo a vedere la casa e la misuriamo.','Lo facciamo noi'],
+      ['Le carte','Le chiediamo al Comune e al Catasto.','Tempi degli uffici',1],
+      ['La scheda','Ti scriviamo cosa si può sistemare, come, e quanto costa.','Lo facciamo noi'],
+      ['La pratica','La prepariamo e la presentiamo noi.','Tempi degli uffici',1]]},
+    costruisco:{t:'Per costruire o ristrutturare: dal primo disegno.',i:'Sei passi, dal foglio alle chiavi.',p:[
+      ['Il primo incontro','Ci racconti cosa vorresti fare.','Lo fai tu'],
+      ['Il rilievo','Misuriamo la casa o il terreno.','Lo facciamo noi'],
+      ['Il progetto','Lo disegniamo noi, e lo guardiamo insieme.','Lo facciamo noi'],
+      ['I permessi','Presentiamo la pratica in Comune.','Tempi degli uffici',1],
+      ['I lavori','Con le imprese e i professionisti che ti presentiamo.','Noi e i partner'],
+      ['Il Catasto','A lavori finiti aggiorniamo le carte.','Lo facciamo noi']]}
+  };
+  var ORD={vendo:['tempi','sorprese','conflitto','provvigione'],compro:['sorprese','costi','tempi','conflitto'],carte:['costi','tempi','fondatore','zona'],costruisco:['costi','tempi','zona','bravura']};
+  var INT={vendo:'Quelle di chi vende, per prime.',compro:'Quelle di chi compra, per prime.',carte:'Quelle di chi deve sistemare le carte, per prime.',costruisco:'Quelle di chi costruisce, per prime.'};
+  var PORTA={
+    vendo:['L\'atto con cui hai avuto la casa: acquisto, successione o donazione','La planimetria del Catasto, se ce l\'hai','Permessi o condoni che trovi in casa'],
+    compro:['L\'indirizzo o l\'annuncio della casa','Le carte che ti ha dato chi vende','La data in cui dovresti firmare'],
+    carte:['L\'ultima planimetria che hai','Lettere o avvisi che hai ricevuto','Cosa è stato cambiato in casa, anche a memoria'],
+    costruisco:['Dov\'è la casa o il terreno','Cosa vorresti fare, anche a parole','Qualche foto, se ne hai']};
+  var VERBO={vendo:'Devo vendere una casa',compro:'Sto per comprare una casa',carte:'Devo mettere in regola le carte di una casa',costruisco:'Vorrei costruire o ristrutturare'};
+  var CARTE={si:'Le carte le ho.',qualcuna:'Ho solo qualche carta.',no:'Non so se ho le carte.'};
+  function $(i){return document.getElementById(i);}
+  function agg(){
+    var n=(R.cosa?1:0)+(R.dove?1:0)+(R.carte?1:0), c=R.cosa&&R.cosa.v;
+    ['cosa','dove','carte'].forEach(function(k){ $('r-'+k).textContent=R[k]?R[k].t:''; var d=$('v-'+k); d.textContent=R[k]?R[k].t:'Ce lo dici al telefono'; d.classList.toggle('vuoto',!R[k]); });
+    $('v-n').textContent=n+' di 3'; $('b-n').textContent=n+' di 3';
+    document.querySelectorAll('.barra .q i').forEach(function(i,k){ i.classList.toggle('su',k<n); });
+    var pezzi=['cosa','dove','carte'].filter(function(k){return R[k];}).map(function(k){return R[k].t;});
+    $('b-t').textContent=pezzi.length?pezzi.join(' · '):'Tre domande per cominciare';
+    $('b-btn').textContent=n===3?'Manda su WhatsApp':'Chiama lo studio';
+    /* i passi */
+    if(c){ var d=P[c]; $('p-et').textContent='Cosa faremmo per te'; $('p-tit').textContent=d.t; $('p-int').textContent=d.i;
+      $('p-lista').innerHTML=d.p.map(function(x){ return '<li><span><span class="nome">'+x[0]+'</span>'+x[1]+'<br><span class="chi'+(x[3]?' uff':'')+'">'+x[2]+'</span></span></li>'; }).join('');
+      /* i dubbi: prima quelli di questa situazione */
+      var o=ORD[c], br=$('br'); [].slice.call(br.children).forEach(function(e){ var i=o.indexOf(e.dataset.k); e.style.order=i<0?9:i; e.classList.toggle('poi',i<0); });
+      $('b-int').textContent=INT[c];
+      $('v-porta').innerHTML=PORTA[c].map(function(x){return '<li>'+x+'</li>';}).join('');
+    }
+    $('p-senza').hidden=!(R.carte&&R.carte.v==='no');
+    var m='Buongiorno, vi scrivo dal sito. '+(c?VERBO[c]:'Vorrei parlare con voi di una casa')+(R.dove?', zona: '+R.dove.t:'')+'.'+(R.carte?' '+CARTE[R.carte.v]:'');
+    $('v-msg').textContent=m;
+  }
+  document.querySelectorAll('.sc').forEach(function(b){ b.addEventListener('click',function(){
+    var d=b.dataset.d, era=b.getAttribute('aria-pressed')==='true';
+    document.querySelectorAll('.sc[data-d="'+d+'"]').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+    if(era){ R[d]=null; } else { b.setAttribute('aria-pressed','true'); R[d]={v:b.dataset.v,t:b.dataset.t}; }
+    agg();
+  }); });
+  var bb=$('br-btn'); bb.addEventListener('click',function(){ var su=$('br').classList.toggle('tutte'); bb.setAttribute('aria-expanded',su?'true':'false'); bb.textContent=su?'Mostra solo le prime quattro':'Vedi le altre quattro domande'; });
+})();
+</script>
+</body>
+</html>
