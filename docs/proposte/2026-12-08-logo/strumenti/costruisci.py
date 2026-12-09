@@ -29,12 +29,14 @@ class Font:
 CORM = Font(trova('cormorant-garamond-latin-600-normal.woff2'))
 MONT = Font(trova('montserrat-latin-500-normal.woff2'))
 
+FEAT = {'kern': True, 'liga': False}   # funzioni OpenType usate per comporre
+
 def testo(font, s, cap, track=0.0):
     """Tracciato del testo: linea di base a y=0, primo segno d'inchiostro a x=0.
     track = spaziatura aggiunta tra le lettere, in frazioni del corpo (em)."""
     k = cap / font.cap
     buf = hb.Buffer(); buf.add_str(s); buf.guess_segment_properties()
-    hb.shape(font.hbfont, buf, {'kern': True, 'liga': False})
+    hb.shape(font.hbfont, buf, FEAT)
     x = 0.0; pezzi = []; minx = maxx = None
     n = len(buf.glyph_infos)
     for i, (inf, pos) in enumerate(zip(buf.glyph_infos, buf.glyph_positions)):

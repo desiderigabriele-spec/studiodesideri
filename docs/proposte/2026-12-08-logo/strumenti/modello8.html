@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Studio Desideri · logo, la tua scelta senza effetto sigaretta</title>
+<meta name="claude:search" content="Proposte di logo per uno studio di geometri e immobiliare: dieci varianti di un logo con tetto sul nome in Playfair Display, con tetto, colori e maiuscole o minuscole diversi, più un confronto della riga sotto in italiano e in inglese. Contiene uno strumento per provare le combinazioni.">
+<style>
+/* Pagina di presentazione. I loghi sono file SVG disegnati con i caratteri veri (Playfair Display e Raleway, licenza OFL),
+   trasformati in tracciati: la pagina non carica caratteri esterni. */
+:root{--inchiostro:#1E2724;--mattone:#8E2B11;--carta:#F3EEE4;--riga:#DDD5C6;--grigio:#5E6663}
+*{box-sizing:border-box}
+body{margin:0;background:var(--carta);color:var(--inchiostro);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+header,main,.cfg{border:1px solid var(--riga);background:#fff;padding:1rem}
+.cfg-vista{--t:#1E2724;--a:#C29A64;--f:#F3EEE4;background:var(--f);border:1px solid var(--riga);padding:1.25rem;min-height:9rem;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.cfg-vista svg{width:100%;height:auto;max-height:14rem}
+fieldset{border:0;padding:0;margin:1rem 0 0}
+legend{font-weight:600;font-size:.9375rem;margin-bottom:.4rem}
+.opz{display:flex;flex-wrap:wrap;gap:.4rem}
+.opz button{min-height:44px;padding:.5rem .8rem;border:1px solid var(--riga);background:var(--carta);color:var(--inchiostro);font:inherit;font-size:.875rem;border-radius:2rem;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem}
+.opz button[aria-pressed=true]{background:var(--inchiostro);color:#fff;border-color:var(--inchiostro)}
+.opz button:focus-visible,#cfg-copia:focus-visible{outline:2px solid var(--mattone);outline-offset:2px}
+.opz i{width:.9rem;height:.9rem;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.cfg-scelta{margin:1rem 0 0;font-size:.9375rem}
+#cfg-copia{min-height:44px;padding:.5rem 1rem;border:1px solid var(--mattone);background:#fff;color:var(--mattone);font:inherit;font-weight:600;border-radius:2rem;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.cfg-vista{transition:none}}
+footer{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+header{padding-top:2.25rem}
+.m{font-size:.8125rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mattone);margin:0 0 .5rem;font-weight:600}
+h1,h2{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:clamp(2rem,6vw,3.25rem);line-height:1.05;margin:0 0 1rem}
+h2{font-size:1.5rem;margin:2.75rem 0 1rem;padding-top:1.5rem;border-top:1px solid var(--riga)}
+h3{font-size:1.0625rem;margin:1.75rem 0 .75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--grigio)}
+p{margin:0 0 1rem;max-width:44rem}
+.nota{color:var(--grigio);font-size:.9375rem}
+img{display:block;max-width:100%;height:auto}
+/* foglio 10 in 1 */
+.foglio{display:grid;grid-template-columns:repeat(2,1fr);gap:0;background:#fff;border:1px solid var(--riga)}
+.foglio .f{position:relative;margin:0;padding:1.25rem .9rem .75rem;border:0 solid var(--riga);border-width:0 1px 1px 0;display:flex;flex-direction:column;justify-content:space-between;gap:.5rem}
+.foglio .f:nth-child(2n){border-right:0}
+.foglio .f img{width:100%;aspect-ratio:16/10;object-fit:contain}
+.foglio .n{position:absolute;top:.5rem;left:.6rem;font-size:.75rem;font-weight:700;color:var(--mattone);letter-spacing:.08em}
+.foglio figcaption{font-size:.8125rem;color:var(--grigio);text-align:center}
+.foglio .cons{background:#FBF6EC}
+@media (min-width:52rem){.foglio{grid-template-columns:repeat(5,1fr)}.foglio .f:nth-child(2n){border-right:1px solid var(--riga)}.foglio .f:nth-child(5n){border-right:0}}
+/* schede */
+.lista{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+.logo{border:1px solid var(--riga);background:#fff}
+.logo .vista{background:var(--carta);padding:1.5rem 1rem;border-bottom:1px solid var(--riga)}
+.logo .vista img{width:100%;aspect-ratio:16/9;object-fit:contain}
+.logo .t{padding:.9rem 1rem 1rem}
+.logo b{display:block;font-size:1.0625rem}
+.logo span{display:block;color:var(--grigio);font-size:.9375rem}
+.logo.consiglio{outline:2px solid var(--mattone)}
+.logo.consiglio b::after{content:"  · consigliato";color:var(--mattone)}
+details{margin-top:.75rem}
+summary{cursor:pointer;color:var(--mattone);font-weight:600;font-size:.9375rem;padding:.35rem 0}
+details img{margin-top:.5rem;background:var(--carta);border:1px solid var(--riga)}
+/* prove */
+.griglia{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));padding:1rem;border:1px solid var(--riga)}
+.griglia figure{margin:0}
+.griglia img{width:100%;aspect-ratio:16/10;object-fit:contain}
+.griglia figcaption{font-size:.75rem;text-align:center;margin-top:.25rem}
+.scuro{background:var(--inchiostro);color:#C9CFC9}
+.chiaro{background:#fff;color:var(--grigio)}
+.piccoli{background:#fff;border:1px solid var(--riga);padding:.5rem 1rem;overflow-x:auto}
+.riga-p{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center;padding:.75rem 0;border-bottom:1px solid var(--riga)}
+.riga-p:last-child{border-bottom:0}
+.riga-p b{width:100%;color:var(--mattone);font-size:.8125rem}
+.icone{display:flex;flex-wrap:wrap;gap:2rem;align-items:flex-end;background:#fff;border:1px solid var(--riga);padding:1rem}
+.icone figure{margin:0;display:flex;gap:1rem;align-items:flex-end}
+.icone figcaption{font-size:.8125rem;color:var(--grigio)}
+.tab{background:#E9E4DA;border-radius:.6rem .6rem 0 0;display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .8rem;font-size:.8125rem;color:#333}
+/* biglietti */
+.biglietti{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+.bv{aspect-ratio:85/55;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.12),0 6px 18px rgba(30,39,36,.12);display:flex;align-items:center;justify-content:center;padding:9%}
+.bv.fronte{background:var(--carta)}
+.bv.retro{background:var(--inchiostro)}
+.bv img{max-height:100%;width:auto}
+.bv.retro img{height:52%}
+.bvc{font-size:.875rem;color:var(--grigio);margin:.4rem 0 1rem}
+.cfg{border:1px solid var(--riga);background:#fff;padding:1rem}
+.cfg-vista{--t:#1E2724;--a:#C29A64;--f:#F3EEE4;background:var(--f);border:1px solid var(--riga);padding:1.25rem;min-height:9rem;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.cfg-vista svg{width:100%;height:auto;max-height:14rem}
+fieldset{border:0;padding:0;margin:1rem 0 0}
+legend{font-weight:600;font-size:.9375rem;margin-bottom:.4rem}
+.opz{display:flex;flex-wrap:wrap;gap:.4rem}
+.opz button{min-height:44px;padding:.5rem .8rem;border:1px solid var(--riga);background:var(--carta);color:var(--inchiostro);font:inherit;font-size:.875rem;border-radius:2rem;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem}
+.opz button[aria-pressed=true]{background:var(--inchiostro);color:#fff;border-color:var(--inchiostro)}
+.opz button:focus-visible,#cfg-copia:focus-visible{outline:2px solid var(--mattone);outline-offset:2px}
+.opz i{width:.9rem;height:.9rem;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.cfg-scelta{margin:1rem 0 0;font-size:.9375rem}
+#cfg-copia{min-height:44px;padding:.5rem 1rem;border:1px solid var(--mattone);background:#fff;color:var(--mattone);font:inherit;font-weight:600;border-radius:2rem;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.cfg-vista{transition:none}}
+footer{padding:1.5rem 1.25rem 3rem;color:var(--grigio);font-size:.8125rem;border-top:1px solid var(--riga);margin-top:2.75rem}
+.righe{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+.righe figure{margin:0;border:1px solid var(--riga);background:#fff}
+.righe img{background:var(--carta);padding:.75rem;width:100%;aspect-ratio:16/8;object-fit:contain;border-bottom:1px solid var(--riga)}
+.righe figcaption{padding:.7rem .9rem;font-size:.9375rem;color:var(--grigio)}
+.righe b{color:var(--inchiostro)}
+.righe .si{outline:2px solid var(--mattone)}
+.righe .no figcaption b{text-decoration:line-through;text-decoration-color:var(--mattone)}
+</style>
+</head>
+<body>
+<header>
+  <p class="m">Logo · la tua scelta · 9 dicembre 2026</p>
+  <h1>La tua scelta, senza l'effetto sigaretta</h1>
+  <p>Hai scelto <strong>Playfair Display + Raleway, colori sabbia, data dentro il tetto</strong>. Ti piace, ma ricorda il pacchetto delle Marlboro Gold. Il motivo sono <strong>tre cose insieme</strong>: il tetto a punta (assomiglia alla famosa «V» in cima al loro pacchetto), il colore oro e il nome tutto in maiuscolo con le grazie.</p>
+  <p>Basta cambiarne una o due. Qui sotto ci sono dieci varianti (51–60): carattere e data nel tetto restano quelli che hai scelto. Cambiano <strong>la forma del tetto</strong> (comignolo o parete), <strong>il colore</strong> (coppo toscano o verde) e <strong>il nome</strong> (maiuscolo, minuscolo o corsivo). Più in basso trovi il confronto della riga sotto, in italiano e in inglese.</p>
+  <figure style="margin:0 0 1rem;max-width:30rem"><img src="img/g8/p1-colore.svg" alt="La scelta: STUDIO DESIDERI in Playfair, tetto e linea sabbia, DAL 1985 nel tetto" style="border:1px solid var(--riga);background:var(--carta);padding:1rem"><figcaption class="nota" style="margin-top:.4rem">51 · la tua scelta, il punto di partenza.</figcaption></figure>
+  <p class="nota">Caratteri gratuiti con licenza OFL: Playfair Display (anche corsivo) e Raleway. In «1985» ho messo le cifre dritte: Raleway di serie le fa scendere sotto la riga, come le minuscole. Le scritte sono trasformate in tracciati: si vedono uguali su ogni telefono.</p>
+</header>
+<main>
+  <h2>Il foglio: 10 in 1</h2>
+  <div class="foglio">{{FOGLIO}}</div>
+  <p class="nota" style="margin-top:.75rem">Tetto con comignolo: 53, 57, 59, 60. Casa aperta con la parete: 54, 58. Nome in minuscolo: 55, 58; in corsivo: 56. Color coppo: 52, 57, 58. Verde: 59, 60.</p>
+
+  <h2>Le prime cinque</h2>
+  <div class="lista">{{SCHEDE_A}}</div>
+
+  <h2>Le altre cinque</h2>
+  <div class="lista">{{SCHEDE_B}}</div>
+
+  <h2>La riga sotto: italiano o inglese?</h2>
+  <p>Le sei scritte provate sulla 57 (coppo e comignolo). Quella col bordo rosso è quella che consiglio.</p>
+  <div class="righe"><figure class="si"><img src="img/g8/riga-it.svg" alt="Logo con la riga «GEOMETRI & IMMOBILIARE»" loading="lazy"><figcaption><b>GEOMETRI & IMMOBILIARE</b><br>Quella di adesso. Chiara e italiana. È quella che consiglio.</figcaption></figure><figure class=""><img src="img/g8/riga-punto.svg" alt="Logo con la riga «GEOMETRI · IMMOBILIARE»" loading="lazy"><figcaption><b>GEOMETRI · IMMOBILIARE</b><br>Il punto al posto della «&». Più pulita: il punto separa le due attività, come in un indirizzo.</figcaption></figure><figure class=""><img src="img/g8/riga-e.svg" alt="Logo con la riga «GEOMETRI E IMMOBILIARE»" loading="lazy"><figcaption><b>GEOMETRI E IMMOBILIARE</b><br>«E» scritta per esteso. Come la diresti a voce. Un po' più lunga.</figcaption></figure><figure class=""><img src="img/g8/riga-misto.svg" alt="Logo con la riga «GEOMETRI & REAL ESTATE»" loading="lazy"><figcaption><b>GEOMETRI & REAL ESTATE</b><br>Metà italiano, metà inglese. Si capisce, ma suona come un'agenzia che vuole sembrare internazionale.</figcaption></figure><figure class=""><img src="img/g8/riga-en.svg" alt="Logo con la riga «SURVEYORS & REAL ESTATE»" loading="lazy"><figcaption><b>SURVEYORS & REAL ESTATE</b><br>Tutto in inglese, corretto. «Surveyor» è la parola inglese più vicina a geometra. Va bene per la versione inglese del sito, non per il logo.</figcaption></figure><figure class="no"><img src="img/g8/riga-geometry.svg" alt="Logo con la riga «GEOMETRY & REAL ESTATE»" loading="lazy"><figcaption><b>GEOMETRY & REAL ESTATE</b><br>La tua idea. In inglese «geometry» è la materia di scuola (la geometria), non il mestiere: uno straniero leggerebbe «Geometria e immobili».</figcaption></figure></div>
+  <p class="nota" style="margin-top:1rem">Perché resto sull'italiano: «geometra» è un mestiere italiano, con un suo albo, e in inglese non ha una parola uguale. Lo studio lavora in Toscana: il logo parla prima di tutto a chi conosce la parola geometra. Se un giorno servirà, l'inglese va nella versione inglese del sito e sul retro del biglietto, non nel logo.</p>
+
+  <h2>Prova tu le combinazioni</h2>
+  <p>Scegli tetto, nome, colori e riga sotto: il logo cambia subito. Quando trovi quello giusto, copia la descrizione e mandamela.</p>
+  <div class="cfg">
+    <div id="cfg-vista" class="cfg-vista" aria-live="polite"></div>
+    <fieldset><legend>Tetto</legend><div class="opz" id="o-tetto"></div></fieldset>
+    <fieldset><legend>Nome</legend><div class="opz" id="o-nome"></div></fieldset>
+    <fieldset><legend>Colori</legend><div class="opz" id="o-pal"></div></fieldset>
+    <fieldset><legend>Riga sotto</legend><div class="opz" id="o-riga"></div></fieldset>
+    <p class="cfg-scelta"><span id="cfg-testo"></span> <button type="button" id="cfg-copia">Copia</button></p>
+  </div>
+
+  <h2>Le prove</h2>
+  <h3>Su fondo scuro</h3>
+  <p class="nota">Scritte crema, tetto sabbia. Il coppo, su fondo scuro, diventa un po' più chiaro (#D9774F, 4,9 : 1) per staccarsi.</p>
+  <div class="griglia scuro">{{SCURO}}</div>
+  <h3>A un colore solo</h3>
+  <p class="nota">Per timbri, fax, fotocopie, incisioni e ricami. Anche qui il comignolo e la parete fanno la differenza: senza colore il tetto semplice resta una «V».</p>
+  <div class="griglia chiaro">{{UNCO}}</div>
+  <h3>In piccolo</h3>
+  <p class="nota">240, 160 e 110 pixel di larghezza: più o meno la testata del sito sul telefono e la firma email. A 110 la data nel tetto non si legge più: per i formati piccolissimi useremo una versione senza data.</p>
+  <div class="piccoli">{{PICCOLI}}</div>
+  <h3>Sul biglietto da visita</h3>
+  <p class="nota">Fronte e retro, misura standard 85 × 55 mm. Solo il logo: nomi e contatti li mettiamo quando sono confermati.</p>
+  <div class="biglietti">
+    <div><div class="bv fronte"><img src="img/g8/p7-colore.svg" alt="Biglietto, fronte: logo 57"></div><p class="bvc">57 · fronte</p></div>
+    <div><div class="bv retro" style="background:#1F3A2E"><img src="img/g8/p10-colore.svg" alt="Biglietto, retro: logo 60 su fondo verde" style="height:auto;width:100%"></div><p class="bvc">60 · come retro verde</p></div>
+    <div><div class="bv fronte"><img src="img/g8/p3-colore.svg" alt="Biglietto, fronte: logo 53"></div><p class="bvc">53 · fronte</p></div>
+    <div><div class="bv fronte"><img src="img/g8/p8-colore.svg" alt="Biglietto, fronte: logo 58"></div><p class="bvc">58 · fronte</p></div>
+  </div>
+
+  <h2>Cosa ti consiglio</h2>
+  <p><strong>57 · Coppo e comignolo.</strong> Tiene tutto quello che ti piace (Playfair, data nel tetto, la stessa struttura) e toglie l'effetto sigaretta in due mosse: il comignolo fa del tetto una casa, il color coppo è quello dei tetti toscani invece dell'oro. In più il coppo si vede meglio: 3,8 : 1 sul fondo chiaro, contro 2,2 : 1 del sabbia.</p>
+  <p><strong>Seconda scelta: 53 · Il comignolo.</strong> Se l'oro sabbia non vuoi lasciarlo: basta il comignolo e la «V» non c'è più.</p>
+  <p><strong>Riga sotto: «GEOMETRI &amp; IMMOBILIARE»</strong>, in italiano. «Geometry» in inglese vuol dire geometria, la materia di scuola.</p>
+  <p class="nota">Contrasto delle scritte sul fondo carta: 13,3 : 1 (inchiostro) e 10,7 : 1 (verde). Dimmi il numero, oppure la combinazione che hai trovato nello strumento.</p>
+</main>
+<footer>
+  Bozze di proposta, non ancora approvate. Disegnate in vettoriale. Caratteri: Playfair Display e Raleway, con licenza SIL Open Font License 1.1. Fonti e crediti in <code>docs/CREDITI.md</code>.
+</footer>
+<script>
+{
+const S={"tetti": {"base": "Tetto semplice (il tuo)", "comignolo": "Con il comignolo", "casa": "Con la parete: casa aperta"}, "nomi": {"maiuscolo": "DESIDERI maiuscolo", "minuscolo": "Desideri minuscolo", "corsivo": "Desideri corsivo"}, "righe": {"it": "GEOMETRI & IMMOBILIARE", "punto": "GEOMETRI · IMMOBILIARE", "e": "GEOMETRI E IMMOBILIARE", "misto": "GEOMETRI & REAL ESTATE", "en": "SURVEYORS & REAL ESTATE", "geometry": "GEOMETRY & REAL ESTATE"}, "palette": {"sabbia": ["#1E2724", "#C29A64", "#F3EEE4", "Sabbia (la tua scelta)"], "coppo": ["#1E2724", "#B4623A", "#F3EEE4", "Coppo (terracotta)"], "verde": ["#1F3A2E", "#C29A64", "#F3EEE4", "Verde e sabbia"], "fverde": ["#F3EEE4", "#C29A64", "#1F3A2E", "Su fondo verde"], "fscuro": ["#F3EEE4", "#C29A64", "#1E2724", "Su fondo scuro"], "mono": ["#1E2724", "#1E2724", "#F3EEE4", "Un colore solo"]}};
+const st={tetto:'comignolo',nome:'maiuscolo',pal:'coppo',riga:'it'};
+const cache={};
+const vista=document.getElementById('cfg-vista'),testo=document.getElementById('cfg-testo');
+function bottoni(id,voci,chiave,pallini){
+  const box=document.getElementById(id);
+  box.innerHTML=Object.entries(voci).map(([k,v])=>{
+    const nome=Array.isArray(v)?v[3]:v;
+    const p=pallini?`<i style="background:${v[1]}"></i><i style="background:${v[0]}"></i>`:'';
+    return `<button type="button" data-k="${k}" aria-pressed="${st[chiave]===k}">${p}${nome}</button>`}).join('');
+  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[chiave]=b.dataset.k;
+    box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));aggiorna()});
+}
+async function aggiorna(){
+  const [t,a,f]=S.palette[st.pal];
+  vista.style.setProperty('--t',t);vista.style.setProperty('--a',a);vista.style.setProperty('--f',f);
+  testo.textContent=`Tetto: ${S.tetti[st.tetto]} · Nome: ${S.nomi[st.nome]} · Colori: ${S.palette[st.pal][3]} · Riga: ${S.righe[st.riga]}`;
+  const k=st.tetto+'-'+st.nome+'-'+st.riga;
+  try{
+    if(!cache[k]){const r=await fetch('img/g8/cfg/'+k+'.svg');if(!r.ok)throw 0;cache[k]=await r.text()}
+    if(st.tetto+'-'+st.nome+'-'+st.riga===k)vista.innerHTML=cache[k];
+  }catch(e){vista.textContent='Anteprima non disponibile in questo momento.'}
+}
+bottoni('o-tetto',S.tetti,'tetto');bottoni('o-nome',S.nomi,'nome');bottoni('o-pal',S.palette,'pal',true);bottoni('o-riga',S.righe,'riga');
+document.getElementById('cfg-copia').addEventListener('click',async e=>{
+  try{await navigator.clipboard.writeText(testo.textContent);e.target.textContent='Copiato'}catch(_){e.target.textContent='Seleziona il testo e copialo'}
+  setTimeout(()=>e.target.textContent='Copia',2000)});
+aggiorna();
+}
+</script>
+</body>
+</html>
