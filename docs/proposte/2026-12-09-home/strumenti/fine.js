@@ -72,7 +72,8 @@
   function lancia(){
     if(finito) return;
     SD.via=true; if(!SD.m.via) SD.m.via=performance.now();
-    try{ film.currentTime=0; }catch(e){}
+    /* di solito il filmato è già fermo all'inizio: tornare indietro costa un attimo di attesa, si fa solo se serve */
+    if(film.currentTime>.2){ try{ film.currentTime=0; }catch(e){} }
     film.playbackRate=1;
     var p=film.play();
     R.classList.add('via');
@@ -168,6 +169,9 @@
   SD.quandoPronto=function(){ pronto=true; };
   window.addEventListener('resize',function(){ if(!partito && SD.logoPosto) SD.logoPosto(); });
   if(R.classList.contains('gira')) inizia();
+  /* il telefono non lascia partire i filmati da soli (per esempio in risparmio energetico): niente attesa,
+     si mostra subito il testo e il filmato si vede con «Guarda» */
+  if(SD.primo) SD.primo.catch(function(e){ if(e && e.name==='NotAllowedError' && !partito){ SD.m.no='il telefono non fa partire i filmati da soli'; fine(); } });
 
   /* Solo per la prova: rifà l'apertura da capo, senza ricaricare la pagina */
   function riparti(){
@@ -198,7 +202,7 @@
       ((/CriOS|FxiOS|EdgA?|SamsungBrowser|Firefox|Chrome|Safari/.exec(u)||['?'])[0]);
     return ['filmato '+(film.getAttribute('data-formato')||'?')+' '+(SD.livello?'media':'alta')+' '+SD.serie(),
       m.pronto?'pronto dopo '+sec(m.pronto):'non ancora pronto', m.via?'partito dopo '+sec(m.via):'non partito',
-      'fermate a metà '+(m.ferme||0), m.media?'passato alla media':'', m.r15?'regola dei 15 secondi: '+m.r15:'',
+      'fermate a metà '+(m.ferme||0), m.media?'passato alla media':'', m.no||'', m.r15?'regola dei 15 secondi: '+m.r15:'',
       m.mb?'rete misurata '+(m.mb*8).toFixed(1).replace('.',',')+' megabit':'',
       cn?'il browser dice '+(cn.effectiveType||'?')+' '+(cn.downlink||'?')+' megabit':'', chi.replace(/\s+/g,' ').trim(),
       window.innerWidth+'×'+window.innerHeight].filter(Boolean).join(' · ');

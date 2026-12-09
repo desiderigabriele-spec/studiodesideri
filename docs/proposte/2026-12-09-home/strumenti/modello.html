@@ -442,6 +442,14 @@ html:not(.js) .comando{display:none}
 <section class="blocco spiega" id="spiega">
   <p class="m">Note sulla prova</p>
   <h2>Cosa stai guardando</h2>
+  <h3>Il blocco che hai visto in incognito</h3>
+  <ul>
+    <li><strong>L'ho riprodotto.</strong> Succedeva quando la rete calava a filmato già partito: la pagina buttava via il filmato scaricato e ricominciava con il file più leggero. Risultato: filmato fermo per 2 o 3 secondi.</li>
+    <li><strong>Ora quella mossa non c'è più.</strong> Se la rete cala, il filmato aspetta solo il pezzo che manca e riparte da solo. Nella stessa prova resta fermo mezzo secondo invece di quasi due.</li>
+    <li><strong>Due uscite di sicurezza in più</strong>, perché nessuno resti fermo sul logo: se lo scaricamento non va avanti da 2 secondi ma c'è già un pezzo di filmato, si parte; e se il telefono non lascia partire i filmati da soli (per esempio in risparmio energetico), si mostra subito il testo con il tasto «Guarda».</li>
+    <li><strong>In incognito il telefono non tiene niente in memoria</strong>: ogni volta riscarica tutto. Per questo lì si vedeva di più.</li>
+  </ul>
+  <p>Non ho un iPhone né Safari qui: queste prove sono fatte con Chromium. Se si blocca ancora, la misura del pannello «Prove» mi dice dove.</p>
   <h3>Il filmato: è tornato il trasferimento</h3>
   <ul>
     <li><strong>Sul foglio le linee del disegno si accendono, la casa di luce si alza, vola sul terreno e si posa</strong> come un rettangolo luminoso. Da lì parte lo scavo e la casa si costruisce.</li>
@@ -460,20 +468,20 @@ html:not(.js) .comando{display:none}
   <ul>
     <li><strong>Il filmato è sempre a 1080.</strong></li>
     <li><strong>I file sono più leggeri di prima, a parità di grandezza dell'immagine.</strong> Ho stretto un po' la compressione: sul telefono il file pesa 3,0 MB invece di 3,5 (4,7 invece di 5,6 sugli iPhone meno recenti). Ho confrontato i fotogrammi a grandezza piena e a occhio non vedo differenze; la misura tecnica della qualità scende di poco, da 43,7 a 42,4 (più alto è meglio). Se a te sembra peggio, torno indietro.</li>
-    <li><strong>Due file, tutti e due a 1080:</strong> uno di qualità alta e uno più leggero. Si parte dall'alto; si passa al leggero solo se con l'alto l'attesa supererebbe 3 secondi.</li>
+    <li><strong>Due file, tutti e due a 1080:</strong> uno di qualità alta e uno più leggero. Si parte dall'alto; si passa al leggero solo se con l'alto l'attesa supererebbe 3 secondi, e solo prima che il filmato parta.</li>
     <li><strong>La pagina ora sa quanto pesa ogni tratto del filmato</strong> (la fine pesa più dell'inizio). Così decide meglio quando partire: nelle prove con il filmato nuovo, senza questo, a 2,5 megabit si fermava tre volte verso la fine.</li>
     <li><strong>Dalla seconda visita</strong> il filmato è già nel telefono e parte subito (vale sull'anteprima all'indirizzo di Vercel).</li>
   </ul>
   <p>Tempi misurati il 9 dicembre 2026, dall'apertura della pagina alla partenza del filmato. Sono prove fatte al computer con il browser Chromium e una rete rallentata apposta: su un telefono vero i numeri possono cambiare.</p>
   <div class="scorri"><table>
-    <tr><th>Rete</th><th>Telefono</th><th>Computer</th><th>Prima (telefono)</th></tr>
-    <tr><td>Veloce (quella di prova)</td><td>0,8 s</td><td>0,8 s</td><td>1,3 s</td></tr>
-    <tr><td>10 megabit</td><td>1,2 s</td><td>1,2 s</td><td>1,5 s</td></tr>
-    <tr><td>5 megabit</td><td>1,7 s</td><td>2,1 s</td><td>1,9 s</td></tr>
-    <tr><td>2,5 megabit (file più leggero)</td><td>3,5 s</td><td>7,3 s</td><td>3,4 s</td></tr>
-    <tr><td>1,5 megabit (file più leggero)</td><td>9,1 s</td><td>12,3 s</td><td>8,7 s</td></tr>
+    <tr><th>Rete</th><th>Telefono</th><th>Computer</th></tr>
+    <tr><td>Veloce (quella di prova)</td><td>0,8 s</td><td>0,8 s</td></tr>
+    <tr><td>10 megabit</td><td>0,8 s</td><td>1,1 s</td></tr>
+    <tr><td>5 megabit</td><td>1,4 s</td><td>1,7 s</td></tr>
+    <tr><td>2,5 megabit (file più leggero)</td><td>5,0 s</td><td>6,5 s</td></tr>
+    <tr><td>1,5 megabit (file più leggero)</td><td>10,2 s</td><td>13,5 s</td></tr>
   </table></div>
-  <p>In tutte queste prove il logo si è disegnato per intero e il filmato, una volta partito, non si è mai fermato a metà. Con le reti lente i tempi cambiano da una prova all'altra anche di un paio di secondi. Con il file che usano gli iPhone meno recenti (provato sempre con Chromium, non su un iPhone): 10 megabit 1,2 secondi; 5 megabit 2,4 secondi, passando al file più leggero; 2,5 megabit 5,0 secondi.</p>
+  <p>In tutte queste prove il logo si è disegnato per intero e il filmato, una volta partito, non si è mai fermato a metà. Con il file che usano gli iPhone meno recenti (provato sempre con Chromium, non su un iPhone): 10 megabit 0,9 secondi; 5 megabit 1,9 secondi, passando al file più leggero; 2,5 megabit 6,6 secondi. Questi numeri non si confrontano con quelli delle versioni di prima: ho cambiato il modo di rallentare la rete nelle prove, per farlo più simile a una rete vera.</p>
   <h3>Le scelte già fatte</h3>
   <ul>
     <li><strong>Fondo bianco puro e «Blu marina»</strong> (#0F1E38), il blu numero 4. Le scritte blu sul bianco staccano 16,6 : 1, le scritte chiare sul blu 14,4 : 1, il rosso mattone sul bianco 5,4 : 1 (calcolati con la formula usata per l'accessibilità).</li>
