@@ -64,12 +64,6 @@ for vecchio, nuovo in (("'film/fine-'+SD.serie()+'.webp'", "'film/fine-'+SD.seri
     film = film.replace(vecchio, nuovo)
 assert 'v4' not in film and 'v4' not in testa and 'v3' not in film
 logo = open(f'{LOGO}/logo-animato.svg').read()
-# la riga del logo in due versioni (REAL ESTATE, quella dei file del logo, e IMMOBILIARE in prova): la pagina ne mostra una
-immo = open(f'{QUI}/riga-immobiliare.txt').read().strip()
-riga_re = re.findall(r'<path class="l-riga"[^>]* d="([^"]+)"', logo)
-assert len(riga_re) == 1
-assert logo.count('</svg>') == 1 and 'l-riga' in logo
-logo = logo.replace('</svg>', f'\n<path class="l-riga l-immo" transform="translate(-0.00 263.14)" d="{immo}" style="fill:var(--t,#1E2724)"/></svg>')
 logo_dis = logo.replace('<polyline ', '<polyline pathLength="1" ')
 logo_dis += """
 <script>
@@ -89,9 +83,7 @@ logo_dis += """
 freccia = '<svg class="fr" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
 m = open(f'{QUI}/modello.html').read()
 fine = open(f'{QUI}/fine.js').read()
-FONDO = 2   # lo sfondo con cui si apre la prova: 0 blu notte (quello di prima), 1 inchiostro, 2 mezzanotte, 3 quasi nero
-FONDI = ['#131B2B', '#0E1420', '#0A0F18', '#06090F']
-for k, v in [('{{FONDO}}', str(FONDO)), ('{{FONDO_HEX}}', FONDI[FONDO]), ('{{RIGA_RE}}', riga_re[0]), ('{{RIGA_IMMO}}', immo), ('{{SCRIPT_TESTA}}', testa), ('{{SCRIPT_FILM}}', film), ('{{SCRIPT_FINE}}', fine), ('{{B64_O}}', b64[0]), ('{{B64_V}}', b64[1]),
+for k, v in [('{{SCRIPT_TESTA}}', testa), ('{{SCRIPT_FILM}}', film), ('{{SCRIPT_FINE}}', fine), ('{{B64_O}}', b64[0]), ('{{B64_V}}', b64[1]),
              ('{{LOGO_DISEGNO}}', logo_dis), ('{{LOGO}}', logo), ('{{FRECCIA}}', freccia)]:
     assert k in m, k
     m = m.replace(k, v)
