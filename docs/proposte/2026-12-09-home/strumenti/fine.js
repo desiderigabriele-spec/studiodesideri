@@ -2,13 +2,13 @@
    Il filmato è illustrativo (vedi docs/CREDITI.md). */
 (function(){
   'use strict';
-  var d=document, R=d.documentElement, corpo=d.body, SD=window.SD, P=window.PROVA;
-  var apertura=d.getElementById('apertura'), film=d.getElementById('filmato'), quadro=d.getElementById('quadro');
+  var d=document, R=d.documentElement, SD=window.SD, P=window.PROVA;
+  var film=d.getElementById('filmato');
   var comando=d.getElementById('comando'), avanza=d.getElementById('avanza'), salta=d.getElementById('salta-film');
   var grande=d.getElementById('logo-grande');
   var giro=null, visto=false, partito=false, pronto=!!SD.eccolo, finito=false, t0=performance.now();
   var volta=0;   /* «volta» cambia a ogni ripartenza: i tempi della volta prima non contano più */
-  var NS='http://www.w3.org/2000/svg', LARGO=720.34;      /* larghezza del disegno del logo */
+  var NS='http://www.w3.org/2000/svg', LARGO=720.34, FORMA={{FORMA}};      /* larghezza del disegno del logo */
   var intero=grande.querySelector('svg').outerHTML;       /* il logo com'è, prima di dividerlo in lettere */
 
   /* ---- Il logo disegnato a penna ----
@@ -27,8 +27,7 @@
     return L.map(function(l){ var e=nuovo('path',{d:l.d,style:p.getAttribute('style'),'class':'lt'},g); e.c=((l.a+l.b)/2+tx)/LARGO; return e; });
   }
   function tra(v,a,b){ return Math.max(a,Math.min(b,v)); }
-  /* Prepara il logo e restituisce la funzione che lo disegna: v va da 0 (niente) a 1 (logo intero).
-     Non ci sono tempi fissi: ogni pezzo dipende solo da v, cioè da quanto filmato è arrivato. */
+  /* Prepara il logo e restituisce la funzione che lo disegna: v va da 0 (niente) a 1 (logo intero). */
   function penna(){
     grande.querySelector('svg').outerHTML=intero;
     var svg=grande.querySelector('svg');
@@ -49,15 +48,14 @@
     };
   }
 
-  /* Dopo l'apertura la testata prende una riga sotto */
-  function testata(){ corpo.classList.toggle('oltre', apertura.getBoundingClientRect().bottom<=72); }
-  window.addEventListener('scroll',testata,{passive:true}); testata();
-
   function passo(){
     giro=null;
     if(!R.classList.contains('via')) return;
     var t=film.duration?film.currentTime/film.duration:0;
     avanza.style.transform='scaleX('+t.toFixed(4)+')';
+    /* L'ultima immagine si chiede solo quando non toglie più rete al filmato: quando il filmato è arrivato tutto,
+       oppure a due secondi dalla fine. */
+    if(film.duration){ var b=film.buffered; if((b.length && b.end(b.length-1)>=film.duration-.1) || film.currentTime>film.duration-2) SD.ultima(); }
     giro=requestAnimationFrame(passo);
   }
 
@@ -75,14 +73,15 @@
     if(finito) return;
     SD.via=true;
     try{ film.currentTime=0; }catch(e){}
+    film.playbackRate=1;
     var p=film.play();
     R.classList.add('via');
     if(p && p.catch) p.catch(function(e){ if(!e || e.name==='NotAllowedError') fine(); });
     if(!giro) giro=requestAnimationFrame(passo);
   }
 
-  /* Il logo è finito nello stesso momento in cui il filmato è pronto: lascia il centro, va nella testata
-     e il filmato parte mentre il velo scuro si alza. Nessuna attesa in mezzo. */
+  /* Logo finito e filmato pronto: il logo lascia il centro, va nella testata
+     e il filmato parte mentre il velo scuro si alza. */
   function vai(){
     if(partito) return; partito=true;
     var r=d.querySelector('.testata .marchio').getBoundingClientRect(), w=parseFloat(grande.style.width)||1;
@@ -103,7 +102,7 @@
     if(!giro) giro=requestAnimationFrame(passo);
   }
 
-  film.addEventListener('playing',function(){ if(SD.via){ visto=true; setTimeout(SD.ultima,1200); } });
+  film.addEventListener('playing',function(){ if(SD.via) visto=true; });
   film.addEventListener('ended',function(){ if(SD.via) fine(); });
   /* se un formato leggero non va, si riprova una volta con quello che leggono tutti */
   film.addEventListener('error',function(){
@@ -120,27 +119,42 @@
   [].forEach.call(d.querySelectorAll('.testata a[href^="#"], .chiusa a'),function(a){ a.addEventListener('click',function(){ if(R.classList.contains('gira')) fine(); }); });
 
   /* L'apertura con il logo. Serve all'inizio e a ogni ripartenza dal pannello «Prove».
-     Il disegno segue lo scaricamento vero del filmato (SD.quanto, da 0 a 1: quanto manca perché possa scorrere
-     senza fermarsi). Quando il filmato è pronto il disegno si chiude e il logo parte verso la testata.
-     Due sole regole di movimento, nessuna durata fissa:
-     - il primo tratto parte subito, anche prima che arrivi il primo pezzo di filmato, così si vede che qualcosa succede;
-     - la penna non corre mai più di tanto (un logo intero in non meno di 0,9 secondi), se no non si vedrebbe. */
+     Due cose separate:
+     - il LOGO si disegna con il suo tempo (1,7 secondi), sempre uguale e senza fermarsi mai, qualunque sia la rete:
+       serve a tenere occupato l'occhio mentre arriva il filmato. Se il filmato è già pronto, la penna accelera
+       (un logo intero in non meno di 0,9 secondi), così nessuno aspetta il logo;
+     - la LINEA sotto il logo, con il numero da 0 a 100, segue lo scaricamento vero (SD.quanto: quanto manca perché
+       il filmato possa scorrere senza fermarsi). Può rallentare o fermarsi, se la rete si ferma. Non torna mai indietro.
+     Si parte quando il logo è finito e la linea è arrivata in fondo. */
+  var barra=d.getElementById('carica'), numero=d.getElementById('percento');
+  /* solo nella prova: una rete lenta per finta, che si ferma a 20, 40 e 60 */
+  function finta(s){
+    var T=[[0,0],[1,.2],[1.9,.2],[2.6,.4],[3.4,.4],[4,.6],[4.7,.6],[6,1]];
+    for(var i=1;i<T.length;i++) if(s<=T[i][0]) return T[i-1][1]+(T[i][1]-T[i-1][1])*(s-T[i-1][0])/(T[i][0]-T[i-1][0]);
+    return 1;
+  }
   function inizia(){
-    var v=++volta, disegna=penna(), p=0, prima=0;
+    var v=++volta, disegna=penna(), p=0, q=0, linea=0, prima=0, scritto=0;
     t0=performance.now(); partito=false; finito=false;
     comando.textContent='Salta';
-    disegna(0);
-    /* se dopo 9 secondi non è ancora pronto, si parte lo stesso */
-    setTimeout(function(){ if(v===volta) pronto=true; },9000);
+    disegna(0); barra.style.transform='scaleX(0)'; numero.textContent='0%';
+    /* se dopo 15 secondi il filmato non è ancora pronto non si tiene fermo nessuno: se manca poco si parte lo stesso,
+       altrimenti si mostra il testo con l'ultima immagine (il filmato si può vedere dopo, con «Guarda») */
+    setTimeout(function(){ if(v!==volta || pronto || partito || finito) return; if(q>=.6) pronto=true; else fine(); },15000);
     function traccia(ora){
       if(v!==volta || partito || finito) return;
-      var dt=prima?Math.min(.05,(ora-prima)/1000):0, s=(ora-t0)/1000, q=SD.quanto?SD.quanto():0; prima=ora;
-      if(P.lenta) q=Math.min(q,s/5);                                   /* solo nella prova: rete lenta per finta */
-      var meta=pronto?1:Math.max(.9*tra(q,0,1), .1*(1-Math.exp(-s/.6)));   /* il 10% finale si chiude solo quando è pronto davvero */
-      var corsa=pronto?1/.9:Math.min(1/.9,(meta-p)*5+.04);
-      p=Math.max(p,Math.min(meta,p+Math.max(0,corsa)*dt));      /* non torna mai indietro */
+      var dt=prima?Math.min(.1,(ora-prima)/1000):0, s=(ora-t0)/1000; prima=ora;
+      p=Math.min(1,p+dt/(pronto?.9:1.7));
       disegna(p);
-      if(p>=1){ vai(); return; }
+      var vero=SD.quanto?SD.quanto():0;
+      if(P.lenta) vero=Math.min(vero,finta(s));
+      q=Math.max(q,Math.min(.98,vero));                 /* l'ultimo pezzetto si chiude solo quando è pronto davvero */
+      var meta=pronto?1:q;
+      linea+=(meta-linea)*Math.min(1,dt*(pronto?16:9));  /* la linea raggiunge il valore vero con un movimento morbido */
+      if(meta-linea<.004) linea=meta;
+      barra.style.transform='scaleX('+linea.toFixed(4)+')';
+      var n=Math.round(linea*100); if(n!==scritto){ scritto=n; numero.textContent=n+'%'; }
+      if(p>=1 && pronto && linea>=1){ vai(); return; }
       requestAnimationFrame(traccia);
     }
     requestAnimationFrame(traccia);
@@ -153,29 +167,32 @@
   /* Solo per la prova: rifà l'apertura da capo, senza ricaricare la pagina */
   function riparti(){
     window.scrollTo(0,0);
-    SD.via=false; film.pause(); try{ film.currentTime=0; }catch(e){}
+    SD.via=false; film.pause(); film.playbackRate=1; try{ film.currentTime=0; }catch(e){}
     R.classList.remove('via','arrivato','vola'); R.classList.add('gira','intro');
     d.getElementById('prima').src='film/inizio-'+SD.serie()+'-v6.webp';
     avanza.style.transform='scaleX(0)';
     if(!SD.logoPosto) SD.logoPosto=function(){
-      var W=window.innerWidth, H=window.innerHeight, w=Math.min(W*.8,620), h=w/2.637;
-      grande.style.width=w.toFixed(1)+'px'; grande.style.transform='translate('+((W-w)/2).toFixed(1)+'px,'+((H-h)/2-H*.02).toFixed(1)+'px)';
+      var W=window.innerWidth, H=window.innerHeight, w=Math.min(W*.8,620), h=w/FORMA;
+      grande.style.width=w.toFixed(1)+'px'; grande.style.transform='translate('+((W-w)/2).toFixed(1)+'px,'+((H-h)/2-H*.03).toFixed(1)+'px)';
     };
     SD.logoPosto();
     var gia=film.readyState>2 || !!SD.eccolo;   /* il filmato di solito è già arrivato */
     pronto=gia && !P.lenta;
     inizia();
     var v=volta;
-    if(P.lenta) setTimeout(function(){ if(v===volta) pronto=true; },5000);
+    if(P.lenta) setTimeout(function(){ if(v===volta) pronto=true; },P.lenta*1000);
     else if(!gia) SD.carica().then(function(){ return SD.avvia(); }).catch(function(){});
   }
 
-  /* pannello delle prove: segna la scelta attiva e fa ripartire l'apertura */
-  var bottoni=d.querySelectorAll('.prove button');
-  function segna(){ [].forEach.call(bottoni,function(b){ b.setAttribute('aria-pressed',String((P.lenta?'lenta':'')===b.getAttribute('data-v'))); }); }
-  [].forEach.call(bottoni,function(b){ b.addEventListener('click',function(){
-    P.lenta=b.getAttribute('data-v')==='lenta';
-    segna(); d.getElementById('prove').open=false; riparti();
-  }); });
-  segna();
+  /* pannello delle prove (è in fondo alla pagina, questo pezzo arriva prima): segna la scelta attiva e fa ripartire l'apertura */
+  function pannello(){
+    var bottoni=d.querySelectorAll('.prove button');
+    function segna(){ [].forEach.call(bottoni,function(b){ b.setAttribute('aria-pressed',String((P.lenta?'lenta':'')===b.getAttribute('data-v'))); }); }
+    [].forEach.call(bottoni,function(b){ b.addEventListener('click',function(){
+      P.lenta=b.getAttribute('data-v')==='lenta'?6:0;
+      segna(); d.getElementById('prove').open=false; riparti();
+    }); });
+    segna();
+  }
+  if(d.readyState==='loading') d.addEventListener('DOMContentLoaded',pannello); else pannello();
 })();
