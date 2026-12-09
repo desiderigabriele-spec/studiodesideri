@@ -102,6 +102,12 @@ I riferimenti di legge sono in [ricerca/01-regole.md](ricerca/01-regole.md).
 | 71 | Elenco «da tenere a portata di mano» prima della telefonata (per esempio: atto di provenienza, planimetria, vecchi permessi) | Manca. Nelle proposte è una mia ipotesi |
 | 72 | Messaggio WhatsApp già scritto: non ho trovato dati che dicano che porta più contatti. Lo propongo come comodità | Da provare e contare, quando il sito è in linea |
 | 73 | Prova d'uso con cinque persone vere (meglio se clienti) prima del lancio: è l'unico modo per controllare le scelte di struttura | Da organizzare |
+| 74 | Il «Sì» del 9 dicembre vuol dire «va bene la proposta 1 della struttura (Tre tavole), con i tre ritocchi»? | Da confermare. Per ora preso così |
+| 75 | Cambio tra Immobiliare e Progettazione: quale variante (1 La riga del logo, 2 Fronte e retro, 3 La livella). Proposta in `proposte/2026-12-09-due-strade/` | Da scegliere. Consiglio: la 1 |
+| 76 | Sul computer il cambio sta in alto nella testata (variante 1) o in basso fisso (variante 3)? Il cliente aveva scritto «in basso fissa per mobile e per PC» | Da decidere |
+| 77 | Un numero di telefono o due (agenzia e studio)? Da qui dipende se il pulsante dice «Chiama l'agenzia» / «Chiama lo studio» o solo «Chiama» | Manca |
+| 78 | La parte Immobiliare prima che apra l'agenzia: nascosta, «L'agenzia apre presto» con il solo controllo delle carte, o tutto il sito aspetta l'agenzia (vedi punto 34) | Da decidere, sentito il commercialista. Mio consiglio: «apre presto» con il solo controllo delle carte |
+| 79 | Nel sito vero Immobiliare e Progettazione diventano due pagine con il loro indirizzo (`/immobiliare/`, `/progettazione/`), per Google e per poterle mandare con un link | Da confermare. Nella prova la pagina cambia sul posto |
 
 ---
 
