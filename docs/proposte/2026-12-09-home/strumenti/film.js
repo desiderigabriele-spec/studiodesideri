@@ -2,10 +2,14 @@
     (function(){
       var SD=window.SD, f=document.getElementById('filmato'), u=document.getElementById('ultima');
       /* la prima immagine del filmato, ferma: è già in arrivo dall'inizio della pagina */
-      if(SD.gira) document.getElementById('prima').src='film/inizio-'+SD.serie()+'-v6.webp';
-      SD.ultima=function(){ if(!u.getAttribute('src')) u.src='film/fine-'+SD.serie()+'-v6.webp'; };
-      /* nome dei file per livello (0 alta, 1 media: tutti e due a 1080) e peso della media rispetto all'alta, misurato sui file */
-      var LIV=['v6-','v6-media-'], PESO={{PESO}}, DURATA={{DURATA}};
+      if(SD.gira) document.getElementById('prima').src='film/inizio-'+SD.serie()+'-v7.webp';
+      SD.ultima=function(){ if(!u.getAttribute('src')) u.src='film/fine-'+SD.serie()+'-v7.webp'; };
+      /* nome dei file per livello (0 alta, 1 media: tutti e due a 1080) */
+      var LIV=['v7-','v7-media-'], DURATA={{DURATA}};
+      /* La «curva» di ogni file, misurata sui file veri quando si monta la pagina (monta.py): il primo numero è il peso
+         in megabyte, gli altri dicono quanta parte del file serve per vedere il filmato fino a ogni trentesimo della durata.
+         Serve perché il filmato non pesa uguale dappertutto: la fine (si entra in casa) pesa più dell'inizio. */
+      var CURVA={{CURVA}}, N={{PASSI}};
       SD.carica=function(forza){
         return SD.formato.then(function(k){
           var serie=SD.serie(), nome;
@@ -13,8 +17,8 @@
           k=SD.forza||k;
           nome='film/presentazione-'+serie+'-'+LIV[SD.livello]+k+'.mp4';
           if(f.getAttribute('data-file')===nome) return;
-          f.setAttribute('data-file',nome); f.setAttribute('data-formato',k);
-          f.poster='film/inizio-'+serie+'-v6.webp';
+          f.setAttribute('data-file',nome); f.setAttribute('data-formato',k); f.setAttribute('data-curva',serie+'-'+SD.livello+'-'+k);
+          f.poster='film/inizio-'+serie+'-v7.webp';
           f.src=nome;
         });
       };
@@ -28,7 +32,7 @@
       /* Dall'alta alla media, una volta sola e dallo stesso punto del filmato. Più giù non si scende: la media è il minimo. */
       SD.passa=function(){
         if(SD.livello>=1 || !gira()) return;
-        SD.livello=1;
+        SD.livello=1; SD.m.media=1;
         var t=f.currentTime||0;
         SD.carica().then(function(){ if(t>.05){ try{ f.currentTime=t; }catch(e){} } return SD.avvia(); }).catch(function(){});
       };
@@ -39,42 +43,53 @@
         tieni();
         var manca=window.PROVA.lenta?window.PROVA.lenta*1000-performance.now():0;      /* solo nella prova: rete lenta per finta */
         if(manca>0){ setTimeout(SD.pronto,manca); return; }
-        SD.eccolo=true; if(SD.quandoPronto) SD.quandoPronto();
+        SD.eccolo=true; if(!SD.m.pronto) SD.m.pronto=performance.now();
+        if(SD.quandoPronto) SD.quandoPronto();
       };
-      /* Qualità senza fermate. Si misura quanto scarica davvero la rete e si lascia correre il filmato
-         solo quando il resto arriverà prima che serva (con un margine). Intanto resta ferma la prima immagine
-         e il logo si disegna. Se con l'alta l'attesa supererebbe 4 secondi e la media farebbe guadagnare
-         almeno un secondo, si passa alla media. Con la media si aspetta e basta: la linea sotto il logo dice a che punto è.
+      /* Qualità senza fermate. Si misura quanto scarica davvero la rete e si lascia correre il filmato solo quando
+         ogni suo tratto arriverà prima che serva (con un margine). Intanto resta ferma la prima immagine e il logo
+         si disegna. Se con l'alta l'attesa supererebbe 3 secondi e la media farebbe guadagnare almeno un secondo,
+         si passa alla media. Con la media si aspetta e basta: la linea sotto il logo dice a che punto è.
          Il filmato si avvia comunque subito (e al massimo si trattiene): alcuni telefoni non scaricano niente prima. */
-      var giro=null, t0=0, b0=0, t1=0, b1=0;
+      var giro=null, t0=0, b0=0, h0=0, t1=0, b1=0;
       function scaricato(){   /* fin dove è arrivato il filmato, a partire dal punto in cui si è */
         var b=f.buffered, c=f.currentTime;
         for(var i=0;i<b.length;i++) if(b.start(i)<=c+.1 && b.end(i)>=c) return b.end(i);
         return c;
       }
+      /* quanta parte del file è arrivata, se il filmato è scaricato fino al secondo t */
+      function parte(C,t,dur){ var x=Math.max(0,Math.min(1,t/dur))*N, i=Math.min(N-1,Math.floor(x)); return C[i+1]+(C[i+2]-C[i+1])*(x-i); }
+      /* quanti secondi bisogna ancora aspettare perché il filmato, partendo dal secondo c, non si fermi mai:
+         «ha» è la parte di file già arrivata, v la parte di file che arriva in un secondo. Zero o meno: si può partire. */
+      function manca(C,c,dur,ha,v){
+        if(v<=0) return 99;
+        var W=-99, passo=dur/N;
+        for(var k=Math.floor(c/passo)+1;k<=N;k++) W=Math.max(W,(C[k+1]-ha)/v-Math.max(0,(k-1)*passo-c));
+        return W;
+      }
       function conti(){
-        var ora=performance.now(), s=(ora-t0)/1000, fin=scaricato(), dur=f.duration||0;
+        var ora=performance.now(), s=(ora-t0)/1000, fin=scaricato(), dur=f.duration||DURATA, C=CURVA[f.getAttribute('data-curva')];
+        var ha=parte(C,fin,dur);
         /* la velocità si misura dal primo pezzo arrivato: così non conta l'attesa iniziale della rete */
-        if(!t1 && fin>b0+.05){ t1=ora; b1=fin; }
-        var w=t1?(ora-t1)/1000:0, v=w>.25?(fin-b1)/w:(s>0?(fin-b0)/s:0);   /* secondi di filmato scaricati in un secondo */
-        var resto=dur-f.currentTime, davanti=fin-f.currentTime;
-        var serve=resto*(1-Math.min(1,v*.85));          /* quanto deve esserci già, perché il resto arrivi in tempo */
-        /* quanto manca al «pronto», da 0 a 1: è il numero che muove la linea di caricamento */
-        var q=dur>0 ? Math.min(1,Math.max(0,davanti)/Math.max(.25,Math.min(resto,serve))) : 0;
-        return { q:q, s:s, v:v, misurato:w>.4, sicuro: dur>0 && f.readyState>2 && (davanti>=resto-.05 || davanti>=serve),
-                 attesa: v>0 ? s+Math.max(0,serve-davanti)/v : 99 };
+        if(!t1 && fin>b0+.05){ t1=ora; b1=ha; }
+        var w=t1?(ora-t1)/1000:0, v=w>.25?(ha-b1)/w:(s>0?(ha-h0)/s:0);   /* parte di file scaricata in un secondo */
+        var tutto=fin>=dur-.05, W=tutto?0:manca(C,f.currentTime,dur,ha,v*.9);   /* .9: un margine, la rete non è mai costante */
+        return { s:s, v:v, mb:v*C[0], misurato:w>1,   /* prima di un secondo la misura non è affidabile */
+                 W:W, sicuro: f.duration>0 && f.readyState>2 && W<=0, attesa: s+Math.max(0,W),
+                 /* da 0 a 1: quanta parte dell'attesa è già passata. È il numero che muove la linea di caricamento */
+                 q: W<=0?1:(W>=99?0:s/(s+W)) };
       }
       SD.quanto=function(){ return conti().q; };
+      SD.manca=function(){ return conti().W; };
       function basta(){ clearInterval(giro); f.removeEventListener('playing',guarda); }
       function guarda(){
         if(!gira()) return basta();
         var c=conti();
-        if(c.sicuro){ basta(); SD.pronto(); return; }
+        if(c.sicuro){ if(!SD.m.mb) SD.m.mb=c.mb; basta(); SD.pronto(); return; }
         if(CR || f.currentTime>0) tieni();   /* già partito ma la rete non basta: si trattiene */
-        if(SD.livello===0 && c.misurato && c.attesa>4){
-          /* quanto ci metterebbe la media, ripartendo adesso, con la velocità misurata */
-          var w=PESO[f.getAttribute('data-formato')]||PESO.h264, vm=c.v/w;
-          var media=c.s+(vm>0 ? DURATA*(1-Math.min(1,vm*.85))/vm : 99);
+        if(SD.livello===0 && c.misurato && c.attesa>3){
+          /* quanto ci metterebbe la media, ripartendo adesso da capo, con la velocità misurata */
+          var M=CURVA[SD.serie()+'-1-'+f.getAttribute('data-formato')], media=c.s+Math.max(0,manca(M,0,DURATA,0,c.mb/M[0]*.9));
           if(media<c.attesa-1){ basta(); SD.passa(); }
         }
       }
@@ -83,12 +98,13 @@
         var p=f.play();
         basta();
         t0=performance.now(); b0=scaricato(); t1=0;   /* da qui si misura la velocità vera */
+        h0=parte(CURVA[f.getAttribute('data-curva')],b0,f.duration||DURATA);
         f.addEventListener('playing',guarda);
         giro=setInterval(guarda,100);
         return p;
       };
       f.addEventListener('waiting',function(){   /* si è fermato a metà per aspettare la rete: dall'alta si passa alla media */
-        if(SD.via && f.currentTime>.05 && f.duration && f.currentTime<f.duration-1) SD.passa();
+        if(SD.via && f.currentTime>.05 && f.duration && f.currentTime<f.duration-1){ SD.m.ferme=(SD.m.ferme||0)+1; SD.passa(); }
       });
       if(SD.gira) SD.primo=SD.carica().then(function(){ return SD.avvia(); });
       else SD.ultima();

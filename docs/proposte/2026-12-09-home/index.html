@@ -22,7 +22,7 @@ window.PROVA=(function(){ var q=new URLSearchParams(location.search); return {le
   var risparmio=navigator.connection && navigator.connection.saveData;
   var gira=!(fermo||risparmio);
   d.documentElement.className='js'+(gira?' gira':'');
-  var SD=w.SD={gira:gira};
+  var SD=w.SD={gira:gira,m:{}};   /* m: le misure di questa apertura, per il pannello «Prove» */
   /* Due livelli del filmato, tutti e due a 1080: 0 alta qualità, 1 media (stessa grandezza dell'immagine, file più leggero).
      Si parte sempre dall'alta e si misura come scarica davvero la rete; solo se l'attesa sarebbe lunga si passa alla media.
      Una rete che il browser dichiara lenta (2G, 3G, o meno di 2,5 megabit al secondo) parte subito dalla media,
@@ -33,7 +33,7 @@ window.PROVA=(function(){ var q=new URLSearchParams(location.search); return {le
   SD.serie=function(){ return mm && mm('(max-aspect-ratio: 1/1)').matches?'verticale':'orizzontale'; };
   /* la sola immagine che serve subito: la prima del filmato oppure, senza filmato, l'ultima */
   var l=d.createElement('link'); l.rel='preload'; l.as='image';
-  l.href='film/'+(gira?'inizio-'+SD.serie()+'-v6':'fine-'+SD.serie()+'-v6')+'.webp';
+  l.href='film/'+(gira?'inizio-'+SD.serie()+'-v7':'fine-'+SD.serie()+'-v7')+'.webp';
   l.setAttribute('fetchpriority','high');
   d.head.appendChild(l);
   var v=d.createElement('video');
@@ -141,7 +141,7 @@ h1,h2,h3{font-family:var(--titoli);font-weight:500;text-wrap:balance}
 .quadro .fine:not([src]){visibility:hidden}
 .gira .quadro .fine{opacity:0}
 /* velo blu dietro il logo, finché il logo è al centro */
-.velo-logo{position:absolute;inset:0;pointer-events:none;background:rgba(9,18,34,.74);opacity:0;transition:opacity .45s ease}
+.velo-logo{position:absolute;inset:0;pointer-events:none;background:rgba(9,18,34,.74);opacity:0;transition:opacity .3s ease}
 .intro .velo-logo{opacity:1}
 /* velo dietro il testo, solo alla fine */
 .velo{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(9,18,34,.96) 0,rgba(9,18,34,.9) 40%,rgba(9,18,34,.72) 62%,rgba(9,18,34,.3) 82%,rgba(9,18,34,.05) 95%);transition:opacity .7s ease}
@@ -150,7 +150,7 @@ h1,h2,h3{font-family:var(--titoli);font-weight:500;text-wrap:balance}
 /* Il logo grande al centro. La posizione la mette la pagina (in pixel), così poi può volare nella testata. */
 .logo-grande{position:fixed;z-index:25;left:0;top:0;width:10px;transform-origin:0 0;pointer-events:none;display:none}
 .intro .logo-grande,.vola .logo-grande{display:block}
-.vola .logo-grande{transition:transform .8s cubic-bezier(.6,0,.2,1)}
+.vola .logo-grande{transition:transform .65s cubic-bezier(.6,0,.2,1)}
 .gira:not(.arrivato) .testata .marchio{visibility:hidden}
 /* Il logo si disegna a penna. Quanto è disegnato lo decide la pagina (vedi in fondo): qui c'è solo l'aspetto di ogni pezzo. */
 .logo-grande svg{opacity:0}
@@ -278,6 +278,7 @@ html:not(.js) .comando{display:none}
 .prove .scelte{display:grid;gap:.4rem;margin-bottom:.9rem}
 .prove button{display:block;width:100%;text-align:left;min-height:44px;padding:.6rem .75rem;border:1px solid var(--notte);background:#fff;color:var(--notte);font:inherit;line-height:1.3;cursor:pointer}
 .prove button[aria-pressed="true"]{background:var(--notte);color:#fff}
+.prove .misura{font-weight:400;line-height:1.4;margin:0 0 .5rem;-webkit-user-select:all;user-select:all;overflow-wrap:anywhere}
 
 @media (prefers-reduced-motion:reduce){ *{transition:none !important;animation:none !important} html{scroll-behavior:auto} }
 </style>
@@ -331,23 +332,27 @@ html:not(.js) .comando{display:none}
 <section class="apertura scuro" id="apertura" aria-label="Presentazione">
   <div class="quadro" id="quadro">
     <!-- Filmato illustrativo, senza audio. Origine e licenza in docs/CREDITI.md -->
-    <video id="filmato" muted playsinline preload="auto" disablepictureinpicture aria-label="Presentazione: due mani tengono il disegno di una casa davanti a un terreno in collina; le linee del disegno si accendono; sul terreno nascono le fondamenta, i muri e la casa finita, poi si entra in salotto."></video>
+    <video id="filmato" muted playsinline preload="auto" disablepictureinpicture aria-label="Presentazione: due mani tengono il disegno di una casa davanti a un terreno in collina; le linee del disegno si accendono, una casa di luce si alza dal foglio, vola sul terreno e si posa; lì nascono le fondamenta, i muri e la casa finita, poi si entra in salotto."></video>
     <!-- La prima immagine del filmato: resta ferma finché il filmato non parte -->
     <img class="prima" id="prima" alt="" decoding="async">
     <img class="fine" id="ultima" alt="Il salotto di una casa in collina, al tramonto." decoding="async">
     <noscript><picture>
-      <source media="(max-aspect-ratio: 1/1)" srcset="film/fine-verticale-v6.webp">
-      <img class="fine" src="film/fine-orizzontale-v6.webp" alt="Il salotto di una casa in collina, al tramonto.">
+      <source media="(max-aspect-ratio: 1/1)" srcset="film/fine-verticale-v7.webp">
+      <img class="fine" src="film/fine-orizzontale-v7.webp" alt="Il salotto di una casa in collina, al tramonto.">
     </picture></noscript>
     <script>
     /* Parte subito: appena il filmato è in pagina comincia a scaricarlo, senza aspettare nient'altro. */
     (function(){
       var SD=window.SD, f=document.getElementById('filmato'), u=document.getElementById('ultima');
       /* la prima immagine del filmato, ferma: è già in arrivo dall'inizio della pagina */
-      if(SD.gira) document.getElementById('prima').src='film/inizio-'+SD.serie()+'-v6.webp';
-      SD.ultima=function(){ if(!u.getAttribute('src')) u.src='film/fine-'+SD.serie()+'-v6.webp'; };
-      /* nome dei file per livello (0 alta, 1 media: tutti e due a 1080) e peso della media rispetto all'alta, misurato sui file */
-      var LIV=['v6-','v6-media-'], PESO={av1:.63,h264:.40}, DURATA=5.93;
+      if(SD.gira) document.getElementById('prima').src='film/inizio-'+SD.serie()+'-v7.webp';
+      SD.ultima=function(){ if(!u.getAttribute('src')) u.src='film/fine-'+SD.serie()+'-v7.webp'; };
+      /* nome dei file per livello (0 alta, 1 media: tutti e due a 1080) */
+      var LIV=['v7-','v7-media-'], DURATA=6.03;
+      /* La «curva» di ogni file, misurata sui file veri quando si monta la pagina (monta.py): il primo numero è il peso
+         in megabyte, gli altri dicono quanta parte del file serve per vedere il filmato fino a ogni trentesimo della durata.
+         Serve perché il filmato non pesa uguale dappertutto: la fine (si entra in casa) pesa più dell'inizio. */
+      var CURVA={"orizzontale-0-av1":[3.62,0.048,0.069,0.083,0.112,0.119,0.148,0.182,0.204,0.208,0.237,0.274,0.332,0.338,0.373,0.416,0.468,0.472,0.523,0.563,0.602,0.608,0.635,0.693,0.752,0.775,0.827,0.863,0.908,0.928,0.981,1],"orizzontale-0-h264":[5.33,0.03,0.049,0.058,0.08,0.108,0.133,0.175,0.191,0.223,0.244,0.265,0.3,0.332,0.36,0.393,0.432,0.455,0.495,0.516,0.545,0.574,0.608,0.645,0.694,0.742,0.788,0.836,0.873,0.924,0.977,1],"orizzontale-1-av1":[2.71,0.059,0.077,0.089,0.117,0.124,0.153,0.187,0.208,0.212,0.241,0.283,0.343,0.347,0.38,0.429,0.478,0.481,0.535,0.575,0.616,0.622,0.646,0.704,0.762,0.782,0.833,0.868,0.912,0.93,0.983,1],"orizzontale-1-h264":[2.86,0.037,0.055,0.064,0.084,0.113,0.138,0.182,0.197,0.23,0.25,0.269,0.304,0.334,0.356,0.39,0.428,0.447,0.485,0.504,0.532,0.56,0.589,0.625,0.674,0.724,0.77,0.821,0.863,0.922,0.977,1],"verticale-0-av1":[3.04,0.044,0.064,0.08,0.116,0.124,0.16,0.203,0.226,0.23,0.26,0.306,0.352,0.356,0.401,0.43,0.479,0.483,0.543,0.573,0.624,0.626,0.642,0.702,0.761,0.785,0.837,0.873,0.917,0.936,0.987,1],"verticale-0-h264":[4.68,0.027,0.047,0.056,0.105,0.123,0.165,0.192,0.219,0.246,0.266,0.306,0.325,0.356,0.388,0.403,0.441,0.458,0.509,0.528,0.548,0.567,0.598,0.637,0.682,0.736,0.774,0.833,0.873,0.928,0.976,1],"verticale-1-av1":[2.28,0.052,0.069,0.085,0.121,0.129,0.163,0.208,0.23,0.234,0.265,0.315,0.366,0.369,0.414,0.443,0.492,0.495,0.557,0.587,0.638,0.64,0.654,0.712,0.769,0.79,0.842,0.877,0.922,0.939,0.989,1],"verticale-1-h264":[2.46,0.033,0.051,0.061,0.113,0.132,0.176,0.205,0.233,0.261,0.28,0.32,0.337,0.367,0.394,0.405,0.442,0.456,0.503,0.519,0.536,0.55,0.577,0.613,0.657,0.714,0.753,0.818,0.864,0.926,0.977,1]}, N=30;
       SD.carica=function(forza){
         return SD.formato.then(function(k){
           var serie=SD.serie(), nome;
@@ -355,8 +360,8 @@ html:not(.js) .comando{display:none}
           k=SD.forza||k;
           nome='film/presentazione-'+serie+'-'+LIV[SD.livello]+k+'.mp4';
           if(f.getAttribute('data-file')===nome) return;
-          f.setAttribute('data-file',nome); f.setAttribute('data-formato',k);
-          f.poster='film/inizio-'+serie+'-v6.webp';
+          f.setAttribute('data-file',nome); f.setAttribute('data-formato',k); f.setAttribute('data-curva',serie+'-'+SD.livello+'-'+k);
+          f.poster='film/inizio-'+serie+'-v7.webp';
           f.src=nome;
         });
       };
@@ -370,7 +375,7 @@ html:not(.js) .comando{display:none}
       /* Dall'alta alla media, una volta sola e dallo stesso punto del filmato. Più giù non si scende: la media è il minimo. */
       SD.passa=function(){
         if(SD.livello>=1 || !gira()) return;
-        SD.livello=1;
+        SD.livello=1; SD.m.media=1;
         var t=f.currentTime||0;
         SD.carica().then(function(){ if(t>.05){ try{ f.currentTime=t; }catch(e){} } return SD.avvia(); }).catch(function(){});
       };
@@ -381,42 +386,53 @@ html:not(.js) .comando{display:none}
         tieni();
         var manca=window.PROVA.lenta?window.PROVA.lenta*1000-performance.now():0;      /* solo nella prova: rete lenta per finta */
         if(manca>0){ setTimeout(SD.pronto,manca); return; }
-        SD.eccolo=true; if(SD.quandoPronto) SD.quandoPronto();
+        SD.eccolo=true; if(!SD.m.pronto) SD.m.pronto=performance.now();
+        if(SD.quandoPronto) SD.quandoPronto();
       };
-      /* Qualità senza fermate. Si misura quanto scarica davvero la rete e si lascia correre il filmato
-         solo quando il resto arriverà prima che serva (con un margine). Intanto resta ferma la prima immagine
-         e il logo si disegna. Se con l'alta l'attesa supererebbe 4 secondi e la media farebbe guadagnare
-         almeno un secondo, si passa alla media. Con la media si aspetta e basta: la linea sotto il logo dice a che punto è.
+      /* Qualità senza fermate. Si misura quanto scarica davvero la rete e si lascia correre il filmato solo quando
+         ogni suo tratto arriverà prima che serva (con un margine). Intanto resta ferma la prima immagine e il logo
+         si disegna. Se con l'alta l'attesa supererebbe 3 secondi e la media farebbe guadagnare almeno un secondo,
+         si passa alla media. Con la media si aspetta e basta: la linea sotto il logo dice a che punto è.
          Il filmato si avvia comunque subito (e al massimo si trattiene): alcuni telefoni non scaricano niente prima. */
-      var giro=null, t0=0, b0=0, t1=0, b1=0;
+      var giro=null, t0=0, b0=0, h0=0, t1=0, b1=0;
       function scaricato(){   /* fin dove è arrivato il filmato, a partire dal punto in cui si è */
         var b=f.buffered, c=f.currentTime;
         for(var i=0;i<b.length;i++) if(b.start(i)<=c+.1 && b.end(i)>=c) return b.end(i);
         return c;
       }
+      /* quanta parte del file è arrivata, se il filmato è scaricato fino al secondo t */
+      function parte(C,t,dur){ var x=Math.max(0,Math.min(1,t/dur))*N, i=Math.min(N-1,Math.floor(x)); return C[i+1]+(C[i+2]-C[i+1])*(x-i); }
+      /* quanti secondi bisogna ancora aspettare perché il filmato, partendo dal secondo c, non si fermi mai:
+         «ha» è la parte di file già arrivata, v la parte di file che arriva in un secondo. Zero o meno: si può partire. */
+      function manca(C,c,dur,ha,v){
+        if(v<=0) return 99;
+        var W=-99, passo=dur/N;
+        for(var k=Math.floor(c/passo)+1;k<=N;k++) W=Math.max(W,(C[k+1]-ha)/v-Math.max(0,(k-1)*passo-c));
+        return W;
+      }
       function conti(){
-        var ora=performance.now(), s=(ora-t0)/1000, fin=scaricato(), dur=f.duration||0;
+        var ora=performance.now(), s=(ora-t0)/1000, fin=scaricato(), dur=f.duration||DURATA, C=CURVA[f.getAttribute('data-curva')];
+        var ha=parte(C,fin,dur);
         /* la velocità si misura dal primo pezzo arrivato: così non conta l'attesa iniziale della rete */
-        if(!t1 && fin>b0+.05){ t1=ora; b1=fin; }
-        var w=t1?(ora-t1)/1000:0, v=w>.25?(fin-b1)/w:(s>0?(fin-b0)/s:0);   /* secondi di filmato scaricati in un secondo */
-        var resto=dur-f.currentTime, davanti=fin-f.currentTime;
-        var serve=resto*(1-Math.min(1,v*.85));          /* quanto deve esserci già, perché il resto arrivi in tempo */
-        /* quanto manca al «pronto», da 0 a 1: è il numero che muove la linea di caricamento */
-        var q=dur>0 ? Math.min(1,Math.max(0,davanti)/Math.max(.25,Math.min(resto,serve))) : 0;
-        return { q:q, s:s, v:v, misurato:w>.4, sicuro: dur>0 && f.readyState>2 && (davanti>=resto-.05 || davanti>=serve),
-                 attesa: v>0 ? s+Math.max(0,serve-davanti)/v : 99 };
+        if(!t1 && fin>b0+.05){ t1=ora; b1=ha; }
+        var w=t1?(ora-t1)/1000:0, v=w>.25?(ha-b1)/w:(s>0?(ha-h0)/s:0);   /* parte di file scaricata in un secondo */
+        var tutto=fin>=dur-.05, W=tutto?0:manca(C,f.currentTime,dur,ha,v*.9);   /* .9: un margine, la rete non è mai costante */
+        return { s:s, v:v, mb:v*C[0], misurato:w>1,   /* prima di un secondo la misura non è affidabile */
+                 W:W, sicuro: f.duration>0 && f.readyState>2 && W<=0, attesa: s+Math.max(0,W),
+                 /* da 0 a 1: quanta parte dell'attesa è già passata. È il numero che muove la linea di caricamento */
+                 q: W<=0?1:(W>=99?0:s/(s+W)) };
       }
       SD.quanto=function(){ return conti().q; };
+      SD.manca=function(){ return conti().W; };
       function basta(){ clearInterval(giro); f.removeEventListener('playing',guarda); }
       function guarda(){
         if(!gira()) return basta();
         var c=conti();
-        if(c.sicuro){ basta(); SD.pronto(); return; }
+        if(c.sicuro){ if(!SD.m.mb) SD.m.mb=c.mb; basta(); SD.pronto(); return; }
         if(CR || f.currentTime>0) tieni();   /* già partito ma la rete non basta: si trattiene */
-        if(SD.livello===0 && c.misurato && c.attesa>4){
-          /* quanto ci metterebbe la media, ripartendo adesso, con la velocità misurata */
-          var w=PESO[f.getAttribute('data-formato')]||PESO.h264, vm=c.v/w;
-          var media=c.s+(vm>0 ? DURATA*(1-Math.min(1,vm*.85))/vm : 99);
+        if(SD.livello===0 && c.misurato && c.attesa>3){
+          /* quanto ci metterebbe la media, ripartendo adesso da capo, con la velocità misurata */
+          var M=CURVA[SD.serie()+'-1-'+f.getAttribute('data-formato')], media=c.s+Math.max(0,manca(M,0,DURATA,0,c.mb/M[0]*.9));
           if(media<c.attesa-1){ basta(); SD.passa(); }
         }
       }
@@ -425,12 +441,13 @@ html:not(.js) .comando{display:none}
         var p=f.play();
         basta();
         t0=performance.now(); b0=scaricato(); t1=0;   /* da qui si misura la velocità vera */
+        h0=parte(CURVA[f.getAttribute('data-curva')],b0,f.duration||DURATA);
         f.addEventListener('playing',guarda);
         giro=setInterval(guarda,100);
         return p;
       };
       f.addEventListener('waiting',function(){   /* si è fermato a metà per aspettare la rete: dall'alta si passa alla media */
-        if(SD.via && f.currentTime>.05 && f.duration && f.currentTime<f.duration-1) SD.passa();
+        if(SD.via && f.currentTime>.05 && f.duration && f.currentTime<f.duration-1){ SD.m.ferme=(SD.m.ferme||0)+1; SD.passa(); }
       });
       if(SD.gira) SD.primo=SD.carica().then(function(){ return SD.avvia(); });
       else SD.ultima();
@@ -530,7 +547,7 @@ html:not(.js) .comando{display:none}
   /* Il filmato parte. Il disegno che si accende sul foglio è dentro il filmato. */
   function lancia(){
     if(finito) return;
-    SD.via=true;
+    SD.via=true; if(!SD.m.via) SD.m.via=performance.now();
     try{ film.currentTime=0; }catch(e){}
     film.playbackRate=1;
     var p=film.play();
@@ -539,16 +556,16 @@ html:not(.js) .comando{display:none}
     if(!giro) giro=requestAnimationFrame(passo);
   }
 
-  /* Logo finito e filmato pronto: il logo lascia il centro, va nella testata
-     e il filmato parte mentre il velo scuro si alza. */
+  /* Logo finito e filmato pronto: il filmato parte subito, senza altre attese, e intanto il logo lascia il centro
+     e va nella testata mentre il velo scuro si alza. */
   function vai(){
     if(partito) return; partito=true;
     var r=d.querySelector('.testata .marchio').getBoundingClientRect(), w=parseFloat(grande.style.width)||1;
     R.classList.remove('intro'); R.classList.add('vola');
     grande.style.transform='translate('+r.left.toFixed(1)+'px,'+r.top.toFixed(1)+'px) scale('+(r.width/w).toFixed(5)+')';
     var v=volta;
-    setTimeout(function(){ if(v===volta || finito){ R.classList.add('arrivato'); R.classList.remove('vola'); } },820);
-    setTimeout(function(){ if(v===volta) lancia(); },300);
+    setTimeout(function(){ if(v===volta || finito){ R.classList.add('arrivato'); R.classList.remove('vola'); } },670);
+    lancia();
   }
 
   /* Rivedere il filmato: il logo resta nella testata */
@@ -579,12 +596,12 @@ html:not(.js) .comando{display:none}
 
   /* L'apertura con il logo. Serve all'inizio e a ogni ripartenza dal pannello «Prove».
      Due cose separate:
-     - il LOGO si disegna con il suo tempo (1,7 secondi), sempre uguale e senza fermarsi mai, qualunque sia la rete:
-       serve a tenere occupato l'occhio mentre arriva il filmato. Se il filmato è già pronto, la penna accelera
-       (un logo intero in non meno di 0,9 secondi), così nessuno aspetta il logo;
+     - il LOGO si disegna con il suo tempo (1,5 secondi), senza fermarsi mai, qualunque sia la rete:
+       serve a tenere occupato l'occhio mentre arriva il filmato. Appena il filmato è pronto la penna va al doppio
+       (un logo intero in 0,7 secondi), così nessuno aspetta il logo;
      - la LINEA sotto il logo, con il numero da 0 a 100, segue lo scaricamento vero (SD.quanto: quanto manca perché
        il filmato possa scorrere senza fermarsi). Può rallentare o fermarsi, se la rete si ferma. Non torna mai indietro.
-     Si parte quando il logo è finito e la linea è arrivata in fondo. */
+     Si parte appena il logo è finito e il filmato è pronto: la linea a quel punto va a 100 da sola. */
   var barra=d.getElementById('carica'), numero=d.getElementById('percento');
   /* solo nella prova: una rete lenta per finta, che si ferma a 20, 40 e 60 */
   function finta(s){
@@ -597,13 +614,18 @@ html:not(.js) .comando{display:none}
     t0=performance.now(); partito=false; finito=false;
     comando.textContent='Salta';
     disegna(0); barra.style.transform='scaleX(0)'; numero.textContent='0%';
-    /* se dopo 15 secondi il filmato non è ancora pronto non si tiene fermo nessuno: se manca poco si parte lo stesso,
-       altrimenti si mostra il testo con l'ultima immagine (il filmato si può vedere dopo, con «Guarda») */
-    setTimeout(function(){ if(v!==volta || pronto || partito || finito) return; if(q>=.6) pronto=true; else fine(); },15000);
+    /* se dopo 15 secondi il filmato non è ancora pronto non si tiene fermo nessuno: si mostra il testo con l'ultima
+       immagine (il filmato si può vedere dopo, con «Guarda»). Solo se mancano meno di 3 secondi si aspetta ancora quel poco. */
+    function scade(ancora){
+      if(v!==volta || pronto || partito || finito) return;
+      if(ancora && SD.manca && SD.manca()<=3){ SD.m.r15='aspettato ancora un attimo'; setTimeout(function(){ scade(false); },3500); }
+      else{ SD.m.r15='saltato'; fine(); }
+    }
+    setTimeout(function(){ scade(true); },15000);
     function traccia(ora){
       if(v!==volta || partito || finito) return;
       var dt=prima?Math.min(.1,(ora-prima)/1000):0, s=(ora-t0)/1000; prima=ora;
-      p=Math.min(1,p+dt/(pronto?.9:1.7));
+      p=Math.min(1,p+dt/(pronto?.7:1.5));
       disegna(p);
       var vero=SD.quanto?SD.quanto():0;
       if(P.lenta) vero=Math.min(vero,finta(s));
@@ -613,7 +635,7 @@ html:not(.js) .comando{display:none}
       if(meta-linea<.004) linea=meta;
       barra.style.transform='scaleX('+linea.toFixed(4)+')';
       var n=Math.round(linea*100); if(n!==scritto){ scritto=n; numero.textContent=n+'%'; }
-      if(p>=1 && pronto && linea>=1){ vai(); return; }
+      if(p>=1 && pronto){ barra.style.transform='scaleX(1)'; numero.textContent='100%'; vai(); return; }
       requestAnimationFrame(traccia);
     }
     requestAnimationFrame(traccia);
@@ -628,7 +650,7 @@ html:not(.js) .comando{display:none}
     window.scrollTo(0,0);
     SD.via=false; film.pause(); film.playbackRate=1; try{ film.currentTime=0; }catch(e){}
     R.classList.remove('via','arrivato','vola'); R.classList.add('gira','intro');
-    d.getElementById('prima').src='film/inizio-'+SD.serie()+'-v6.webp';
+    d.getElementById('prima').src='film/inizio-'+SD.serie()+'-v7.webp';
     avanza.style.transform='scaleX(0)';
     if(!SD.logoPosto) SD.logoPosto=function(){
       var W=window.innerWidth, H=window.innerHeight, w=Math.min(W*.8,620), h=w/FORMA;
@@ -643,15 +665,38 @@ html:not(.js) .comando{display:none}
     else if(!gia) SD.carica().then(function(){ return SD.avvia(); }).catch(function(){});
   }
 
+  /* Solo per la prova: i tempi veri di questa apertura, su questo dispositivo, da mandare a chi fa il sito.
+     I secondi si contano dall'apertura della pagina. */
+  function misura(){
+    var m=SD.m, cn=navigator.connection, u=navigator.userAgent;
+    function sec(x){ return (x/1000).toFixed(1).replace('.',',')+' secondi'; }
+    var chi=(/iPhone|iPad|Android|Macintosh|Windows|Linux/.exec(u)||['?'])[0]+' '+((/(?:OS|Android|Version)[ \/]([\d_.]+)/.exec(u)||[0,''])[1])+' '+
+      ((/CriOS|FxiOS|EdgA?|SamsungBrowser|Firefox|Chrome|Safari/.exec(u)||['?'])[0]);
+    return ['filmato '+(film.getAttribute('data-formato')||'?')+' '+(SD.livello?'media':'alta')+' '+SD.serie(),
+      m.pronto?'pronto dopo '+sec(m.pronto):'non ancora pronto', m.via?'partito dopo '+sec(m.via):'non partito',
+      'fermate a metà '+(m.ferme||0), m.media?'passato alla media':'', m.r15?'regola dei 15 secondi: '+m.r15:'',
+      m.mb?'rete misurata '+(m.mb*8).toFixed(1).replace('.',',')+' megabit':'',
+      cn?'il browser dice '+(cn.effectiveType||'?')+' '+(cn.downlink||'?')+' megabit':'', chi.replace(/\s+/g,' ').trim(),
+      window.innerWidth+'×'+window.innerHeight].filter(Boolean).join(' · ');
+  }
+
   /* pannello delle prove (è in fondo alla pagina, questo pezzo arriva prima): segna la scelta attiva e fa ripartire l'apertura */
   function pannello(){
-    var bottoni=d.querySelectorAll('.prove button');
+    var bottoni=d.querySelectorAll('.prove .scelte button'), prove=d.getElementById('prove'), testo=d.getElementById('misura'), copia=d.getElementById('copia');
     function segna(){ [].forEach.call(bottoni,function(b){ b.setAttribute('aria-pressed',String((P.lenta?'lenta':'')===b.getAttribute('data-v'))); }); }
     [].forEach.call(bottoni,function(b){ b.addEventListener('click',function(){
       P.lenta=b.getAttribute('data-v')==='lenta'?6:0;
-      segna(); d.getElementById('prove').open=false; riparti();
+      segna(); prove.open=false; riparti();
     }); });
     segna();
+    prove.addEventListener('toggle',function(){ if(prove.open) testo.textContent=misura(); });
+    copia.addEventListener('click',function(){
+      var t='Misura Studio Desideri: '+misura();
+      function fatto(){ copia.textContent='Copiata'; setTimeout(function(){ copia.textContent='Copia la misura'; },1600); }
+      function amano(){ var r=d.createRange(); r.selectNodeContents(testo); var g=window.getSelection(); g.removeAllRanges(); g.addRange(r);
+        try{ if(d.execCommand('copy')) fatto(); else copia.textContent='Tieni premuto sul testo per copiarlo'; }catch(e){ copia.textContent='Tieni premuto sul testo per copiarlo'; } }
+      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(fatto,amano); else amano();
+    });
   }
   if(d.readyState==='loading') d.addEventListener('DOMContentLoaded',pannello); else pannello();
 })();
@@ -799,34 +844,38 @@ html:not(.js) .comando{display:none}
 <section class="blocco spiega" id="spiega">
   <p class="m">Note sulla prova</p>
   <h2>Cosa stai guardando</h2>
-  <h3>L'apertura</h3>
+  <h3>Il filmato: è tornato il trasferimento</h3>
   <ul>
-    <li><strong>Il logo si disegna sempre con il suo tempo</strong>, 1,7 secondi, qualunque sia la rete. Non rallenta e non si ferma: serve a tenere occupato l'occhio mentre arriva il resto.</li>
-    <li><strong>Sotto il logo c'è la linea di caricamento, da 0 a 100.</strong> È lei che segue lo scaricamento vero del filmato: con una rete lenta rallenta o si ferma, per esempio a 20, a 40, a 60, e poi riprende.</li>
-    <li><strong>Quando il logo è finito e la linea è a 100</strong>, il logo va nella testata e il filmato parte.</li>
-    <li><strong>Se il filmato è già pronto</strong>, la penna accelera: il logo intero in 0,9 secondi invece di 1,7. Così con una rete veloce nessuno aspetta il logo.</li>
-    <li><strong>Se dopo 15 secondi il filmato non è ancora pronto</strong>, la pagina non tiene nessuno fermo: mostra subito il testo con l'ultima immagine, e il filmato si può vedere con il tasto «Guarda». È una regola che ho messo io.</li>
+    <li><strong>Sul foglio le linee del disegno si accendono, la casa di luce si alza, vola sul terreno e si posa</strong> come un rettangolo luminoso. Da lì parte lo scavo e la casa si costruisce.</li>
+    <li><strong>Il filmato dura 6 secondi, come prima</strong> (prima 5,9). Per farci stare il trasferimento, la costruzione va più svelta: dura 2,5 secondi invece di 3,8. Se ti sembra troppo di corsa la rallento, e il filmato diventa di 6,5 secondi.</li>
+    <li>È lo stesso spezzone già fatto: <strong>nessun credito Higgsfield speso</strong>.</li>
   </ul>
-  <p>Con il tasto giallo «Prove» puoi fingere una rete lenta: la linea si ferma a 20, a 40 e a 60, e il logo intanto si disegna lo stesso.</p>
+  <h3>L'apertura: più corta</h3>
+  <ul>
+    <li><strong>Il logo si disegna sempre per intero</strong>, senza fermarsi. Dura 1,5 secondi; appena il filmato è pronto la penna va al doppio (un logo intero in 0,7 secondi).</li>
+    <li><strong>Il filmato parte nell'attimo in cui il logo è finito</strong>, mentre il logo vola nella testata. Prima c'erano tre decimi di secondo di pausa: tolti.</li>
+    <li><strong>Sotto il logo resta la linea di caricamento, da 0 a 100.</strong> Segue l'attesa vera: con una rete lenta rallenta o si ferma, poi riprende.</li>
+    <li><strong>Se dopo 15 secondi il filmato non è ancora pronto</strong>, la pagina non tiene nessuno fermo: mostra il testo con l'ultima immagine, e il filmato si può vedere con il tasto «Guarda». Se mancano meno di 3 secondi, aspetta ancora quel poco. È una regola che ho messo io.</li>
+  </ul>
+  <p>Con il tasto giallo «Prove» puoi fingere una rete lenta. Lì sotto c'è anche la <strong>misura di questa apertura</strong> sul tuo telefono: se ti sembra lenta, tocca «Copia la misura» e mandamela, così vedo i numeri veri.</p>
   <h3>Velocità, sempre a 1080</h3>
   <ul>
-    <li><strong>Il filmato è sempre a 1080.</strong> La versione più piccola (720) non c'è più.</li>
-    <li><strong>È già un video vero</strong>, un file MP4 che parte da solo: non è una serie di immagini legate allo scorrimento. È la soluzione giusta per questa apertura.</li>
-    <li><strong>Due file, tutti e due a 1080:</strong> uno di qualità alta e uno un po' più leggero. Si parte dall'alto; si passa al leggero solo se con l'alto l'attesa supererebbe 4 secondi.</li>
-    <li><strong>Lo scaricamento parte subito</strong>, appena si apre la pagina. Prima c'era una piccola misura della rete che lo faceva aspettare: l'ho tolta, la velocità si misura sul filmato stesso mentre arriva.</li>
-    <li><strong>Il filmato non aspetta di essere arrivato tutto:</strong> parte quando il resto arriverà di sicuro in tempo, così non si ferma a metà.</li>
+    <li><strong>Il filmato è sempre a 1080.</strong></li>
+    <li><strong>I file sono più leggeri di prima, a parità di grandezza dell'immagine.</strong> Ho stretto un po' la compressione: sul telefono il file pesa 3,0 MB invece di 3,5 (4,7 invece di 5,6 sugli iPhone meno recenti). Ho confrontato i fotogrammi a grandezza piena e a occhio non vedo differenze; la misura tecnica della qualità scende di poco, da 43,7 a 42,4 (più alto è meglio). Se a te sembra peggio, torno indietro.</li>
+    <li><strong>Due file, tutti e due a 1080:</strong> uno di qualità alta e uno più leggero. Si parte dall'alto; si passa al leggero solo se con l'alto l'attesa supererebbe 3 secondi.</li>
+    <li><strong>La pagina ora sa quanto pesa ogni tratto del filmato</strong> (la fine pesa più dell'inizio). Così decide meglio quando partire: nelle prove con il filmato nuovo, senza questo, a 2,5 megabit si fermava tre volte verso la fine.</li>
     <li><strong>Dalla seconda visita</strong> il filmato è già nel telefono e parte subito (vale sull'anteprima all'indirizzo di Vercel).</li>
   </ul>
   <p>Tempi misurati il 9 dicembre 2026, dall'apertura della pagina alla partenza del filmato. Sono prove fatte al computer con il browser Chromium e una rete rallentata apposta: su un telefono vero i numeri possono cambiare.</p>
   <div class="scorri"><table>
-    <tr><th>Rete</th><th>Telefono</th><th>Computer</th><th>Filmato usato</th></tr>
-    <tr><td>Veloce (quella di prova)</td><td>1,3 s</td><td>1,3 s</td><td>1080 alta</td></tr>
-    <tr><td>10 megabit</td><td>1,5 s</td><td>1,6 s</td><td>1080 alta</td></tr>
-    <tr><td>5 megabit</td><td>1,9 s</td><td>2,6 s</td><td>1080 alta</td></tr>
-    <tr><td>2,5 megabit</td><td>3,4 s</td><td>6,3 s</td><td>1080 più leggero</td></tr>
-    <tr><td>1,5 megabit</td><td>8,7 s</td><td>11,3 s</td><td>1080 più leggero</td></tr>
+    <tr><th>Rete</th><th>Telefono</th><th>Computer</th><th>Prima (telefono)</th></tr>
+    <tr><td>Veloce (quella di prova)</td><td>0,8 s</td><td>0,8 s</td><td>1,3 s</td></tr>
+    <tr><td>10 megabit</td><td>1,2 s</td><td>1,2 s</td><td>1,5 s</td></tr>
+    <tr><td>5 megabit</td><td>1,7 s</td><td>2,1 s</td><td>1,9 s</td></tr>
+    <tr><td>2,5 megabit (file più leggero)</td><td>3,5 s</td><td>7,3 s</td><td>3,4 s</td></tr>
+    <tr><td>1,5 megabit (file più leggero)</td><td>9,1 s</td><td>12,3 s</td><td>8,7 s</td></tr>
   </table></div>
-  <p>In tutte queste prove il logo si è disegnato per intero senza fermarsi, e il filmato, una volta partito, non si è mai fermato a metà.</p>
+  <p>In tutte queste prove il logo si è disegnato per intero e il filmato, una volta partito, non si è mai fermato a metà. Con le reti lente i tempi cambiano da una prova all'altra anche di un paio di secondi. Con il file che usano gli iPhone meno recenti (provato sempre con Chromium, non su un iPhone): 10 megabit 1,2 secondi; 5 megabit 2,4 secondi, passando al file più leggero; 2,5 megabit 5,0 secondi.</p>
   <h3>Le scelte già fatte</h3>
   <ul>
     <li><strong>Fondo bianco puro e «Blu marina»</strong> (#0F1E38), il blu numero 4. Le scritte blu sul bianco staccano 16,6 : 1, le scritte chiare sul blu 14,4 : 1, il rosso mattone sul bianco 5,4 : 1 (calcolati con la formula usata per l'accessibilità).</li>
@@ -853,7 +902,10 @@ html:not(.js) .comando{display:none}
   <div class="dentro">
     <p>Rete</p>
     <div class="scelte"><button type="button" data-v="">Quella vera</button><button type="button" data-v="lenta">Lenta, per finta: la linea si ferma a 20, 40 e 60</button></div>
-    <p style="font-weight:400;margin:0">Ogni scelta fa ripartire l'apertura da capo.</p>
+    <p style="font-weight:400;margin:0 0 .9rem">Ogni scelta fa ripartire l'apertura da capo.</p>
+    <p>Misura di questa apertura</p>
+    <p class="misura" id="misura"></p>
+    <button type="button" id="copia">Copia la misura</button>
   </div>
 </details>
 
