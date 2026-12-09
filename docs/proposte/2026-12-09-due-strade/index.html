@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F1E38">
+<title>Studio Desideri · due strade, immobiliare e progettazione</title>
+<meta name="claude:search" content="Tre varianti per scegliere, dopo il filmato di apertura del sito di Studio Desideri, tra la parte Immobiliare e la parte Progettazione, e per cambiare parte in fretta con un pulsante fisso in basso sul telefono. Variante 1 La riga del logo (consigliata), variante 2 Fronte e retro, variante 3 La livella. Anteprime vere su telefono e computer, guida con fonti, confronto, nota di legge sull'agenzia e cosa serve dal cliente.">
+<link rel="stylesheet" href="base.css">
+<style>
+body{padding-bottom:0;background:var(--sup)}
+html{scroll-padding-top:64px}
+.capo{position:sticky;top:0;z-index:60;background:var(--notte);color:var(--crema);border-bottom:1px solid var(--riga)}
+.capo .riga{display:flex;align-items:stretch;gap:0;max-width:72rem;margin-inline:auto;overflow-x:auto;scrollbar-width:none}
+.capo .riga::-webkit-scrollbar{display:none}
+.lg{flex:1 1 auto;min-width:0;min-height:52px;padding:.5rem .55rem;display:flex;flex-direction:column;justify-content:center;gap:.15rem;border-right:1px solid var(--riga);color:var(--grigio);white-space:nowrap}
+.lg small{font:600 .625rem/1 var(--testo);letter-spacing:.1em;text-transform:uppercase}
+.lg b{font:500 .9375rem/1.1 var(--titoli);color:var(--crema)}
+@media (min-width:30rem){ .lg{padding:.5rem .9rem} .lg small{font-size:.6875rem;letter-spacing:.14em} .lg b{font-size:var(--t2)} }
+.lg[aria-selected="true"]{background:var(--crema);color:var(--mattone)}
+.lg[aria-selected="true"] b{color:var(--notte)}
+.vista{display:none}
+.vista.su{display:block}
+
+/* le proposte: pagine vere dentro un riquadro */
+.prova{height:calc(100dvh - 53px);flex-direction:column;background:#DDE0E6}
+.vista.prova.su{display:flex}
+.prova .strum{display:none;gap:.5rem;align-items:center;justify-content:center;padding:.6rem;font-size:var(--t1)}
+.prova .strum button{min-height:44px;padding:.3rem .9rem;border:1px solid var(--notte);font-weight:600;background:#fff}
+.prova .strum button[aria-pressed="true"]{background:var(--notte);color:var(--crema)}
+.prova iframe{flex:1;width:100%;border:0;background:#fff;min-height:0}
+@media (min-width:56rem){ .prova .strum{display:flex} .prova.tel iframe{flex:1;width:390px;margin:0 auto 1rem;border:1px solid var(--notte);box-shadow:0 12px 40px rgba(15,30,56,.25)} }
+
+/* la guida */
+.guida{background:#fff}
+.guida .col{max-width:46rem;margin-inline:auto;padding:2.5rem var(--bordo) 4rem}
+.guida h1{font:500 var(--t6)/1.08 var(--titoli);text-wrap:balance}
+.guida h2{font:500 var(--t5)/1.15 var(--titoli);margin-top:3.25rem;padding-top:1.5rem;border-top:1px solid var(--notte);text-wrap:balance}
+.guida h3{font:500 var(--t4)/1.2 var(--titoli);margin-top:1.75rem}
+.guida p,.guida li{max-width:40em}
+.guida p{margin-top:.9rem}
+.guida ul.p,.guida ol.p{margin-top:.9rem;padding-left:1.2rem;list-style:disc}
+.guida ol.p{list-style:decimal}
+.guida ul.p li,.guida ol.p li{margin-top:.45rem;padding-left:.2rem}
+.guida a{color:var(--mattone);text-underline-offset:.2em}
+.guida .fonte{font-size:var(--t1);color:var(--ardesia)}
+.sommario{margin-top:1.5rem;display:grid;gap:.6rem}
+.carta{display:block;width:100%;text-align:left;border:1px solid var(--notte);padding:1.1rem 1.1rem 1.2rem;background:#fff}
+.carta .n{font:600 var(--t1)/1 var(--testo);letter-spacing:.14em;text-transform:uppercase;color:var(--mattone)}
+.carta .t{font:500 var(--t5)/1.1 var(--titoli);display:block;margin:.45rem 0 .4rem}
+.carta .apri{display:block;margin-top:.7rem;font-weight:600;text-decoration:underline;text-underline-offset:.25em}
+.carta.cons{background:var(--crema)}
+.reg{margin-top:1.25rem;border-top:1px solid var(--filo)}
+.reg li{padding:1rem 0;border-bottom:1px solid var(--filo);display:grid;grid-template-columns:2.2rem 1fr;gap:.2rem .6rem;max-width:none}
+.reg .k{font:500 var(--t4)/1.1 var(--titoli);color:var(--mattone)}
+.reg b{display:block}
+.reg .fonte{grid-column:2;display:block;margin-top:.3rem}
+.no li{padding:.8rem 0 .8rem 1.6rem;border-bottom:1px solid var(--filo);position:relative;max-width:none}
+.no li::before{content:"";position:absolute;left:.1rem;top:1.45rem;width:.9rem;height:2px;background:var(--mattone)}
+.scal{counter-reset:s;margin-top:.8rem}
+.scal li{counter-increment:s;position:relative;padding:.45rem 0 .45rem 2.2rem;border-bottom:1px solid var(--filo)}
+.scal li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:.5rem;font:600 var(--t1)/1.6 var(--testo);letter-spacing:.08em;color:var(--mattone)}
+.scal small{display:block;color:var(--ardesia);font-size:var(--t1)}
+.pc{display:grid;gap:.8rem;margin-top:1rem}
+.pc>div{padding:.9rem 1rem;background:var(--sup)}
+.pc h4{font:600 var(--t1)/1.2 var(--testo);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem}
+.pc .contro h4{color:var(--mattone)}
+.pc li{padding:.2rem 0;max-width:none}
+@media (min-width:44rem){ .pc{grid-template-columns:1fr 1fr} }
+.tab{width:100%;border-collapse:collapse;margin-top:1.25rem;font-size:var(--t1)}
+.tab th,.tab td{padding:.6rem .4rem;border-bottom:1px solid var(--filo);text-align:center;vertical-align:middle}
+.tab th:first-child,.tab td:first-child{text-align:left;font-weight:600}
+.tab thead th{font:600 .75rem/1.2 var(--testo);letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--notte)}
+.liv{display:inline-flex;gap:3px}
+.liv i{width:10px;height:10px;border:1px solid var(--notte)}
+.liv i.su{background:var(--notte)}
+.serve li{padding:.9rem 0 .9rem 2.4rem;border-bottom:1px solid var(--filo);position:relative;max-width:none}
+.serve li::before{content:"";position:absolute;left:.2rem;top:1.05rem;width:1.2rem;height:1.2rem;border:1.5px solid var(--notte)}
+.apri-d{margin-top:1rem;border:1px solid var(--notte)}
+.apri-d summary{min-height:52px;padding:.8rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-weight:600;cursor:pointer;list-style:none}
+.apri-d summary::-webkit-details-marker{display:none}
+.apri-d summary::after{content:"+";font:500 1.5rem/1 var(--titoli);color:var(--mattone)}
+.apri-d[open] summary::after{content:"−"}
+.apri-d[open] summary{border-bottom:1px solid var(--notte)}
+.apri-d>div{padding:0 1rem 1rem}
+.apri-d .reg{margin-top:0;border-top:0}
+.scatola{margin-top:1.25rem;padding:1rem 1.1rem;border-left:3px solid var(--mattone);background:var(--crema)}
+.scatola p:first-child{margin-top:0}
+
+.div2{display:grid;gap:.8rem;margin-top:1rem}
+.div2>div{padding:.9rem 1rem;border-top:4px solid var(--mattone);background:var(--sup)}
+.div2>div.pro{border-top-color:#24385B}
+.div2 h4{font:600 var(--t1)/1.2 var(--testo);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem}
+.div2 li{padding:.25rem 0;max-width:none;border-bottom:1px solid var(--filo)}
+.div2 li:last-child{border-bottom:0}
+@media (min-width:44rem){ .div2{grid-template-columns:1fr 1fr} }
+.dove{margin-top:.8rem;font-size:var(--t1);color:var(--ardesia)}
+.dove b{color:var(--notte)}
+</style>
+</head>
+<body>
+<div class="capo"><div class="riga" role="tablist" aria-label="Guida e varianti">
+  <button class="lg" role="tab" aria-selected="true" data-v="guida"><small>Parti da qui</small><b>Guida</b></button>
+  <button class="lg" role="tab" aria-selected="false" data-v="v1"><small>Variante 1</small><b>Riga del logo</b></button>
+  <button class="lg" role="tab" aria-selected="false" data-v="v2"><small>Variante 2</small><b>Fronte e retro</b></button>
+  <button class="lg" role="tab" aria-selected="false" data-v="v3"><small>Variante 3</small><b>La livella</b></button>
+</div></div>
+
+<div class="vista guida su" id="v-guida"><div class="col">
+  <p class="et">Studio Desideri · 9 dicembre 2026</p>
+  <h1 style="margin-top:.7rem">Due strade: Immobiliare e Progettazione.</h1>
+  <p class="intro">Dopo il filmato chi entra sceglie da che parte andare. Poi può cambiare parte con un tocco, da qualsiasi punto della pagina. Ho fatto tre modi di farlo.</p>
+
+  <div class="scatola">
+    <p><strong>Come provarle.</strong> Tocca le linguette in alto. In ogni prova: scegli Immobiliare o Progettazione, poi scorri. Dopo la prima schermata compare il cambio rapido, in basso. Prova a cambiare parte, e a tornare indietro con il tasto del telefono.</p>
+    <p>Al posto del filmato c'è la sua ultima immagine, per fare prima. I riquadri <span class="dc">gialli</span> sono dati che mancano. I testi sono provvisori.</p>
+    <p><strong>Una cosa da confermare.</strong> Ho preso il tuo «Sì» come un sì alla proposta 1 della struttura, con i tre ritocchi. Se non è così, dimmelo. Il cambio funziona lo stesso con qualsiasi struttura.</p>
+  </div>
+
+  <div class="sommario">
+    <button class="carta cons" data-v="v1"><span class="n">Variante 1 · consigliata</span><span class="t">La riga del logo</span>Le due parole del logo, «Immobiliare · Progettazione», diventano i due pulsanti.<span class="apri">Apri la variante 1</span></button>
+    <button class="carta" data-v="v2"><span class="n">Variante 2</span><span class="t">Fronte e retro</span>Il foglio ha due facce: davanti la casa com'è, dietro la casa sulla carta. Per cambiare, giri il foglio.<span class="apri">Apri la variante 2</span></button>
+    <button class="carta" data-v="v3"><span class="n">Variante 3</span><span class="t">La livella</span>La livella a bolla del cantiere. La bolla va dalla parte che scegli.<span class="apri">Apri la variante 3</span></button>
+  </div>
+
+  <h2 id="comune">Cosa c'è in tutte e tre</h2>
+  <ol class="reg">
+    <li><span class="k">1</span><span><b>La scelta arriva subito dopo il filmato.</b> Sta nella prima schermata, sotto il titolo, con una domanda breve: «Da dove partiamo?». Chi viene per il Catasto non passa dalle case in vendita. Chi cerca casa non legge di pratiche edilizie. Per chi non sa scegliere c'è una riga: «Non sai da dove partire? Chiama lo studio».</span></li>
+    <li><span class="k">2</span><span><b>Il cambio rapido compare dopo la prima schermata.</b> Prima non serve: i due pulsanti grandi sono già lì. Sul telefono sta in basso, vicino al pollice, insieme a «Chiama».</span><span class="fonte">Fonte: <a href="https://www.uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php">Steven Hoober, UXmatters, 2013</a>. Ha osservato per strada 1.333 persone col telefono in mano; 780 lo stavano toccando. Il 49% usava una mano sola. Limiti: è del 2013, con telefoni più piccoli; e le persone cambiano spesso presa.</span></li>
+    <li><span class="k">3</span><span><b>Non è un interruttore acceso/spento.</b> Quel tipo di comando va bene per le cose che si accendono e si spengono, come il Wi‑Fi. Per scegliere tra due nomi servono due pulsanti con il nome scritto. Così si vede sempre dove sei.</span><span class="fonte">Fonte: <a href="https://www.nngroup.com/articles/toggle-switch-guidelines/">Nielsen Norman Group, «Toggle-Switch Guidelines», 2018</a>.</span></li>
+    <li><span class="k">4</span><span><b>Il cambio è immediato.</b> Il filmato non riparte: resta solo in home, la prima volta, come hai deciso. Dove il browser lo permette, c'è una dissolvenza di un quinto di secondo. Se il telefono chiede meno movimento, niente dissolvenza.</span></li>
+    <li><span class="k">5</span><span><b>«Chiama» cambia nome.</b> Dalla parte Immobiliare dice «Chiama l'agenzia», dalla Progettazione «Chiama lo studio». Se il numero sarà uno solo, si può lasciare «Chiama» e basta.</span></li>
+    <li><span class="k">6</span><span><b>Le due parti si passano i clienti.</b> Nell'Immobiliare: «La scheda la fanno i geometri dello studio» porta alla Progettazione. Nella Progettazione: «Casa in regola, e ora la vuoi vendere?» porta all'Immobiliare. È il punto forte dello studio: le due cose insieme.</span></li>
+    <li><span class="k">7</span><span><b>Il tasto «indietro» funziona.</b> Torna alla parte di prima, non esce dal sito.</span></li>
+    <li><span class="k">8</span><span><b>Nel sito vero saranno due pagine vere</b>, con il loro indirizzo: <code>/immobiliare/</code> e <code>/progettazione/</code>. Così Google le trova una per una, e si possono mandare con un link. Qui, per farti provare in fretta, la pagina cambia sul posto. È la pratica comune dei siti, non uno studio.</span></li>
+    <li><span class="k">9</span><span><b>Le pagine si accorciano.</b> Sul telefono la parte Immobiliare è lunga circa 6.800 pixel, la Progettazione circa 6.300. La pagina unica della struttura ne aveva circa 10.400. Chi non sceglie vede il filmato, due porte grandi e i contatti: circa 2.400 pixel.</span><span class="fonte">Misurato con Chromium, schermo largo 390 pixel.</span></li>
+  </ol>
+
+  <h2 id="divisione">Come ho diviso i contenuti</h2>
+  <p>Sono le sezioni della proposta 1 con i ritocchi, messe dalla parte giusta. La pianta con le stanze ora sta in cima a ogni parte, con due stanze ciascuna.</p>
+  <div class="div2">
+    <div><h4>Immobiliare</h4><ul>
+      <li>Titolo e pianta: A Vendo · B Compro</li>
+      <li>La scheda di controllo, e il ponte verso la Progettazione</li>
+      <li>Case in vendita <span class="dc">quando apre l'agenzia</span></li>
+      <li>Come si vende (4 passi) e cosa controlliamo per chi compra</li>
+      <li>Le persone: agente immobiliare, geometra</li>
+      <li>Le tre regole sul conflitto di interessi</li>
+      <li>Partner: notaio, mediatore creditizio, perito</li>
+    </ul></div>
+    <div class="pro"><h4>Progettazione</h4><ul>
+      <li>Titolo e pianta: C Sistemo le carte · D Costruisco o ristrutturo</li>
+      <li>«Mettiamo le carte sopra la casa vera», con il cursore</li>
+      <li>La scheda di controllo</li>
+      <li>Come lavoriamo (4 passi) e i tempi: da noi, dagli uffici</li>
+      <li>Quello che facciamo (6 voci)</li>
+      <li>Le persone: geometra, il fondatore</li>
+      <li>Partner: impresa, ingegnere, impiantista, architetto · ponte verso l'Immobiliare</li>
+    </ul></div>
+  </div>
+  <p class="dove">In comune, in fondo: <b>la chiusura</b> «Dicci cosa devi fare con la casa», con Chiama, WhatsApp e «Cosa succede dopo». <b>La linea del tempo</b> della proposta 3 va nella pagina «Lo studio», come nel consiglio di prima.</p>
+
+  <h2 id="v1">Variante 1 · La riga del logo</h2>
+  <p><strong>L'idea.</strong> Il logo dice già «Immobiliare · Progettazione». Quelle due parole diventano i pulsanti. Il marchio fa anche da menu.</p>
+  <p><strong>Sul telefono:</strong> sotto il titolo, due pulsanti grandi divisi dal punto del logo. Dopo la prima schermata, in basso: i due nomi uno accanto all'altro, quello dove sei è pieno; a destra «Chiama».</p>
+  <p><strong>Sul computer:</strong> i due nomi stanno in alto, nella testata, in maiuscolo distanziato come nella riga del logo. Quello dove sei ha la riga sotto. In basso non c'è niente: la testata resta sempre in vista.</p>
+  <div class="pc">
+    <div><h4>Punti forti</h4><ul><li>Si capisce in un attimo: ci sono scritti i due nomi.</li><li>Non c'è niente da imparare.</li><li>Il marchio e il sito dicono la stessa cosa.</li><li>È la più leggera: funziona uguale ovunque.</li></ul></div>
+    <div class="contro"><h4>Punti deboli</h4><ul><li>È la meno sorprendente delle tre.</li><li>Sul computer il cambio è in alto, non in basso come avevi detto. Si può spostare in basso, se preferisci.</li></ul></div>
+  </div>
+
+  <h2 id="v2">Variante 2 · Fronte e retro</h2>
+  <p><strong>L'idea.</strong> Un progetto ha due facce. Davanti, la casa com'è: la foto, l'Immobiliare. Dietro, la casa sulla carta: il disegno, la Progettazione. La prima schermata è tagliata in diagonale: a destra la foto diventa un disegno su carta millimetrata.</p>
+  <p><strong>Sul telefono:</strong> in basso c'è un angolo di foglio piegato con scritto «Gira il foglio» e il nome dell'altra parte, accanto a «Chiama». Toccandolo, il foglio si gira partendo dall'angolo. La parte Progettazione ha lo sfondo a quadretti; l'Immobiliare comincia sul crema.</p>
+  <p><strong>Sul computer:</strong> l'angolo piegato sta in basso a destra, staccato. «Chiama» sta in alto.</p>
+  <div class="pc">
+    <div><h4>Punti forti</h4><ul><li>È la più spettacolare.</li><li>È molto legata al mestiere: il foglio, i quadretti, la piega.</li><li>Le due parti si riconoscono anche solo dal colore dello sfondo.</li></ul></div>
+    <div class="contro"><h4>Punti deboli</h4><ul><li>Due aspetti diversi da disegnare e tenere aggiornati.</li><li>Il pulsante mostra solo l'altra parte: si vede meno dove sei.</li><li>Il foglio che gira si vede solo sui browser aggiornati. Sui più vecchi il cambio è secco.</li></ul></div>
+  </div>
+
+  <h2 id="v3">Variante 3 · La livella</h2>
+  <p><strong>L'idea.</strong> La livella a bolla che si usa in cantiere. Prima di scegliere, la bolla sta in mezzo, «in bolla», tra le due tacche. Scegli una parte e la bolla riempie quella metà.</p>
+  <p><strong>Sul telefono:</strong> nella prima schermata c'è la livella grande. Dopo, la stessa livella sta in basso, accanto a «Chiama».</p>
+  <p><strong>Sul computer:</strong> in basso al centro, staccata dal bordo, come avevi chiesto («in basso fissa per mobile e per PC»).</p>
+  <div class="pc">
+    <div><h4>Punti forti</h4><ul><li>È giocosa, e viene dal cantiere.</li><li>È uguale su telefono e computer.</li><li>Il movimento della bolla fa capire che hai cambiato parte.</li></ul></div>
+    <div class="contro"><h4>Punti deboli</h4><ul><li>Sul computer copre un pezzo di pagina in basso.</li><li>La livella va capita: per fortuna i nomi sono scritti.</li><li>È un po' più scherzosa del tono dello studio.</li></ul></div>
+  </div>
+
+  <h2 id="confronto">Il confronto</h2>
+  <p class="fonte">È un mio giudizio, non una misura. Tre quadratini pieni vuol dire «forte».</p>
+  <table class="tab">
+    <thead><tr><th></th><th>Riga del logo</th><th>Fronte e retro</th><th>Livella</th></tr></thead>
+    <tbody id="conf"></tbody>
+  </table>
+
+  <h2 id="consiglio">Il mio consiglio</h2>
+  <div class="carta cons" style="margin-top:1.25rem">
+    <span class="n">Consiglio</span><span class="t">La riga del logo.</span>
+    Il logo ha già le due parole: chi entra non deve imparare niente. È la più chiara, la più leggera, e funziona uguale ovunque.
+  </div>
+  <p><strong>Un'aggiunta che si può fare:</strong> prendere dalla variante 2 solo lo sfondo a quadretti per la parte Progettazione. Così, quando cambi, si sente subito che sei «dall'altra parte». Costa poco e non complica il cambio.</p>
+  <p><strong>Perché non la 2:</strong> è la più bella, ma raddoppia il lavoro di grafica e il foglio che gira non si vede ovunque. <strong>Perché non la 3:</strong> è simpatica, ma in cinque secondi si capisce meno della 1.</p>
+
+  <h2 id="legge">Una cosa di legge: l'Immobiliare prima dell'agenzia</h2>
+  <p>Finché l'agenzia non è aperta e in regola, la parte Immobiliare non può proporre case in vendita né raccogliere incarichi. È il punto 34 della lista da confermare. Tre strade possibili:</p>
+  <ol class="p">
+    <li><strong>Nasconderla.</strong> Il sito parte con la sola Progettazione. Il cambio arriva con l'agenzia.</li>
+    <li><strong>Mostrarla con «L'agenzia apre presto».</strong> Dentro solo il controllo delle carte prima di comprare o vendere, che fa già lo studio dei geometri. Niente case in vendita, niente «vendiamo noi».</li>
+    <li><strong>Aspettare l'agenzia</strong> per mettere in linea tutto il sito.</li>
+  </ol>
+  <p>Io sceglierei la 2, ma va sentito il commercialista: è una domanda di legge, non di grafica.</p>
+
+  <h2 id="serve">Cosa mi serve da te</h2>
+  <ul class="serve">
+    <li><strong>La scelta:</strong> 1, 2, 3, oppure «1 con i quadretti della 2».</li>
+    <li><strong>Il tuo «Sì» di prima</strong> voleva dire «va bene la proposta 1 della struttura, con i tre ritocchi»?</li>
+    <li><strong>Un numero di telefono o due?</strong> Uno per l'agenzia e uno per lo studio, o uno solo per tutto?</li>
+    <li><strong>Prima che apra l'agenzia,</strong> la parte Immobiliare: nascosta, «apre presto» con il solo controllo delle carte, o si aspetta?</li>
+    <li><strong>Sul computer</strong> il cambio lo vuoi in alto nella testata (come nella 1) o in basso (come nella 3)?</li>
+  </ul>
+</div></div>
+
+<div class="vista prova tel" id="v-v1"><div class="strum"><button type="button" aria-pressed="true" data-l="tel">Telefono</button><button type="button" aria-pressed="false" data-l="pc">Computer</button></div><iframe title="Variante 1 · La riga del logo" data-src="variante-1.html"></iframe></div>
+<div class="vista prova tel" id="v-v2"><div class="strum"><button type="button" aria-pressed="true" data-l="tel">Telefono</button><button type="button" aria-pressed="false" data-l="pc">Computer</button></div><iframe title="Variante 2 · Fronte e retro" data-src="variante-2.html"></iframe></div>
+<div class="vista prova tel" id="v-v3"><div class="strum"><button type="button" aria-pressed="true" data-l="tel">Telefono</button><button type="button" aria-pressed="false" data-l="pc">Computer</button></div><iframe title="Variante 3 · La livella" data-src="variante-3.html"></iframe></div>
+
+<script>
+(function(){
+  var V=['guida','v1','v2','v3'];
+  function apri(v,salta){
+    if(V.indexOf(v)<0) v='guida';
+    V.forEach(function(x){ document.getElementById('v-'+x).classList.toggle('su',x===v); });
+    document.querySelectorAll('.lg').forEach(function(b){ b.setAttribute('aria-selected',b.dataset.v===v?'true':'false'); if(b.dataset.v===v && b.scrollIntoView) b.scrollIntoView({block:'nearest',inline:'nearest'}); });
+    var f=document.querySelector('#v-'+v+' iframe'); if(f && !f.src) f.src=f.dataset.src;
+    if(!salta){ try{ history.replaceState(null,'','#'+v); }catch(e){ location.hash=v; } }
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll('[data-v]').forEach(function(b){ b.addEventListener('click',function(){ apri(b.dataset.v); }); });
+  window.addEventListener('hashchange',function(){ apri(location.hash.slice(1),true); });
+  apri(location.hash.slice(1)||'guida',true);
+  document.querySelectorAll('.strum button').forEach(function(b){ b.addEventListener('click',function(){
+    var p=b.closest('.prova'); p.classList.toggle('tel',b.dataset.l==='tel');
+    p.querySelectorAll('.strum button').forEach(function(x){ x.setAttribute('aria-pressed',x===b?'true':'false'); });
+  }); });
+  /* il confronto: mio giudizio, 1-3 */
+  var C=[['Si capisce subito',3,2,2],['Legata al mestiere',2,3,3],['Vicina al pollice, sul telefono',3,3,3],['Si vede dove sei',3,2,3],['Poco lavoro da fare e tenere',3,1,2],['Uguale su tutti i browser',3,2,3]];
+  function liv(n){ return '<span class="liv" role="img" aria-label="'+n+' su 3"><i class="'+(n>0?'su':'')+'"></i><i class="'+(n>1?'su':'')+'"></i><i class="'+(n>2?'su':'')+'"></i></span>'; }
+  document.getElementById('conf').innerHTML=C.map(function(r){ return '<tr><td>'+r[0]+'</td><td>'+liv(r[1])+'</td><td>'+liv(r[2])+'</td><td>'+liv(r[3])+'</td></tr>'; }).join('');
+})();
+</script>
+</body>
+</html>

@@ -104,3 +104,8 @@ Ogni numero e ogni citazione ha il suo link nei file in [ricerca/](ricerca/) e n
 - Le idee prese dal mestiere (cartiglio, tre stati dei disegni, giallo e rosso, linee di quota) non vengono da altri siti. La convenzione dei tre stati e dei colori è nella scheda SUE R03 del Comune di Firenze: https://ediliziaurbanistica.comune.fi.it/export/sites/ediliziaurbanistica/materiali/SUE/scheda_SUEr03_elaborati_digitali.pdf
 - I siti guardati come riferimento sono elencati in `ricerca/06-struttura/disposizioni.md`: usati solo per l'idea, mai per grafica, testi o codice.
 - Studi e leggi citati nella guida e nelle note: link in `ricerca/06-struttura/`.
+
+## Due strade, Immobiliare e Progettazione (9 dicembre 2026)
+
+- `proposte/2026-12-09-due-strade/`: nessun codice e nessuna grafica presi da fuori. Stessi caratteri (SIL OFL 1.1), logo e immagine di apertura del progetto. Le idee (riga del logo, foglio piegato, livella a bolla) vengono dal mestiere, non da altri siti.
+- Fonti citate nella guida: Nielsen Norman Group, «Toggle-Switch Guidelines» (2018), https://www.nngroup.com/articles/toggle-switch-guidelines/ ; Steven Hoober, «How Do Users Really Hold Mobile Devices?», UXmatters (2013), https://www.uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php
