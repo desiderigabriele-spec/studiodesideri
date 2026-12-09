@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Studio Desideri · logo, tre fondi e sei colori</title>
+<meta name="claude:search" content="Logo di uno studio di geometri, immobiliare e rete di partner su tre fondi scuri (blu, marrone, verde) con sei colori ben diversi per tetto e linea, contrasti, prove su biglietto e in piccolo, e uno strumento per provare fondo, colore e spessore.">
+<style>
+/* Pagina di presentazione. I loghi sono file SVG disegnati con i caratteri veri (Playfair Display e Raleway, licenza OFL),
+   trasformati in tracciati: la pagina non carica caratteri esterni. */
+:root{--inchiostro:#1E2724;--mattone:#8E2B11;--carta:#F3EEE4;--riga:#DDD5C6;--grigio:#5E6663}
+*{box-sizing:border-box}
+body{margin:0;background:var(--carta);color:var(--inchiostro);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+header,main,.cfg{border:1px solid var(--riga);background:#fff;padding:1rem}
+.cfg-vista{--t:#1E2724;--a:#C29A64;--f:#F3EEE4;background:var(--f);border:1px solid var(--riga);padding:1.25rem;min-height:9rem;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.cfg-vista svg{width:100%;height:auto;max-height:14rem}
+fieldset{border:0;padding:0;margin:1rem 0 0}
+legend{font-weight:600;font-size:.9375rem;margin-bottom:.4rem}
+.opz{display:flex;flex-wrap:wrap;gap:.4rem}
+.opz button{min-height:44px;padding:.5rem .8rem;border:1px solid var(--riga);background:var(--carta);color:var(--inchiostro);font:inherit;font-size:.875rem;border-radius:2rem;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem}
+.opz button[aria-pressed=true]{background:var(--inchiostro);color:#fff;border-color:var(--inchiostro)}
+.opz button:focus-visible,#cfg-copia:focus-visible{outline:2px solid var(--mattone);outline-offset:2px}
+.opz i{width:.9rem;height:.9rem;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.cfg-scelta{margin:1rem 0 0;font-size:.9375rem}
+#cfg-copia{min-height:44px;padding:.5rem 1rem;border:1px solid var(--mattone);background:#fff;color:var(--mattone);font:inherit;font-weight:600;border-radius:2rem;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.cfg-vista{transition:none}}
+footer{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+header{padding-top:2.25rem}
+.m{font-size:.8125rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mattone);margin:0 0 .5rem;font-weight:600}
+h1,h2{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:clamp(2rem,6vw,3.25rem);line-height:1.05;margin:0 0 1rem}
+h2{font-size:1.5rem;margin:2.75rem 0 1rem;padding-top:1.5rem;border-top:1px solid var(--riga)}
+h3{font-size:1.0625rem;margin:1.75rem 0 .75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--grigio)}
+p{margin:0 0 1rem;max-width:44rem}
+.nota{color:var(--grigio);font-size:.9375rem}
+img{display:block;max-width:100%;height:auto}
+/* foglio 10 in 1 */
+.foglio{display:grid;grid-template-columns:repeat(2,1fr);gap:0;background:#fff;border:1px solid var(--riga)}
+.foglio .f{position:relative;margin:0;padding:1.25rem .9rem .75rem;border:0 solid var(--riga);border-width:0 1px 1px 0;display:flex;flex-direction:column;justify-content:space-between;gap:.5rem}
+.foglio .f:nth-child(2n){border-right:0}
+.foglio .f img{width:100%;aspect-ratio:16/10;object-fit:contain}
+.foglio .n{position:absolute;top:.5rem;left:.6rem;font-size:.75rem;font-weight:700;color:var(--mattone);letter-spacing:.08em}
+.foglio figcaption{font-size:.8125rem;color:var(--grigio);text-align:center}
+.foglio .cons{background:#FBF6EC}
+@media (min-width:52rem){.foglio{grid-template-columns:repeat(5,1fr)}.foglio .f:nth-child(2n){border-right:1px solid var(--riga)}.foglio .f:nth-child(5n){border-right:0}}
+/* schede */
+.lista{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+.logo{border:1px solid var(--riga);background:#fff}
+.logo .vista{background:var(--carta);padding:1.5rem 1rem;border-bottom:1px solid var(--riga)}
+.logo .vista img{width:100%;aspect-ratio:16/9;object-fit:contain}
+.logo .t{padding:.9rem 1rem 1rem}
+.logo b{display:block;font-size:1.0625rem}
+.logo span{display:block;color:var(--grigio);font-size:.9375rem}
+.logo.consiglio{outline:2px solid var(--mattone)}
+.logo.consiglio b::after{content:"  · consigliato";color:var(--mattone)}
+details{margin-top:.75rem}
+summary{cursor:pointer;color:var(--mattone);font-weight:600;font-size:.9375rem;padding:.35rem 0}
+details img{margin-top:.5rem;background:var(--carta);border:1px solid var(--riga)}
+/* prove */
+.griglia{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));padding:1rem;border:1px solid var(--riga)}
+.griglia figure{margin:0}
+.griglia img{width:100%;aspect-ratio:16/10;object-fit:contain}
+.griglia figcaption{font-size:.75rem;text-align:center;margin-top:.25rem}
+.scuro{background:var(--inchiostro);color:#C9CFC9}
+.chiaro{background:#fff;color:var(--grigio)}
+.piccoli{background:#fff;border:1px solid var(--riga);padding:.5rem 1rem;overflow-x:auto}
+.riga-p{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center;padding:.75rem 0;border-bottom:1px solid var(--riga)}
+.riga-p:last-child{border-bottom:0}
+.riga-p b{width:100%;color:var(--mattone);font-size:.8125rem}
+.icone{display:flex;flex-wrap:wrap;gap:2rem;align-items:flex-end;background:#fff;border:1px solid var(--riga);padding:1rem}
+.icone figure{margin:0;display:flex;gap:1rem;align-items:flex-end}
+.icone figcaption{font-size:.8125rem;color:var(--grigio)}
+.tab{background:#E9E4DA;border-radius:.6rem .6rem 0 0;display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .8rem;font-size:.8125rem;color:#333}
+/* biglietti */
+.biglietti{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+.bv{aspect-ratio:85/55;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.12),0 6px 18px rgba(30,39,36,.12);display:flex;align-items:center;justify-content:center;padding:9%}
+.bv.fronte{background:var(--carta)}
+.bv.retro{background:var(--inchiostro)}
+.bv img{max-height:100%;width:auto}
+.bv.retro img{height:52%}
+.bvc{font-size:.875rem;color:var(--grigio);margin:.4rem 0 1rem}
+.cfg{border:1px solid var(--riga);background:#fff;padding:1rem}
+.cfg-vista{--t:#1E2724;--a:#C29A64;--f:#F3EEE4;background:var(--f);border:1px solid var(--riga);padding:1.25rem;min-height:9rem;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.cfg-vista svg{width:100%;height:auto;max-height:14rem}
+fieldset{border:0;padding:0;margin:1rem 0 0}
+legend{font-weight:600;font-size:.9375rem;margin-bottom:.4rem}
+.opz{display:flex;flex-wrap:wrap;gap:.4rem}
+.opz button{min-height:44px;padding:.5rem .8rem;border:1px solid var(--riga);background:var(--carta);color:var(--inchiostro);font:inherit;font-size:.875rem;border-radius:2rem;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem}
+.opz button[aria-pressed=true]{background:var(--inchiostro);color:#fff;border-color:var(--inchiostro)}
+.opz button:focus-visible,#cfg-copia:focus-visible{outline:2px solid var(--mattone);outline-offset:2px}
+.opz i{width:.9rem;height:.9rem;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.cfg-scelta{margin:1rem 0 0;font-size:.9375rem}
+#cfg-copia{min-height:44px;padding:.5rem 1rem;border:1px solid var(--mattone);background:#fff;color:var(--mattone);font:inherit;font-weight:600;border-radius:2rem;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.cfg-vista{transition:none}}
+footer{padding:1.5rem 1.25rem 3rem;color:var(--grigio);font-size:.8125rem;border-top:1px solid var(--riga);margin-top:2.75rem}
+.righe{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+.righe figure{margin:0;border:1px solid var(--riga);background:#fff}
+.righe img{background:var(--carta);padding:.75rem;width:100%;aspect-ratio:16/8;object-fit:contain;border-bottom:1px solid var(--riga)}
+.righe figcaption{padding:.7rem .9rem;font-size:.9375rem;color:var(--grigio)}
+.righe b{color:var(--inchiostro)}
+.righe .si{outline:2px solid var(--mattone)}
+.righe .no figcaption b{text-decoration:line-through;text-decoration-color:var(--mattone)}
+.fonti{font-size:.875rem;color:var(--grigio);padding-left:1.1rem}
+.fonti li{margin-bottom:.5rem}
+.fonti a{color:var(--mattone);word-break:break-word}
+main ul{padding-left:1.1rem;max-width:44rem}
+main ul li{margin-bottom:.6rem}
+.top3{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));margin:1rem 0}
+.top3 article{border:1px solid var(--riga);background:#fff;padding:1rem}
+.top3 .pos{font-size:.75rem;font-weight:700;letter-spacing:.12em;color:var(--mattone);text-transform:uppercase}
+.top3 h3{margin:.25rem 0 .5rem;color:var(--inchiostro)}
+.camp{display:flex;gap:.4rem;margin:.5rem 0}
+.camp span{width:2.5rem;height:2.5rem;border-radius:.3rem;border:1px solid rgba(0,0,0,.12)}
+.avviso{background:#FFF6D6;border-left:4px solid #E0B400;padding:.75rem 1rem;margin:1rem 0}
+.scala{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:1rem 0}
+.scala div div{aspect-ratio:2;border-radius:.4rem;border:1px solid var(--riga)}
+.scala p{margin:.2rem 0 0;font-size:.75rem;text-align:center;line-height:1.2}
+.carte{display:grid;gap:1rem}
+.carta-l{border:1px solid var(--riga);background:#fff}
+.carta-l .s{padding:1rem}
+.carta-l img{width:100%;height:auto;display:block}
+.carta-l .t{padding:.75rem 1rem;font-size:.9375rem}
+.carta-l .t b{display:block;font-size:1.0625rem}
+.carta-l .t i{display:inline-block;width:1rem;height:1rem;border-radius:50%;vertical-align:-2px;margin-right:.35rem;border:1px solid #0002}
+.carta-l.cons{outline:2px solid var(--mattone)}
+.carta-l .g9{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.05em;background:var(--carta);border:1px solid var(--riga);padding:.05rem .4rem;margin-left:.3rem}
+.cfg-vista{min-height:10rem}
+@media (min-width:52rem){.carte{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <p class="m">Logo · tre fondi e sei colori · 9 dicembre 2026</p>
+  <h1>Blu, marrone o verde</h1>
+  <p>Impostazione che hai scelto dal giro 9: <strong>tetto col comignolo, DESIDERI maiuscolo, data nel tetto, «GEOMETRI · REAL ESTATE · PARTNER»</strong>, nessuna frase, scritte crema su fondo scuro.</p>
+  <p>Avevi ragione: i dieci terracotta del giro 10 erano troppo simili. Ho misurato la differenza tra due colori vicini con la formula CIEDE2000: nel giro 10 era tra 3 e 4,5 punti. Qui i sei colori per tetto e linea distano tra loro <strong>almeno 20,6 punti</strong>.</p>
+  <div class="scala"><div><div style="background:#8FB3D9"></div><p>Azzurro polvere</p></div><div><div style="background:#9DBF9E"></div><p>Verde salvia</p></div><div><div style="background:#D9B26F"></div><p>Oro sabbia</p></div><div><div style="background:#E07A45"></div><p>Arancio cotto</p></div><div><div style="background:#E3A3A8"></div><p>Rosa cipria</p></div><div><div style="background:#F3EEE4"></div><p>Tutto crema</p></div></div>
+  <p class="nota">Ogni fondo ha tutti e sei i colori (78–95). Il primo di ogni fondo è quello che avevi visto nel giro 9. Tutti i colori superano 3 : 1 su tutti i fondi (il più basso è l'arancio cotto sul noce, 3,9 : 1).</p>
+</header>
+<main>
+  <h2>Fondo blu</h2><p class="nota">Blu notte #1D2A3F · scritte crema, contrasto 12,5 : 1</p><div class="carte"><article class="carta-l" id="l78"><div class="s" style="background:#1D2A3F"><img src="img/g11/blu-azzurro.svg" alt="Logo 78: Azzurro polvere su blu" loading="lazy"></div><div class="t"><b><i style="background:#8FB3D9"></i>78 · Azzurro polvere<span class="g9">come nel giro 9</span></b>#8FB3D9 · contrasto sul fondo 6,6 : 1</div></article><article class="carta-l" id="l79"><div class="s" style="background:#1D2A3F"><img src="img/g11/blu-salvia.svg" alt="Logo 79: Verde salvia su blu" loading="lazy"></div><div class="t"><b><i style="background:#9DBF9E"></i>79 · Verde salvia</b>#9DBF9E · contrasto sul fondo 7,1 : 1</div></article><article class="carta-l" id="l80"><div class="s" style="background:#1D2A3F"><img src="img/g11/blu-oro.svg" alt="Logo 80: Oro sabbia su blu" loading="lazy"></div><div class="t"><b><i style="background:#D9B26F"></i>80 · Oro sabbia · seconda scelta</b>#D9B26F · contrasto sul fondo 7,2 : 1</div></article><article class="carta-l cons" id="l81"><div class="s" style="background:#1D2A3F"><img src="img/g11/blu-arancio.svg" alt="Logo 81: Arancio cotto su blu" loading="lazy"></div><div class="t"><b><i style="background:#E07A45"></i>81 · Arancio cotto · consigliato</b>#E07A45 · contrasto sul fondo 4,8 : 1</div></article><article class="carta-l" id="l82"><div class="s" style="background:#1D2A3F"><img src="img/g11/blu-rosa.svg" alt="Logo 82: Rosa cipria su blu" loading="lazy"></div><div class="t"><b><i style="background:#E3A3A8"></i>82 · Rosa cipria</b>#E3A3A8 · contrasto sul fondo 6,9 : 1</div></article><article class="carta-l" id="l83"><div class="s" style="background:#1D2A3F"><img src="img/g11/blu-crema.svg" alt="Logo 83: Tutto crema su blu" loading="lazy"></div><div class="t"><b><i style="background:#F3EEE4"></i>83 · Tutto crema</b>#F3EEE4 · contrasto sul fondo 12,5 : 1</div></article></div><h2>Fondo marrone</h2><p class="nota">Caffè #3B2A22 · scritte crema, contrasto 11,8 : 1</p><div class="carte"><article class="carta-l" id="l84"><div class="s" style="background:#3B2A22"><img src="img/g11/marrone-arancio.svg" alt="Logo 84: Arancio cotto su marrone" loading="lazy"></div><div class="t"><b><i style="background:#E07A45"></i>84 · Arancio cotto<span class="g9">come nel giro 9</span></b>#E07A45 · contrasto sul fondo 4,6 : 1</div></article><article class="carta-l" id="l85"><div class="s" style="background:#3B2A22"><img src="img/g11/marrone-azzurro.svg" alt="Logo 85: Azzurro polvere su marrone" loading="lazy"></div><div class="t"><b><i style="background:#8FB3D9"></i>85 · Azzurro polvere</b>#8FB3D9 · contrasto sul fondo 6,2 : 1</div></article><article class="carta-l" id="l86"><div class="s" style="background:#3B2A22"><img src="img/g11/marrone-salvia.svg" alt="Logo 86: Verde salvia su marrone" loading="lazy"></div><div class="t"><b><i style="background:#9DBF9E"></i>86 · Verde salvia</b>#9DBF9E · contrasto sul fondo 6,7 : 1</div></article><article class="carta-l" id="l87"><div class="s" style="background:#3B2A22"><img src="img/g11/marrone-oro.svg" alt="Logo 87: Oro sabbia su marrone" loading="lazy"></div><div class="t"><b><i style="background:#D9B26F"></i>87 · Oro sabbia</b>#D9B26F · contrasto sul fondo 6,8 : 1</div></article><article class="carta-l" id="l88"><div class="s" style="background:#3B2A22"><img src="img/g11/marrone-rosa.svg" alt="Logo 88: Rosa cipria su marrone" loading="lazy"></div><div class="t"><b><i style="background:#E3A3A8"></i>88 · Rosa cipria</b>#E3A3A8 · contrasto sul fondo 6,5 : 1</div></article><article class="carta-l" id="l89"><div class="s" style="background:#3B2A22"><img src="img/g11/marrone-crema.svg" alt="Logo 89: Tutto crema su marrone" loading="lazy"></div><div class="t"><b><i style="background:#F3EEE4"></i>89 · Tutto crema</b>#F3EEE4 · contrasto sul fondo 11,8 : 1</div></article></div><h2>Fondo verde</h2><p class="nota">Verde bosco #1F3A2E · scritte crema, contrasto 10,7 : 1</p><div class="carte"><article class="carta-l" id="l90"><div class="s" style="background:#1F3A2E"><img src="img/g11/verde-salvia.svg" alt="Logo 90: Verde salvia su verde" loading="lazy"></div><div class="t"><b><i style="background:#9DBF9E"></i>90 · Verde salvia<span class="g9">come nel giro 9</span></b>#9DBF9E · contrasto sul fondo 6,1 : 1</div></article><article class="carta-l" id="l91"><div class="s" style="background:#1F3A2E"><img src="img/g11/verde-azzurro.svg" alt="Logo 91: Azzurro polvere su verde" loading="lazy"></div><div class="t"><b><i style="background:#8FB3D9"></i>91 · Azzurro polvere</b>#8FB3D9 · contrasto sul fondo 5,7 : 1</div></article><article class="carta-l" id="l92"><div class="s" style="background:#1F3A2E"><img src="img/g11/verde-oro.svg" alt="Logo 92: Oro sabbia su verde" loading="lazy"></div><div class="t"><b><i style="background:#D9B26F"></i>92 · Oro sabbia · se preferisci il verde</b>#D9B26F · contrasto sul fondo 6,2 : 1</div></article><article class="carta-l" id="l93"><div class="s" style="background:#1F3A2E"><img src="img/g11/verde-arancio.svg" alt="Logo 93: Arancio cotto su verde" loading="lazy"></div><div class="t"><b><i style="background:#E07A45"></i>93 · Arancio cotto</b>#E07A45 · contrasto sul fondo 4,1 : 1</div></article><article class="carta-l" id="l94"><div class="s" style="background:#1F3A2E"><img src="img/g11/verde-rosa.svg" alt="Logo 94: Rosa cipria su verde" loading="lazy"></div><div class="t"><b><i style="background:#E3A3A8"></i>94 · Rosa cipria</b>#E3A3A8 · contrasto sul fondo 5,9 : 1</div></article><article class="carta-l" id="l95"><div class="s" style="background:#1F3A2E"><img src="img/g11/verde-crema.svg" alt="Logo 95: Tutto crema su verde" loading="lazy"></div><div class="t"><b><i style="background:#F3EEE4"></i>95 · Tutto crema</b>#F3EEE4 · contrasto sul fondo 10,7 : 1</div></article></div>
+
+  <h2>Prova tu</h2>
+  <p>Ogni fondo ha anche due tonalità in più (per esempio blu navy e blu quasi nero). Scegli fondo, colore e spessore di tetto e linea.</p>
+  <div class="cfg">
+    <div id="cfg-vista" class="cfg-vista" aria-live="polite"></div>
+    <fieldset><legend>Fondo</legend><div class="opz" id="o-fondo"></div></fieldset>
+    <fieldset><legend>Tetto e linea</legend><div class="opz" id="o-dett"></div></fieldset>
+    <fieldset><legend>Spessore</legend><div class="opz" id="o-spess"></div></fieldset>
+    <p class="cfg-scelta"><span id="cfg-testo"></span> <button type="button" id="cfg-copia">Copia</button></p>
+  </div>
+
+  <h2>Le prove</h2>
+  <h3>Linee normali o più spesse</h3>
+  <div class="carte">
+    <div class="carta-l"><div class="s" style="background:#1D2A3F"><img src="img/g11/blu-arancio.svg" alt="81 con linee normali"></div><div class="t">81 · linee normali</div></div>
+    <div class="carta-l"><div class="s" style="background:#1D2A3F"><img src="img/g11/blu-arancio-spesso.svg" alt="81 con linee più spesse"></div><div class="t">81 · linee più spesse (1,4 volte)</div></div>
+  </div>
+  <h3>Sul biglietto da visita</h3>
+  <p class="nota">85 × 55 mm, solo il logo: nomi e contatti quando sono confermati.</p>
+  <div class="biglietti">
+    <div><div class="bv retro" style="background:#1D2A3F"><img src="img/g11/blu-arancio-spesso.svg" alt="Biglietto 81" style="height:auto;width:100%"></div><p class="bvc">81 · blu e arancio cotto</p></div>
+    <div><div class="bv retro" style="background:#1D2A3F"><img src="img/g11/blu-oro-spesso.svg" alt="Biglietto 80" style="height:auto;width:100%"></div><p class="bvc">80 · blu e oro sabbia</p></div>
+    <div><div class="bv retro" style="background:#1F3A2E"><img src="img/g11/verde-oro-spesso.svg" alt="Biglietto 92" style="height:auto;width:100%"></div><p class="bvc">92 · verde e oro sabbia</p></div>
+    <div><div class="bv retro" style="background:#3B2A22"><img src="img/g11/marrone-oro-spesso.svg" alt="Biglietto 87" style="height:auto;width:100%"></div><p class="bvc">87 · marrone e oro sabbia</p></div>
+  </div>
+  <h3>In piccolo</h3>
+  <p class="nota">240, 160 e 110 pixel, linee più spesse. A 110 la data nel tetto non si legge: per i formati piccolissimi useremo una versione senza data.</p>
+  <div class="piccoli" style="background:#1D2A3F">
+    <div class="riga-p" style="border-color:#33405A"><b style="color:#E07A45">81</b><img src="img/g11/blu-arancio-spesso.svg" alt="" style="width:240px"><img src="img/g11/blu-arancio-spesso.svg" alt="" style="width:160px"><img src="img/g11/blu-arancio-spesso.svg" alt="" style="width:110px"></div>
+    <div class="riga-p" style="border-color:#33405A"><b style="color:#D9B26F">80</b><img src="img/g11/blu-oro-spesso.svg" alt="" style="width:240px"><img src="img/g11/blu-oro-spesso.svg" alt="" style="width:160px"><img src="img/g11/blu-oro-spesso.svg" alt="" style="width:110px"></div>
+  </div>
+  <h3>E sulla carta bianca?</h3>
+  <p>Questi sei colori sono chiari: sono fatti per stare sul fondo scuro. Su carta bianca (documenti, carta intestata) si vedrebbero poco. Quando scegli, preparo la <strong>versione per la carta</strong>: scritte nel colore del fondo e tetto in una tinta più scura dello stesso colore.</p>
+
+  <h2>Cosa ti consiglio</h2>
+  <p><strong>81 · Blu notte e arancio cotto, con le linee più spesse.</strong> È quello che avevi chiesto nel giro 10 (blu scuro e terracotta), ma stavolta il tetto si vede davvero: arancio e blu sono colori opposti, quindi il tetto risalta. Nella ricerca del giro 9 il blu era tra i colori legati alla «competenza» (Labrecque e Milne, 2012).</p>
+  <p><strong>Seconda scelta: 80 · Blu notte e oro sabbia.</strong> Più calmo ed elegante dell'arancio. Ricorda un po' il sabbia che ti piaceva, ma sul blu non fa «pacchetto di sigarette».</p>
+  <p><strong>Se preferisci il verde: 92 · Verde bosco e oro sabbia.</strong> Il marrone con l'arancio (84) è bello ma è tutto caldo: il tetto si stacca meno dal fondo. <strong>Tutto crema</strong> (83, 89, 95) è la versione più sobria e costa meno in stampa, perché usa un colore solo sul fondo.</p>
+  <p class="nota">È il mio parere. Dimmi il numero e lo spessore, oppure copia la combinazione dallo strumento.</p>
+</main>
+<footer>
+  Bozze di proposta, non ancora approvate. Disegnate in vettoriale. Caratteri: Playfair Display e Raleway, con licenza SIL Open Font License 1.1. Contrasti con la formula WCAG 2.1; differenza tra colori con la formula CIEDE2000 (Sharma, Wu e Dalal, 2005). Crediti in <code>docs/CREDITI.md</code>.
+</footer>
+<script>
+{
+const D={"fondi": {"blu": ["#1D2A3F", "Blu · Blu notte (giro 9)"], "navy": ["#16233F", "Blu · Blu navy"], "quasi": ["#131B2B", "Blu · Blu quasi nero"], "marrone": ["#3B2A22", "Marrone · Caffè (giro 9)"], "cioc": ["#2C1E18", "Marrone · Cioccolato"], "noce": ["#4A3329", "Marrone · Noce"], "verde": ["#1F3A2E", "Verde · Verde bosco (giro 9)"], "inglese": ["#173226", "Verde · Verde inglese"], "petrolio": ["#1E3B3A", "Verde · Verde petrolio"]}, "dett": [["azzurro", "Azzurro polvere", "#8FB3D9"], ["salvia", "Verde salvia", "#9DBF9E"], ["oro", "Oro sabbia", "#D9B26F"], ["arancio", "Arancio cotto", "#E07A45"], ["rosa", "Rosa cipria", "#E3A3A8"], ["crema", "Tutto crema", "#F3EEE4"]]};
+const st={fondo:'blu',dett:'arancio',spess:'spesso'};
+const SP={normale:'Normali',spesso:'Più spesse'};
+const cache={};
+const vista=document.getElementById('cfg-vista'),testo=document.getElementById('cfg-testo');
+function bottoni(id,voci,chiave){
+  const box=document.getElementById(id);
+  box.innerHTML=voci.map(([k,nome,col])=>`<button type="button" data-k="${k}" aria-pressed="${st[chiave]===k}">${col?`<i style="background:${col}"></i>`:''}${nome}</button>`).join('');
+  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[chiave]=b.dataset.k;
+    box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));aggiorna()});
+}
+async function aggiorna(){
+  const [f,nomeF]=D.fondi[st.fondo];const d=D.dett.find(x=>x[0]===st.dett);
+  vista.style.setProperty('--t','#F3EEE4');vista.style.setProperty('--a',d[2]);vista.style.setProperty('--f',f);
+  testo.textContent=`Fondo: ${nomeF} (${f}) · Tetto e linea: ${d[1]} (${d[2]}) · Spessore: ${SP[st.spess]}`;
+  const k=st.spess==='spesso'?'vivo-spesso':'vivo';
+  try{
+    if(!cache[k]){const r=await fetch('img/g11/'+k+'.svg');if(!r.ok)throw 0;cache[k]=await r.text()}
+    vista.innerHTML=cache[k];
+  }catch(e){vista.textContent='Anteprima non disponibile in questo momento.'}
+}
+bottoni('o-fondo',Object.entries(D.fondi).map(([k,v])=>[k,v[1],v[0]]),'fondo');
+bottoni('o-dett',D.dett,'dett');
+bottoni('o-spess',Object.entries(SP).map(([k,v])=>[k,v]),'spess');
+document.getElementById('cfg-copia').addEventListener('click',async e=>{
+  try{await navigator.clipboard.writeText(testo.textContent);e.target.textContent='Copiato'}catch(_){e.target.textContent='Seleziona il testo e copialo'}
+  setTimeout(()=>e.target.textContent='Copia',2000)});
+aggiorna();
+}
+</script>
+</body>
+</html>
