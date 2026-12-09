@@ -3,7 +3,7 @@
 # /             apertura scelta: il filmato che parte da solo e le tre scelte
 # /scorrimento/ la versione di prima, con il film che avanza scorrendo (per confronto)
 # /dieci/       le dieci soluzioni per la schermata di scelta
-# /home/        proposta del 9 dicembre: apertura con il logo e riquadri (filmato v5, con lo spezzone nuovo del foglio)
+# /home/        proposta del 9 dicembre: apertura con il logo e riquadri (filmato v6: le linee si accendono sul foglio, poi il cantiere)
 set -e
 P=docs/proposte
 mkdir -p _anteprima/scorrimento _anteprima/dieci _anteprima/home
