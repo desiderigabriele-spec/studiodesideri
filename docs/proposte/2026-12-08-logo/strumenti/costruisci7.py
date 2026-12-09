@@ -13,6 +13,7 @@ RIGHE = {
     'tec':     'SERVIZI TECNICI & REAL ESTATE',
     'repart':  'REAL ESTATE & PARTNER',
     'partner': 'GEOMETRI · REAL ESTATE · PARTNER',
+    'immo':    'GEOMETRI · IMMOBILIARE · PARTNER',
     'gi':      'GEOMETRI & IMMOBILIARE',
 }
 FRASI = {

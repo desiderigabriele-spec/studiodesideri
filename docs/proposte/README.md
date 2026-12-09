@@ -115,7 +115,7 @@ Prove fatte l'8 dicembre 2026 in Chromium, a 1440 × 900, 1366 × 700, 390 × 84
 
 Proposta del 9 dicembre 2026. La pagina principale dell'anteprima non è cambiata: questa si vede a parte, a `/home/`.
 
-- `index.html`: la pagina di prova. In basso a destra c'è il bottone giallo «Prove», che serve solo a noi: fa ripartire l'apertura nella partenza A o B, con la rete vera o con una rete lenta per finta (5 secondi di attesa); cambia lo sfondo tra quattro blu; cambia la riga sotto il logo tra REAL ESTATE e IMMOBILIARE.
+- `index.html`: la pagina di prova. In basso a destra c'è il bottone giallo «Prove», che serve solo a noi: fa ripartire l'apertura nella partenza A o B, con la rete vera o con una rete lenta per finta (5 secondi di attesa).
 - **Apertura.** Si vede subito la prima immagine del filmato, ferma. Sopra, al centro, il logo si disegna: prima il tetto e la linea, poi le scritte. Sotto il logo una linea sottile dice quanto filmato è arrivato. Quando il filmato è pronto il logo vola nella testata e resta lì, e il filmato parte.
   - **Partenza A** (consigliata): il logo si disegna tutto (circa 2 secondi), va nella testata, poi parte il filmato.
   - **Partenza B**: appena il filmato è pronto il logo va nella testata e il filmato parte, anche se il logo non ha finito di disegnarsi. Più veloce, ma su una rete buona il logo si vede meno di un secondo.
@@ -132,26 +132,18 @@ Proposta del 9 dicembre 2026. La pagina principale dell'anteprima non è cambiat
   2. Tre parti come il logo: Geometri, Real estate, Partner, con le voci sotto ciascuna.
   3. Riquadri chiari con il disegno: quattro riquadri su fondo crema, ognuno con un piccolo disegno a linea fatto nel codice.
   4. Indice: cinque righe numerate in due gruppi (real estate; progetto e lavori).
-- **Colori «Blu e mattone»**, dal logo scelto: notte #131B2B (fondo), blu #1D2A3F (riquadri), crema #F3EEE4 (scritte e sezioni chiare), mattone #B8432F (tetto, linee, bottone pieno: crema sul mattone 4,68 : 1), cotto #E3866C (scritte piccole sul blu, 6,47 : 1), grigio #A9B1BF (testi secondari, 7,98 : 1), riga #2C3A52 (linee di separazione), giallo #F2C230 (solo per i dati da confermare). Contrasti calcolati con la formula WCAG 2.1.
-- **Sfondo più scuro (9 dicembre 2026).** Il cliente: «Come sfondo voglio un blu quasi sul nero». Quattro toni da provare dal vivo, dal tasto «Prove» o dai riquadri nelle note in fondo alla pagina. Per ognuno: fondo, riquadri, righe; poi il contrasto delle scritte crema e del rosso mattone sul fondo (formula WCAG 2.1, calcolati).
-
-  | Tono | Fondo | Riquadri | Righe | Crema sul fondo | Mattone sul fondo | Cotto sul fondo | Grigio sul fondo |
-  |---|---|---|---|---|---|---|---|
-  | Blu notte (quello di prima) | #131B2B | #1D2A3F | #2C3A52 | 14,89 : 1 | 3,18 : 1 | 6,47 : 1 | 7,98 : 1 |
-  | Blu inchiostro | #0E1420 | #182234 | #273449 | 15,94 : 1 | 3,41 : 1 | 6,93 : 1 | 8,54 : 1 |
-  | **Blu mezzanotte** (consigliato; la prova si apre con questo) | #0A0F18 | #141C2B | #222D41 | 16,59 : 1 | 3,55 : 1 | 7,21 : 1 | 8,89 : 1 |
-  | Quasi nero | #06090F | #101622 | #1D2637 | 17,24 : 1 | 3,68 : 1 | 7,49 : 1 | 9,23 : 1 |
-
-  Perché «Blu mezzanotte»: è chiaramente più scuro di prima e sembra nero al primo sguardo, ma accanto al nero vero è ancora blu (stacco dal nero puro 1,09 : 1; il «Quasi nero» 1,05 : 1, cioè non si distingue più). I file del logo in `2026-12-08-logo/finale/` hanno ancora il fondo #131B2B: si rifanno dopo la scelta.
-- **Riga sotto il logo: REAL ESTATE o IMMOBILIARE.** Il cliente ha chiesto quale è meglio. Consiglio IMMOBILIARE (è la parola che si usa e si cerca qui, e sta accanto a due parole italiane). In prova si cambia dal tasto «Prove»: cambia la riga nel logo e la parola nei testi. La riga IMMOBILIARE è in `strumenti/riga-immobiliare.txt`, disegnata con lo stesso strumento e lo stesso carattere del logo. I file del logo restano con REAL ESTATE finché non c'è la scelta.
+- **Colori «Blu e mattone»**, dal logo scelto (i primi due e la riga sono cambiati con la scelta dello sfondo, vedi sotto): notte #131B2B (fondo), blu #1D2A3F (riquadri), crema #F3EEE4 (scritte e sezioni chiare), mattone #B8432F (tetto, linee, bottone pieno: crema sul mattone 4,68 : 1), cotto #E3866C (scritte piccole sul blu, 6,47 : 1), grigio #A9B1BF (testi secondari, 7,98 : 1), riga #2C3A52 (linee di separazione), giallo #F2C230 (solo per i dati da confermare). Contrasti calcolati con la formula WCAG 2.1.
+- **Sfondo più scuro: scelto «Quasi nero» #06090F (9 dicembre 2026).** Il cliente: «Come sfondo voglio un blu quasi sul nero». Provati dal vivo quattro toni (Blu notte #131B2B di prima, Blu inchiostro #0E1420, Blu mezzanotte #0A0F18, Quasi nero #06090F); il consiglio era Blu mezzanotte, il cliente ha scelto **Quasi nero**. La pagina ora ha solo quello: fondo #06090F, riquadri #101622, righe #1D2637. Contrasti sul fondo (formula WCAG 2.1, calcolati): crema 17,24 : 1, mattone 3,68 : 1 (linee del logo, soglia 3), cotto 7,49 : 1, grigio 9,23 : 1; crema sui riquadri 15,66 : 1.
+- **Riga sotto il logo: scelto IMMOBILIARE (9 dicembre 2026).** «GEOMETRI · IMMOBILIARE · PARTNER». Il cliente vuole il sito in più lingue, con la riga tradotta: in inglese sarà REAL ESTATE (vedi DA-CONFERMARE, punto 48). I file del logo in `2026-12-08-logo/finale/` sono stati rifatti con la riga nuova e il fondo nuovo.
+- **L'apertura è solo per la pagina iniziale** (detto dal cliente il 9 dicembre 2026): le altre pagine non la mostrano.
 - **Caratteri:** Playfair Display 500 (titoli) e Raleway 400 e 600 (testi), gli stessi del logo. In `fonts/`.
 - **Segnati in giallo** (vedi [../DA-CONFERMARE.md](../DA-CONFERMARE.md)): tutti i testi sono provvisori; vendere, comprare e affittare valgono solo quando l'agenzia sarà aperta e in regola; progetti e lavori sono da confermare con il babbo (punto 29); nomi dei partner e telefono mancano.
 - `film/`: il filmato nuovo (v5), in due formati (AV1 e H.264), due orientamenti e tre livelli di qualità (alta, media, leggera a 720p), più la prima e l'ultima immagine. Stesse impostazioni del v4. La pagina principale continua a usare il v4.
 - `logo/`: il logo scelto in cinque versioni (su blu, per fondi scuri, per fondi chiari, un colore blu, un colore crema).
-- `strumenti/`: `monta.py` monta la pagina da `modello.html`, `fine.js` e `riga-immobiliare.txt`, e prende dalla pagina attuale la parte già collaudata che sceglie e scarica il filmato (con i pesi dei file nuovi); `unisci.sh` attacca lo spezzone nuovo al filmato; `codifica.sh` lo salva nei vari formati; `allinea.py` misura lo scarto di inquadratura. Montaggio della pagina: `python3 monta.py` dentro `strumenti/`.
-- **Provato** (versione con il filmato v5, 9 dicembre 2026) con Chromium a 390 × 844 e 1440 × 900: partenza A, partenza B, rete lenta, riduci movimento, i quattro sfondi, le due righe del logo; nessun errore, nessuno scorrimento di lato. «Salta» e «Rivedi» erano stati provati sulla prima versione e il loro codice non è cambiato. **Non provato su un iPhone vero.**
+- `strumenti/`: `monta.py` monta la pagina da `modello.html` e `fine.js`, e prende dalla pagina attuale la parte già collaudata che sceglie e scarica il filmato (con i pesi dei file nuovi); `unisci.sh` attacca lo spezzone nuovo al filmato; `codifica.sh` lo salva nei vari formati; `allinea.py` misura lo scarto di inquadratura. Montaggio della pagina: `python3 monta.py` dentro `strumenti/`.
+- **Provato** (versione con il filmato v5, 9 dicembre 2026) con Chromium a 390 × 844 e 1440 × 900: partenza A, partenza B, rete lenta, «Salta», «Rivedi», riduci movimento; nessun errore, nessuno scorrimento di lato. Riprovata dopo le scelte di sfondo e riga (partenza A, «Rivedi», riduci movimento). **Non provato su un iPhone vero.**
 - **Pagina pubblicata:** https://claude.ai/artifact/LNQW1tMqZCwtxhK3oJGa2e
-- **Scelta:** in attesa.
+- **Scelta:** sfondo «Quasi nero» e riga IMMOBILIARE scelti il 9 dicembre 2026. In attesa: partenza A o B, variante dei riquadri, durata del filmato.
 
 ## Anteprima su Vercel
 

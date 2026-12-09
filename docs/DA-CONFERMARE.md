@@ -69,13 +69,15 @@ I riferimenti di legge sono in [ricerca/01-regole.md](ricerca/01-regole.md).
 | 38 | L'agenzia seguirà anche gli affitti, oltre a vendite e acquisti? Nella proposta del 9 dicembre c'è il riquadro «Affittare casa» | Da chiedere alla cugina. In anteprima è segnato in giallo |
 | 39 | Testi dei riquadri «Vendere casa», «Comprare casa», «Affittare casa», «Progettare o ristrutturare» e delle righe sotto; titolo «Dal progetto alla casa.» | Provvisori. Li scriviamo insieme |
 | 40 | «Progettare o ristrutturare»: dipende dal punto 29. Se lo studio fa solo pratiche e catasto, il riquadro diventa «Pratiche, catasto e misure» e progetto e lavori passano ai partner | Da chiedere al babbo |
-| 41 | Riga sotto il logo: punto piccolo «·» (com'è ora) o punto grosso «•» tra GEOMETRI, REAL ESTATE e PARTNER | Da scegliere |
+| 41 | Riga sotto il logo: punto piccolo «·» (com'è ora) o punto grosso «•» tra GEOMETRI, IMMOBILIARE e PARTNER | Da scegliere |
 | 42 | Partenza A o B dell'apertura, e quale delle quattro varianti dei riquadri | Da scegliere. Proposta in `proposte/2026-12-09-home/` |
-| 43 | Versione del logo per la carta bianca (scritte blu, tetto mattone) | Proposta in `proposte/2026-12-08-logo/finale/logo-per-fondi-chiari.svg`, da vedere |
+| 43 | Versione del logo per la carta bianca (scritte blu, tetto mattone) | Proposta in `proposte/2026-12-08-logo/finale/logo-per-fondi-chiari.svg`, da vedere. Dal 9 dicembre le scritte scure usano il «Quasi nero» #06090F del fondo, per avere un solo colore scuro nel marchio: sulla carta sembra nero. Da vedere se va bene o se sulla carta si preferisce il blu di prima |
 | 44 | Il filmato con lo spezzone nuovo dura 8,5 secondi invece di 7: va bene, o si accorcia (lo spezzone più veloce, oppure il resto)? | Da decidere guardando `/home/` |
 | 45 | Lo spezzone nuovo passa anche sulla pagina principale (ora ha ancora il filmato v4)? | Da decidere insieme al resto della proposta |
-| 46 | Sfondo «blu quasi sul nero»: quale dei quattro toni (Blu notte #131B2B di prima, Blu inchiostro #0E1420, Blu mezzanotte #0A0F18, Quasi nero #06090F) | Da scegliere guardando `/home/` (tasto «Prove»). Consigliato Blu mezzanotte. Dopo la scelta si rifanno i file del logo con il fondo nuovo |
-| 47 | Riga sotto il logo: «GEOMETRI · REAL ESTATE · PARTNER» (com'è nei file del logo) oppure «GEOMETRI · IMMOBILIARE · PARTNER» | Da scegliere. Consigliato IMMOBILIARE. Dopo la scelta si rifanno i file del logo e i testi |
+| 46 | Sfondo «blu quasi sul nero» | **Scelto il 9 dicembre 2026: «Quasi nero» #06090F** (riquadri #101622, righe #1D2637). Pagina di prova e file del logo aggiornati |
+| 47 | Riga sotto il logo | **Scelto il 9 dicembre 2026: «GEOMETRI · IMMOBILIARE · PARTNER».** In inglese sarà REAL ESTATE (punto 48). File del logo e pagina di prova aggiornati |
+| 48 | Sito in più lingue (detto dal cliente il 9 dicembre 2026): la lingua si sceglie mentre appare il logo, pensando anche agli stranieri, e la riga sotto il logo si traduce. Le traduzioni si fanno alla fine, con i testi definitivi | Deciso il principio. Da decidere alla fine: quali lingue; come si traduce «Geometri» (non ha una parola uguale in inglese); se il nome «Studio Desideri» resta sempre uguale (consigliato); se sulla carta, i timbri e l'insegna c'è un solo logo, quello italiano (consigliato). Proposta collegata al punto 47: in italiano IMMOBILIARE, in inglese REAL ESTATE |
+| 49 | L'apertura con il logo e il filmato si vede solo nella pagina iniziale (detto dal cliente il 9 dicembre 2026). Nelle altre pagine, per esempio l'elenco delle case in vendita, no: si arriva subito al contenuto. Se uno torna alla pagina iniziale, la rivede | Deciso. Da fare quando ci saranno le altre pagine |
 
 ---
 
