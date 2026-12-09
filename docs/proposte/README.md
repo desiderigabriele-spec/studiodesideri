@@ -21,6 +21,7 @@ Ogni proposta mostrata, con data, motivo, link e scelta fatta.
 | 9 dicembre 2026 | Logo su tre fondi scuri (blu, marrone, verde) con sei colori ben diversi per tetto e linea (78–95), riga «GEOMETRI · REAL ESTATE · PARTNER» | Il cliente ha scelto l'impostazione dei fondi scuri del giro 9 e trova i terracotta del giro 10 troppo simili | Cartella [2026-12-08-logo/](2026-12-08-logo/) (`giro-11.html`) · pagina pubblicata: https://claude.ai/artifact/Q6qfaHWnZzMp5HcXY8vqmt | **Scelta il 9 dicembre 2026: nessuno di questi.** Il cliente torna al giro 10 e sceglie 75 · Mattone rosso su blu quasi nero, con la riga «GEOMETRI · REAL ESTATE · PARTNER» (vedi sotto) |
 | 9 dicembre 2026 | Pagina iniziale con il logo scelto: il logo si disegna al centro mentre il filmato si carica, poi va nella testata; nel filmato il disegno sul foglio si accende, si alza come una casa di luce e si posa sul terreno (spezzone rifatto con Higgsfield, stima 20 crediti); sfondo più scuro in quattro toni da provare e riga del logo REAL ESTATE o IMMOBILIARE da provare; quattro varianti della sezione «quello che facciamo» con i riquadri vendere, comprare, affittare, progettare o ristrutturare | Il cliente: il filmato non sempre si carica in fretta, meglio tenere l'immagine ferma e mostrare il logo; gli piaceva l'effetto del progetto che dal foglio va sulla casa; non gli piace la scritta «cosa vuoi fare», vuole una presentazione di quello che facciamo con 4 riquadri | Cartella [2026-12-09-home/](2026-12-09-home/) · pagina pubblicata: https://claude.ai/artifact/LNQW1tMqZCwtxhK3oJGa2e · su Vercel: https://studiodesideri.vercel.app/home/ | In attesa. Consiglio: partenza A (prima il logo, poi il disegno e il filmato) e variante 3 · Riquadri chiari con il disegno; seconda scelta variante 2 · Tre parti come il logo |
 | 9 dicembre 2026 | Sei varianti del logo che si compone mentre il sito carica | Il cliente: «varianti di animazione del logo che si compone, con la linea o un tipo di caricamento che funziona e dà l'impressione che carichi, che si compongano le lettere e le linee» | [2026-12-09-logo-animato/](2026-12-09-logo-animato/) · https://claude.ai/artifact/Tp9zDu7M6KvCL5tS7jT58M | In attesa. Consigliata la 01 «La linea porta le lettere», seconda la 02 «Disegnato a penna» |
+| 9 dicembre 2026 | Colori del sito: blu quasi nero per testata e punti forti, rosso mattone per i dettagli, quattro alternative per il fondo chiaro | Il cliente: «lo sfondo blu e nero va bene su l'header e su alcuni punti, ma poi il resto deve restare la scritta nera sul bianco, che è più leggibile… oppure trovami un'alternativa migliore se non lo vuoi fare proprio bianco bianco, sempre studiato a livello di psicologia dei colori» | [2026-12-09-colori/](2026-12-09-colori/) · https://claude.ai/artifact/Ra8wcRja9Gs6sWJEJoZG8v | In attesa. Consigliato Bianco caldo #FAF8F4 con il crema del logo per i riquadri |
 
 ## Tavola dei marchi in Adobe Express
 
@@ -162,6 +163,37 @@ Proposta del 9 dicembre 2026. Solo confronto: la pagina iniziale di prova non è
 - `strumenti/`: `modello.html`, `animazioni.js`, `monta.py` (montaggio: `python3 monta.py`).
 - **Provato** con Chromium a 390 × 844 e 1440 × 900: le sei varianti dall'inizio alla fine, nessun errore, nessuno scorrimento di lato. **Non provato su un iPhone vero.**
 - **Pagina pubblicata:** https://claude.ai/artifact/Tp9zDu7M6KvCL5tS7jT58M
+- **Scelta:** in attesa.
+
+## Cosa c'è nella cartella 2026-12-09-colori
+
+Proposta del 9 dicembre 2026. Solo confronto: le altre pagine di prova non sono cambiate (la pagina iniziale di prova ha ancora quasi tutto il fondo scuro; va adeguata dopo la scelta).
+
+- `index.html`: una pagina di esempio con testata blu quasi nero, apertura scura, sezioni chiare con titoli, paragrafi, riquadri, pulsanti e collegamenti, una fascia alternata, un punto forte scuro e il piede. La barra gialla in alto cambia il fondo chiaro di tutta la pagina.
+- **I quattro fondi** (fondo e superficie per riquadri e fasce), con i contrasti calcolati con la formula WCAG:
+
+  | Fondo | Fondo | Superficie | Scritta #06090F | Mattone #B8432F | Grigio blu #4A5568 | Mattone sulla superficie |
+  |---|---|---|---|---|---|---|
+  | Bianco puro | #FFFFFF | #F2F3F5 | 19,93 : 1 | 5,41 : 1 | 7,53 : 1 | 4,87 : 1 |
+  | **Bianco caldo** (consigliato) | #FAF8F4 | #F3EEE4 | 18,79 : 1 | 5,10 : 1 | 7,09 : 1 | 4,68 : 1 |
+  | Crema | #F3EEE4 | #E8E1D3 | 17,24 : 1 | 4,68 : 1 | 6,51 : 1 | 4,16 : 1 (sotto 4,5: solo righe e scritte grandi) |
+  | Bianco freddo | #F5F7FA | #E8ECF2 | 18,57 : 1 | 5,04 : 1 | 7,01 : 1 | 4,56 : 1 |
+
+  Scritta bianca sul pulsante mattone 5,41 : 1; scritte crema #F3EEE4 sul blu quasi nero 17,24 : 1.
+- **Compito dei colori:** blu quasi nero #06090F (testata, piede, apertura, punti forti, e scritte sul chiaro); rosso mattone #B8432F (solo dettagli: righe, etichette, pulsante principale, collegamenti); fondo chiaro (quasi tutta la pagina); superficie (riquadri e fasce); grigio blu #4A5568 (testi secondari); giallo #F2C230 solo per i dati da confermare.
+- **Fonti, controllate il 9 dicembre 2026:**
+  - Piepenbrock, Mayr, Mund, Buchner (2013), «Positive display polarity is advantageous for both younger and older adults», Ergonomics 56(7):1116–1124, https://doi.org/10.1080/00140139.2013.790485: nero su bianco meglio di bianco su nero per acuità e correzione di testi.
+  - Buchner, Baumgartner (2007), Ergonomics 50(7):1036–1063, https://doi.org/10.1080/00140130701306413: lo stesso, con qualsiasi luce d'ambiente.
+  - Rello, Bigham (2017), «Good Background Colors for Readers», ASSETS '17, https://doi.org/10.1145/3132525.3132546: fondi caldi letti più in fretta dei freddi; il bianco non era tra i colori provati; gli autori non ne fanno una raccomandazione.
+  - Buchner, Mayr, Brandt (2009), Ergonomics 52(7):882–886, https://doi.org/10.1080/00140130802641635: schermo più luminoso, lettura migliore.
+  - WCAG 2.2, criteri 1.4.3 e 1.4.11: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html e https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html. W3C, esigenze delle persone ipovedenti: https://www.w3.org/TR/low-vision-needs/
+  - Labrecque, Milne (2012), J. Acad. Mark. Sci. 40(5):711–727, https://doi.org/10.1007/s11747-010-0245-y: bianco–sincerità, rosso–energia, blu–competenza, nero–raffinatezza (loghi giudicati da studenti americani).
+  - Elliot, Maier (2014), Annu. Rev. Psychol. 65:95–120, https://doi.org/10.1146/annurev-psych-010213-115035: ricerca ancora giovane, effetti legati al contesto.
+  - **Non trovato:** uno studio serio che confronti il bianco puro con un bianco caldo. La guida della British Dyslexia Association del 2023 sconsigliava il bianco («può abbagliare») ma quella pagina non è più in linea e nella guida del 2026 quella frase non è stata verificata: non è usata nella pagina.
+- **Conclusione onesta:** «scuro su chiaro» è provato; tra bianco puro e bianco caldo la ricerca non decide. Il consiglio del Bianco caldo è per coerenza con il logo (crema e rosso mattone sono caldi), non per leggibilità.
+- Nessuna libreria, niente preso da fuori. `strumenti/`: `modello.html`, `ricerca.html`, `consiglio.html`, `monta.py`.
+- **Provato** con Chromium a 390 × 844 e 1440 × 900, i quattro fondi: nessun errore, nessuno scorrimento di lato. **Non provato su un iPhone vero.**
+- **Pagina pubblicata:** https://claude.ai/artifact/Ra8wcRja9Gs6sWJEJoZG8v
 - **Scelta:** in attesa.
 
 ## Anteprima su Vercel
