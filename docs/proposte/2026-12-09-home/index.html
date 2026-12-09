@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#06090F">
 <title>Studio Desideri · apertura con il logo e riquadri</title>
-<meta name="claude:search" content="Prova della pagina iniziale del sito di Studio Desideri, geometri, immobiliare e partner: il logo si disegna al centro mentre il filmato si carica, poi va nella testata; il disegno sul foglio si accende, si alza come una casa di luce e si posa sul terreno; quattro varianti della sezione che presenta i servizi con i riquadri vendere, comprare, affittare, progettare e ristrutturare casa.">
+<meta name="claude:search" content="Prova della pagina iniziale del sito di Studio Desideri, geometri, immobiliare e partner: il logo si disegna a penna al centro seguendo lo scaricamento del filmato, poi va nella testata; il disegno sul foglio si accende e si passa al cantiere, dove la casa viene costruita; quattro varianti della sezione che presenta i servizi con i riquadri vendere, comprare, affittare, progettare e ristrutturare casa.">
 <script>
-/* Scelte della prova (solo in questa proposta): ?modo=b fa partire il filmato appena è pronto; ?rete=lenta finge una rete lenta. */
-window.PROVA=(function(){ var q=new URLSearchParams(location.search); return {modo:q.get('modo')==='b'?'b':'a', lenta:q.get('rete')==='lenta'}; })();
+/* Scelta della prova (solo in questa proposta): ?rete=lenta finge una rete lenta. */
+window.PROVA=(function(){ var q=new URLSearchParams(location.search); return {lenta:q.get('rete')==='lenta'}; })();
 </script>
 <script>
 /* Il filmato parte subito solo per chi non ha chiesto meno movimento o il risparmio dati.
@@ -33,7 +33,7 @@ window.PROVA=(function(){ var q=new URLSearchParams(location.search); return {mo
   SD.serie=function(){ return mm && mm('(max-aspect-ratio: 1/1)').matches?'verticale':'orizzontale'; };
   /* la sola immagine che serve subito: la prima del filmato oppure, senza filmato, l'ultima */
   var l=d.createElement('link'); l.rel='preload'; l.as='image';
-  l.href='film/'+(gira?'inizio-'+SD.serie()+'-v5':'fine-'+SD.serie()+'-v5')+'.webp';
+  l.href='film/'+(gira?'inizio-'+SD.serie()+'-v6':'fine-'+SD.serie()+'-v6')+'.webp';
   l.setAttribute('fetchpriority','high');
   /* Quanto ci mette ad arrivare questa immagine dice quanto va la rete, in Mbit al secondo, misurato davvero.
      0 = non si sa (per esempio era già in memoria); -1 = più di 0,9 secondi: rete lenta. */
@@ -133,9 +133,9 @@ h1,h2,h3{font-family:var(--titoli);font-weight:500;text-wrap:balance}
 @media (min-width:60rem){ .voci{display:flex} }
 
 /* ---------- APERTURA ----------
-   1. Subito: la prima immagine del filmato (ferma) e il logo che si disegna al centro. Intanto il filmato si scarica.
-   2. Quando il filmato è pronto: il logo va nella testata.
-   3. Il filmato parte. L'effetto del disegno che si accende, si alza dal foglio e atterra sul terreno è dentro il filmato.
+   1. Subito: la prima immagine del filmato (ferma) e il logo che si disegna a penna al centro, seguendo lo scaricamento del filmato.
+   2. Quando il filmato è pronto il logo è finito: va nella testata.
+   3. Il filmato parte. Le linee del disegno che si accendono sul foglio sono dentro il filmato.
    Senza JavaScript, con «riduci movimento» o con il risparmio dati: logo già nella testata e ultima immagine con il testo. */
 .apertura{position:relative;height:100vh;height:100svh;min-height:36rem;overflow:hidden;background:var(--notte)}
 .quadro{position:absolute;left:0;right:0;top:var(--testata);bottom:calc(var(--banda) + env(safe-area-inset-bottom,0px));overflow:hidden}
@@ -150,7 +150,7 @@ h1,h2,h3{font-family:var(--titoli);font-weight:500;text-wrap:balance}
 .quadro .fine:not([src]){visibility:hidden}
 .gira .quadro .fine{opacity:0}
 /* velo blu dietro il logo, finché il logo è al centro */
-.velo-logo{position:absolute;inset:0;pointer-events:none;background:rgba(6,9,15,.74);opacity:0;transition:opacity .6s ease}
+.velo-logo{position:absolute;inset:0;pointer-events:none;background:rgba(6,9,15,.74);opacity:0;transition:opacity .45s ease}
 .intro .velo-logo{opacity:1}
 /* velo dietro il testo, solo alla fine */
 .velo{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(6,9,15,.96) 0,rgba(6,9,15,.9) 40%,rgba(6,9,15,.72) 62%,rgba(6,9,15,.3) 82%,rgba(6,9,15,.05) 95%);transition:opacity .7s ease}
@@ -161,22 +161,15 @@ h1,h2,h3{font-family:var(--titoli);font-weight:500;text-wrap:balance}
 .intro .logo-grande,.vola .logo-grande{display:block}
 .vola .logo-grande{transition:transform .8s cubic-bezier(.6,0,.2,1)}
 .gira:not(.arrivato) .testata .marchio{visibility:hidden}
-/* il logo si disegna: prima le scritte, poi il tetto, la linea e la riga sotto */
-@keyframes appare{from{opacity:0}to{opacity:1}}
-@keyframes traccia{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.logo-grande .l-studio,.logo-grande .l-nome,.logo-grande .l-data,.logo-grande .l-riga{opacity:0;animation:appare .8s ease forwards}
-.logo-grande .l-tetto,.logo-grande .l-terra,.logo-grande .l-comignolo{stroke-dasharray:1;stroke-dashoffset:1;animation:traccia .9s cubic-bezier(.5,0,.2,1) forwards}
-.logo-grande .l-studio{animation-delay:.1s}
-.logo-grande .l-nome{animation-delay:.3s}
-.logo-grande .l-tetto{animation-delay:.5s}
-.logo-grande .l-comignolo{animation-delay:1.15s;animation-duration:.35s}
-.logo-grande .l-data{animation-delay:1.2s;animation-duration:.5s}
-.logo-grande .l-terra{animation-delay:.9s;animation-duration:.7s}
-.logo-grande .l-riga{animation-delay:1.3s;animation-duration:.5s}
-/* la linea sotto il logo dice quanto filmato è arrivato */
-.carica{height:2px;margin-top:6%;background:rgba(243,238,228,.18);opacity:0;animation:appare .4s ease 1.7s forwards;overflow:hidden}
-.carica i{display:block;height:100%;background:var(--cotto);transform-origin:0 50%;transform:scaleX(0);transition:transform .3s linear}
-.vola .carica{animation:none;opacity:0}
+/* Il logo si disegna a penna. Non ci sono tempi fissi: quanto è disegnato lo decide la pagina,
+   seguendo lo scaricamento del filmato (vedi in fondo). Qui c'è solo l'aspetto di ogni pezzo. */
+.logo-grande svg{opacity:0}
+.logo-grande svg.pr{opacity:1}
+.logo-grande .lt,.logo-grande .fd{opacity:0;transition:opacity .3s ease}
+.logo-grande .on{opacity:1}
+.logo-grande .ln{stroke-dasharray:1;stroke-dashoffset:1}
+.logo-grande .pen{opacity:1;fill-opacity:0;stroke:var(--crema);stroke-width:1.1;stroke-dasharray:1;stroke-dashoffset:1;transition:fill-opacity .3s ease,stroke-width .3s ease}
+.logo-grande .pen.pieno{fill-opacity:1;stroke-width:0}
 
 
 /* Alla fine del filmato: poche parole e due pulsanti */
@@ -294,7 +287,7 @@ html:not(.js) .comando{display:none}
   <a class="btn piccolo" href="#contatti">Parla con noi</a>
 </header>
 
-<!-- Il logo grande dell'apertura: si disegna al centro e poi vola nella testata -->
+<!-- Il logo grande dell'apertura: si disegna a penna al centro mentre il filmato arriva, poi vola nella testata -->
 <div class="logo-grande" id="logo-grande" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-8.0 -8.0 736.3 279.1" class="logo" role="img" aria-label="Studio Desideri, geometri, immobiliare e partner, dal 1985"><path class="l-studio" transform="translate(0.00 42.00)" d="M28 -33.2Q27.3 -34 26.1 -34.8Q24.9 -35.6 23.4 -36.2Q21.9 -36.8 20.2 -37.2Q18.5 -37.6 16.6 -37.6Q11.7 -37.6 9.4 -35.7Q7.1 -33.9 7.1 -30.7Q7.1 -28.5 8.3 -27.2Q9.5 -25.9 11.9 -25Q14.4 -24.2 18.2 -23.3Q22.5 -22.4 25.7 -21Q28.9 -19.6 30.6 -17.4Q32.4 -15.1 32.4 -11.3Q32.4 -8.3 31.2 -6.1Q30.1 -3.8 28 -2.4Q25.9 -0.9 23.1 -0.3Q20.3 0.4 17.1 0.4Q13.9 0.4 10.9 -0.3Q7.8 -0.9 5.1 -2.2Q2.4 -3.5 0 -5.5L2.5 -10Q3.5 -9 5 -8Q6.5 -7 8.4 -6.2Q10.4 -5.4 12.6 -4.9Q14.8 -4.4 17.2 -4.4Q21.7 -4.4 24.2 -6Q26.7 -7.6 26.7 -10.8Q26.7 -13.1 25.3 -14.6Q23.9 -16 21.2 -16.9Q18.5 -17.9 14.6 -18.8Q10.3 -19.9 7.4 -21.1Q4.5 -22.4 3 -24.5Q1.6 -26.6 1.6 -29.9Q1.6 -33.9 3.5 -36.7Q5.5 -39.5 8.9 -40.9Q12.4 -42.3 16.7 -42.3Q19.5 -42.3 22 -41.7Q24.4 -41.1 26.6 -40Q28.7 -39 30.5 -37.5ZM85 -37.3H70.5V0H65.2V-37.3H50.7V-42H85ZM123.8 0.3Q118.7 0.3 115.3 -1.4Q111.9 -3.2 109.8 -6.2Q107.7 -9.2 106.8 -13Q105.8 -16.7 105.8 -20.8V-42H111.2V-20.8Q111.2 -17.7 111.8 -14.8Q112.4 -11.8 113.8 -9.5Q115.2 -7.2 117.7 -5.9Q120.1 -4.5 123.7 -4.5Q127.4 -4.5 129.8 -5.9Q132.2 -7.3 133.6 -9.6Q135.1 -11.9 135.7 -14.8Q136.3 -17.7 136.3 -20.8V-42H141.6V-20.8Q141.6 -16.5 140.6 -12.7Q139.7 -8.9 137.5 -6Q135.4 -3.1 132 -1.4Q128.6 0.3 123.8 0.3ZM166.5 0V-42H181Q187.8 -42 192.3 -39.2Q196.8 -36.4 199.1 -31.6Q201.3 -26.9 201.3 -21.1Q201.3 -14.7 198.8 -9.9Q196.3 -5.2 191.8 -2.6Q187.2 0 181 0ZM195.9 -21.1Q195.9 -25.8 194.2 -29.5Q192.4 -33.1 189.1 -35.2Q185.8 -37.3 181 -37.3H171.8V-4.7H181Q185.9 -4.7 189.2 -6.9Q192.5 -9.1 194.2 -12.7Q195.9 -16.4 195.9 -21.1ZM224.2 0V-42H229.5V0ZM272 0.3Q267.6 0.3 263.9 -1.5Q260.3 -3.3 257.7 -6.3Q255.1 -9.3 253.7 -13.2Q252.2 -17 252.2 -21Q252.2 -25.2 253.7 -29Q255.3 -32.8 257.9 -35.8Q260.6 -38.8 264.2 -40.6Q267.9 -42.3 272.1 -42.3Q276.5 -42.3 280.2 -40.5Q283.8 -38.6 286.4 -35.6Q289 -32.5 290.4 -28.7Q291.8 -24.9 291.8 -20.9Q291.8 -16.7 290.3 -12.9Q288.9 -9.1 286.2 -6.1Q283.5 -3.1 279.9 -1.4Q276.3 0.3 272 0.3ZM257.6 -21Q257.6 -17.8 258.7 -14.8Q259.7 -11.8 261.6 -9.5Q263.5 -7.2 266.1 -5.9Q268.8 -4.5 272.1 -4.5Q275.4 -4.5 278.1 -5.9Q280.7 -7.3 282.6 -9.7Q284.5 -12.1 285.5 -15Q286.4 -18 286.4 -21Q286.4 -24.2 285.4 -27.2Q284.4 -30.1 282.4 -32.4Q280.5 -34.8 277.9 -36.1Q275.2 -37.4 272.1 -37.4Q268.7 -37.4 266 -36.1Q263.4 -34.7 261.5 -32.3Q259.6 -29.9 258.6 -27Q257.6 -24.1 257.6 -21Z" style="fill:var(--t,#1E2724)"/>
 <path class="l-nome" transform="translate(0.00 178.00)" d="M40.3 -100Q66.4 -100 79.1 -87.4Q91.8 -74.7 91.8 -51.1Q91.8 -35.7 85.6 -24.2Q79.4 -12.7 67.6 -6.4Q55.8 0 39 0Q36.9 0 33.3 -0.1Q29.7 -0.3 25.8 -0.4Q22 -0.4 18.9 -0.4Q13.6 -0.4 8.4 -0.4Q3.2 -0.3 0 0V-2.8Q4.8 -3.1 7.2 -4Q9.6 -4.8 10.4 -7.3Q11.2 -9.9 11.2 -15V-85Q11.2 -90.3 10.4 -92.7Q9.6 -95.2 7.1 -96.1Q4.7 -97 0 -97.2V-100Q3.2 -99.9 8.4 -99.6Q13.6 -99.4 18.6 -99.6Q23.7 -99.7 30 -99.9Q36.3 -100 40.3 -100ZM37.9 -97.5Q31.4 -97.5 29.4 -95.1Q27.4 -92.7 27.4 -85.3V-14.7Q27.4 -7.3 29.4 -4.9Q31.5 -2.5 38 -2.5Q52.3 -2.5 60.2 -8.1Q68.1 -13.7 71.3 -24.4Q74.6 -35.2 74.6 -50.6Q74.6 -66.4 71 -76.8Q67.5 -87.1 59.5 -92.3Q51.6 -97.5 37.9 -97.5ZM186.9 -100Q186.3 -94.6 186.1 -89.6Q185.9 -84.6 185.9 -81.9Q185.9 -79.2 186 -76.8Q186.2 -74.4 186.3 -72.9H183.1Q182.1 -81.9 180 -87.1Q178 -92.4 173.9 -94.6Q169.9 -96.8 162.7 -96.8H153Q148.4 -96.8 146.1 -96Q143.8 -95.2 142.9 -92.9Q142.1 -90.5 142.1 -85.6V-14.4Q142.1 -9.6 142.9 -7.2Q143.8 -4.8 146.1 -4Q148.4 -3.2 153 -3.2H162.1Q170.2 -3.2 174.9 -5.8Q179.7 -8.3 182.1 -14.1Q184.6 -19.9 185.9 -29.9H189.1Q188.7 -25.8 188.7 -19.2Q188.7 -16.4 188.9 -11Q189.1 -5.6 189.7 0Q182.5 -0.3 173.4 -0.4Q164.4 -0.4 157.3 -0.4Q154.1 -0.4 149 -0.4Q143.9 -0.4 138.1 -0.4Q132.2 -0.3 126.2 -0.2Q120.2 -0.1 114.7 0V-2.8Q119.5 -3.1 121.9 -4Q124.3 -4.8 125.1 -7.3Q125.8 -9.9 125.8 -15V-85Q125.8 -90.3 125.1 -92.7Q124.3 -95.2 121.8 -96.1Q119.4 -97 114.7 -97.2V-100Q120.2 -99.9 126.2 -99.8Q132.2 -99.7 138.1 -99.6Q143.9 -99.6 149 -99.6Q154.1 -99.6 157.3 -99.6Q163.8 -99.6 172.1 -99.6Q180.4 -99.7 186.9 -100ZM163.4 -51.7Q163.4 -51.7 163.4 -50.3Q163.4 -48.9 163.4 -48.9H137.9Q137.9 -48.9 137.9 -50.3Q137.9 -51.7 137.9 -51.7ZM167.5 -70.3Q166.9 -62.3 167 -58.1Q167.1 -53.8 167.1 -50.3Q167.1 -46.8 167.2 -42.5Q167.4 -38.3 167.9 -30.2H164.7Q164 -34.9 162.9 -39.2Q161.7 -43.5 158.8 -46.2Q155.9 -48.9 149.9 -48.9V-51.7Q154.4 -51.7 157 -53.5Q159.6 -55.4 161 -58.3Q162.4 -61.3 163.1 -64.5Q163.7 -67.7 164.3 -70.3ZM245.1 -101.7Q252.5 -101.7 256.5 -100Q260.5 -98.3 263.4 -96.3Q265.1 -95.3 266.2 -94.8Q267.2 -94.4 268.2 -94.4Q269.6 -94.4 270.3 -95.9Q270.9 -97.5 271.3 -100.6H274.6Q274.4 -98 274.2 -94.6Q274 -91.1 273.9 -85.5Q273.9 -79.8 273.9 -70.6H270.6Q270.2 -77.5 267.6 -84Q265 -90.5 260 -94.6Q254.9 -98.7 247.2 -98.7Q240 -98.7 235.2 -94.4Q230.5 -90.1 230.5 -83.1Q230.5 -76.8 233.6 -72.7Q236.7 -68.5 242.2 -64.9Q247.6 -61.3 254.5 -56.9Q261.6 -52.4 267.2 -48Q272.9 -43.5 276.1 -38.1Q279.4 -32.8 279.4 -25.1Q279.4 -16 275.1 -10Q270.8 -4 263.6 -1Q256.4 2 247.7 2Q239.8 2 235.2 0.3Q230.5 -1.4 227.3 -3.2Q224.2 -5.2 222.5 -5.2Q221 -5.2 220.4 -3.7Q219.8 -2.1 219.4 1H216.1Q216.4 -2.1 216.5 -6.3Q216.5 -10.5 216.6 -17.2Q216.7 -24 216.7 -34.3H219.9Q220.5 -25.6 223.1 -17.9Q225.7 -10.3 231.1 -5.7Q236.6 -1.1 245.6 -1.1Q250.4 -1.1 254.5 -3Q258.6 -4.8 261.2 -8.8Q263.7 -12.7 263.7 -18.9Q263.7 -24.7 260.9 -29.1Q258.2 -33.5 253.3 -37.2Q248.4 -41 241.9 -44.9Q235.3 -49.2 229.5 -53.4Q223.7 -57.6 220.3 -63.3Q216.8 -68.9 216.8 -76.7Q216.8 -85.3 220.8 -90.8Q224.9 -96.3 231.3 -99Q237.7 -101.7 245.1 -101.7ZM341.4 -100V-97.2Q336.7 -97 334.3 -96.1Q331.9 -95.2 331.1 -92.7Q330.2 -90.3 330.2 -85V-15Q330.2 -9.9 331.1 -7.3Q331.9 -4.8 334.3 -4Q336.7 -3.1 341.4 -2.8V0Q338 -0.3 332.8 -0.4Q327.7 -0.4 322.3 -0.4Q316.4 -0.4 311.2 -0.4Q306.1 -0.3 302.8 0V-2.8Q307.6 -3.1 310 -4Q312.4 -4.8 313.2 -7.3Q314 -9.9 314 -15V-85Q314 -90.3 313.2 -92.7Q312.4 -95.2 310 -96.1Q307.5 -97 302.8 -97.2V-100Q306.1 -99.9 311.2 -99.7Q316.4 -99.6 322.3 -99.6Q327.7 -99.6 332.8 -99.7Q338 -99.9 341.4 -100ZM404 -100Q430.1 -100 442.8 -87.4Q455.5 -74.7 455.5 -51.1Q455.5 -35.7 449.3 -24.2Q443.1 -12.7 431.3 -6.4Q419.5 0 402.7 0Q400.6 0 397 -0.1Q393.4 -0.3 389.5 -0.4Q385.7 -0.4 382.6 -0.4Q377.3 -0.4 372.1 -0.4Q366.9 -0.3 363.7 0V-2.8Q368.5 -3.1 370.9 -4Q373.3 -4.8 374.1 -7.3Q374.9 -9.9 374.9 -15V-85Q374.9 -90.3 374.1 -92.7Q373.3 -95.2 370.8 -96.1Q368.4 -97 363.7 -97.2V-100Q366.9 -99.9 372.1 -99.6Q377.3 -99.4 382.3 -99.6Q387.4 -99.7 393.7 -99.9Q400 -100 404 -100ZM401.6 -97.5Q395.1 -97.5 393.1 -95.1Q391.1 -92.7 391.1 -85.3V-14.7Q391.1 -7.3 393.1 -4.9Q395.2 -2.5 401.7 -2.5Q416 -2.5 423.9 -8.1Q431.8 -13.7 435 -24.4Q438.3 -35.2 438.3 -50.6Q438.3 -66.4 434.7 -76.8Q431.2 -87.1 423.2 -92.3Q415.3 -97.5 401.6 -97.5ZM550.6 -100Q550 -94.6 549.8 -89.6Q549.6 -84.6 549.6 -81.9Q549.6 -79.2 549.7 -76.8Q549.9 -74.4 550 -72.9H546.8Q545.8 -81.9 543.7 -87.1Q541.7 -92.4 537.6 -94.6Q533.6 -96.8 526.4 -96.8H516.7Q512.1 -96.8 509.8 -96Q507.5 -95.2 506.6 -92.9Q505.8 -90.5 505.8 -85.6V-14.4Q505.8 -9.6 506.6 -7.2Q507.5 -4.8 509.8 -4Q512.1 -3.2 516.7 -3.2H525.8Q533.9 -3.2 538.6 -5.8Q543.4 -8.3 545.8 -14.1Q548.3 -19.9 549.6 -29.9H552.8Q552.4 -25.8 552.4 -19.2Q552.4 -16.4 552.6 -11Q552.8 -5.6 553.4 0Q546.2 -0.3 537.1 -0.4Q528.1 -0.4 521 -0.4Q517.8 -0.4 512.7 -0.4Q507.6 -0.4 501.8 -0.4Q495.9 -0.3 489.9 -0.2Q483.9 -0.1 478.4 0V-2.8Q483.2 -3.1 485.6 -4Q488 -4.8 488.8 -7.3Q489.5 -9.9 489.5 -15V-85Q489.5 -90.3 488.8 -92.7Q488 -95.2 485.5 -96.1Q483.1 -97 478.4 -97.2V-100Q483.9 -99.9 489.9 -99.8Q495.9 -99.7 501.8 -99.6Q507.6 -99.6 512.7 -99.6Q517.8 -99.6 521 -99.6Q527.5 -99.6 535.8 -99.6Q544.1 -99.7 550.6 -100ZM527.1 -51.7Q527.1 -51.7 527.1 -50.3Q527.1 -48.9 527.1 -48.9H501.6Q501.6 -48.9 501.6 -50.3Q501.6 -51.7 501.6 -51.7ZM531.2 -70.3Q530.6 -62.3 530.7 -58.1Q530.8 -53.8 530.8 -50.3Q530.8 -46.8 530.9 -42.5Q531.1 -38.3 531.6 -30.2H528.4Q527.7 -34.9 526.6 -39.2Q525.4 -43.5 522.5 -46.2Q519.6 -48.9 513.6 -48.9V-51.7Q518.1 -51.7 520.7 -53.5Q523.3 -55.4 524.7 -58.3Q526.1 -61.3 526.8 -64.5Q527.4 -67.7 528 -70.3ZM576.8 -100Q580.1 -99.9 585.2 -99.7Q590.4 -99.6 595.5 -99.6Q602.3 -99.6 608.4 -99.7Q614.5 -99.9 617.1 -99.9Q629.1 -99.9 637.1 -96.8Q645.1 -93.6 648.9 -88.1Q652.8 -82.5 652.8 -75.3Q652.8 -70.9 651.1 -66Q649.3 -61.2 644.9 -57Q640.5 -52.8 633.1 -50.1Q625.6 -47.5 614 -47.5H600.4V-50.3H612.6Q622 -50.3 627 -53.5Q632.1 -56.6 633.8 -61.9Q635.6 -67.2 635.6 -73.7Q635.6 -84.9 630.8 -91Q626 -97.2 614.1 -97.2Q608.1 -97.2 606.1 -94.8Q604.2 -92.4 604.2 -85V-15Q604.2 -9.9 605.1 -7.3Q605.9 -4.8 608.3 -4Q610.7 -3.1 615.4 -2.8V0Q612 -0.3 606.9 -0.4Q601.7 -0.4 596.3 -0.4Q590.4 -0.4 585.2 -0.4Q580.1 -0.3 576.8 0V-2.8Q581.6 -3.1 584 -4Q586.4 -4.8 587.2 -7.3Q588 -9.9 588 -15V-85Q588 -90.3 587.2 -92.7Q586.4 -95.2 584 -96.1Q581.5 -97 576.8 -97.2ZM600.7 -49.9Q607.9 -49.6 612.3 -49.2Q616.7 -48.9 619.6 -48.6Q622.6 -48.3 625.1 -47.9Q635.7 -46.5 640.6 -42.2Q645.5 -38 647.3 -29.2L650.8 -14.8Q652.1 -8.8 653.6 -6.2Q655.1 -3.7 658.1 -3.7Q660.3 -3.8 661.8 -5Q663.3 -6.2 665 -8.3L666.9 -6.8Q663.7 -2.4 660.2 -0.2Q656.6 2 650.7 2Q644.6 2 640.3 -1.2Q636 -4.4 634.2 -13.3L631.4 -27.4Q630.1 -33.5 628.5 -37.9Q627 -42.4 624.2 -44.9Q621.5 -47.5 616.2 -47.5H601ZM720.3 -100V-97.2Q715.7 -97 713.3 -96.1Q710.9 -95.2 710 -92.7Q709.2 -90.3 709.2 -85V-15Q709.2 -9.9 710 -7.3Q710.9 -4.8 713.3 -4Q715.7 -3.1 720.3 -2.8V0Q716.9 -0.3 711.8 -0.4Q706.6 -0.4 701.3 -0.4Q695.3 -0.4 690.2 -0.4Q685 -0.3 681.8 0V-2.8Q686.6 -3.1 689 -4Q691.4 -4.8 692.2 -7.3Q692.9 -9.9 692.9 -15V-85Q692.9 -90.3 692.2 -92.7Q691.4 -95.2 688.9 -96.1Q686.4 -97 681.8 -97.2V-100Q685 -99.9 690.2 -99.7Q695.3 -99.6 701.3 -99.6Q706.6 -99.6 711.8 -99.7Q716.9 -99.9 720.3 -100Z" style="fill:var(--t,#1E2724)"/>
 <polyline pathLength="1" class="l-tetto" points="333.81,60.00 527.08,0.00 720.34,60.00" fill="none" style="stroke:var(--a,#8E2B11)" stroke-width="4.95" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="12"/>
@@ -315,26 +308,26 @@ html:not(.js) .comando{display:none}
   SD.logoPosto();
   document.documentElement.classList.add('intro');
 })();
-</script><div class="carica"><i id="carica"></i></div></div>
+</script></div>
 
 <main>
 <section class="apertura" id="apertura" aria-label="Presentazione">
   <div class="quadro" id="quadro">
     <!-- Filmato illustrativo, senza audio. Origine e licenza in docs/CREDITI.md -->
-    <video id="filmato" muted playsinline preload="auto" disablepictureinpicture aria-label="Presentazione: due mani tengono il disegno di una casa davanti a un terreno in collina; il disegno si accende, si alza dal foglio come una casa di luce e si posa sul terreno; lì nascono le fondamenta, i muri e la casa finita, poi si entra in salotto."></video>
+    <video id="filmato" muted playsinline preload="auto" disablepictureinpicture aria-label="Presentazione: due mani tengono il disegno di una casa davanti a un terreno in collina; le linee del disegno si accendono; sul terreno nascono le fondamenta, i muri e la casa finita, poi si entra in salotto."></video>
     <!-- La prima immagine del filmato: resta ferma finché il filmato non parte -->
     <img class="prima" id="prima" alt="" decoding="async">
     <img class="fine" id="ultima" alt="Il salotto di una casa in collina, al tramonto." decoding="async">
     <noscript><picture>
-      <source media="(max-aspect-ratio: 1/1)" srcset="film/fine-verticale-v5.webp">
-      <img class="fine" src="film/fine-orizzontale-v5.webp" alt="Il salotto di una casa in collina, al tramonto.">
+      <source media="(max-aspect-ratio: 1/1)" srcset="film/fine-verticale-v6.webp">
+      <img class="fine" src="film/fine-orizzontale-v6.webp" alt="Il salotto di una casa in collina, al tramonto.">
     </picture></noscript>
     <script>
     /* Parte subito: appena il filmato è in pagina, senza aspettare il resto. */
     (function(){
       var SD=window.SD, f=document.getElementById('filmato'), u=document.getElementById('ultima');
       /* la prima immagine del filmato, ferma: è già in arrivo dall'inizio della pagina */
-      if(SD.gira) document.getElementById('prima').src='film/inizio-'+SD.serie()+'-v5.webp';
+      if(SD.gira) document.getElementById('prima').src='film/inizio-'+SD.serie()+'-v6.webp';
       /* «Pronto»: il filmato può scorrere senza fermarsi. Finché l'apertura con il logo non ha dato il via resta fermo
          (e nascosto sotto la prima immagine); dopo il via, riparte da solo se si era trattenuto. */
       SD.pronto=function(){
@@ -344,17 +337,17 @@ html:not(.js) .comando{display:none}
         if(manca>0){ setTimeout(SD.pronto,manca); return; }
         SD.eccolo=true; if(SD.quandoPronto) SD.quandoPronto();
       };
-      SD.ultima=function(){ if(!u.getAttribute('src')) u.src='film/fine-'+SD.serie()+'-v5.webp'; };
+      SD.ultima=function(){ if(!u.getAttribute('src')) u.src='film/fine-'+SD.serie()+'-v6.webp'; };
       /* nome dei file per livello (0 alta, 1 media, 2 leggera) e loro peso rispetto all'alta, misurato sui file */
-      var LIV=['v5-','v5-media-','v5-leggera-'], PESO={av1:[1,.62,.20],h264:[1,.39,.18]};
-      /* banda che serve a ogni livello perché scorra senza aspettare, in Mbit al secondo (grandezza del file / 8,5 secondi) */
-      var BANDA={av1:{verticale:[4.32,2.64],orizzontale:[5.02,3.14]},h264:{verticale:[7.17,2.75],orizzontale:[7.77,3.13]}};
+      var LIV=['v6-','v6-media-','v6-leggera-'], PESO={av1:[1,.63,.21],h264:[1,.40,.18]};
+      /* banda che serve a ogni livello perché scorra senza aspettare, in Mbit al secondo (grandezza del file / 5,9 secondi) */
+      var BANDA={av1:{verticale:[4.72,2.92],orizzontale:[5.57,3.54]},h264:{verticale:[7.58,2.91],orizzontale:[8.40,3.41]}};
       function scegli(k,serie,mbit){
         if(SD.scelto) return; SD.scelto=true;
         if(mbit<0){ SD.livello=2; return; }
         if(!mbit || SD.livello) return;                 /* non si sa: si parte dall'alta e si guarda come va */
         var b=BANDA[k][serie];
-        function attesa(i){ return b[i]*8.53/(mbit*.85)-8.53; }   /* secondi da aspettare prima di partire */
+        function attesa(i){ return b[i]*5.93/(mbit*.85)-5.93; }   /* secondi da aspettare prima di partire */
         SD.livello=attesa(0)<=1.5?0:attesa(1)<=1.5?1:2;
       }
       SD.carica=function(forza){
@@ -366,7 +359,7 @@ html:not(.js) .comando{display:none}
           nome='film/presentazione-'+serie+'-'+LIV[SD.livello]+k+'.mp4';
           if(f.getAttribute('data-file')===nome) return;
           f.setAttribute('data-file',nome); f.setAttribute('data-formato',k);
-          f.poster='film/inizio-'+serie+'-v5.webp';
+          f.poster='film/inizio-'+serie+'-v6.webp';
           f.src=nome;
         });
       };
@@ -396,9 +389,11 @@ html:not(.js) .comando{display:none}
         var w=t1?(ora-t1)/1000:0, v=w>.25?(fin-b1)/w:(s>0?(fin-b0)/s:0);   /* secondi di filmato scaricati in un secondo */
         var resto=dur-f.currentTime, davanti=fin-f.currentTime;
         var serve=resto*(1-Math.min(1,v*.85));          /* quanto deve esserci già, perché il resto arrivi in tempo */
-        return { s:s, v:v, misurato:w>.4, sicuro: dur>0 && f.readyState>2 && (davanti>=resto-.05 || davanti>=serve),
+        var q=dur>0 ? Math.min(1,Math.max(0,davanti)/Math.max(.25,Math.min(resto,serve))) : 0;
+        return { q:q, s:s, v:v, misurato:w>.4, sicuro: dur>0 && f.readyState>2 && (davanti>=resto-.05 || davanti>=serve),
                  attesa: v>0 ? s+Math.max(0,serve-davanti)/v : 99 };
       }
+      SD.quanto=function(){ return conti().q; };
       function basta(){ clearInterval(giro); f.removeEventListener('playing',guarda); }
       function guarda(){
         if(SD.livello>=2 || !gira()) return basta();
@@ -409,7 +404,7 @@ html:not(.js) .comando{display:none}
           basta();
           /* la media va bene se, con la velocità misurata, partirebbe entro un secondo circa */
           var w=PESO[f.getAttribute('data-formato')]||PESO.h264, vm=c.v/w[1]*.85;
-          SD.passa(SD.livello===0 && vm>0 && 8.53*(1-Math.min(1,vm))/(vm/.85)<=1.2 ? 1 : 2);
+          SD.passa(SD.livello===0 && vm>0 && 5.93*(1-Math.min(1,vm))/(vm/.85)<=1.2 ? 1 : 2);
         }
       }
       SD.avvia=function(){
@@ -548,20 +543,22 @@ html:not(.js) .comando{display:none}
   <h2>Cosa stai guardando</h2>
   <h3>L'apertura</h3>
   <ul>
-    <li><strong>Subito</strong> si vede la prima immagine del filmato, ferma, e il logo che si disegna al centro. La linea sotto il logo dice quanto filmato è già arrivato.</li>
-    <li><strong>Quando il filmato è pronto</strong> il logo va nella testata e il filmato parte.</li>
-    <li><strong>Nel filmato</strong> il disegno sul foglio si accende, la casa si alza dal foglio fatta di linee di luce, vola sul terreno e si posa dove nasceranno le fondamenta. Poi il filmato continua come prima.</li>
+    <li><strong>Subito</strong> si vede la prima immagine del filmato, ferma, e al centro il logo che si disegna a penna: una lettera dopo l'altra, poi il tetto e la riga sotto.</li>
+    <li><strong>Il disegno segue lo scaricamento vero del filmato.</strong> Non ha una velocità sua: va avanti man mano che il filmato arriva. Con una rete veloce si disegna in fretta, con una lenta più piano.</li>
+    <li><strong>Quando il filmato è pronto</strong> il logo è finito: va nella testata e il filmato parte, senza attese in mezzo.</li>
+    <li><strong>Nel filmato</strong> le linee del disegno si accendono sul foglio e si passa subito al cantiere, dove la casa viene costruita. Non c'è più la casa di luce che si alza dal foglio.</li>
   </ul>
-  <p>Con il tasto giallo «Prove» puoi scegliere due modi di partire e fingere una rete lenta, per vedere l'attesa.</p>
-  <p>L'effetto del foglio è uno spezzone nuovo, creato apposta partendo da due immagini del nostro filmato: la prima (il foglio in mano) e quella dello scavo. Sostituisce il primo secondo del filmato di prima, che ora dura 8,5 secondi invece di 7. Non usa nessun pezzo del sito che mi hai mostrato come esempio.</p>
+  <p>Con il tasto giallo «Prove» puoi fingere una rete lenta e vedere il logo che si disegna più piano.</p>
+  <p>Due regole che ho messo io, perché il disegno si veda bene: il primo tratto parte subito, anche prima che arrivi il primo pezzo di filmato; e la penna non corre mai più di tanto (il logo intero in non meno di 0,9 secondi), anche se il filmato è già tutto arrivato.</p>
+  <p>Il filmato ora dura 5,9 secondi invece di 8,5: ho tolto la casa che si alza dal foglio e la costruzione va un po' più veloce (1,2 volte). L'ultimo tratto, quando si entra in casa, ha la velocità di prima. L'effetto delle linee che si accendono è uno spezzone creato apposta partendo dalla prima immagine del nostro filmato. Non usa nessun pezzo del sito che mi hai mostrato come esempio.</p>
   <h3>Le scelte già fatte</h3>
   <ul>
     <li><strong>Sfondo «Quasi nero»</strong> (#06090F), al posto del blu di prima. Le scritte chiare staccano 17,2 : 1 e il rosso mattone 3,7 : 1 (calcolati con la formula usata per l'accessibilità).</li>
     <li><strong>Riga sotto il logo: «Geometri · Immobiliare · Partner».</strong> Nella versione inglese del sito diventerà «Real estate».</li>
+    <li><strong>Logo disegnato a penna</strong>, la variante 02 che hai scelto tra le sei.</li>
     <li><strong>Questa apertura è solo per la pagina iniziale.</strong> Nelle altre pagine, come l'elenco delle case, si arriva subito al contenuto.</li>
   </ul>
   <h3>Cosa ti consiglio</h3>
-  <p><strong>Partenza A, «Prima il logo».</strong> Il logo ha il tempo di farsi vedere e l'attesa sembra voluta. Con la B il filmato parte prima, ma il logo si vede per meno tempo.</p>
   <p><strong>Riquadri: variante 3.</strong> Sono i quattro riquadri che hai chiesto, si leggono in un colpo d'occhio e il fondo chiaro fa respirare dopo il filmato scuro. Come seconda scelta la 2, perché usa le tre parole del logo.</p>
   <p>È il mio parere. Tutti i testi sono provvisori.</p>
 </section>
@@ -575,10 +572,8 @@ html:not(.js) .comando{display:none}
 <details class="prove" id="prove">
   <summary>Prove</summary>
   <div class="dentro">
-    <p>Come parte il filmato</p>
-    <div class="scelte"><button type="button" data-k="modo" data-v="a">A · Prima il logo, poi il filmato</button><button type="button" data-k="modo" data-v="b">B · Il filmato parte appena è pronto</button></div>
     <p>Rete</p>
-    <div class="scelte"><button type="button" data-k="rete" data-v="">Quella vera</button><button type="button" data-k="rete" data-v="lenta">Lenta, per finta (5 secondi di attesa)</button></div>
+    <div class="scelte"><button type="button" data-v="">Quella vera</button><button type="button" data-v="lenta">Lenta, per finta (5 secondi)</button></div>
     <p style="font-weight:400;margin:0">Ogni scelta fa ripartire l'apertura da capo.</p>
   </div>
 </details>
@@ -592,8 +587,48 @@ html:not(.js) .comando{display:none}
   var apertura=d.getElementById('apertura'), film=d.getElementById('filmato'), quadro=d.getElementById('quadro');
   var comando=d.getElementById('comando'), avanza=d.getElementById('avanza'), salta=d.getElementById('salta-film');
   var grande=d.getElementById('logo-grande');
-  var giro=null, visto=false, partito=false, pronto=!!SD.eccolo, disegnato=false, finito=false, t0=performance.now();
-  var volta=0, linea=null;   /* «volta» cambia a ogni ripartenza: i tempi della volta prima non contano più */
+  var giro=null, visto=false, partito=false, pronto=!!SD.eccolo, finito=false, t0=performance.now();
+  var volta=0;   /* «volta» cambia a ogni ripartenza: i tempi della volta prima non contano più */
+  var NS='http://www.w3.org/2000/svg', LARGO=720.34;      /* larghezza del disegno del logo */
+  var intero=grande.querySelector('svg').outerHTML;       /* il logo com'è, prima di dividerlo in lettere */
+
+  /* ---- Il logo disegnato a penna ----
+     Divide una scritta (un solo tracciato) nelle sue lettere. I pezzi che si sovrappongono in orizzontale
+     (per esempio il buco della D) restano insieme. Ogni lettera sa dov'è il suo centro, da 0 a 1 sulla larghezza del logo. */
+  function nuovo(tag,attr,dove){ var e=d.createElementNS(NS,tag); for(var k in attr) e.setAttribute(k,attr[k]); if(dove) dove.appendChild(e); return e; }
+  function lettere(svg,cls){
+    var p=svg.querySelector('.'+cls), tr=p.getAttribute('transform'), tx=parseFloat((/translate\(([-\d.]+)/.exec(tr)||[0,0])[1]);
+    var g=nuovo('g',{'class':cls,transform:tr}); p.parentNode.replaceChild(g,p);
+    var pezzi=p.getAttribute('d').split(/(?=M)/).filter(Boolean).map(function(dd){
+      var e=nuovo('path',{d:dd},g), b=e.getBBox(); g.removeChild(e); return {d:dd,a:b.x,b:b.x+b.width}; });
+    pezzi.sort(function(x,y){ return x.a-y.a; });
+    var L=[];
+    pezzi.forEach(function(s){ var c=L[L.length-1], sopra=c?Math.min(c.b,s.b)-Math.max(c.a,s.a):-1;
+      if(c && sopra>.5*Math.min(c.b-c.a,s.b-s.a)){ c.d+=s.d; c.b=Math.max(c.b,s.b); } else L.push({d:s.d,a:s.a,b:s.b}); });
+    return L.map(function(l){ var e=nuovo('path',{d:l.d,style:p.getAttribute('style'),'class':'lt'},g); e.c=((l.a+l.b)/2+tx)/LARGO; return e; });
+  }
+  function tra(v,a,b){ return Math.max(a,Math.min(b,v)); }
+  /* Prepara il logo e restituisce la funzione che lo disegna: v va da 0 (niente) a 1 (logo intero).
+     Non ci sono tempi fissi: ogni pezzo dipende solo da v, cioè da quanto filmato è arrivato. */
+  function penna(){
+    grande.querySelector('svg').outerHTML=intero;
+    var svg=grande.querySelector('svg');
+    var N=lettere(svg,'l-nome'), S=lettere(svg,'l-studio'), Rg=lettere(svg,'l-riga'), data=svg.querySelector('.l-data'), L={};
+    data.classList.add('fd');
+    ['tetto','terra','comignolo'].forEach(function(k){ var e=svg.querySelector('.l-'+k); e.setAttribute('pathLength','1'); e.classList.add('ln'); L[k]=e; });
+    N.forEach(function(e){ e.setAttribute('pathLength','1'); e.classList.add('pen'); });
+    svg.classList.add('pr');
+    var n=N.length;
+    return function(v){
+      L.terra.style.strokeDashoffset=(1-v).toFixed(4);                               /* la linea sotto il nome: da sinistra a destra, per tutto il tempo */
+      N.forEach(function(e,i){ var q=tra(v/.85*n-i,0,1); e.style.strokeDashoffset=(1-q).toFixed(4); e.classList.toggle('pieno',q>=1); });   /* DESIDERI, una lettera dopo l'altra */
+      S.forEach(function(e,i){ e.classList.toggle('on',v>=.03+i*.04); });            /* STUDIO */
+      L.tetto.style.strokeDashoffset=(1-tra((v-.55)/.4,0,1)).toFixed(4);             /* il tetto */
+      Rg.forEach(function(e){ e.classList.toggle('on',v>=.5+e.c*.45); });            /* la riga sotto, da sinistra a destra */
+      data.classList.toggle('on',v>=.88);                                            /* «dal 1985» */
+      L.comignolo.style.strokeDashoffset=(1-tra((v-.9)/.1,0,1)).toFixed(4);          /* il comignolo, per ultimo */
+    };
+  }
 
   /* Dopo l'apertura la testata prende una riga sotto */
   function testata(){ corpo.classList.toggle('oltre', apertura.getBoundingClientRect().bottom<=72); }
@@ -616,7 +651,7 @@ html:not(.js) .comando{display:none}
     comando.textContent=visto?'Rivedi':'Guarda';
   }
 
-  /* Il filmato parte. Il disegno che si accende e si alza dal foglio è dentro il filmato. */
+  /* Il filmato parte. Il disegno che si accende sul foglio è dentro il filmato. */
   function lancia(){
     if(finito) return;
     SD.via=true;
@@ -627,19 +662,17 @@ html:not(.js) .comando{display:none}
     if(!giro) giro=requestAnimationFrame(passo);
   }
 
-  /* Il logo lascia il centro e va nella testata; poi parte il filmato.
-     Partenza A: il filmato parte quando il logo è quasi arrivato. Partenza B: parte subito, mentre il logo vola. */
+  /* Il logo è finito nello stesso momento in cui il filmato è pronto: lascia il centro, va nella testata
+     e il filmato parte mentre il velo scuro si alza. Nessuna attesa in mezzo. */
   function vai(){
     if(partito) return; partito=true;
-    var b=P.modo==='b';
     var r=d.querySelector('.testata .marchio').getBoundingClientRect(), w=parseFloat(grande.style.width)||1;
     R.classList.remove('intro'); R.classList.add('vola');
     grande.style.transform='translate('+r.left.toFixed(1)+'px,'+r.top.toFixed(1)+'px) scale('+(r.width/w).toFixed(5)+')';
     var v=volta;
     setTimeout(function(){ if(v===volta || finito){ R.classList.add('arrivato'); R.classList.remove('vola'); } },820);
-    setTimeout(function(){ if(v===volta) lancia(); },b?120:650);
+    setTimeout(function(){ if(v===volta) lancia(); },300);
   }
-  function prova(){ if(pronto && disegnato && !partito) vai(); }
 
   /* Rivedere il filmato: il logo resta nella testata */
   function rivedi(){
@@ -667,28 +700,34 @@ html:not(.js) .comando{display:none}
   d.addEventListener('keydown',function(e){ if(e.key==='Escape' && R.classList.contains('gira')) fine(); });
   [].forEach.call(d.querySelectorAll('.testata a[href^="#"], .chiusa a'),function(a){ a.addEventListener('click',function(){ if(R.classList.contains('gira')) fine(); }); });
 
-  /* L'apertura con il logo: tempi di attesa e linea di caricamento. Serve all'inizio e a ogni ripartenza dal pannello «Prove». */
+  /* L'apertura con il logo. Serve all'inizio e a ogni ripartenza dal pannello «Prove».
+     Il disegno segue lo scaricamento vero del filmato (SD.quanto, da 0 a 1: quanto manca perché possa scorrere
+     senza fermarsi). Quando il filmato è pronto il disegno si chiude e il logo parte verso la testata.
+     Due sole regole di movimento, nessuna durata fissa:
+     - il primo tratto parte subito, anche prima che arrivi il primo pezzo di filmato, così si vede che qualcosa succede;
+     - la penna non corre mai più di tanto (un logo intero in non meno di 0,9 secondi), se no non si vedrebbe. */
   function inizia(){
-    var v=++volta;
-    t0=performance.now(); partito=false; finito=false; disegnato=false;
+    var v=++volta, disegna=penna(), p=0, prima=0;
+    t0=performance.now(); partito=false; finito=false;
     comando.textContent='Salta';
-    /* il logo ha finito di disegnarsi (nella partenza B basta che si sia visto) */
-    setTimeout(function(){ if(v===volta){ disegnato=true; prova(); } }, P.modo==='b'?900:1900);
+    disegna(0);
     /* se dopo 9 secondi non è ancora pronto, si parte lo stesso */
-    setTimeout(function(){ if(v===volta){ pronto=true; prova(); } },9000);
-    /* la linea sotto il logo: quanto filmato è arrivato */
-    clearInterval(linea);
-    linea=setInterval(function(){
-      if(partito || v!==volta){ clearInterval(linea); return; }
-      var c=d.getElementById('carica'), b=film.buffered, f=0;
-      if(film.duration && b.length) f=b.end(b.length-1)/film.duration;
-      if(P.lenta) f=Math.min(f,(performance.now()-t0)/5000);
-      else if(pronto) f=1;
-      if(c) c.style.transform='scaleX('+Math.max(.03,Math.min(1,f)).toFixed(3)+')';
-    },150);
+    setTimeout(function(){ if(v===volta) pronto=true; },9000);
+    function traccia(ora){
+      if(v!==volta || partito || finito) return;
+      var dt=prima?Math.min(.05,(ora-prima)/1000):0, s=(ora-t0)/1000, q=SD.quanto?SD.quanto():0; prima=ora;
+      if(P.lenta) q=Math.min(q,s/5);                                   /* solo nella prova: rete lenta per finta */
+      var meta=pronto?1:Math.max(.9*tra(q,0,1), .1*(1-Math.exp(-s/.6)));   /* il 10% finale si chiude solo quando è pronto davvero */
+      var corsa=pronto?1/.9:Math.min(1/.9,(meta-p)*5+.04);
+      p=Math.max(p,Math.min(meta,p+Math.max(0,corsa)*dt));      /* non torna mai indietro */
+      disegna(p);
+      if(p>=1){ vai(); return; }
+      requestAnimationFrame(traccia);
+    }
+    requestAnimationFrame(traccia);
   }
   /* il filmato è pronto: lo dice la parte che lo scarica, più in alto nella pagina */
-  SD.quandoPronto=function(){ pronto=true; prova(); };
+  SD.quandoPronto=function(){ pronto=true; };
   window.addEventListener('resize',function(){ if(!partito && SD.logoPosto) SD.logoPosto(); });
   if(R.classList.contains('gira')) inizia();
 
@@ -697,9 +736,8 @@ html:not(.js) .comando{display:none}
     window.scrollTo(0,0);
     SD.via=false; film.pause(); try{ film.currentTime=0; }catch(e){}
     R.classList.remove('via','arrivato','vola'); R.classList.add('gira','intro');
-    d.getElementById('prima').src='film/inizio-'+SD.serie()+'-v5.webp';
+    d.getElementById('prima').src='film/inizio-'+SD.serie()+'-v6.webp';
     avanza.style.transform='scaleX(0)';
-    grande.innerHTML=grande.innerHTML;      /* il logo si ridisegna */
     if(!SD.logoPosto) SD.logoPosto=function(){
       var W=window.innerWidth, H=window.innerHeight, w=Math.min(W*.8,620), h=w/2.637;
       grande.style.width=w.toFixed(1)+'px'; grande.style.transform='translate('+((W-w)/2).toFixed(1)+'px,'+((H-h)/2-H*.02).toFixed(1)+'px)';
@@ -709,16 +747,15 @@ html:not(.js) .comando{display:none}
     pronto=gia && !P.lenta;
     inizia();
     var v=volta;
-    if(P.lenta) setTimeout(function(){ if(v===volta){ pronto=true; prova(); } },5000);
+    if(P.lenta) setTimeout(function(){ if(v===volta) pronto=true; },5000);
     else if(!gia) SD.carica().then(function(){ return SD.avvia(); }).catch(function(){});
   }
 
   /* pannello delle prove: segna la scelta attiva e fa ripartire l'apertura */
   var bottoni=d.querySelectorAll('.prove button');
-  function segna(){ [].forEach.call(bottoni,function(b){ var k=b.getAttribute('data-k'), v=b.getAttribute('data-v'); b.setAttribute('aria-pressed',String(k==='modo'?P.modo===v:(P.lenta?'lenta':'')===v)); }); }
+  function segna(){ [].forEach.call(bottoni,function(b){ b.setAttribute('aria-pressed',String((P.lenta?'lenta':'')===b.getAttribute('data-v'))); }); }
   [].forEach.call(bottoni,function(b){ b.addEventListener('click',function(){
-    var k=b.getAttribute('data-k'), v=b.getAttribute('data-v');
-    if(k==='modo') P.modo=v; else P.lenta=v==='lenta';
+    P.lenta=b.getAttribute('data-v')==='lenta';
     segna(); d.getElementById('prove').open=false; riparti();
   }); });
   segna();

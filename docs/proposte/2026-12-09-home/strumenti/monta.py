@@ -1,6 +1,6 @@
 # Monta la pagina della proposta: prende dalla pagina attuale la parte già collaudata che sceglie e scarica il filmato,
-# e ci mette intorno il logo che si disegna e le varianti dei riquadri. Il filmato è il v5 (cartella ../film/), con lo spezzone
-# nuovo del disegno che si alza dal foglio: i file li preparano unisci.sh e codifica.sh.
+# e ci mette intorno il logo che si disegna e le varianti dei riquadri. Il filmato è il v6 (cartella ../film/): il disegno
+# si accende sul foglio e si passa subito al cantiere. I file li preparano unisci6.sh e codifica6.sh.
 # Si lancia da qui: python3 monta.py
 import re, json, os, shutil
 QUI = os.path.dirname(os.path.abspath(__file__))
@@ -23,7 +23,7 @@ film = film.replace(vecchio, "if(SD.livello>=2){ if(f.readyState>2) SD.pronto();
 vecchio = "SD.ultima=function(){"
 assert vecchio in film
 film = film.replace(vecchio, """/* la prima immagine del filmato, ferma: è già in arrivo dall'inizio della pagina */
-      if(SD.gira) document.getElementById('prima').src='film/inizio-'+SD.serie()+'-v5.webp';
+      if(SD.gira) document.getElementById('prima').src='film/inizio-'+SD.serie()+'-v6.webp';
       /* «Pronto»: il filmato può scorrere senza fermarsi. Finché l'apertura con il logo non ha dato il via resta fermo
          (e nascosto sotto la prima immagine); dopo il via, riparte da solo se si era trattenuto. */
       SD.pronto=function(){
@@ -34,35 +34,42 @@ film = film.replace(vecchio, """/* la prima immagine del filmato, ferma: è già
         SD.eccolo=true; if(SD.quandoPronto) SD.quandoPronto();
       };
       """ + vecchio, 1)
-# 2. filmato v5: nomi dei file, peso dei livelli misurato sui file veri, prima e ultima immagine
+# 1b. quanto manca perché il filmato sia pronto, da 0 a 1: lo usa il logo che si disegna
+vecchio = "        return { s:s, v:v, misurato:w>.4, sicuro:"
+assert vecchio in film
+film = film.replace(vecchio, "        var q=dur>0 ? Math.min(1,Math.max(0,davanti)/Math.max(.25,Math.min(resto,serve))) : 0;\n        return { q:q, s:s, v:v, misurato:w>.4, sicuro:")
+vecchio = "      function basta(){"
+assert vecchio in film
+film = film.replace(vecchio, "      SD.quanto=function(){ return conti().q; };\n" + vecchio)
+# 2. filmato v6: nomi dei file, peso dei livelli misurato sui file veri, prima e ultima immagine
 def peso(k):
-    g = [os.path.getsize(f'{OUT}/film/presentazione-orizzontale-v5-{t}{k}.mp4') + os.path.getsize(f'{OUT}/film/presentazione-verticale-v5-{t}{k}.mp4') for t in ('', 'media-', 'leggera-')]
+    g = [os.path.getsize(f'{OUT}/film/presentazione-orizzontale-v6-{t}{k}.mp4') + os.path.getsize(f'{OUT}/film/presentazione-verticale-v6-{t}{k}.mp4') for t in ('', 'media-', 'leggera-')]
     return '[1,' + ','.join(f'{x / g[0]:.2f}'.lstrip('0') for x in g[1:]) + ']'
 vecchio = "var LIV=['v4-','v4-media-','v3-leggera-'], PESO={av1:[1,.61,.19],h264:[1,.38,.17]};"
 assert vecchio in film
-film = film.replace(vecchio, f"var LIV=['v5-','v5-media-','v5-leggera-'], PESO={{av1:{peso('av1')},h264:{peso('h264')}}};")
-DUR = 256 / 30    # durata del filmato v5 in secondi (256 fotogrammi a 30 al secondo)
+film = film.replace(vecchio, f"var LIV=['v6-','v6-media-','v6-leggera-'], PESO={{av1:{peso('av1')},h264:{peso('h264')}}};")
+DUR = 178 / 30    # durata del filmato v6 in secondi (178 fotogrammi a 30 al secondo)
 def banda(k, o):
-    return '[' + ','.join(f"{os.path.getsize(f'{OUT}/film/presentazione-{o}-v5-{t}{k}.mp4') * 8 / 1e6 / DUR:.2f}" for t in ('', 'media-')) + ']'
+    return '[' + ','.join(f"{os.path.getsize(f'{OUT}/film/presentazione-{o}-v6-{t}{k}.mp4') * 8 / 1e6 / DUR:.2f}" for t in ('', 'media-')) + ']'
 vecchio = "var BANDA={av1:{verticale:[4.74,2.86],orizzontale:[5.52,3.41]},h264:{verticale:[7.42,2.74],orizzontale:[8.33,3.27]}};"
 assert vecchio in film
 film = film.replace(vecchio, "var BANDA={" + ','.join(f"{k}:{{verticale:{banda(k, 'verticale')},orizzontale:{banda(k, 'orizzontale')}}}" for k in ('av1', 'h264')) + "};")
 vecchio = "(grandezza del file / 7 secondi)"
 assert vecchio in film
-film = film.replace(vecchio, "(grandezza del file / 8,5 secondi)")
+film = film.replace(vecchio, "(grandezza del file / 5,9 secondi)")
 vecchio = "vm>0 && 7*(1-Math.min(1,vm))"
 assert vecchio in film
 film = film.replace(vecchio, f"vm>0 && {DUR:.2f}*(1-Math.min(1,vm))")
 vecchio = "function attesa(i){ return b[i]*7/(mbit*.85)-7; }"
 assert vecchio in film
 film = film.replace(vecchio, f"function attesa(i){{ return b[i]*{DUR:.2f}/(mbit*.85)-{DUR:.2f}; }}")
-for vecchio, nuovo in (("'inizio-'+SD.serie()+'-v4'", "'inizio-'+SD.serie()+'-v5'"), ("'fine-'+SD.serie())+'.webp'", "'fine-'+SD.serie()+'-v5')+'.webp'")):
+for vecchio, nuovo in (("'inizio-'+SD.serie()+'-v4'", "'inizio-'+SD.serie()+'-v6'"), ("'fine-'+SD.serie())+'.webp'", "'fine-'+SD.serie()+'-v6')+'.webp'")):
     assert testa.count(vecchio) == 1, vecchio
     testa = testa.replace(vecchio, nuovo)
-for vecchio, nuovo in (("'film/fine-'+SD.serie()+'.webp'", "'film/fine-'+SD.serie()+'-v5.webp'"), ("'film/inizio-'+serie+'-v4.webp'", "'film/inizio-'+serie+'-v5.webp'")):
+for vecchio, nuovo in (("'film/fine-'+SD.serie()+'.webp'", "'film/fine-'+SD.serie()+'-v6.webp'"), ("'film/inizio-'+serie+'-v4.webp'", "'film/inizio-'+serie+'-v6.webp'")):
     assert film.count(vecchio) == 1, vecchio
     film = film.replace(vecchio, nuovo)
-assert 'v4' not in film and 'v4' not in testa and 'v3' not in film
+assert not any(x in film + testa for x in ('v3', 'v4', 'v5'))
 logo = open(f'{LOGO}/logo-animato.svg').read()
 logo_dis = logo.replace('<polyline ', '<polyline pathLength="1" ')
 logo_dis += """
