@@ -173,3 +173,11 @@ Il testo completo è nella cronologia di Higgsfield (lavoro del 8 dicembre 2026,
 - **Contrasti (WCAG 2.1, calcolati):** mattone sul fondo nuovo 3,7 : 1; crema sul fondo nuovo 17,2 : 1.
 - **Scritte scure per la carta:** nei file `logo-per-fondi-chiari.svg` e `logo-un-colore-blu.svg` le scritte ora sono #06090F, per avere un solo colore scuro nel marchio. Sulla carta sembra nero: da vedere (DA-CONFERMARE, punto 43).
 - **Altre lingue:** il cliente vuole la riga tradotta nelle versioni del sito in altre lingue. In inglese «REAL ESTATE» (nello strumento è la chiave `partner`). Si fa alla fine, con i testi definitivi (DA-CONFERMARE, punto 48).
+
+### Aggiornamento del 9 dicembre 2026: blu marina e riga «IMMOBILIARE · PROGETTAZIONE»
+
+- **Scelte del cliente** (dalla proposta `2026-12-09-blu-e-riga`): blu 4, «Blu marina» #0F1E38, al posto del «Quasi nero» #06090F; riga A, «IMMOBILIARE · PROGETTAZIONE», al posto di «GEOMETRI · IMMOBILIARE · PARTNER». I partner hanno una sezione del sito.
+- **File rifatti** in `finale/` con `strumenti/costruisci_finale.py` (stessi nomi di prima; nello strumento la riga nuova è la chiave `ip`). La riga è più corta: il disegno ora è largo 736,3 e alto 280 (rapporto 2,63; prima 2,637).
+- **Contrasti sul blu nuovo** (formula WCAG 2.1, calcolati): scritte crema 14,4 : 1; tetto e linea rosso mattone 3,1 : 1, appena sopra la soglia di 3 per i segni grafici.
+- **Scritte scure per la carta:** nei file `logo-per-fondi-chiari.svg` e `logo-un-colore-blu.svg` le scritte ora sono #0F1E38 (sul bianco 16,6 : 1).
+- **Resta da decidere:** «·» o «•» nella riga (DA-CONFERMARE, punto 41); l'inchiostro per la stampa.

@@ -14,6 +14,7 @@ RIGHE = {
     'repart':  'REAL ESTATE & PARTNER',
     'partner': 'GEOMETRI · REAL ESTATE · PARTNER',
     'immo':    'GEOMETRI · IMMOBILIARE · PARTNER',
+    'ip':      'IMMOBILIARE · PROGETTAZIONE',
     'gi':      'GEOMETRI & IMMOBILIARE',
 }
 FRASI = {

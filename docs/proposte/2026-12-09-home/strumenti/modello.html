@@ -4,33 +4,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#06090F">
+<meta name="theme-color" content="#0F1E38">
 <title>Studio Desideri · apertura con il logo e riquadri</title>
-<meta name="claude:search" content="Prova della pagina iniziale del sito di Studio Desideri, geometri, immobiliare e partner: il logo si disegna a penna al centro seguendo lo scaricamento del filmato, poi va nella testata; il disegno sul foglio si accende e si passa al cantiere, dove la casa viene costruita; quattro varianti della sezione che presenta i servizi con i riquadri vendere, comprare, affittare, progettare e ristrutturare casa.">
+<meta name="claude:search" content="Prova della pagina iniziale del sito di Studio Desideri, immobiliare e progettazione, geometri dal 1985: fondo bianco e blu marina; il logo si disegna a penna al centro con sotto la linea di caricamento da 0 a 100, poi va nella testata e parte il filmato a 1080; quattro varianti della sezione che presenta i servizi (vendere, comprare, affittare, progettare e ristrutturare casa) e la sezione nuova dei partner con le figure da trovare.">
 <script>
-/* Scelta della prova (solo in questa proposta): ?rete=lenta finge una rete lenta. */
-window.PROVA=(function(){ var q=new URLSearchParams(location.search); return {lenta:q.get('rete')==='lenta'}; })();
+/* Scelta della prova (solo in questa proposta): ?rete=lenta finge una rete lenta, che ci mette 6 secondi. */
+window.PROVA=(function(){ var q=new URLSearchParams(location.search); return {lenta:q.get('rete')==='lenta'?6:0}; })();
 </script>
 <script>
 {{SCRIPT_TESTA}}
 </script>
 <style>
-/* Linea guida «Blu e mattone» (9 dicembre 2026): nasce dal logo scelto.
+/* Linea guida «Bianco e blu marina» (9 dicembre 2026): nasce dal logo scelto.
    Caratteri: Playfair Display e Raleway, gli stessi del logo, licenza SIL OFL 1.1 (vedi docs/CREDITI.md) */
 @font-face{font-family:"Playfair Display";src:url(fonts/playfair-display-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Raleway";src:url(fonts/raleway-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Raleway";src:url(fonts/raleway-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 
 :root{
-  /* Colori: ognuno ha un compito */
-  --notte:#06090F;     /* fondo, testata e bande: il «Quasi nero» scelto dal cliente il 9 dicembre 2026 (prima era #131B2B) */
-  --blu:#101622;       /* riquadri e superfici sopra il fondo */
-  --crema:#F3EEE4;     /* scritte sul blu; fondo delle sezioni chiare */
-  --mattone:#B8432F;   /* tetto e linee del logo, righe, pulsante pieno (con scritta crema: 4,7 : 1) */
-  --cotto:#E3866C;     /* mattone schiarito: solo per le scritte piccole sul fondo (7,5 : 1) */
-  --grigio:#A9B1BF;    /* testi secondari sul fondo (9,2 : 1) */
-  --riga:#1D2637;      /* linee di separazione sul blu */
-  --giallo:#F2C230;    /* solo per i dati ancora da confermare */
+  /* Colori: ognuno ha un compito. I contrasti sono calcolati con la formula usata per l'accessibilità (WCAG) */
+  --bianco:#FFFFFF;    /* fondo della pagina: il «Bianco puro» scelto dal cliente il 9 dicembre 2026 */
+  --notte:#0F1E38;     /* «Blu marina», scelto il 9 dicembre 2026: testata, apertura, bande scure e tutte le scritte sul bianco (16,6 : 1) */
+  --mattone:#B8432F;   /* tetto e linee del logo, etichette sul bianco (5,4 : 1), pulsante pieno con scritta bianca (5,4 : 1) */
+  --crema:#F3EEE4;     /* scritte sul blu, come nel logo (14,4 : 1) */
+  /* toni derivati dai quattro colori qui sopra */
+  --sup:#F2F3F5;       /* superficie: fasce e riquadri che devono staccare dal bianco */
+  --filo:#D5D9E0;      /* linee di separazione sul bianco */
+  --ardesia:#4A5568;   /* testi secondari sul bianco (7,5 : 1) */
+  --blu:#172847;       /* riquadri sopra il blu */
+  --riga:#24385B;      /* linee di separazione sul blu */
+  --cotto:#E3866C;     /* mattone schiarito: scritte piccole sul blu (6,3 : 1), dove il mattone non basta (3,1 : 1) */
+  --grigio:#A9B1BF;    /* testi secondari sul blu (7,7 : 1) */
+  --giallo:#F2C230;    /* solo per i dati ancora da confermare: non è un colore del sito */
   --testo:"Raleway",system-ui,sans-serif;
   --titoli:"Playfair Display",Georgia,serif;
   /* Una sola scala, sette gradini: nota, testo, introduzione, voce, capitolo, sezione, titolo di testa */
@@ -43,40 +48,44 @@ window.PROVA=(function(){ var q=new URLSearchParams(location.search); return {le
   --bordo:clamp(1.25rem,3.5vw,2.5rem);
 }
 @media (min-width:51.25rem){ :root{--testata:84px} }
+/* Due «stanze»: sul bianco (la pagina) e sul blu (testata, apertura, bande scure). Ogni stanza dice
+   che colore hanno le scritte (--ink), le etichette (--et), i testi secondari (--sec) e le linee (--ln). */
+body{--fondo:var(--bianco);--ink:var(--notte);--et:var(--mattone);--sec:var(--ardesia);--ln:var(--filo)}
+.scuro{--fondo:var(--notte);--ink:var(--crema);--et:var(--cotto);--sec:var(--grigio);--ln:var(--riga);background:var(--notte);color:var(--crema)}
 
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:var(--testata);background:var(--notte)}
-body{margin:0;background:var(--notte);color:var(--crema);font-family:var(--testo);font-size:var(--t2);line-height:1.55}
+body{margin:0;background:var(--bianco);color:var(--notte);font-family:var(--testo);font-size:var(--t2);line-height:1.55;font-variant-numeric:lining-nums}
 a{color:inherit}
 img,video{max-width:100%}
 h1,h2,h3{font-family:var(--titoli);font-weight:500;text-wrap:balance}
-:focus-visible{outline:3px solid var(--cotto);outline-offset:3px}
+:focus-visible{outline:3px solid var(--et);outline-offset:3px}
 /* etichetta: come la riga sotto il logo, maiuscola e spaziata */
-.m{font-weight:600;font-size:var(--t1);letter-spacing:.22em;text-transform:uppercase;color:var(--cotto);margin:0}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.6rem 1.4rem;background:var(--mattone);color:var(--crema);font-weight:600;font-size:var(--t2);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;transition:background-color .2s ease,color .2s ease}
-.btn:hover{background:var(--crema);color:var(--notte)}
-.btn.secondo{background:transparent;color:var(--crema);box-shadow:inset 0 0 0 1px var(--crema)}
-.btn.secondo:hover{background:var(--crema);color:var(--notte)}
+.m{font-weight:600;font-size:var(--t1);letter-spacing:.22em;text-transform:uppercase;color:var(--et);margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.6rem 1.4rem;background:var(--mattone);color:#fff;font-weight:600;font-size:var(--t2);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.btn:hover{background:var(--ink);color:var(--fondo)}
+.btn.secondo{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.btn.secondo:hover{background:var(--ink);color:var(--fondo)}
 .btn.piccolo{min-height:44px;padding:.4rem 1rem;font-size:var(--t1);white-space:nowrap}
-.dc{display:inline-block;background:var(--giallo);color:#06090F;font-family:var(--testo);font-size:var(--t1);font-weight:400;letter-spacing:0;text-transform:none;line-height:1.35;padding:.05rem .4rem}
+.dc{display:inline-block;background:var(--giallo);color:var(--notte);font-family:var(--testo);font-size:var(--t1);font-weight:400;letter-spacing:0;text-transform:none;line-height:1.35;padding:.05rem .4rem}
 .salta{position:absolute;left:var(--bordo);top:-100px;z-index:60;background:var(--crema);color:var(--notte);padding:.7rem 1rem}
 .salta:focus{top:.5rem}
 
 /* Il logo: i colori arrivano da qui */
 .logo{--t:var(--crema);--a:var(--mattone);display:block;width:100%;height:auto;overflow:visible}
 
-/* Testata: banda blu in alto, con il logo e il pulsante sempre visibile */
-.testata{position:fixed;top:0;left:0;right:0;z-index:20;height:var(--testata);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 var(--bordo);background:var(--notte);border-bottom:1px solid transparent;transition:border-color .3s ease}
-.oltre .testata{border-bottom-color:var(--riga)}
-.marchio{display:block;flex:none;width:calc((var(--testata) - 16px) * 2.637);text-decoration:none}
+/* Testata: banda blu in alto, con il logo (scritte crema) e il pulsante sempre visibile */
+.testata{position:fixed;top:0;left:0;right:0;z-index:20;height:var(--testata);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 var(--bordo);background:var(--notte);}
+.marchio{display:block;flex:none;width:calc((var(--testata) - 16px) * {{FORMA}});text-decoration:none}
 .voci{display:none;gap:1.75rem;margin-left:auto;font-weight:600;font-size:var(--t1);letter-spacing:.14em;text-transform:uppercase}
-.voci a{text-decoration:none;padding:.6rem 0}
+.voci a{text-decoration:none;padding:.75rem 0}
 .voci a:hover{color:var(--cotto)}
 @media (min-width:60rem){ .voci{display:flex} }
 
 /* ---------- APERTURA ----------
-   1. Subito: la prima immagine del filmato (ferma) e il logo che si disegna a penna al centro, seguendo lo scaricamento del filmato.
-   2. Quando il filmato è pronto il logo è finito: va nella testata.
+   1. Subito: la prima immagine del filmato (ferma) e il logo che si disegna a penna al centro, con il suo tempo.
+      Sotto il logo, la linea di caricamento: segue lo scaricamento vero del filmato, da 0 a 100.
+   2. Logo finito e linea a 100: il logo va nella testata.
    3. Il filmato parte. Le linee del disegno che si accendono sul foglio sono dentro il filmato.
    Senza JavaScript, con «riduci movimento» o con il risparmio dati: logo già nella testata e ultima immagine con il testo. */
 .apertura{position:relative;height:100vh;height:100svh;min-height:36rem;overflow:hidden;background:var(--notte)}
@@ -92,10 +101,10 @@ h1,h2,h3{font-family:var(--titoli);font-weight:500;text-wrap:balance}
 .quadro .fine:not([src]){visibility:hidden}
 .gira .quadro .fine{opacity:0}
 /* velo blu dietro il logo, finché il logo è al centro */
-.velo-logo{position:absolute;inset:0;pointer-events:none;background:rgba(6,9,15,.74);opacity:0;transition:opacity .45s ease}
+.velo-logo{position:absolute;inset:0;pointer-events:none;background:rgba(9,18,34,.74);opacity:0;transition:opacity .45s ease}
 .intro .velo-logo{opacity:1}
 /* velo dietro il testo, solo alla fine */
-.velo{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(6,9,15,.96) 0,rgba(6,9,15,.9) 40%,rgba(6,9,15,.72) 62%,rgba(6,9,15,.3) 82%,rgba(6,9,15,.05) 95%);transition:opacity .7s ease}
+.velo{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(9,18,34,.96) 0,rgba(9,18,34,.9) 40%,rgba(9,18,34,.72) 62%,rgba(9,18,34,.3) 82%,rgba(9,18,34,.05) 95%);transition:opacity .7s ease}
 .gira .velo{opacity:0}
 
 /* Il logo grande al centro. La posizione la mette la pagina (in pixel), così poi può volare nella testata. */
@@ -103,8 +112,7 @@ h1,h2,h3{font-family:var(--titoli);font-weight:500;text-wrap:balance}
 .intro .logo-grande,.vola .logo-grande{display:block}
 .vola .logo-grande{transition:transform .8s cubic-bezier(.6,0,.2,1)}
 .gira:not(.arrivato) .testata .marchio{visibility:hidden}
-/* Il logo si disegna a penna. Non ci sono tempi fissi: quanto è disegnato lo decide la pagina,
-   seguendo lo scaricamento del filmato (vedi in fondo). Qui c'è solo l'aspetto di ogni pezzo. */
+/* Il logo si disegna a penna. Quanto è disegnato lo decide la pagina (vedi in fondo): qui c'è solo l'aspetto di ogni pezzo. */
 .logo-grande svg{opacity:0}
 .logo-grande svg.pr{opacity:1}
 .logo-grande .lt,.logo-grande .fd{opacity:0;transition:opacity .3s ease}
@@ -112,6 +120,12 @@ h1,h2,h3{font-family:var(--titoli);font-weight:500;text-wrap:balance}
 .logo-grande .ln{stroke-dasharray:1;stroke-dashoffset:1}
 .logo-grande .pen{opacity:1;fill-opacity:0;stroke:var(--crema);stroke-width:1.1;stroke-dasharray:1;stroke-dashoffset:1;transition:fill-opacity .3s ease,stroke-width .3s ease}
 .logo-grande .pen.pieno{fill-opacity:1;stroke-width:0}
+/* La linea di caricamento, sotto il logo: una riga sottile al centro e il numero accanto */
+.carica{position:absolute;left:0;right:0;top:100%;margin-top:clamp(1.25rem,4.5svh,2.5rem);display:grid;grid-template-columns:1fr min(9rem,42%) 1fr;align-items:center;gap:.75rem;color:var(--crema);transition:opacity .2s ease}
+.carica .binario{grid-column:2;position:relative;height:2px;background:rgba(243,238,228,.28);overflow:hidden}
+.carica .pieno{position:absolute;inset:0;background:var(--crema);transform-origin:0 50%;transform:scaleX(0);will-change:transform}
+.carica span{grid-column:3;justify-self:start;font-family:var(--testo);font-weight:600;font-size:var(--t1);letter-spacing:.1em;font-variant-numeric:lining-nums tabular-nums}
+.vola .carica{opacity:0}
 
 
 /* Alla fine del filmato: poche parole e due pulsanti */
@@ -123,15 +137,15 @@ h1,h2,h3{font-family:var(--titoli);font-weight:500;text-wrap:balance}
 
 /* Banda in basso: nota, comando del filmato e linea che avanza */
 .sotto{position:absolute;left:0;right:0;bottom:0;z-index:2;height:calc(var(--banda) + env(safe-area-inset-bottom,0px));padding:0 var(--bordo) env(safe-area-inset-bottom,0px);display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--notte);border-top:1px solid var(--riga)}
-.sotto p{margin:0;font-size:.8125rem;color:var(--grigio)}
-.comando{font-family:var(--testo);font-weight:600;font-size:.8125rem;letter-spacing:.12em;text-transform:uppercase;min-height:44px;padding:.3rem .9rem;background:transparent;color:var(--crema);border:0;box-shadow:inset 0 0 0 1px rgba(243,238,228,.55);cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.sotto p{margin:0;font-size:var(--t1);color:var(--grigio)}
+.comando{font-family:var(--testo);font-weight:600;font-size:var(--t1);letter-spacing:.12em;text-transform:uppercase;min-height:44px;padding:.3rem .9rem;background:transparent;color:var(--crema);border:0;box-shadow:inset 0 0 0 1px rgba(243,238,228,.55);cursor:pointer;transition:background-color .2s ease,color .2s ease}
 .comando:hover{background:var(--crema);color:var(--notte)}
 html:not(.js) .comando{display:none}
 .avanza{position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--mattone);transform-origin:0 50%;transform:scaleX(0);will-change:transform;opacity:0}
 .via .avanza{opacity:1}
 
 @media (min-width:51.25rem){
-  .velo{background:linear-gradient(90deg,rgba(6,9,15,.92) 0,rgba(6,9,15,.78) 34%,rgba(6,9,15,.32) 60%,rgba(6,9,15,.05) 82%),linear-gradient(0deg,rgba(6,9,15,.6) 0,rgba(6,9,15,0) 40%)}
+  .velo{background:linear-gradient(90deg,rgba(9,18,34,.92) 0,rgba(9,18,34,.78) 34%,rgba(9,18,34,.32) 60%,rgba(9,18,34,.05) 82%),linear-gradient(0deg,rgba(9,18,34,.6) 0,rgba(9,18,34,0) 40%)}
 }
 @media (max-aspect-ratio:1/1){
   .quadro>img,.quadro>video{object-position:50% 50%}
@@ -139,74 +153,91 @@ html:not(.js) .comando{display:none}
 }
 
 /* ---------- DOPO L'APERTURA ---------- */
-.blocco{padding:clamp(3.5rem,9vw,6.5rem) var(--bordo);border-top:1px solid var(--riga)}
+.blocco{padding:clamp(3.5rem,9vw,6.5rem) var(--bordo);border-top:1px solid var(--ln);background:var(--fondo)}
 .blocco h2{font-size:var(--t6);line-height:1.08;margin:.75rem 0 1.25rem;max-width:22ch}
 .blocco .intro{font-size:var(--t3);max-width:56ch;margin:0 0 2.25rem}
-.blocco.chiaro{background:var(--crema);color:var(--notte);border-top:0}
-.blocco.chiaro .m{color:var(--mattone)}
-.blocco.chiaro :focus-visible{outline-color:var(--mattone)}
+.blocco.chiaro{--fondo:var(--sup);border-top:0}
+.blocco.scuro{border-top:0}
 
 /* fascia gialla: separa le varianti. È della prova, non del sito */
-.variante{position:relative;z-index:1;background:var(--giallo);color:#06090F;padding:.9rem var(--bordo);font-size:var(--t1);line-height:1.4}
+.variante{position:relative;z-index:1;background:var(--giallo);color:var(--notte);padding:.9rem var(--bordo);font-size:var(--t1);line-height:1.4}
 .variante b{font-size:var(--t2)}
 
 /* Variante 1: quattro riquadri sul blu */
 .quattro{list-style:none;margin:0;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr))}
 .quattro a{position:relative;display:flex;flex-direction:column;gap:.5rem;height:100%;padding:1.5rem 1.25rem 1.25rem;background:var(--blu);text-decoration:none;border-top:2px solid var(--mattone);transition:background-color .2s ease}
-.quattro a:hover{background:#1D2637}
-.quattro .n{font-weight:600;font-size:var(--t1);letter-spacing:.2em;color:var(--cotto)}
+.quattro a:hover{background:var(--riga)}
+.quattro .n{font-weight:600;font-size:var(--t1);letter-spacing:.2em;color:var(--et)}
 .quattro b{font-family:var(--titoli);font-weight:500;font-size:var(--t5);line-height:1.1}
-.quattro span.cosa{color:var(--grigio)}
+.quattro span.cosa{color:var(--sec)}
 .quattro span.v,.riq span.v{margin-top:auto;padding-top:1rem;font-weight:600;font-size:var(--t1);letter-spacing:.14em;text-transform:uppercase}
 .quattro .dc,.riq .dc,.parti .dc,.indice .dc{align-self:flex-start}
 
-/* Variante 2: tre parti, come la riga del logo */
-.parti{display:grid;gap:2.5rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
-.parte h3{margin:0 0 .25rem;font-family:var(--testo);font-weight:600;font-size:var(--t2);letter-spacing:.26em;text-transform:uppercase;padding-bottom:.9rem;border-bottom:2px solid var(--mattone)}
-.parte p{margin:.9rem 0 .5rem;color:var(--grigio)}
+/* Variante 2: due parti, come la riga del logo */
+.parti{display:grid;gap:2.5rem clamp(2rem,6vw,5rem);grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));max-width:64rem}
+.parte h3,.figure h3{margin:0 0 .25rem;font-family:var(--testo);font-weight:600;font-size:var(--t2);letter-spacing:.26em;text-transform:uppercase;padding-bottom:.9rem;border-bottom:2px solid var(--mattone)}
+.parte p{margin:.9rem 0 .5rem;color:var(--sec)}
 .parte ul{list-style:none;margin:0;padding:0}
-.parte li a,.parte li>span{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:56px;padding:.6rem 0;border-bottom:1px solid var(--riga);font-family:var(--titoli);font-size:var(--t4);line-height:1.15;text-decoration:none}
-.parte li a:hover{color:var(--cotto)}
-.parte svg.fr,.indice svg.fr,.quattro svg.fr,.riq svg.fr{width:22px;height:22px;flex:none}
+.parte li a{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:56px;padding:.6rem 0;border-bottom:1px solid var(--ln);font-family:var(--titoli);font-size:var(--t4);line-height:1.15;text-decoration:none}
+.parte li a:hover,.poi a:hover{color:var(--et)}
+.parte svg.fr,.indice svg.fr,.quattro svg.fr,.riq svg.fr,.poi svg.fr{width:22px;height:22px;flex:none}
+.poi{margin:2.5rem 0 0;max-width:64rem}
+.poi a{display:inline-flex;align-items:center;gap:.75rem;min-height:48px;font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}
 
-/* Variante 3: riquadri chiari con il disegno */
+/* Variante 3: riquadri bianchi con il disegno, su una fascia grigio chiaro */
 .riquadri{list-style:none;margin:0;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr))}
-.riq{display:flex;flex-direction:column;gap:.35rem;height:100%;padding:1.1rem 1rem 1rem;background:#fff;border:1px solid #D9D2C3;text-decoration:none;transition:border-color .2s ease,transform .2s ease}
+.riq{display:flex;flex-direction:column;gap:.35rem;height:100%;padding:1.1rem 1rem 1rem;background:var(--bianco);border:1px solid var(--filo);text-decoration:none;transition:border-color .2s ease,transform .2s ease}
 .riq:hover{border-color:var(--mattone);transform:translateY(-3px)}
 .riq svg.dis{width:3.5rem;height:3.5rem;margin-bottom:.4rem;fill:none;stroke:var(--mattone);stroke-width:2.2;stroke-linejoin:miter;stroke-linecap:butt}
 .riq b{font-family:var(--titoli);font-weight:500;font-size:var(--t4);line-height:1.12}
-.riq span.cosa{font-size:var(--t1);color:#3D4657}
+.riq span.cosa{font-size:var(--t1);color:var(--sec)}
 .riq span.v{color:var(--mattone);display:flex;align-items:center;gap:.5rem}
 @media (min-width:60rem){ .riquadri{grid-template-columns:repeat(4,minmax(0,1fr))} .riq{padding:1.75rem 1.5rem 1.5rem} .riq svg.dis{width:4.5rem;height:4.5rem} .riq span.cosa{font-size:var(--t2)} }
-.con-chi{margin:2.5rem 0 0;padding-top:1.25rem;border-top:1px solid #D9D2C3;max-width:60ch}
+.con-chi{margin:2.5rem 0 0;padding-top:1.25rem;border-top:1px solid var(--filo);max-width:60ch}
 
 /* Variante 4: indice */
 .indice{list-style:none;margin:0;padding:0;max-width:60rem}
-.indice .gruppo{padding:2rem 0 .6rem;font-weight:600;font-size:var(--t1);letter-spacing:.26em;text-transform:uppercase;color:var(--cotto);border-bottom:2px solid var(--mattone)}
-.indice a{display:grid;grid-template-columns:3rem minmax(0,1fr) 1.5rem;gap:.75rem;align-items:baseline;padding:1.1rem 0;border-bottom:1px solid var(--riga);text-decoration:none}
-.indice .n{font-weight:600;font-size:var(--t1);letter-spacing:.14em;color:var(--grigio)}
+.indice .gruppo{padding:2rem 0 .6rem;font-weight:600;font-size:var(--t1);letter-spacing:.26em;text-transform:uppercase;color:var(--et);border-bottom:2px solid var(--mattone)}
+.indice a{display:grid;grid-template-columns:3rem minmax(0,1fr) 1.5rem;gap:.75rem;align-items:baseline;padding:1.1rem 0;border-bottom:1px solid var(--ln);text-decoration:none}
+.indice .n{font-weight:600;font-size:var(--t1);letter-spacing:.14em;color:var(--sec)}
 .indice b{display:block;font-family:var(--titoli);font-weight:500;font-size:var(--t5);line-height:1.1;transition:color .2s ease}
-.indice a:hover b{color:var(--cotto)}
-.indice .cosa{display:block;margin-top:.3rem;color:var(--grigio)}
+.indice a:hover b{color:var(--et)}
+.indice .cosa{display:block;margin-top:.3rem;color:var(--sec)}
 .indice svg.fr{align-self:center}
 
-.spiega{background:var(--crema);color:var(--notte)}
+/* I partner: quattro gruppi di figure. Sotto, quello che resta in studio */
+.gruppi{display:grid;gap:2.75rem 2rem;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr))}
+.figure h3{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;font-size:var(--t1);letter-spacing:.2em}
+.figure h3 span{color:var(--sec);letter-spacing:.08em}
+.figure ul{list-style:none;margin:0;padding:0}
+.figure li{padding:.95rem 0;border-bottom:1px solid var(--ln)}
+.figure b{display:block;font-family:var(--titoli);font-weight:500;font-size:var(--t4);line-height:1.15}
+.figure li>span{display:block;margin-top:.25rem;color:var(--sec)}
+.figure li .dc{display:inline-block;margin-top:.4rem;color:var(--notte)}
+.noi{margin:3.5rem 0 0;padding:1.5rem clamp(1.25rem,3vw,2rem);background:var(--sup);border-left:2px solid var(--mattone);max-width:64rem}
+.noi h3{margin:0 0 .6rem;font-size:var(--t4)}
+.noi p{margin:0 0 .5rem;max-width:62ch}
+
+.spiega{--fondo:var(--sup);border-top:0}
 .spiega h2{max-width:none}
 .spiega h3{font-size:var(--t4);margin:2rem 0 .5rem}
 .spiega p,.spiega li{max-width:64ch}
-.spiega .m{color:var(--mattone)}
-.piede{padding:1.25rem var(--bordo) calc(1.25rem + env(safe-area-inset-bottom,0px));border-top:1px solid var(--riga);display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between;font-size:.8125rem;color:var(--grigio)}
+.spiega table{border-collapse:collapse;margin:1rem 0;font-size:var(--t1);font-variant-numeric:lining-nums tabular-nums}
+.spiega th,.spiega td{text-align:left;padding:.45rem 1rem .45rem 0;border-bottom:1px solid var(--filo);vertical-align:top}
+.spiega th{font-weight:600}
+.scorri{overflow-x:auto}
+.piede{padding:1.25rem var(--bordo) calc(1.25rem + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between;font-size:var(--t1);color:var(--grigio)}
 
 /* Pannello delle prove: è della proposta, non del sito */
-.prove{position:fixed;z-index:40;right:.75rem;bottom:calc(var(--banda) + env(safe-area-inset-bottom,0px) + .75rem);font-size:var(--t1);color:#06090F}
+.prove{position:fixed;z-index:40;right:.75rem;bottom:calc(var(--banda) + env(safe-area-inset-bottom,0px) + .75rem);font-size:var(--t1);color:var(--notte)}
 .prove summary{list-style:none;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;padding:.3rem 1rem;background:var(--giallo);font-weight:600;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 4px 18px rgba(0,0,0,.35);float:right}
 .prove summary::-webkit-details-marker{display:none}
 .prove[open] summary{margin-bottom:.5rem}
 .prove .dentro{clear:both;width:min(20rem,calc(100vw - 1.5rem));background:#fff;padding:1rem;box-shadow:0 8px 30px rgba(0,0,0,.4)}
 .prove p{margin:0 0 .4rem;font-weight:600}
 .prove .scelte{display:grid;gap:.4rem;margin-bottom:.9rem}
-.prove button{display:block;width:100%;text-align:left;min-height:44px;padding:.6rem .75rem;border:1px solid #06090F;background:#fff;color:#06090F;font:inherit;line-height:1.3;cursor:pointer}
-.prove button[aria-pressed="true"]{background:#06090F;color:var(--crema)}
+.prove button{display:block;width:100%;text-align:left;min-height:44px;padding:.6rem .75rem;border:1px solid var(--notte);background:#fff;color:var(--notte);font:inherit;line-height:1.3;cursor:pointer}
+.prove button[aria-pressed="true"]{background:var(--notte);color:#fff}
 
 @media (prefers-reduced-motion:reduce){ *{transition:none !important;animation:none !important} html{scroll-behavior:auto} }
 </style>
@@ -214,20 +245,25 @@ html:not(.js) .comando{display:none}
 <body>
 <a class="salta" href="#cosa" id="salta-film">Salta la presentazione</a>
 
-<header class="testata">
+<header class="testata scuro">
   <a class="marchio" href="#" aria-label="Studio Desideri, inizio pagina">{{LOGO}}</a>
   <nav class="voci" aria-label="Sezioni">
     <a href="#cosa">Cosa facciamo</a>
+    <a href="#partner">Partner</a>
     <a href="#contatti">Contatti</a>
   </nav>
   <a class="btn piccolo" href="#contatti">Parla con noi</a>
 </header>
 
-<!-- Il logo grande dell'apertura: si disegna a penna al centro mentre il filmato arriva, poi vola nella testata -->
-<div class="logo-grande" id="logo-grande" aria-hidden="true">{{LOGO_DISEGNO}}</div>
+<!-- Il logo grande dell'apertura: si disegna a penna al centro mentre il filmato arriva, poi vola nella testata.
+     Sotto, la linea di caricamento: da 0 a 100, segue lo scaricamento vero del filmato. -->
+<div class="logo-grande" id="logo-grande" aria-hidden="true">{{LOGO_DISEGNO}}
+  <div class="carica"><div class="binario"><div class="pieno" id="carica"></div></div><span id="percento">0%</span></div>
+</div>
+{{LOGO_POSTO}}
 
 <main>
-<section class="apertura" id="apertura" aria-label="Presentazione">
+<section class="apertura scuro" id="apertura" aria-label="Presentazione">
   <div class="quadro" id="quadro">
     <!-- Filmato illustrativo, senza audio. Origine e licenza in docs/CREDITI.md -->
     <video id="filmato" muted playsinline preload="auto" disablepictureinpicture aria-label="Presentazione: due mani tengono il disegno di una casa davanti a un terreno in collina; le linee del disegno si accendono; sul terreno nascono le fondamenta, i muri e la casa finita, poi si entra in salotto."></video>
@@ -249,7 +285,7 @@ html:not(.js) .comando{display:none}
   <div class="chiusa" id="chiusa">
     <p class="m">Dal 1985 · Lamporecchio, Toscana</p>
     <h1>Dal progetto alla casa.</h1>
-    <p class="intro">Geometri, immobiliare e una rete di partner di fiducia. <span class="dc">testi provvisori</span></p>
+    <p class="intro">Immobiliare e progettazione, con una rete di partner di fiducia. <span class="dc">testi provvisori</span></p>
     <div class="azioni"><a class="btn" href="#cosa">Cosa facciamo</a><a class="btn secondo" href="#contatti">Parla con noi</a></div>
   </div>
 
@@ -259,64 +295,57 @@ html:not(.js) .comando{display:none}
     <div class="avanza" id="avanza" aria-hidden="true"></div>
   </div>
 </section>
+<!-- Il logo che si disegna e la partenza: sta qui, subito dopo l'apertura, così comincia senza aspettare il resto della pagina -->
+<script>
+{{SCRIPT_FINE}}
+</script>
 
-<div class="variante" id="cosa"><b>Variante 1 di 4 · Quattro riquadri sul blu.</b> Una presentazione corta e quattro riquadri uguali, uno per bisogno.</div>
-<section class="blocco">
+<div class="variante" id="cosa"><b>Variante 1 di 4 · Quattro riquadri sul blu.</b> Una presentazione corta e quattro riquadri uguali, uno per bisogno. Resta blu come il filmato.</div>
+<section class="blocco scuro">
   <p class="m">Cosa facciamo</p>
-  <h2>Uno studio di geometri, un'agenzia immobiliare e i partner giusti.</h2>
-  <p class="intro">Partiamo sempre dalle carte della casa: catasto, Comune, conformità. Poi ti aiutiamo a venderla, a comprarla o ad affittarla. E se c'è da progettare o ristrutturare, ti seguiamo noi insieme a imprese e professionisti di fiducia. <span class="dc">testi provvisori</span></p>
+  <h2>Immobiliare e progettazione, nello stesso studio.</h2>
+  <p class="intro">Partiamo sempre dalle carte della casa: catasto, Comune, conformità. Poi ti aiutiamo a venderla, a comprarla o ad affittarla. E se c'è da costruire o ristrutturare, il progetto lo facciamo noi. <span class="dc">testi provvisori</span></p>
   <ul class="quattro">
     <li><a href="#contatti"><span class="n">01</span><b>Vendere casa</b><span class="cosa">Prima controlliamo le carte, poi la mettiamo in vendita.</span><span class="dc">quando apre l'agenzia</span><span class="v">Scopri come</span></a></li>
     <li><a href="#contatti"><span class="n">02</span><b>Comprare casa</b><span class="cosa">Ti diciamo cosa stai comprando, prima che tu firmi.</span><span class="v">Scopri come</span></a></li>
     <li><a href="#contatti"><span class="n">03</span><b>Affittare casa</b><span class="cosa">Contratto e documenti in regola, per chi affitta e per chi cerca.</span><span class="dc">da confermare</span><span class="v">Scopri come</span></a></li>
-    <li><a href="#contatti"><span class="n">04</span><b>Progettare o ristrutturare</b><span class="cosa">Dal disegno alle pratiche in Comune, fino ai lavori.</span><span class="dc">da confermare</span><span class="v">Scopri come</span></a></li>
+    <li><a href="#contatti"><span class="n">04</span><b>Progettare o ristrutturare</b><span class="cosa">Case nuove e ristrutturazioni: dal disegno alle pratiche in Comune, fino al catasto.</span><span class="v">Scopri come</span></a></li>
   </ul>
 </section>
 
-<div class="variante"><b>Variante 2 di 4 · Tre parti, come il logo.</b> Le tre parole sotto il logo diventano tre colonne: sotto ognuna, le cose che uno può chiedere.</div>
+<div class="variante"><b>Variante 2 di 4 · Due parti, come il logo.</b> Le due parole sotto il logo diventano due colonne: sotto ognuna, le cose che uno può chiedere.</div>
 <section class="blocco">
   <p class="m">Cosa facciamo</p>
-  <h2>Geometri, immobiliare, partner: tre cose che di solito si cercano in tre posti diversi.</h2>
+  <h2>Immobiliare e progettazione: due cose che di solito si cercano in due posti diversi.</h2>
   <p class="intro">Qui le trovi insieme, e parli sempre con le stesse persone. <span class="dc">testi provvisori</span></p>
   <div class="parti">
     <div class="parte">
-      <h3>Geometri</h3>
-      <p>Lo studio, dal 1985.</p>
-      <ul>
-        <li><a href="#contatti">Progettare casa {{FRECCIA}}</a></li>
-        <li><a href="#contatti">Ristrutturare casa {{FRECCIA}}</a></li>
-        <li><a href="#contatti">Mettere in regola le carte {{FRECCIA}}</a></li>
-      </ul>
-      <p><span class="dc">progetti e lavori: da confermare</span></p>
-    </div>
-    <div class="parte">
       <h3>Immobiliare</h3>
-      <p>L'agenzia immobiliare.</p>
+      <p>L'agenzia immobiliare. <span class="dc">quando apre l'agenzia</span></p>
       <ul>
         <li><a href="#contatti">Vendere casa {{FRECCIA}}</a></li>
         <li><a href="#contatti">Comprare casa {{FRECCIA}}</a></li>
         <li><a href="#contatti">Affittare casa {{FRECCIA}}</a></li>
       </ul>
-      <p><span class="dc">quando apre l'agenzia</span></p>
     </div>
     <div class="parte">
-      <h3>Partner</h3>
-      <p>Persone di cui ci fidiamo, a cui ti presentiamo noi.</p>
+      <h3>Progettazione</h3>
+      <p>Lo studio di geometri, dal 1985.</p>
       <ul>
-        <li><span>Imprese edili</span></li>
-        <li><span>Architetti</span></li>
-        <li><span>Mediatori creditizi</span></li>
+        <li><a href="#contatti">Progettare una casa nuova {{FRECCIA}}</a></li>
+        <li><a href="#contatti">Ristrutturare casa {{FRECCIA}}</a></li>
+        <li><a href="#contatti">Pratiche e catasto {{FRECCIA}}</a></li>
       </ul>
-      <p><span class="dc">nomi da confermare</span></p>
     </div>
   </div>
+  <p class="poi"><a href="#partner">E per tutto il resto, i nostri partner {{FRECCIA}}</a></p>
 </section>
 
-<div class="variante"><b>Variante 3 di 4 · Riquadri chiari con il disegno.</b> Fondo crema dopo il filmato scuro; ogni riquadro ha un piccolo disegno a linee, nello stile del tetto del logo.</div>
+<div class="variante"><b>Variante 3 di 4 · Riquadri bianchi con il disegno.</b> Una fascia grigio chiaro dopo il filmato; ogni riquadro ha un piccolo disegno a linee, nello stile del tetto del logo.</div>
 <section class="blocco chiaro">
   <p class="m">Cosa facciamo</p>
   <h2>Quello che facciamo per la tua casa.</h2>
-  <p class="intro">Siamo uno studio di geometri dal 1985, con un'agenzia immobiliare e una rete di partner. <span class="dc">testi provvisori</span></p>
+  <p class="intro">Siamo uno studio di geometri dal 1985: progettiamo, seguiamo le carte e, con l'agenzia, la vendita. <span class="dc">testi provvisori</span></p>
   <ul class="riquadri">
     <li><a class="riq" href="#contatti">
       <svg class="dis" viewBox="0 0 64 64" aria-hidden="true"><path d="M5 30 32 10l27 20"/><path d="M43 18.5V11h6v12"/><path d="M12 25v30h40V25"/><path d="M22 35h20v11H22z"/><path d="M27 39h10M27 42.5h6"/></svg>
@@ -329,28 +358,81 @@ html:not(.js) .comando{display:none}
       <b>Affittare casa</b><span class="cosa">Contratto e documenti in regola, per chi affitta e per chi cerca.</span><span class="dc">da confermare</span><span class="v">Scopri come {{FRECCIA}}</span></a></li>
     <li><a class="riq" href="#contatti">
       <svg class="dis" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 56V14l42 42z"/><path d="M17 47V35l12 12z"/><path d="M36 8l20 20-4 4-20-20z"/><path d="M32 12l-3-7 7 3"/></svg>
-      <b>Progettare o ristrutturare</b><span class="cosa">Dal disegno alle pratiche in Comune, fino ai lavori.</span><span class="dc">da confermare</span><span class="v">Scopri come {{FRECCIA}}</span></a></li>
+      <b>Progettare o ristrutturare</b><span class="cosa">Case nuove e ristrutturazioni: dal disegno alle pratiche, fino al catasto.</span><span class="v">Scopri come {{FRECCIA}}</span></a></li>
   </ul>
-  <p class="con-chi"><strong>Con chi lavoriamo.</strong> Per i lavori e per il mutuo ti presentiamo imprese edili, architetti e mediatori creditizi di cui ci fidiamo. <span class="dc">nomi da confermare</span></p>
+  <p class="con-chi"><strong>Con chi lavoriamo.</strong> Per quello che non facciamo noi ti presentiamo professionisti e imprese di fiducia. <a href="#partner">Vedi i partner</a></p>
 </section>
 
 <div class="variante"><b>Variante 4 di 4 · Indice.</b> Niente riquadri: un elenco grande, in due gruppi, come l'indice di un libro.</div>
 <section class="blocco">
   <p class="m">Cosa facciamo</p>
-  <h2>Tutto quello che serve a una casa, in un solo studio.</h2>
-  <p class="intro">Geometri dal 1985, agenzia immobiliare e una rete di partner. <span class="dc">testi provvisori</span></p>
+  <h2>Quello che serve a una casa, in un solo studio.</h2>
+  <p class="intro">Geometri dal 1985: immobiliare e progettazione, con una rete di partner. <span class="dc">testi provvisori</span></p>
   <ul class="indice">
     <li class="gruppo">Immobiliare <span class="dc">quando apre l'agenzia</span></li>
     <li><a href="#contatti"><span class="n">01</span><span><b>Vendere casa</b><span class="cosa">Prima controlliamo le carte, poi la mettiamo in vendita.</span></span>{{FRECCIA}}</a></li>
     <li><a href="#contatti"><span class="n">02</span><span><b>Comprare casa</b><span class="cosa">Ti diciamo cosa stai comprando, prima che tu firmi.</span></span>{{FRECCIA}}</a></li>
     <li><a href="#contatti"><span class="n">03</span><span><b>Affittare casa</b><span class="cosa">Contratto e documenti in regola.</span></span>{{FRECCIA}}</a></li>
-    <li class="gruppo">Geometri <span class="dc">progetti e lavori: da confermare</span></li>
-    <li><a href="#contatti"><span class="n">04</span><span><b>Progettare casa</b><span class="cosa">Dal disegno alle pratiche in Comune.</span></span>{{FRECCIA}}</a></li>
-    <li><a href="#contatti"><span class="n">05</span><span><b>Ristrutturare casa</b><span class="cosa">Pratiche, lavori e imprese di fiducia.</span></span>{{FRECCIA}}</a></li>
+    <li class="gruppo">Progettazione</li>
+    <li><a href="#contatti"><span class="n">04</span><span><b>Progettare una casa nuova</b><span class="cosa">Dal disegno alle pratiche in Comune.</span></span>{{FRECCIA}}</a></li>
+    <li><a href="#contatti"><span class="n">05</span><span><b>Ristrutturare casa</b><span class="cosa">Progetto, pratiche e imprese di fiducia.</span></span>{{FRECCIA}}</a></li>
+    <li><a href="#contatti"><span class="n">06</span><span><b>Pratiche e catasto</b><span class="cosa">Le carte della casa, in regola.</span></span>{{FRECCIA}}</a></li>
   </ul>
 </section>
 
-<section class="blocco contatti" id="contatti">
+<div class="variante" id="partner"><b>Sezione nuova · I partner.</b> Le figure le ho studiate io, guardando cosa serve intorno a uno studio di geometri con un'agenzia: diciotto, in quattro gruppi. I nomi li trovate voi.</div>
+<section class="blocco">
+  <p class="m">Partner</p>
+  <h2>Chi lavora con noi, quando serve.</h2>
+  <p class="intro">Una casa passa da molte mani, e alcuni lavori spettano ad altri professionisti. Te li presentiamo noi, e restiamo il tuo riferimento dall'inizio alla fine. <span class="dc">testi provvisori · nomi da trovare</span></p>
+  <div class="gruppi">
+    <div class="figure">
+      <h3>Progetto e calcoli <span>6</span></h3>
+      <ul>
+        <li><b>Ingegnere strutturista</b><span>Calcola e firma le strutture: cemento armato, acciaio, zona sismica.</span></li>
+        <li><b>Architetto</b><span>Firma il progetto degli edifici più grandi o di pregio.</span></li>
+        <li><b>Geologo</b><span>Studia il terreno prima di costruire.</span></li>
+        <li><b>Termotecnico</b><span>Calcola isolamento, riscaldamento e consumi.</span></li>
+        <li><b>Collaudatore</b><span>Controlla la struttura a lavori finiti.</span></li>
+        <li><b>Agronomo</b><span>Stima poderi e colture.</span></li>
+      </ul>
+    </div>
+    <div class="figure">
+      <h3>Cantiere e impianti <span>3</span></h3>
+      <ul>
+        <li><b>Impresa edile</b><span>Costruisce e ristruttura.</span></li>
+        <li><b>Impiantisti</b><span>Elettricista, idraulico, gas e clima: installano gli impianti e li certificano.</span></li>
+        <li><b>Coordinatore della sicurezza</b><span>Segue la sicurezza del cantiere quando lavorano più imprese.</span><span class="dc">può farlo anche lo studio: da chiarire</span></li>
+      </ul>
+    </div>
+    <div class="figure">
+      <h3>Compravendita e carte <span>5</span></h3>
+      <ul>
+        <li><b>Notaio</b><span>Firma l'atto di vendita e lo registra.</span></li>
+        <li><b>Mediatore creditizio</b><span>Ti aiuta a trovare il mutuo.</span></li>
+        <li><b>Certificatore energetico</b><span>Scrive l'attestato energetico della casa (APE).</span><span class="dc">in molti casi può farlo lo studio: da chiarire</span></li>
+        <li><b>Avvocato</b><span>Contratti complessi e liti.</span></li>
+        <li><b>Commercialista</b><span>Imposte e detrazioni.</span></li>
+      </ul>
+    </div>
+    <div class="figure">
+      <h3>Casa finita <span>4</span></h3>
+      <ul>
+        <li><b>Arredatore</b><span>Disegna gli interni e sceglie gli arredi.</span></li>
+        <li><b>Home stager</b><span>Prepara la casa per la vendita.</span></li>
+        <li><b>Fotografo</b><span>Fotografa la casa per l'annuncio.</span></li>
+        <li><b>Giardiniere</b><span>Progetta e cura il giardino.</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="noi">
+    <h3>Quello che resta in studio</h3>
+    <p>Progetto di case nuove e ristrutturazioni, pratiche in Comune, catasto.</p>
+    <p>Rilievi e confini, stime e perizie, successioni e volture, direzione dei lavori. <span class="dc">da confermare: li fate tutti?</span></p>
+  </div>
+</section>
+
+<section class="blocco scuro contatti" id="contatti">
   <p class="m">Contatti</p>
   <h2>Raccontaci la tua casa.</h2>
   <div class="azioni"><a class="btn" href="#">Chiama lo studio</a><a class="btn secondo" href="#">Scrivi su WhatsApp</a><span class="dc">telefono da confermare</span></div>
@@ -361,29 +443,50 @@ html:not(.js) .comando{display:none}
   <h2>Cosa stai guardando</h2>
   <h3>L'apertura</h3>
   <ul>
-    <li><strong>Subito</strong> si vede la prima immagine del filmato, ferma, e al centro il logo che si disegna a penna: una lettera dopo l'altra, poi il tetto e la riga sotto.</li>
-    <li><strong>Il disegno segue lo scaricamento vero del filmato.</strong> Non ha una velocità sua: va avanti man mano che il filmato arriva. Con una rete veloce si disegna in fretta, con una lenta più piano.</li>
-    <li><strong>Quando il filmato è pronto</strong> il logo è finito: va nella testata e il filmato parte, senza attese in mezzo.</li>
-    <li><strong>Nel filmato</strong> le linee del disegno si accendono sul foglio e si passa subito al cantiere, dove la casa viene costruita. Non c'è più la casa di luce che si alza dal foglio.</li>
+    <li><strong>Il logo si disegna sempre con il suo tempo</strong>, 1,7 secondi, qualunque sia la rete. Non rallenta e non si ferma: serve a tenere occupato l'occhio mentre arriva il resto.</li>
+    <li><strong>Sotto il logo c'è la linea di caricamento, da 0 a 100.</strong> È lei che segue lo scaricamento vero del filmato: con una rete lenta rallenta o si ferma, per esempio a 20, a 40, a 60, e poi riprende.</li>
+    <li><strong>Quando il logo è finito e la linea è a 100</strong>, il logo va nella testata e il filmato parte.</li>
+    <li><strong>Se il filmato è già pronto</strong>, la penna accelera: il logo intero in 0,9 secondi invece di 1,7. Così con una rete veloce nessuno aspetta il logo.</li>
+    <li><strong>Se dopo 15 secondi il filmato non è ancora pronto</strong>, la pagina non tiene nessuno fermo: mostra subito il testo con l'ultima immagine, e il filmato si può vedere con il tasto «Guarda». È una regola che ho messo io.</li>
   </ul>
-  <p>Con il tasto giallo «Prove» puoi fingere una rete lenta e vedere il logo che si disegna più piano.</p>
-  <p>Due regole che ho messo io, perché il disegno si veda bene: il primo tratto parte subito, anche prima che arrivi il primo pezzo di filmato; e la penna non corre mai più di tanto (il logo intero in non meno di 0,9 secondi), anche se il filmato è già tutto arrivato.</p>
-  <p>Il filmato ora dura 5,9 secondi invece di 8,5: ho tolto la casa che si alza dal foglio e la costruzione va un po' più veloce (1,2 volte). L'ultimo tratto, quando si entra in casa, ha la velocità di prima. L'effetto delle linee che si accendono è uno spezzone creato apposta partendo dalla prima immagine del nostro filmato. Non usa nessun pezzo del sito che mi hai mostrato come esempio.</p>
+  <p>Con il tasto giallo «Prove» puoi fingere una rete lenta: la linea si ferma a 20, a 40 e a 60, e il logo intanto si disegna lo stesso.</p>
+  <h3>Velocità, sempre a 1080</h3>
+  <ul>
+    <li><strong>Il filmato è sempre a 1080.</strong> La versione più piccola (720) non c'è più.</li>
+    <li><strong>È già un video vero</strong>, un file MP4 che parte da solo: non è una serie di immagini legate allo scorrimento. È la soluzione giusta per questa apertura.</li>
+    <li><strong>Due file, tutti e due a 1080:</strong> uno di qualità alta e uno un po' più leggero. Si parte dall'alto; si passa al leggero solo se con l'alto l'attesa supererebbe 4 secondi.</li>
+    <li><strong>Lo scaricamento parte subito</strong>, appena si apre la pagina. Prima c'era una piccola misura della rete che lo faceva aspettare: l'ho tolta, la velocità si misura sul filmato stesso mentre arriva.</li>
+    <li><strong>Il filmato non aspetta di essere arrivato tutto:</strong> parte quando il resto arriverà di sicuro in tempo, così non si ferma a metà.</li>
+    <li><strong>Dalla seconda visita</strong> il filmato è già nel telefono e parte subito (vale sull'anteprima all'indirizzo di Vercel).</li>
+  </ul>
+  <p>Tempi misurati il 9 dicembre 2026, dall'apertura della pagina alla partenza del filmato. Sono prove fatte al computer con il browser Chromium e una rete rallentata apposta: su un telefono vero i numeri possono cambiare.</p>
+  <div class="scorri"><table>
+    <tr><th>Rete</th><th>Telefono</th><th>Computer</th><th>Filmato usato</th></tr>
+    <tr><td>Veloce (quella di prova)</td><td>1,3 s</td><td>1,3 s</td><td>1080 alta</td></tr>
+    <tr><td>10 megabit</td><td>1,5 s</td><td>1,6 s</td><td>1080 alta</td></tr>
+    <tr><td>5 megabit</td><td>1,9 s</td><td>2,6 s</td><td>1080 alta</td></tr>
+    <tr><td>2,5 megabit</td><td>3,4 s</td><td>6,3 s</td><td>1080 più leggero</td></tr>
+    <tr><td>1,5 megabit</td><td>8,7 s</td><td>11,3 s</td><td>1080 più leggero</td></tr>
+  </table></div>
+  <p>In tutte queste prove il logo si è disegnato per intero senza fermarsi, e il filmato, una volta partito, non si è mai fermato a metà.</p>
   <h3>Le scelte già fatte</h3>
   <ul>
-    <li><strong>Sfondo «Quasi nero»</strong> (#06090F), al posto del blu di prima. Le scritte chiare staccano 17,2 : 1 e il rosso mattone 3,7 : 1 (calcolati con la formula usata per l'accessibilità).</li>
-    <li><strong>Riga sotto il logo: «Geometri · Immobiliare · Partner».</strong> Nella versione inglese del sito diventerà «Real estate».</li>
-    <li><strong>Logo disegnato a penna</strong>, la variante 02 che hai scelto tra le sei.</li>
-    <li><strong>Questa apertura è solo per la pagina iniziale.</strong> Nelle altre pagine, come l'elenco delle case, si arriva subito al contenuto.</li>
+    <li><strong>Fondo bianco puro e «Blu marina»</strong> (#0F1E38), il blu numero 4. Le scritte blu sul bianco staccano 16,6 : 1, le scritte chiare sul blu 14,4 : 1, il rosso mattone sul bianco 5,4 : 1 (calcolati con la formula usata per l'accessibilità).</li>
+    <li><strong>Riga sotto il logo: «Immobiliare · Progettazione»</strong>, la scrittura A. I file del logo sono rifatti con il blu nuovo.</li>
+    <li><strong>Lo studio progetta tutto:</strong> case nuove, ristrutturazioni, pratiche e catasto. Ho tolto il giallo «da confermare» da quei riquadri.</li>
+    <li><strong>Logo disegnato a penna</strong>, la variante 02.</li>
+    <li><strong>Questa apertura è solo per la pagina iniziale.</strong></li>
   </ul>
+  <h3>I partner</h3>
+  <p>Le diciotto figure vengono da una ricerca sulle regole: cosa può fare un geometra e cosa spetta ad altri (ingegnere per le strutture, geologo, notaio, imprese abilitate per gli impianti, e così via). Le fonti, con i link alle leggi, sono nel file <code>docs/ricerca/05-partner.md</code>. Sul sito vero una figura compare solo quando c'è il nome.</p>
   <h3>Cosa ti consiglio</h3>
-  <p><strong>Riquadri: variante 3.</strong> Sono i quattro riquadri che hai chiesto, si leggono in un colpo d'occhio e il fondo chiaro fa respirare dopo il filmato scuro. Come seconda scelta la 2, perché usa le tre parole del logo.</p>
+  <p><strong>Riquadri: variante 3.</strong> Sono i quattro riquadri che hai chiesto, si leggono in un colpo d'occhio, e i disegni a linee riprendono il tetto del logo. Come seconda scelta la 2, perché segue le due parole del logo.</p>
   <p>È il mio parere. Tutti i testi sono provvisori.</p>
 </section>
 </main>
 
-<footer class="piede">
-  <span>Studio Desideri · Geometri · Immobiliare · Partner · dal 1985</span>
+<footer class="piede scuro">
+  <span>Studio Desideri · Immobiliare · Progettazione · dal 1985</span>
   <span>Anteprima privata</span>
 </footer>
 
@@ -391,13 +494,10 @@ html:not(.js) .comando{display:none}
   <summary>Prove</summary>
   <div class="dentro">
     <p>Rete</p>
-    <div class="scelte"><button type="button" data-v="">Quella vera</button><button type="button" data-v="lenta">Lenta, per finta (5 secondi)</button></div>
+    <div class="scelte"><button type="button" data-v="">Quella vera</button><button type="button" data-v="lenta">Lenta, per finta: la linea si ferma a 20, 40 e 60</button></div>
     <p style="font-weight:400;margin:0">Ogni scelta fa ripartire l'apertura da capo.</p>
   </div>
 </details>
 
-<script>
-{{SCRIPT_FINE}}
-</script>
 </body>
 </html>
