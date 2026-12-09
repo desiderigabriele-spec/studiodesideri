@@ -20,6 +20,7 @@ Ogni proposta mostrata, con data, motivo, link e scelta fatta.
 | 9 dicembre 2026 | Logo su blu quasi nero con dieci terracotta (68–77), riga «PROGETTI & REAL ESTATE», nessuna frase | Il cliente chiede fondo blu quasi nero, dettagli in terracotta e varianti dal più acceso verso il rosso e il marrone (senza marrone vero sul blu) | Cartella [2026-12-08-logo/](2026-12-08-logo/) (`giro-10.html`) · pagina pubblicata: https://claude.ai/artifact/F6kRuuXq2WmiC9cE4AX7JM | **Scelta il 9 dicembre 2026: 75 · Mattone rosso #B8432F** su blu quasi nero #131B2B, scritte crema, con la riga «GEOMETRI · REAL ESTATE · PARTNER» al posto di «PROGETTI & REAL ESTATE» (avevo consigliato la 71). File del logo in `2026-12-08-logo/finale/` |
 | 9 dicembre 2026 | Logo su tre fondi scuri (blu, marrone, verde) con sei colori ben diversi per tetto e linea (78–95), riga «GEOMETRI · REAL ESTATE · PARTNER» | Il cliente ha scelto l'impostazione dei fondi scuri del giro 9 e trova i terracotta del giro 10 troppo simili | Cartella [2026-12-08-logo/](2026-12-08-logo/) (`giro-11.html`) · pagina pubblicata: https://claude.ai/artifact/Q6qfaHWnZzMp5HcXY8vqmt | **Scelta il 9 dicembre 2026: nessuno di questi.** Il cliente torna al giro 10 e sceglie 75 · Mattone rosso su blu quasi nero, con la riga «GEOMETRI · REAL ESTATE · PARTNER» (vedi sotto) |
 | 9 dicembre 2026 | Pagina iniziale con il logo scelto: il logo si disegna al centro mentre il filmato si carica, poi va nella testata; nel filmato il disegno sul foglio si accende, si alza come una casa di luce e si posa sul terreno (spezzone rifatto con Higgsfield, stima 20 crediti); sfondo più scuro in quattro toni da provare e riga del logo REAL ESTATE o IMMOBILIARE da provare; quattro varianti della sezione «quello che facciamo» con i riquadri vendere, comprare, affittare, progettare o ristrutturare | Il cliente: il filmato non sempre si carica in fretta, meglio tenere l'immagine ferma e mostrare il logo; gli piaceva l'effetto del progetto che dal foglio va sulla casa; non gli piace la scritta «cosa vuoi fare», vuole una presentazione di quello che facciamo con 4 riquadri | Cartella [2026-12-09-home/](2026-12-09-home/) · pagina pubblicata: https://claude.ai/artifact/LNQW1tMqZCwtxhK3oJGa2e · su Vercel: https://studiodesideri.vercel.app/home/ | In attesa. Consiglio: partenza A (prima il logo, poi il disegno e il filmato) e variante 3 · Riquadri chiari con il disegno; seconda scelta variante 2 · Tre parti come il logo |
+| 9 dicembre 2026 | Sei varianti del logo che si compone mentre il sito carica | Il cliente: «varianti di animazione del logo che si compone, con la linea o un tipo di caricamento che funziona e dà l'impressione che carichi, che si compongano le lettere e le linee» | [2026-12-09-logo-animato/](2026-12-09-logo-animato/) · https://claude.ai/artifact/Tp9zDu7M6KvCL5tS7jT58M | In attesa. Consigliata la 01 «La linea porta le lettere», seconda la 02 «Disegnato a penna» |
 
 ## Tavola dei marchi in Adobe Express
 
@@ -144,6 +145,24 @@ Proposta del 9 dicembre 2026. La pagina principale dell'anteprima non è cambiat
 - **Provato** (versione con il filmato v5, 9 dicembre 2026) con Chromium a 390 × 844 e 1440 × 900: partenza A, partenza B, rete lenta, «Salta», «Rivedi», riduci movimento; nessun errore, nessuno scorrimento di lato. Riprovata dopo le scelte di sfondo e riga (partenza A, «Rivedi», riduci movimento). **Non provato su un iPhone vero.**
 - **Pagina pubblicata:** https://claude.ai/artifact/LNQW1tMqZCwtxhK3oJGa2e
 - **Scelta:** sfondo «Quasi nero» e riga IMMOBILIARE scelti il 9 dicembre 2026. In attesa: partenza A o B, variante dei riquadri, durata del filmato.
+
+## Cosa c'è nella cartella 2026-12-09-logo-animato
+
+Proposta del 9 dicembre 2026. Solo confronto: la pagina iniziale di prova non è cambiata.
+
+- `index.html`: sei varianti una sotto l'altra, ognuna con il tasto «Rivedi». In alto si sceglie la rete finta (veloce, media, lenta con qualche fermata) per vedere ogni variante con un'attesa corta o lunga.
+  1. **La linea porta le lettere**: la linea sotto il nome è il caricamento; dove passa, la lettera sale. Alla fine tetto, comignolo, data, riga.
+  2. **Disegnato a penna**: le lettere tracciate nel contorno una dopo l'altra, poi piene; la linea avanza insieme.
+  3. **Il tetto si chiude**: le due falde partono dai lati e si incontrano in cima a caricamento finito.
+  4. **Il livello**: il logo c'è subito, spento; un filo rosso lo accende da sinistra a destra.
+  5. **La quota**: una linea di misura con il numero in percentuale, al posto della riga sotto; alla fine arriva la riga.
+  6. **Un corso alla volta**: il logo viene su a strisce dal basso, come i corsi di un muro.
+- **Come funziona:** ogni variante riceve un numero da 0 a 1 (quanto è arrivato) e si disegna di conseguenza; sul sito quel numero sarà lo scaricamento vero del filmato. Il segno non corre mai più di tutto il logo in 1,2 secondi, così si vede comporsi anche con la rete veloce. Le scritte del logo sono divise in lettere dal codice (8, 6 e 28 pezzi). Con «riduci movimento» il logo compare già fatto.
+- Tutto scritto qui, nessuna libreria e niente preso da fuori. Caratteri in `fonts/` (gli stessi del logo). Colori del marchio con il fondo «Quasi nero».
+- `strumenti/`: `modello.html`, `animazioni.js`, `monta.py` (montaggio: `python3 monta.py`).
+- **Provato** con Chromium a 390 × 844 e 1440 × 900: le sei varianti dall'inizio alla fine, nessun errore, nessuno scorrimento di lato. **Non provato su un iPhone vero.**
+- **Pagina pubblicata:** https://claude.ai/artifact/Tp9zDu7M6KvCL5tS7jT58M
+- **Scelta:** in attesa.
 
 ## Anteprima su Vercel
 

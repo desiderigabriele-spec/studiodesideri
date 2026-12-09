@@ -78,6 +78,7 @@ I riferimenti di legge sono in [ricerca/01-regole.md](ricerca/01-regole.md).
 | 47 | Riga sotto il logo | **Scelto il 9 dicembre 2026: «GEOMETRI · IMMOBILIARE · PARTNER».** In inglese sarà REAL ESTATE (punto 48). File del logo e pagina di prova aggiornati |
 | 48 | Sito in più lingue (detto dal cliente il 9 dicembre 2026): la lingua si sceglie mentre appare il logo, pensando anche agli stranieri, e la riga sotto il logo si traduce. Le traduzioni si fanno alla fine, con i testi definitivi | Deciso il principio. Da decidere alla fine: quali lingue; come si traduce «Geometri» (non ha una parola uguale in inglese); se il nome «Studio Desideri» resta sempre uguale (consigliato); se sulla carta, i timbri e l'insegna c'è un solo logo, quello italiano (consigliato). Proposta collegata al punto 47: in italiano IMMOBILIARE, in inglese REAL ESTATE |
 | 49 | L'apertura con il logo e il filmato si vede solo nella pagina iniziale (detto dal cliente il 9 dicembre 2026). Nelle altre pagine, per esempio l'elenco delle case in vendita, no: si arriva subito al contenuto. Se uno torna alla pagina iniziale, la rivede | Deciso. Da fare quando ci saranno le altre pagine |
+| 50 | Quale animazione del logo che si compone mentre il sito carica (sei varianti) | Da scegliere. Proposta in `proposte/2026-12-09-logo-animato/`. Consigliata la 01. Dopo la scelta va messa nella pagina iniziale al posto dell'animazione di adesso |
 
 ---
 
