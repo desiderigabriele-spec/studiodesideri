@@ -76,6 +76,8 @@ I riferimenti di legge sono in [ricerca/01-regole.md](ricerca/01-regole.md).
 | 45 | Lo spezzone nuovo passa anche sulla pagina principale (ora ha ancora il filmato v4)? | Da decidere insieme al resto della proposta |
 | 46 | Sfondo «blu quasi sul nero»: quale dei quattro toni (Blu notte #131B2B di prima, Blu inchiostro #0E1420, Blu mezzanotte #0A0F18, Quasi nero #06090F) | Da scegliere guardando `/home/` (tasto «Prove»). Consigliato Blu mezzanotte. Dopo la scelta si rifanno i file del logo con il fondo nuovo |
 | 47 | Riga sotto il logo: «GEOMETRI · REAL ESTATE · PARTNER» (com'è nei file del logo) oppure «GEOMETRI · IMMOBILIARE · PARTNER» | Da scegliere. Consigliato IMMOBILIARE. Dopo la scelta si rifanno i file del logo e i testi |
+| 48 | Sito in più lingue (detto dal cliente il 9 dicembre 2026): la lingua si sceglie mentre appare il logo, pensando anche agli stranieri, e la riga sotto il logo si traduce. Le traduzioni si fanno alla fine, con i testi definitivi | Deciso il principio. Da decidere alla fine: quali lingue; come si traduce «Geometri» (non ha una parola uguale in inglese); se il nome «Studio Desideri» resta sempre uguale (consigliato); se sulla carta, i timbri e l'insegna c'è un solo logo, quello italiano (consigliato). Proposta collegata al punto 47: in italiano IMMOBILIARE, in inglese REAL ESTATE |
+| 49 | L'apertura con il logo e il filmato si vede solo nella pagina iniziale (detto dal cliente il 9 dicembre 2026). Nelle altre pagine, per esempio l'elenco delle case in vendita, no: si arriva subito al contenuto. Se uno torna alla pagina iniziale, la rivede | Deciso. Da fare quando ci saranno le altre pagine |
 
 ---
 
