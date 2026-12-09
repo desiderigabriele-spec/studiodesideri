@@ -72,6 +72,8 @@ I riferimenti di legge sono in [ricerca/01-regole.md](ricerca/01-regole.md).
 | 41 | Riga sotto il logo: punto piccolo «·» (com'è ora) o punto grosso «•» tra GEOMETRI, REAL ESTATE e PARTNER | Da scegliere |
 | 42 | Partenza A o B dell'apertura, e quale delle quattro varianti dei riquadri | Da scegliere. Proposta in `proposte/2026-12-09-home/` |
 | 43 | Versione del logo per la carta bianca (scritte blu, tetto mattone) | Proposta in `proposte/2026-12-08-logo/finale/logo-per-fondi-chiari.svg`, da vedere |
+| 44 | Il filmato con lo spezzone nuovo dura 8,5 secondi invece di 7: va bene, o si accorcia (lo spezzone più veloce, oppure il resto)? | Da decidere guardando `/home/` |
+| 45 | Lo spezzone nuovo passa anche sulla pagina principale (ora ha ancora il filmato v4)? | Da decidere insieme al resto della proposta |
 
 ---
 

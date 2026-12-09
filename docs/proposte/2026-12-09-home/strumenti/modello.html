@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#131B2B">
 <title>Studio Desideri · apertura con il logo e riquadri</title>
-<meta name="claude:search" content="Prova della pagina iniziale del sito di Studio Desideri, geometri, real estate e partner: il logo si disegna al centro mentre il filmato si carica, poi va nella testata; il disegno sul foglio si accende e si alza verso il terreno; quattro varianti della sezione che presenta i servizi con i riquadri vendere, comprare, affittare, progettare e ristrutturare casa.">
+<meta name="claude:search" content="Prova della pagina iniziale del sito di Studio Desideri, geometri, real estate e partner: il logo si disegna al centro mentre il filmato si carica, poi va nella testata; il disegno sul foglio si accende, si alza come una casa di luce e si posa sul terreno; quattro varianti della sezione che presenta i servizi con i riquadri vendere, comprare, affittare, progettare e ristrutturare casa.">
 <script>
 /* Scelte della prova (solo in questa proposta): ?modo=b fa partire il filmato appena è pronto; ?rete=lenta finge una rete lenta. */
 window.PROVA=(function(){ var q=new URLSearchParams(location.search); return {modo:q.get('modo')==='b'?'b':'a', lenta:q.get('rete')==='lenta'}; })();
@@ -76,8 +76,8 @@ h1,h2,h3{font-family:var(--titoli);font-weight:500;text-wrap:balance}
 
 /* ---------- APERTURA ----------
    1. Subito: la prima immagine del filmato (ferma) e il logo che si disegna al centro. Intanto il filmato si scarica.
-   2. Quando il filmato è pronto: il logo va nella testata e il disegno sul foglio si accende (il foglio resta com'è).
-   3. Il disegno si stacca dal foglio e vola sul terreno, mentre il filmato parte.
+   2. Quando il filmato è pronto: il logo va nella testata.
+   3. Il filmato parte. L'effetto del disegno che si accende, si alza dal foglio e atterra sul terreno è dentro il filmato.
    Senza JavaScript, con «riduci movimento» o con il risparmio dati: logo già nella testata e ultima immagine con il testo. */
 .apertura{position:relative;height:100vh;height:100svh;min-height:36rem;overflow:hidden;background:var(--notte)}
 .quadro{position:absolute;left:0;right:0;top:var(--testata);bottom:calc(var(--banda) + env(safe-area-inset-bottom,0px));overflow:hidden}
@@ -120,19 +120,6 @@ h1,h2,h3{font-family:var(--titoli);font-weight:500;text-wrap:balance}
 .carica i{display:block;height:100%;background:var(--cotto);transform-origin:0 50%;transform:scaleX(0);transition:transform .3s linear}
 .vola .carica{animation:none;opacity:0}
 
-/* Il disegno sul foglio. Questo livello ha le misure del fotogramma (1920 × 1080 oppure 1080 × 1920) e la pagina
-   lo mette esattamente sopra l'immagine. Dentro: la pianta e la facciata, prese dal disegno vero sul foglio. */
-.disegno{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
-.disegno img{position:absolute;max-width:none;opacity:0}
-.disegno .linee{filter:drop-shadow(0 0 2px rgba(255,236,205,.95)) drop-shadow(0 0 10px rgba(240,150,100,.85)) drop-shadow(0 0 26px rgba(184,67,47,.8));will-change:transform,opacity}
-@keyframes accendi{0%{opacity:0;clip-path:inset(100% 0 0 0)}100%{opacity:1;clip-path:inset(0 0 0 0)}}
-.accende .disegno .linee{animation:accendi var(--acc,.7s) ease forwards}
-.accende .disegno .fa{animation-delay:calc(var(--acc,.7s) * .35)}
-/* si alza: la pianta si stende sul terreno, la facciata si mette in piedi sopra; poi svaniscono nel filmato */
-.alza .disegno .linee{animation:none;opacity:1;clip-path:none;transition:transform 1.25s cubic-bezier(.4,0,.2,1)}
-.alza .disegno .pi{transform:var(--verso-pi)}
-.alza .disegno .fa{transform:var(--verso-fa)}
-.svanisce .disegno .linee{opacity:0;transition:transform 1.25s cubic-bezier(.4,0,.2,1),opacity .7s ease 1.3s}
 
 /* Alla fine del filmato: poche parole e due pulsanti */
 .chiusa{position:absolute;left:0;right:0;top:var(--testata);bottom:calc(var(--banda) + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--bordo) clamp(1.5rem,5svh,3.5rem);transition:opacity .7s ease .25s,transform .7s cubic-bezier(.2,.7,.2,1) .25s}
@@ -250,17 +237,14 @@ html:not(.js) .comando{display:none}
 <section class="apertura" id="apertura" aria-label="Presentazione">
   <div class="quadro" id="quadro">
     <!-- Filmato illustrativo, senza audio. Origine e licenza in docs/CREDITI.md -->
-    <video id="filmato" muted playsinline preload="auto" disablepictureinpicture aria-label="Presentazione: due mani tengono il disegno di una casa davanti a un terreno in collina; sul terreno nascono le fondamenta, i muri e la casa finita, poi si entra in salotto."></video>
+    <video id="filmato" muted playsinline preload="auto" disablepictureinpicture aria-label="Presentazione: due mani tengono il disegno di una casa davanti a un terreno in collina; il disegno si accende, si alza dal foglio come una casa di luce e si posa sul terreno; lì nascono le fondamenta, i muri e la casa finita, poi si entra in salotto."></video>
     <!-- La prima immagine del filmato: resta ferma finché il filmato non parte -->
     <img class="prima" id="prima" alt="" decoding="async">
     <img class="fine" id="ultima" alt="Il salotto di una casa in collina, al tramonto." decoding="async">
     <noscript><picture>
-      <source media="(max-aspect-ratio: 1/1)" srcset="film/fine-verticale.webp">
-      <img class="fine" src="film/fine-orizzontale.webp" alt="Il salotto di una casa in collina, al tramonto.">
+      <source media="(max-aspect-ratio: 1/1)" srcset="film/fine-verticale-v5.webp">
+      <img class="fine" src="film/fine-orizzontale-v5.webp" alt="Il salotto di una casa in collina, al tramonto.">
     </picture></noscript>
-    <div class="disegno" id="disegno" aria-hidden="true">
-      <img class="linee pi" id="d-pi" alt=""><img class="linee fa" id="d-fa" alt="">
-    </div>
     <script>
 {{SCRIPT_FILM}}
     </script>
@@ -385,13 +369,13 @@ html:not(.js) .comando{display:none}
   <h3>L'apertura</h3>
   <ul>
     <li><strong>Subito</strong> si vede la prima immagine del filmato, ferma, e il logo che si disegna al centro. La linea sotto il logo dice quanto filmato è già arrivato.</li>
-    <li><strong>Quando il filmato è pronto</strong> il logo va nella testata e il disegno sul foglio si accende. Il foglio resta com'è.</li>
-    <li><strong>Poi</strong> il disegno si stacca dal foglio e vola sul terreno: la pianta si stende dove nasceranno le fondamenta, la facciata si alza lì sopra. Intanto il filmato parte.</li>
+    <li><strong>Quando il filmato è pronto</strong> il logo va nella testata e il filmato parte.</li>
+    <li><strong>Nel filmato</strong> il disegno sul foglio si accende, la casa si alza dal foglio fatta di linee di luce, vola sul terreno e si posa dove nasceranno le fondamenta. Poi il filmato continua come prima.</li>
   </ul>
   <p>Con il tasto giallo «Prove» puoi scegliere due modi di partire e fingere una rete lenta, per vedere l'attesa.</p>
-  <p>L'effetto del foglio è fatto con le linee vere del nostro disegno, prese dal primo fotogramma. Non usa nessun pezzo del sito che mi hai mostrato come esempio.</p>
+  <p>L'effetto del foglio è uno spezzone nuovo, creato apposta partendo da due immagini del nostro filmato: la prima (il foglio in mano) e quella dello scavo. Sostituisce il primo secondo del filmato di prima, che ora dura 8,5 secondi invece di 7. Non usa nessun pezzo del sito che mi hai mostrato come esempio.</p>
   <h3>Cosa ti consiglio</h3>
-  <p><strong>Partenza A, «Prima il logo».</strong> Il logo ha il tempo di farsi vedere e l'attesa sembra voluta. Con la B il filmato parte prima, ma il logo e il foglio si vedono per meno tempo.</p>
+  <p><strong>Partenza A, «Prima il logo».</strong> Il logo ha il tempo di farsi vedere e l'attesa sembra voluta. Con la B il filmato parte prima, ma il logo si vede per meno tempo.</p>
   <p><strong>Riquadri: variante 3.</strong> Sono i quattro riquadri che hai chiesto, si leggono in un colpo d'occhio e il fondo chiaro fa respirare dopo il filmato scuro. Come seconda scelta la 2, perché usa le tre parole del logo.</p>
   <p>È il mio parere. Tutti i testi sono provvisori.</p>
 </section>
@@ -406,7 +390,7 @@ html:not(.js) .comando{display:none}
   <summary>Prove</summary>
   <div class="dentro">
     <p>Come parte il filmato</p>
-    <div class="scelte"><button type="button" data-k="modo" data-v="a">A · Prima il logo, poi il disegno e il filmato</button><button type="button" data-k="modo" data-v="b">B · Il filmato parte appena è pronto</button></div>
+    <div class="scelte"><button type="button" data-k="modo" data-v="a">A · Prima il logo, poi il filmato</button><button type="button" data-k="modo" data-v="b">B · Il filmato parte appena è pronto</button></div>
     <p>Rete</p>
     <div class="scelte"><button type="button" data-k="rete" data-v="">Quella vera</button><button type="button" data-k="rete" data-v="lenta">Lenta, per finta (5 secondi di attesa)</button></div>
     <p style="font-weight:400;margin:0">Ogni scelta fa ripartire l'apertura da capo.</p>

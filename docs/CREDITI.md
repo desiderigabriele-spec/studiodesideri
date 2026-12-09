@@ -57,7 +57,7 @@ Schermate piccole usate solo nella pagina delle proposte, per mostrare da dove v
 ## Filmato di apertura
 
 Usato in `proposte/2026-12-08-esperienza/film/` (fotogrammi), in `proposte/2026-12-08-presentazione/film/` (gli stessi spezzoni uniti in un filmato di 7 secondi senza audio, orizzontale e verticale, salvato in due formati, AV1 e H.264, in tre livelli di qualità (alta, media e leggera a 720p); preparati con ffmpeg) e in `proposte/2026-12-08-dieci-soluzioni/img/` (sei immagini ferme prese da quei filmati).
-Dal 9 dicembre 2026 anche in `proposte/2026-12-09-home/`: lo stesso filmato (la cartella `film` è un collegamento a quella della presentazione) e quattro immagini trasparenti con le linee del disegno sul foglio (`img/linee-*.png`), ricavate dal primo fotogramma del nostro filmato con lo script `strumenti/linee.py` (Pillow e NumPy, usati solo sul computer di lavoro). L'idea del progetto che dal foglio va sul terreno viene da un video di un altro sito che il cliente ha mostrato come esempio: di quel video non è stato preso niente, né immagini né codice.
+Dal 9 dicembre 2026 in `proposte/2026-12-09-home/film/` c'è il filmato v5: lo stesso filmato, con i primi 0,9 secondi sostituiti da uno spezzone nuovo (il disegno si accende, la casa si alza dal foglio fatta di linee di luce e si posa sul terreno). Lo spezzone è stato creato il 9 dicembre 2026 con Higgsfield (modello MAGI-2 di Sand AI, 4 secondi, 1080p, senza audio), dall'account dello studio, su nostra descrizione e partendo da due immagini del nostro filmato (20 crediti: orizzontale e verticale). Poi è stato velocizzato e unito al resto con ffmpeg; lo scarto di inquadratura è stato misurato con OpenCV (licenza Apache 2.0, usato solo sul computer di lavoro). L'idea viene da un video di un altro sito che il cliente ha mostrato come esempio: di quel video non è stato preso niente, né immagini né codice.
 
 | Cosa | Come è fatto | Licenza |
 |---|---|---|
@@ -73,7 +73,7 @@ Da sapere:
 
 ## Codice di terzi
 
-Nessuno, per ora. Le proposte sono HTML, CSS e poco JavaScript scritti a mano, compresi il film che avanza con lo scorrimento, la presentazione che parte da sola, le dieci schermate di scelta e l'apertura con il logo che si disegna e il disegno che vola (proposta del 9 dicembre 2026).
+Nessuno, per ora. Le proposte sono HTML, CSS e poco JavaScript scritti a mano, compresi il film che avanza con lo scorrimento, la presentazione che parte da sola, le dieci schermate di scelta e l'apertura con il logo che si disegna (proposta del 9 dicembre 2026).
 Se nel sito definitivo servirà una libreria, entra qui prima di essere usata. GSAP si usa solo dopo il tuo sì.
 
 ## Fonti della ricerca
