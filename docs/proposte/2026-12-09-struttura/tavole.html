@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F1E38">
+<title>Studio Desideri · struttura 1 · Tre tavole</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* PROPOSTA 1 · TRE TAVOLE
+   L'idea: ogni pratica edilizia ha tre disegni (stato di fatto, stato sovrapposto, stato di progetto).
+   La pagina è fatta allo stesso modo: com'è la tua casa, cosa cambia con noi, come sarà alla fine.
+   In basso resta sempre il cartiglio, il riquadro che nei disegni tecnici dice chi, cosa, quale tavola. */
+
+/* la tavola: un foglio con la squadratura (la cornice sottile dei disegni) e la linguetta in alto */
+.tavola{position:relative}
+.tavola .foglio{position:relative;border:1px solid var(--ink);margin-inline:calc(var(--bordo) * .5);padding:clamp(2.5rem,7vw,4.5rem) calc(var(--bordo) * .5) clamp(2.25rem,6vw,4rem)}
+@media (min-width:56rem){ .tavola .foglio{max-width:calc(var(--larg) + 4rem);margin-inline:auto;padding-inline:3rem} }
+.tavola .ling{position:absolute;top:-1px;left:-1px;background:var(--ink);color:var(--fondo);font:600 var(--t1)/1 var(--testo);letter-spacing:.14em;text-transform:uppercase;padding:.55rem .8rem}
+.tavola .ling b{font-weight:600;color:var(--cotto)}
+.tavola:not(.scuro) .ling b{color:#F0A58F}
+.tavola .blocco+.blocco{margin-top:clamp(3rem,8vw,5rem);padding-top:clamp(2.5rem,7vw,4rem);border-top:1px solid var(--ln)}
+
+/* indice delle tre tavole */
+.indice{border-top:1px solid var(--notte);margin-top:2rem}
+.indice a{display:grid;grid-template-columns:auto 1fr auto;gap:.9rem 1.1rem;align-items:center;padding:1.1rem 0;border-bottom:1px solid var(--filo);text-decoration:none;min-height:88px}
+.indice .n{font:600 var(--t1)/1 var(--testo);letter-spacing:.14em;color:var(--mattone);writing-mode:vertical-rl;transform:rotate(180deg)}
+.indice .nome{font:500 var(--t4)/1.15 var(--titoli)}
+.indice .cosa{display:block;font-size:var(--t2);color:var(--ardesia);margin-top:.15rem}
+.indice svg{width:74px;height:56px}
+.indice a:hover .nome{color:var(--mattone)}
+@media (min-width:56rem){ .indice{display:grid;grid-template-columns:repeat(3,1fr);gap:0 2.5rem;border-top:0} .indice a{grid-template-columns:auto 1fr;border-top:1px solid var(--notte);align-items:start;padding-top:1.4rem} .indice svg{grid-column:1 / -1;width:150px;height:112px;margin-top:.5rem} }
+
+/* la pianta con quattro stanze: ogni stanza è una situazione */
+.pianta-box{display:grid;gap:1.75rem;margin-top:1.75rem}
+@media (min-width:56rem){ .pianta-box{grid-template-columns:minmax(0,26rem) 1fr;gap:3.5rem;align-items:start} }
+.pianta{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:1fr 1.1fr;border:5px solid var(--notte);aspect-ratio:1 / .92;background:#fff;position:relative;margin-top:.9rem}
+.st{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:.7rem .75rem;min-height:44px;transition:background .25s}
+.st .l{font:600 .75rem/1 var(--testo);letter-spacing:.14em;color:var(--mattone)}
+.st .nome{font:500 var(--t3)/1.15 var(--titoli);margin-top:.3rem}
+.st-a{border-right:3px solid var(--notte);border-bottom:3px solid var(--notte)}
+.st-b{border-bottom:3px solid var(--notte)}
+.st-c{border-right:3px solid var(--notte)}
+/* le porte: un vuoto nel muro e l'arco dell'anta, come si disegnano in pianta */
+.st::before{content:"";position:absolute;background:#fff;z-index:1}
+.st::after{content:"";position:absolute;width:26px;height:26px;border:1px solid var(--notte);z-index:1}
+.st-a::before{right:-3px;top:22%;width:3px;height:26px} .st-a::after{right:0;top:22%;border-width:0 0 1px 1px;border-radius:0 0 0 100%}
+.st-b::before{bottom:-3px;right:24%;height:3px;width:26px} .st-b::after{bottom:0;right:24%;border-width:1px 0 0 1px;border-radius:100% 0 0 0}
+.st-c::before{right:-3px;bottom:20%;width:3px;height:26px} .st-c::after{right:0;bottom:20%;border-width:1px 0 0 1px;border-radius:100% 0 0 0}
+.st-d::before{right:10%;top:-3px;height:3px;width:26px;display:none} .st-d::after{display:none}
+.pianta::after{content:"";position:absolute;right:9%;bottom:-5px;width:30px;height:5px;background:var(--sup);z-index:2}
+.pianta::before{content:"";position:absolute;right:9%;bottom:-35px;width:30px;height:30px;border:1px solid var(--notte);border-width:0 0 1px 1px;border-radius:0 0 0 100%;z-index:2;pointer-events:none}
+.pianta{margin-bottom:44px}
+.st[aria-pressed="true"]{background:var(--crema) repeating-linear-gradient(45deg,rgba(184,67,47,.2) 0 1px,transparent 1px 8px)}
+.st[aria-pressed="true"]::before{background:var(--crema)}
+.st:hover{background-color:var(--sup)}
+.st[aria-pressed="true"]:hover{background-color:var(--crema)}
+.sit{display:none}
+.sit.su{display:block}
+.sit blockquote{font:500 var(--t4)/1.3 var(--titoli);border-left:3px solid var(--mattone);padding-left:1rem;margin-block:1.1rem}
+.sit cite{display:block;font:400 var(--t1)/1.4 var(--testo);color:var(--ardesia);margin-top:.5rem;font-style:normal}
+
+/* Catasto e Comune: due fogli veri, uno sopra l'altro; toccando passa davanti l'altro */
+.fogli{position:relative;margin-top:2rem;display:grid;gap:0;max-width:40rem}
+.fg{position:relative;background:#fff;border:1px solid var(--notte);padding:1.15rem 1.15rem 1.3rem;width:86%;box-shadow:0 6px 18px rgba(15,30,56,.10);transition:transform .35s,box-shadow .35s;display:block}
+.fg .tipo{font:600 var(--t1)/1 var(--testo);letter-spacing:.14em;text-transform:uppercase;color:var(--mattone)}
+.fg .nome{font:500 var(--t5)/1.1 var(--titoli);display:block;margin:.5rem 0 .6rem}
+.fg .serve{display:block;font-weight:600;margin-bottom:.3rem}
+.fg-1{transform:rotate(-1.4deg);z-index:2}
+.fg-2{justify-self:end;margin-top:-.8rem;transform:rotate(1.1deg);z-index:1;background:var(--crema)}
+.fogli.giro .fg-1{z-index:1} .fogli.giro .fg-2{z-index:2;transform:rotate(1.1deg) translateY(-.6rem)}
+@media (min-width:56rem){ .fg{width:56%} .fg-2{margin-top:-5rem;padding-left:26%} }
+
+/* TAVOLA 2 · stato sovrapposto: le carte sopra la realtà */
+.sovra{margin-top:1.75rem;display:grid;gap:1.25rem}
+@media (min-width:56rem){ .sovra{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:3rem;align-items:center} }
+.sovra svg{width:100%;height:auto;border:1px solid var(--riga);background:var(--blu)}
+.sovra .reale{opacity:var(--v,1)}
+.sovra .diff{opacity:clamp(0,calc((var(--v,1) - .45) * 2.2),1)}
+.cursore{display:grid;gap:.5rem}
+.cursore label{font-weight:600}
+.cursore input{width:100%;height:44px;accent-color:var(--cotto);margin:0}
+.cursore .capi{display:flex;justify-content:space-between;font-size:var(--t1);color:var(--grigio)}
+.legenda{display:grid;gap:.55rem;margin-top:.5rem;font-size:var(--t2)}
+.legenda span{display:grid;grid-template-columns:2.2rem 1fr;gap:.7rem;align-items:center}
+.legenda i{height:0;border-top:3px solid var(--cotto)}
+.legenda .g i{border-top:3px dashed var(--giallo)}
+
+/* i quattro passi sulla linea di quota */
+.passi{margin-top:1.75rem;border-left:1px solid var(--ln);margin-left:.4rem}
+.passi li{position:relative;padding:0 0 1.6rem 1.6rem}
+.passi li:last-child{padding-bottom:0}
+.passi li::before{content:"";position:absolute;left:-7px;top:.7rem;width:13px;height:1px;background:var(--ink);transform:rotate(-55deg)}
+.passi .n{font:600 var(--t1)/1 var(--testo);letter-spacing:.14em;color:var(--et)}
+.passi .nome{font:500 var(--t4)/1.2 var(--titoli);display:block;margin:.25rem 0 .2rem}
+.passi .chi{font-size:var(--t1);color:var(--sec);display:block;margin-top:.3rem}
+@media (min-width:56rem){ .passi{border-left:0;border-top:1px solid var(--ln);margin-left:0;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem} .passi li{padding:1.4rem 0 0} .passi li::before{left:0;top:-1px} }
+
+/* quello che facciamo: qui va la sezione già fatta (variante da scegliere); in questa proposta è in forma di elenco di tavola */
+.elenco{margin-top:1.5rem;border-top:1px solid var(--ln)}
+.elenco li{display:grid;grid-template-columns:2.4rem 1fr;gap:.2rem .5rem;padding:1rem 0;border-bottom:1px solid var(--ln)}
+.elenco .l{font:600 var(--t1)/1.7 var(--testo);letter-spacing:.14em;color:var(--et)}
+.elenco .nome{font:500 var(--t4)/1.2 var(--titoli)}
+.elenco .d{grid-column:2;color:var(--sec)}
+@media (min-width:56rem){ .elenco{display:grid;grid-template-columns:1fr 1fr;gap:0 3rem} }
+
+/* tempi e costi: sempre due colonne, da noi e dagli uffici */
+.due{margin-top:1.5rem;display:grid;border:1px solid var(--notte)}
+.due>div{padding:1.1rem}
+.due>div+div{border-top:1px solid var(--notte);background:var(--sup)}
+.due h4{font:600 var(--t1)/1.3 var(--testo);letter-spacing:.12em;text-transform:uppercase;color:var(--mattone);margin-bottom:.6rem}
+.due li{padding:.35rem 0;border-bottom:1px solid var(--filo);display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
+.due li:last-child{border-bottom:0}
+@media (min-width:44rem){ .due{grid-template-columns:1fr 1fr} .due>div+div{border-top:0;border-left:1px solid var(--notte)} }
+
+/* le persone: chi risponde, chi firma, chi vende */
+.chi{margin-top:1.5rem;display:grid;gap:0;border-top:1px solid var(--notte)}
+.chi li{display:grid;grid-template-columns:5.2rem 1fr;gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--filo);align-items:start}
+.chi .foto{aspect-ratio:4 / 5;background:var(--sup);border:1px dashed var(--ardesia);display:flex;align-items:center;justify-content:center;font-size:.6875rem;text-align:center;color:var(--ardesia);padding:.3rem;line-height:1.25}
+.chi .ruolo{font:600 var(--t1)/1.2 var(--testo);letter-spacing:.12em;text-transform:uppercase;color:var(--mattone)}
+.chi .nome{font:500 var(--t4)/1.2 var(--titoli);display:block;margin:.3rem 0}
+.franco{margin-top:1.75rem;border-left:3px solid var(--mattone);padding:.2rem 0 .2rem 1.1rem;max-width:36rem}
+.franco p+p{margin-top:.5rem}
+
+/* dal 1985: una quota vera, lunga quanto gli anni dello studio */
+.anni{margin-top:2rem}
+.anni .capi{display:flex;justify-content:space-between;font:500 var(--t5)/1 var(--titoli);margin-bottom:.5rem}
+
+/* chiusura: il cartiglio grande */
+.cartone{border:1px solid var(--crema);margin-top:2rem;display:grid;grid-template-columns:1fr 1fr}
+.cartone>div{padding:.9rem 1rem;border-bottom:1px solid var(--riga)}
+.cartone>div:nth-child(odd){border-right:1px solid var(--riga)}
+.cartone .k{display:block;font:600 .75rem/1 var(--testo);letter-spacing:.14em;text-transform:uppercase;color:var(--grigio);margin-bottom:.4rem}
+.cartone .v{font:500 var(--t4)/1.15 var(--titoli)}
+.cartone .tutta{grid-column:1 / -1;border-right:0!important}
+.cartone .azioni{display:grid;gap:.7rem;border-bottom:0}
+.cartone .azioni .btn,.cartone .azioni .btn-l{width:100%}
+@media (min-width:56rem){ .cartone{grid-template-columns:repeat(4,1fr)} .cartone>div{border-right:1px solid var(--riga)} .cartone .azioni{grid-template-columns:repeat(3,1fr)} }
+
+/* il cartiglio in basso: sempre visibile, dice in che tavola sei e porta il pulsante */
+.cartiglio{position:fixed;left:0;right:0;bottom:0;z-index:50;height:calc(var(--barra) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:#fff;border-top:2px solid var(--notte);display:grid;grid-template-columns:1fr auto auto}
+.cartiglio .dove{padding:.55rem .9rem;display:flex;flex-direction:column;justify-content:center;min-width:0;border-right:1px solid var(--notte)}
+.cartiglio .dove small{font:600 .6875rem/1 var(--testo);letter-spacing:.14em;text-transform:uppercase;color:var(--mattone)}
+.cartiglio .dove b{font:500 var(--t3)/1.15 var(--titoli);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:.25rem}
+.cartiglio .wa{width:56px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--notte)}
+.cartiglio .wa svg{width:26px;height:26px}
+.cartiglio .btn{border-radius:0;height:100%;padding-inline:1.1rem}
+@media (min-width:56rem){ .cartiglio{left:auto;right:1.5rem;bottom:1.5rem;width:27rem;border:2px solid var(--notte);box-shadow:0 10px 30px rgba(15,30,56,.18)} body{padding-bottom:0} }
+</style>
+</head>
+<body>
+<a class="vai" href="#tav1">Vai al contenuto</a>
+<header class="testata"><div class="dentro">
+  <a href="#cima" aria-label="Studio Desideri, inizio pagina"><img src="logo/logo-per-fondi-chiari.svg" alt="Studio Desideri" width="180" height="80"></a>
+  <nav aria-label="Le tre tavole"><a href="#tav1">1 · Com'è</a><a href="#tav2">2 · Cosa cambia</a><a href="#tav3">3 · Come sarà</a><a href="#contatti">Contatti</a></nav>
+</div></header>
+<button class="note-btn" type="button" aria-pressed="false">Note</button>
+
+<main id="cima">
+<section class="apertura" data-nota="apertura">
+  <span class="film">Qui parte il filmato già approvato</span>
+  <div class="dentro">
+    <p class="et">Dal 1985 · Lamporecchio, Toscana</p>
+    <h1 class="tit7" style="margin-top:.6rem">Dal progetto alla casa.</h1>
+    <p class="sub">Immobiliare e progettazione, con una rete di partner di fiducia.</p>
+    <div class="azioni"><a class="btn" href="#contatti">Chiama lo studio</a><a class="btn-l" href="#indice">Guarda le tre tavole</a></div>
+  </div>
+</section>
+
+<section class="sez" id="indice" data-nota="indice"><div class="dentro">
+  <p class="et">Come leggere questo sito</p>
+  <h2 class="tit6" style="margin-top:.7rem">Ogni casa, per noi, sta in tre disegni.</h2>
+  <p class="intro" style="margin-top:1rem">Quando portiamo una pratica in Comune presentiamo tre tavole: com'è la casa oggi, cosa cambia, come sarà. Questo sito è fatto allo stesso modo.</p>
+  <div class="indice">
+    <a href="#tav1"><span class="n">Tav. 1</span><span><span class="nome">Stato di fatto</span><span class="cosa">Com'è la tua casa, adesso</span></span>
+      <svg viewBox="0 0 74 56" fill="none" stroke="#0F1E38" aria-hidden="true"><rect x="6" y="8" width="62" height="40" stroke-width="2.5"/><path d="M36 8v22M6 30h30M36 30h10M54 30h14" stroke-width="1.5"/></svg></a>
+    <a href="#tav2"><span class="n">Tav. 2</span><span><span class="nome">Stato sovrapposto</span><span class="cosa">Cosa cambia, con noi</span></span>
+      <svg viewBox="0 0 74 56" fill="none" stroke="#0F1E38" aria-hidden="true"><rect x="6" y="8" width="62" height="40" stroke-width="2.5"/><path d="M6 30h30M54 30h14" stroke-width="1.5"/><path d="M36 8v22M36 30h10" stroke="#C99700" stroke-width="2.5" stroke-dasharray="4 3"/><path d="M44 8v22M44 30h10" stroke="#B8432F" stroke-width="2.5"/></svg></a>
+    <a href="#tav3"><span class="n">Tav. 3</span><span><span class="nome">Stato di progetto</span><span class="cosa">Come sarà, alla fine</span></span>
+      <svg viewBox="0 0 74 56" fill="none" stroke="#0F1E38" aria-hidden="true"><rect x="6" y="8" width="62" height="40" stroke-width="2.5"/><path d="M44 8v22M6 30h30M44 30h10M54 30h14" stroke-width="1.5"/></svg></a>
+  </div>
+</div></section>
+
+<!-- TAVOLA 1 -->
+<section class="sez chiaro tavola" id="tav1" data-tav="1" data-nome="Stato di fatto">
+ <div class="foglio">
+  <span class="ling">Tav. 1 <b>di 3</b> · Stato di fatto</span>
+  <div class="blocco" data-nota="stanze">
+    <h2 class="tit6">Com'è la tua casa, adesso.</h2>
+    <p class="intro" style="margin-top:.9rem">Scegli la stanza che ti riguarda.</p>
+    <div class="pianta-box">
+      <div>
+        <div class="quota" aria-hidden="true"><i></i>quattro situazioni<i></i></div>
+        <div class="pianta" role="group" aria-label="Scegli la tua situazione">
+          <button class="st st-a" type="button" aria-pressed="true" data-s="vendo"><span class="l">A</span><span class="nome">Vendo</span></button>
+          <button class="st st-b" type="button" aria-pressed="false" data-s="compro"><span class="l">B</span><span class="nome">Compro</span></button>
+          <button class="st st-c" type="button" aria-pressed="false" data-s="carte"><span class="l">C</span><span class="nome">Sistemo le carte</span></button>
+          <button class="st st-d" type="button" aria-pressed="false" data-s="costruisco"><span class="l">D</span><span class="nome">Costruisco o ristrutturo</span></button>
+        </div>
+      </div>
+      <div aria-live="polite">
+        <div class="sit su pila" id="s-vendo">
+          <p class="et">Stanza A</p>
+          <h3 class="tit5">Vendi una casa di famiglia.</h3>
+          <blockquote>«La mia paura sono i tempi.»<cite>Una persona che stava vendendo, su un forum di compravendite. <span class="dc">citazione: da decidere se tenerla</span></cite></blockquote>
+          <p>Prima di metterla in vendita guardiamo le carte: planimetria, Catasto, permessi. Così i problemi escono adesso, e non davanti al notaio.</p>
+          <p>Poi la vendita la segue l'agenzia. <span class="dc">quando apre l'agenzia</span></p>
+          <a class="btn-t" href="#tav2">Vai alla tavola 2: cosa controlliamo</a>
+        </div>
+        <div class="sit pila" id="s-compro">
+          <p class="et">Stanza B</p>
+          <h3 class="tit5">Compri casa.</h3>
+          <blockquote>«L'ho scoperto ieri sera per caso, stamattina sarei andato a firmare la proposta d'acquisto.»<cite>Un compratore, su un forum di compravendite. <span class="dc">citazione: da decidere se tenerla</span></cite></blockquote>
+          <p>Ti diciamo cosa stai comprando prima che tu firmi: cosa abbiamo controllato, cosa c'è da sistemare e cosa non abbiamo potuto vedere.</p>
+          <a class="btn-t" href="#tav2">Vai alla tavola 2: la scheda di controllo</a>
+        </div>
+        <div class="sit pila" id="s-carte">
+          <p class="et">Stanza C</p>
+          <h3 class="tit5">Devi mettere in regola le carte.</h3>
+          <blockquote>«Non ho le idee molto chiare. Pensavo che dovesse solo adeguare la planimetria.»<cite>Un proprietario, su un forum di compravendite. <span class="dc">citazione: da decidere se tenerla</span></cite></blockquote>
+          <p>Una successione, il Catasto da aggiornare, una veranda mai dichiarata. Ti diciamo in parole semplici cosa serve, in che ordine e chi lo fa.</p>
+          <a class="btn-t" href="#tav2">Vai alla tavola 2: i quattro passi</a>
+        </div>
+        <div class="sit pila" id="s-costruisco">
+          <p class="et">Stanza D</p>
+          <h3 class="tit5">Costruisci o ristrutturi.</h3>
+          <p>Dal primo disegno alle pratiche in Comune, fino al Catasto a lavori finiti. Il progetto lo facciamo noi.</p>
+          <p>Per le strutture, gli impianti e il cantiere ti presentiamo i professionisti e le imprese con cui lavoriamo.</p>
+          <a class="btn-t" href="#tav3">Vai alla tavola 3: cosa hai in mano alla fine</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="blocco" data-nota="fogli">
+    <p class="et">La prima cosa da sapere</p>
+    <h3 class="tit5" style="margin-top:.6rem;max-width:20em">Catasto e Comune non sono la stessa cosa.</h3>
+    <div class="fogli" id="fogli">
+      <button class="fg fg-1" type="button" aria-label="Catasto: porta davanti questo foglio">
+        <span class="tipo">Foglio 1</span><span class="nome">Catasto</span>
+        <span class="serve">Serve per le tasse.</span>
+        Dice di chi è la casa e com'è fatta secondo il Fisco. Si aggiorna con una pratica del geometra.
+      </button>
+      <button class="fg fg-2" type="button" aria-label="Comune: porta davanti questo foglio">
+        <span class="tipo">Foglio 2</span><span class="nome">Comune</span>
+        <span class="serve">Serve per i permessi.</span>
+        Dice cosa era stato autorizzato a costruire, e cosa è stato cambiato con un permesso.
+      </button>
+    </div>
+    <p style="margin-top:1.5rem;max-width:34em"><strong>Una casa può essere a posto in uno e non nell'altro.</strong> Noi li guardiamo tutti e due, e poi li confrontiamo con la casa vera.</p>
+  </div>
+ </div>
+</section>
+
+<!-- TAVOLA 2 -->
+<section class="sez scuro tavola" id="tav2" data-tav="2" data-nome="Stato sovrapposto">
+ <div class="foglio">
+  <span class="ling">Tav. 2 <b>di 3</b> · Stato sovrapposto</span>
+  <div class="blocco" data-nota="sovra">
+    <h2 class="tit6">Cosa cambia, con noi.</h2>
+    <p class="intro" style="margin-top:.9rem">Mettiamo le carte sopra la casa vera. Dove non coincidono, lo vedi subito.</p>
+    <div class="sovra" id="sovra">
+      <svg viewBox="0 0 340 250" role="img" aria-label="Disegno di esempio: la pianta sulle carte e la casa vera, una sopra l'altra. Un muro è in un punto diverso e c'è una veranda che sulle carte non c'è.">
+        <g fill="none" stroke="#F3EEE4" stroke-width="1.4" opacity=".75">
+          <rect x="40" y="40" width="220" height="140"/><path d="M150 40v84M40 124h110M150 124h30M210 124h50"/>
+        </g>
+        <g class="reale" fill="none" stroke="#F3EEE4" stroke-width="3.2">
+          <rect x="40" y="40" width="220" height="140"/><path d="M40 124h110M210 124h50"/>
+        </g>
+        <g class="diff" fill="none" stroke-width="3.2">
+          <path d="M150 40v84M150 124h30" stroke="#F2C230" stroke-dasharray="7 5"/>
+          <path d="M180 40v84M180 124h30" stroke="#E3866C"/>
+          <path d="M260 124h46v56h-46" stroke="#E3866C"/>
+          <path d="M260 124h46v56h-46z" fill="rgba(227,134,108,.16)" stroke="none"/>
+        </g>
+        <g font-family="Raleway,sans-serif" font-size="10" font-weight="600" letter-spacing="1" fill="#A9B1BF">
+          <text x="40" y="28">ESEMPIO · NON È UNA CASA VERA</text>
+          <g class="diff"><text x="266" y="200" fill="#E3866C">VERANDA</text></g>
+        </g>
+      </svg>
+      <div>
+        <div class="cursore">
+          <label for="v">Sovrapponi le carte alla casa</label>
+          <input id="v" type="range" min="0" max="100" value="100" aria-describedby="vcapi">
+          <div class="capi" id="vcapi"><span>Solo le carte</span><span>Carte e casa insieme</span></div>
+        </div>
+        <div class="legenda">
+          <span class="g"><i></i>Giallo tratteggiato: sulle carte c'è, nella casa no.</span>
+          <span><i></i>Rosso: nella casa c'è, sulle carte no.</span>
+        </div>
+        <p class="nota-p" style="margin-top:.9rem">Giallo e rosso sono i colori tradizionali dei disegni delle pratiche edilizie.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="blocco" data-nota="scheda">
+    <p class="et">Poi te lo scriviamo</p>
+    <h3 class="tit5" style="margin-top:.6rem;max-width:20em">Cosa abbiamo controllato. E anche cosa no.</h3>
+    <p style="margin-top:.8rem;max-width:34em;color:var(--sec)">Ogni controllo finisce in una scheda di una pagina, con tre gruppi.</p>
+    <article class="scheda" style="margin-top:1.5rem">
+      <header><span>Scheda di controllo</span><span class="dc">esempio · voci da confermare</span></header>
+      <div class="gr ok"><h4><span class="segno"></span>Controllato</h4><ul>
+        <li>La planimetria del Catasto, confrontata con la casa</li>
+        <li>I permessi trovati in Comune</li>
+        <li>Proprietari e dati del Catasto</li></ul></div>
+      <div class="gr da"><h4><span class="segno"></span>Da sistemare</h4><ul>
+        <li>Veranda chiusa senza permesso<small>Cosa serve, quanto tempo, quanto costa: scritto qui.</small></li></ul></div>
+      <div class="gr no"><h4><span class="segno"></span>Non controllato</h4><ul>
+        <li>Impianti<small>Li controlla un impiantista: te lo presentiamo noi.</small></li><li>Strutture e fondazioni<small>Le controlla un ingegnere: te lo presentiamo noi.</small></li><li>Confini sul terreno<small>Serve un rilievo a parte.</small></li></ul></div>
+      <footer>Controllo sui documenti, fatto dal geometra dello studio iscritto all'Albo <span class="dc">nome e numero</span>. Non sostituisce l'atto del notaio.</footer>
+    </article>
+  </div>
+
+  <div class="blocco" data-nota="passi">
+    <p class="et">Come lavoriamo</p>
+    <h3 class="tit5" style="margin-top:.6rem">Quattro passi. Il primo è una telefonata.</h3>
+    <ol class="passi">
+      <li><span class="n">01</span><span class="nome">La telefonata</span>Ci dici cosa devi fare con la casa. Ti diciamo cosa serve per cominciare.<span class="chi">La fai tu · <span class="dc">gratuita?</span></span></li>
+      <li><span class="n">02</span><span class="nome">Il sopralluogo</span>Veniamo a vedere la casa e la misuriamo.<span class="chi">Lo facciamo noi</span></li>
+      <li><span class="n">03</span><span class="nome">Le carte</span>Le chiediamo al Comune e al Catasto.<span class="chi">I tempi qui dipendono dagli uffici, non da noi</span></li>
+      <li><span class="n">04</span><span class="nome">La scheda</span>Ti scriviamo cosa c'è, cosa manca e quanto costa sistemarlo.<span class="chi">Lo facciamo noi · <span class="dc">passi da confermare</span></span></li>
+    </ol>
+  </div>
+
+  <div class="blocco" data-nota="facciamo">
+    <p class="et">Quello che facciamo</p>
+    <h3 class="tit5" style="margin-top:.6rem">Immobiliare e progettazione, nello stesso studio.</h3>
+    <ul class="elenco">
+      <li><span class="l">A</span><span class="nome">Vendere casa</span><span class="d">Prima controlliamo le carte, poi la mettiamo in vendita. <span class="dc">quando apre l'agenzia</span></span></li>
+      <li><span class="l">B</span><span class="nome">Comprare casa</span><span class="d">Ti diciamo cosa stai comprando, prima che tu firmi.</span></li>
+      <li><span class="l">C</span><span class="nome">Pratiche e Catasto</span><span class="d">Le carte della casa, in regola.</span></li>
+      <li><span class="l">D</span><span class="nome">Progettare o ristrutturare</span><span class="d">Dal disegno alle pratiche in Comune, fino al Catasto.</span></li>
+    </ul>
+    <p class="nota-p" style="margin-top:1rem">Qui va la sezione «Quello che facciamo» che hai già visto: resta da scegliere la variante.</p>
+  </div>
+ </div>
+</section>
+
+<!-- TAVOLA 3 -->
+<section class="sez tavola" id="tav3" data-tav="3" data-nome="Stato di progetto">
+ <div class="foglio">
+  <span class="ling">Tav. 3 <b>di 3</b> · Stato di progetto</span>
+  <div class="blocco" data-nota="mano">
+    <h2 class="tit6">Come sarà, alla fine.</h2>
+    <p class="intro" style="margin-top:.9rem">Alla fine del lavoro hai in mano queste cose. Sempre scritte.</p>
+    <ul class="elenco">
+      <li><span class="l">01</span><span class="nome">La scheda di controllo</span><span class="d">Controllato, da sistemare, non controllato.</span></li>
+      <li><span class="l">02</span><span class="nome">Le planimetrie aggiornate</span><span class="d">Uguali alla casa vera.</span></li>
+      <li><span class="l">03</span><span class="nome">Il preventivo, riga per riga</span><span class="d">Prima di cominciare, non dopo.</span></li>
+      <li><span class="l">04</span><span class="nome">Un numero solo da chiamare</span><span class="d">Dall'inizio alla fine parli con le stesse persone.</span></li>
+    </ul>
+  </div>
+
+  <div class="blocco" data-nota="tempi">
+    <p class="et">Tempi e costi</p>
+    <h3 class="tit5" style="margin-top:.6rem;max-width:20em">Te li diciamo prima. Divisi in due.</h3>
+    <div class="due">
+      <div><h4>Dipende da noi</h4><ul>
+        <li><span>Sopralluogo e misure</span><span class="dc">giorni</span></li>
+        <li><span>Scheda di controllo</span><span class="dc">giorni</span></li>
+        <li><span>Preventivo scritto</span><span class="dc">prezzi «da»</span></li></ul></div>
+      <div><h4>Dipende dagli uffici</h4><ul>
+        <li><span>Copie dei permessi in Comune</span><span class="dc">tempi tipici</span></li>
+        <li><span>Risposta a una pratica</span><span class="dc">tempi tipici</span></li></ul>
+        <p class="nota-p" style="margin-top:.7rem">Questi tempi non li decidiamo noi. Ti diciamo prima cosa aspettarti, e ti avvisiamo quando si muove qualcosa.</p></div>
+    </div>
+  </div>
+
+  <div class="blocco" data-nota="persone">
+    <p class="et">Chi firma</p>
+    <h3 class="tit5" style="margin-top:.6rem">Tre persone. Ognuna fa la sua parte.</h3>
+    <ul class="chi">
+      <li><span class="foto">foto vera da fare</span><span><span class="ruolo">Risponde al telefono</span><span class="nome">Il fondatore</span>Ha aperto lo studio nel 1985. Oggi ti ascolta e segue il lavoro. <span class="dc">nome</span></span></li>
+      <li><span class="foto">foto vera da fare</span><span><span class="ruolo">Misura, controlla e firma</span><span class="nome">Il geometra</span>È iscritto all'Albo dei Geometri. <span class="dc">nome e numero d'Albo</span></span></li>
+      <li><span class="foto">foto vera da fare</span><span><span class="ruolo">Vende</span><span class="nome">L'agente immobiliare</span>Segue la vendita, con un incarico separato. <span class="dc">quando apre l'agenzia</span></span></li>
+    </ul>
+    <div class="franco">
+      <p><strong>Chi controlla la casa non è chi la vende.</strong> Te lo diciamo noi per primi. E abbiamo tre regole:</p>
+      <ol class="regole">
+        <li>La scheda è tua. La puoi portare a un'altra agenzia o al tuo notaio.</li>
+        <li>Il controllo ha il suo prezzo, staccato dalla vendita.</li>
+        <li>Non devi decidere niente sul momento.</li>
+      </ol>
+      <p><span class="dc">regole proposte: le decide lo studio, con commercialista e Collegio</span></p>
+    </div>
+  </div>
+
+  <div class="blocco" data-nota="anni">
+    <p class="et">Dal 1985</p>
+    <div class="anni">
+      <div class="capi"><span>1985</span><span>2026</span></div>
+      <div class="quota"><i></i>41 anni<i></i></div>
+    </div>
+    <p style="margin-top:1.2rem;max-width:34em">Lo studio è nato nel 1985, a Lamporecchio. <span class="dc">continuità e sede da confermare</span></p>
+    <p style="margin-top:1rem"><a class="btn-t" href="#contatti">I professionisti e le imprese con cui lavoriamo</a> <span class="dc">sezione partner già fatta</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="sez scuro" id="contatti" data-nota="chiusura"><div class="dentro">
+  <p class="et">La prossima tavola</p>
+  <h2 class="tit6" style="margin-top:.7rem">La prossima è la tua.</h2>
+  <p class="intro" style="margin-top:.9rem">Dicci cosa devi fare con la casa. Al resto pensiamo dopo, insieme.</p>
+  <div class="cartone">
+    <div><span class="k">Committente</span><span class="v">Tu</span></div>
+    <div><span class="k">Oggetto</span><span class="v">La tua casa</span></div>
+    <div><span class="k">Studio</span><span class="v">Desideri, dal 1985</span></div>
+    <div><span class="k">Risponde</span><span class="v">Una persona <span class="dc">orari</span></span></div>
+    <div class="tutta azioni">
+      <a class="btn" href="#contatti">Chiama lo studio <span class="dc">numero</span></a>
+      <a class="btn-l" href="#contatti">Scrivi su WhatsApp</a>
+      <a class="btn-l" href="#contatti">Fai controllare la tua casa</a>
+    </div>
+  </div>
+  <p class="sotto-btn">«Fai controllare la tua casa» apre un modulo di tre domande: dov'è la casa, cosa devi fare, un recapito.</p>
+  <div class="dopo"><h3>Cosa succede dopo</h3><ul>
+    <li>Ti risponde una persona dello studio. <span class="dc">orari · entro quanto</span></li>
+    <li>Ti dice cosa serve per cominciare, e cosa no.</li>
+    <li>Se vuoi, fissate il sopralluogo. Niente impegni prima.</li></ul></div>
+</div></section>
+<footer class="pie"><div class="dentro"><span>Studio Desideri · Lamporecchio (PT) <span class="dc">indirizzo, partita IVA, Albo</span></span><span>Privacy · Cookie</span></div></footer>
+</main>
+
+<div class="cartiglio" role="region" aria-label="Dove sei e contatto rapido">
+  <div class="dove"><small id="c-tav">Studio Desideri</small><b id="c-nome">Dal 1985</b></div>
+  <a class="wa" href="#contatti" aria-label="Scrivi su WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="#0F1E38" stroke-width="1.6" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 19L4 20z" stroke-linejoin="round"/><path d="M9.2 8.6c-.3 1 .3 2.6 1.7 4s3 2 4 1.700" stroke-linecap="round"/></svg></a>
+  <a class="btn" href="#contatti">Chiama lo studio</a>
+</div>
+
+<script src="note-testi.js"></script>
+<script src="note.js"></script>
+<script>
+/* scelta della stanza */
+(function(){
+  var st=document.querySelectorAll('.st');
+  st.forEach(function(b){ b.addEventListener('click',function(){
+    st.forEach(function(x){ x.setAttribute('aria-pressed', x===b ? 'true':'false'); });
+    document.querySelectorAll('.sit').forEach(function(s){ s.classList.toggle('su', s.id==='s-'+b.dataset.s); });
+  }); });
+  /* i due fogli: toccando passa davanti l'altro */
+  var f=document.getElementById('fogli');
+  f.querySelectorAll('.fg').forEach(function(b,i){ b.addEventListener('click',function(){ f.classList.toggle('giro', i===1 ? true : false); }); });
+  /* il cursore del sovrapposto */
+  var v=document.getElementById('v'), s=document.getElementById('sovra');
+  function agg(){ s.style.setProperty('--v', v.value/100); }
+  v.addEventListener('input',agg); agg();
+  /* il cartiglio dice in che tavola sei */
+  var ct=document.getElementById('c-tav'), cn=document.getElementById('c-nome');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){
+      var t=e.target.dataset.tav;
+      ct.textContent = t ? 'Tav. '+t+' di 3' : 'Studio Desideri';
+      cn.textContent = t ? e.target.dataset.nome : (e.target.id==='contatti' ? 'La prossima è la tua' : 'Dal 1985');
+    } }); },{rootMargin:'-45% 0px -50% 0px'});
+    document.querySelectorAll('.tavola,.apertura,#indice,#contatti').forEach(function(x){ io.observe(x); });
+  }
+})();
+</script>
+</body>
+</html>

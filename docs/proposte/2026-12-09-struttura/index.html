@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F1E38">
+<title>Studio Desideri · tre proposte di struttura</title>
+<meta name="claude:search" content="Tre proposte di struttura per la pagina iniziale del sito di Studio Desideri, immobiliare e progettazione, geometri dal 1985. In alto quattro linguette: la guida e le tre proposte da scorrere come pagine vere (Tre tavole, Il sopralluogo, Il metro), su telefono o computer. La guida spiega la ricerca di psicologia della scelta e di scrittura con le fonti, confronta le proposte e dà un consiglio. Fondo bianco, blu marina e mattone; i dati da confermare sono in giallo.">
+<link rel="stylesheet" href="base.css">
+<style>
+body{padding-bottom:0;background:var(--sup)}
+html{scroll-padding-top:64px}
+.capo{position:sticky;top:0;z-index:60;background:var(--notte);color:var(--crema);border-bottom:1px solid var(--riga)}
+.capo .riga{display:flex;align-items:stretch;gap:0;max-width:72rem;margin-inline:auto;overflow-x:auto;scrollbar-width:none}
+.capo .riga::-webkit-scrollbar{display:none}
+.lg{flex:1 1 auto;min-width:0;min-height:52px;padding:.5rem .55rem;display:flex;flex-direction:column;justify-content:center;gap:.15rem;border-right:1px solid var(--riga);color:var(--grigio);white-space:nowrap}
+.lg small{font:600 .625rem/1 var(--testo);letter-spacing:.1em;text-transform:uppercase}
+.lg b{font:500 .9375rem/1.1 var(--titoli);color:var(--crema)}
+@media (min-width:30rem){ .lg{padding:.5rem .9rem} .lg small{font-size:.6875rem;letter-spacing:.14em} .lg b{font-size:var(--t2)} }
+.lg[aria-selected="true"]{background:var(--crema);color:var(--mattone)}
+.lg[aria-selected="true"] b{color:var(--notte)}
+.vista{display:none}
+.vista.su{display:block}
+
+/* le proposte: pagine vere dentro un riquadro */
+.prova{height:calc(100dvh - 53px);flex-direction:column;background:#DDE0E6}
+.vista.prova.su{display:flex}
+.prova .strum{display:none;gap:.5rem;align-items:center;justify-content:center;padding:.6rem;font-size:var(--t1)}
+.prova .strum button{min-height:44px;padding:.3rem .9rem;border:1px solid var(--notte);font-weight:600;background:#fff}
+.prova .strum button[aria-pressed="true"]{background:var(--notte);color:var(--crema)}
+.prova iframe{flex:1;width:100%;border:0;background:#fff;min-height:0}
+@media (min-width:56rem){ .prova .strum{display:flex} .prova.tel iframe{flex:1;width:390px;margin:0 auto 1rem;border:1px solid var(--notte);box-shadow:0 12px 40px rgba(15,30,56,.25)} }
+
+/* la guida */
+.guida{background:#fff}
+.guida .col{max-width:46rem;margin-inline:auto;padding:2.5rem var(--bordo) 4rem}
+.guida h1{font:500 var(--t6)/1.08 var(--titoli);text-wrap:balance}
+.guida h2{font:500 var(--t5)/1.15 var(--titoli);margin-top:3.25rem;padding-top:1.5rem;border-top:1px solid var(--notte);text-wrap:balance}
+.guida h3{font:500 var(--t4)/1.2 var(--titoli);margin-top:1.75rem}
+.guida p,.guida li{max-width:40em}
+.guida p{margin-top:.9rem}
+.guida ul.p,.guida ol.p{margin-top:.9rem;padding-left:1.2rem;list-style:disc}
+.guida ol.p{list-style:decimal}
+.guida ul.p li,.guida ol.p li{margin-top:.45rem;padding-left:.2rem}
+.guida a{color:var(--mattone);text-underline-offset:.2em}
+.guida .fonte{font-size:var(--t1);color:var(--ardesia)}
+.sommario{margin-top:1.5rem;display:grid;gap:.6rem}
+.carta{display:block;width:100%;text-align:left;border:1px solid var(--notte);padding:1.1rem 1.1rem 1.2rem;background:#fff}
+.carta .n{font:600 var(--t1)/1 var(--testo);letter-spacing:.14em;text-transform:uppercase;color:var(--mattone)}
+.carta .t{font:500 var(--t5)/1.1 var(--titoli);display:block;margin:.45rem 0 .4rem}
+.carta .apri{display:block;margin-top:.7rem;font-weight:600;text-decoration:underline;text-underline-offset:.25em}
+.carta.cons{background:var(--crema)}
+.reg{margin-top:1.25rem;border-top:1px solid var(--filo)}
+.reg li{padding:1rem 0;border-bottom:1px solid var(--filo);display:grid;grid-template-columns:2.2rem 1fr;gap:.2rem .6rem;max-width:none}
+.reg .k{font:500 var(--t4)/1.1 var(--titoli);color:var(--mattone)}
+.reg b{display:block}
+.reg .fonte{grid-column:2;display:block;margin-top:.3rem}
+.no li{padding:.8rem 0 .8rem 1.6rem;border-bottom:1px solid var(--filo);position:relative;max-width:none}
+.no li::before{content:"";position:absolute;left:.1rem;top:1.45rem;width:.9rem;height:2px;background:var(--mattone)}
+.scal{counter-reset:s;margin-top:.8rem}
+.scal li{counter-increment:s;position:relative;padding:.45rem 0 .45rem 2.2rem;border-bottom:1px solid var(--filo)}
+.scal li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:.5rem;font:600 var(--t1)/1.6 var(--testo);letter-spacing:.08em;color:var(--mattone)}
+.scal small{display:block;color:var(--ardesia);font-size:var(--t1)}
+.pc{display:grid;gap:.8rem;margin-top:1rem}
+.pc>div{padding:.9rem 1rem;background:var(--sup)}
+.pc h4{font:600 var(--t1)/1.2 var(--testo);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem}
+.pc .contro h4{color:var(--mattone)}
+.pc li{padding:.2rem 0;max-width:none}
+@media (min-width:44rem){ .pc{grid-template-columns:1fr 1fr} }
+.tab{width:100%;border-collapse:collapse;margin-top:1.25rem;font-size:var(--t1)}
+.tab th,.tab td{padding:.6rem .4rem;border-bottom:1px solid var(--filo);text-align:center;vertical-align:middle}
+.tab th:first-child,.tab td:first-child{text-align:left;font-weight:600}
+.tab thead th{font:600 .75rem/1.2 var(--testo);letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--notte)}
+.liv{display:inline-flex;gap:3px}
+.liv i{width:10px;height:10px;border:1px solid var(--notte)}
+.liv i.su{background:var(--notte)}
+.serve li{padding:.9rem 0 .9rem 2.4rem;border-bottom:1px solid var(--filo);position:relative;max-width:none}
+.serve li::before{content:"";position:absolute;left:.2rem;top:1.05rem;width:1.2rem;height:1.2rem;border:1.5px solid var(--notte)}
+.apri-d{margin-top:1rem;border:1px solid var(--notte)}
+.apri-d summary{min-height:52px;padding:.8rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-weight:600;cursor:pointer;list-style:none}
+.apri-d summary::-webkit-details-marker{display:none}
+.apri-d summary::after{content:"+";font:500 1.5rem/1 var(--titoli);color:var(--mattone)}
+.apri-d[open] summary::after{content:"−"}
+.apri-d[open] summary{border-bottom:1px solid var(--notte)}
+.apri-d>div{padding:0 1rem 1rem}
+.apri-d .reg{margin-top:0;border-top:0}
+.scatola{margin-top:1.25rem;padding:1rem 1.1rem;border-left:3px solid var(--mattone);background:var(--crema)}
+.scatola p:first-child{margin-top:0}
+</style>
+</head>
+<body>
+<div class="capo"><div class="riga" role="tablist" aria-label="Guida e proposte">
+  <button class="lg" role="tab" aria-selected="true" data-v="guida"><small>Parti da qui</small><b>Guida</b></button>
+  <button class="lg" role="tab" aria-selected="false" data-v="tavole"><small>Proposta 1</small><b>Tre tavole</b></button>
+  <button class="lg" role="tab" aria-selected="false" data-v="sopralluogo"><small>Proposta 2</small><b>Il sopralluogo</b></button>
+  <button class="lg" role="tab" aria-selected="false" data-v="metro"><small>Proposta 3</small><b>Il metro</b></button>
+</div></div>
+
+<div class="vista guida su" id="v-guida"><div class="col">
+  <p class="et">Studio Desideri · 9 dicembre 2026</p>
+  <h1 style="margin-top:.7rem">Tre modi di costruire la pagina iniziale.</h1>
+  <p class="intro">Colori, logo e filmato restano quelli che hai scelto. Qui cambia lo scheletro: quali sezioni, in che ordine, con quale disposizione.</p>
+
+  <div class="scatola">
+    <p><strong>Come guardarle.</strong> Tocca le linguette in alto: ogni proposta è una pagina vera, da scorrere e toccare. Dentro ogni pagina c'è il pulsante <strong>Note</strong>: spiega ogni sezione e dice da dove viene l'idea.</p>
+    <p>I riquadri <span class="dc">gialli</span> sono dati che mancano. I testi sono provvisori: li scriviamo dopo che hai scelto la struttura.</p>
+  </div>
+
+  <div class="sommario">
+    <button class="carta" data-v="tavole"><span class="n">Proposta 1</span><span class="t">Tre tavole</span>La pagina è fatta come una pratica edilizia: com'è la casa, cosa cambia, come sarà.<span class="apri">Apri la proposta 1</span></button>
+    <button class="carta" data-v="sopralluogo"><span class="n">Proposta 2</span><span class="t">Il sopralluogo</span>La pagina fa tre domande, come al primo incontro, e si riscrive con le risposte.<span class="apri">Apri la proposta 2</span></button>
+    <button class="carta" data-v="metro"><span class="n">Proposta 3</span><span class="t">Il metro</span>Un metro corre lungo la pagina: gli anni della casa, le regole che sono cambiate, lo studio dal 1985.<span class="apri">Apri la proposta 3</span></button>
+  </div>
+
+  <h2 id="ricerca">Cosa ho studiato prima di disegnare</h2>
+  <p>Quattro ricerche: psicologia della scelta, scrittura e vendita, disposizioni di altri siti, leggi sull'edilizia. Gli studi sono stati letti alla fonte, non nei riassunti che girano. Per ognuno: cosa dice, su quante persone, e se ha retto quando altri l'hanno rifatto. Il documento completo, con tutti i link, è nel progetto: cartella <code>docs/ricerca/06-struttura</code>.</p>
+  <p><strong>Una cosa onesta sulla parola «neuromarketing».</strong> Per un sito come questo non c'è nessuna misura sul cervello. E anche dove c'è, non vince. In uno studio su 37 pubblicità, i questionari normali prevedevano il risultato meglio di ogni misura sul cervello presa da sola (<a href="https://journals.sagepub.com/doi/10.1509/jmr.13.0593">Venkatraman e altri, 2015</a>). Quello che si può usare davvero è la psicologia del comportamento, più le prove con persone vere.</p>
+  <p><strong>Un limite che vale per tutto.</strong> Nessuno di questi studi è stato fatto su uno studio di geometri di paese. Sono ipotesi ragionevoli. Si controllano in un modo solo: facendo provare la pagina a cinque persone e contando le telefonate.</p>
+
+  <details class="apri-d"><summary>Le 12 regole che reggono, e che ho usato</summary><div>
+    <ol class="reg" id="regole"></ol>
+  </div></details>
+  <details class="apri-d"><summary>8 cose famose che ho lasciato fuori</summary><div>
+    <p>Si leggono in ogni manuale di vendita. Controllate sulle fonti, non reggono, o non c'entrano con uno studio di geometri.</p>
+    <ul class="no" id="fuori"></ul>
+  </div></details>
+
+  <h2 id="comune">Cosa c'è in tutte e tre</h2>
+  <ul class="p">
+    <li><strong>L'apertura con il filmato</strong>, com'è adesso. Nelle prove c'è l'ultima immagine ferma, per non appesantire.</li>
+    <li><strong>La scheda di controllo</strong> con tre gruppi: controllato, da sistemare, non controllato. Per ogni «non controllato» c'è scritto chi lo può controllare.</li>
+    <li><strong>Tre regole sul conflitto di interessi.</strong> Dire «chi controlla non è chi vende» non basta. In un esperimento, dopo la dichiarazione le persone seguivano il consiglio interessato più di prima: si sentivano in obbligo (<a href="https://www.cmu.edu/dietrich/sds/docs/loewenstein/BurdenDisclosure.pdf">Sah, Loewenstein e Cain, 2013</a>). Servono regole visibili. Le ho proposte; le decide lo studio.</li>
+    <li><strong>Il pulsante «Chiama lo studio» sempre in vista</strong>, in basso, in una barra che in ogni proposta ha una forma diversa.</li>
+    <li><strong>«Cosa succede dopo»</strong> in chiusura: tre righe che dicono cosa accade dopo la telefonata.</li>
+    <li><strong>Le due sezioni già fatte</strong>, «Quello che facciamo» e «Partner»: qui sono in forma ridotta, nel sito vanno intere.</li>
+  </ul>
+
+  <h2 id="p1">Proposta 1 · Tre tavole</h2>
+  <p><strong>L'idea.</strong> Nelle pratiche edilizie si presentano tre serie di disegni: lo stato attuale, lo stato sovrapposto e lo stato di progetto. La pagina ha gli stessi tre capitoli: com'è la tua casa, cosa cambia con noi, come sarà alla fine. È il seguito naturale del filmato, che parte da un disegno e arriva alla casa.</p>
+  <p class="fonte">Fonte dei tre stati e dei colori giallo e rosso: <a href="https://ediliziaurbanistica.comune.fi.it/export/sites/ediliziaurbanistica/materiali/SUE/scheda_SUEr03_elaborati_digitali.pdf">Comune di Firenze, scheda SUE R03</a> («nei tradizionali colori, giallo per demolizioni e rosso per costruzioni»).</p>
+  <h3>Le sezioni, in ordine</h3>
+  <ol class="scal">
+    <li>Apertura con il filmato</li>
+    <li>L'indice delle tre tavole<small>Dice subito come è fatta la pagina.</small></li>
+    <li>Tavola 1 · La pianta con quattro stanze<small>Ogni stanza è una situazione: vendo, compro, sistemo le carte, costruisco.</small></li>
+    <li>Tavola 1 · Catasto e Comune, due fogli<small>Il malinteso più frequente, spiegato con due fogli veri uno sopra l'altro.</small></li>
+    <li>Tavola 2 · Le carte sopra la casa<small>Un cursore sovrappone la pianta delle carte alla casa vera: le differenze escono in giallo e rosso.</small></li>
+    <li>Tavola 2 · La scheda di controllo</li>
+    <li>Tavola 2 · I quattro passi, su una linea di quota</li>
+    <li>Tavola 2 · Quello che facciamo</li>
+    <li>Tavola 3 · Cosa hai in mano alla fine</li>
+    <li>Tavola 3 · Tempi e costi, divisi in due<small>Cosa dipende da noi e cosa dagli uffici.</small></li>
+    <li>Tavola 3 · Chi firma, e le tre regole</li>
+    <li>Tavola 3 · Dal 1985, e i partner</li>
+    <li>Chiusura · Il cartiglio grande</li>
+  </ol>
+  <p><strong>Sempre in vista:</strong> il cartiglio, cioè il riquadro che nei disegni tecnici dice studio, tavola e oggetto. Qui dice in che tavola sei e porta il pulsante.</p>
+  <div class="pc">
+    <div><h4>Punti forti</h4><ul><li>È la più riconoscibile: nessun altro studio può avere una pagina così, perché nasce dal mestiere.</li><li>Tre capitoli chiari: si capisce sempre dove si è.</li><li>Continua il filmato senza strappi.</li></ul></div>
+    <div class="contro"><h4>Punti deboli</h4><ul><li>«Stato sovrapposto» è una parola da tecnici: va sempre accompagnata dalla frase semplice.</li><li>È la più lunga sul telefono.</li><li>Il bivio arriva alla terza schermata, non alla seconda.</li></ul></div>
+  </div>
+
+  <h2 id="p2">Proposta 2 · Il sopralluogo</h2>
+  <p><strong>L'idea.</strong> La pagina fa quello che fa il geometra al primo incontro: chiede, ascolta e scrive. Tre domande in cima. Le risposte riscrivono i passi, mettono per prime le domande giuste e preparano il messaggio WhatsApp. Chi non risponde trova comunque tutto.</p>
+  <h3>Le sezioni, in ordine</h3>
+  <ol class="scal">
+    <li>Apertura con il filmato</li>
+    <li>Tre domande<small>Cosa devi fare, dov'è la casa, se hai le carte.</small></li>
+    <li>Cosa faremmo per te<small>I passi cambiano con la situazione. Accanto a ogni passo c'è scritto chi lo fa.</small></li>
+    <li>La scheda di controllo</li>
+    <li>Botta e risposta<small>I dubbi con le parole di chi chiama. Per prime le domande di chi è nella tua situazione.</small></li>
+    <li>Tre momenti, tre persone, e le tre regole</li>
+    <li>Quello che facciamo, e i partner</li>
+    <li>Chiusura · Il tuo verbale<small>Le tue risposte, cosa tenere a portata di mano, il messaggio già scritto.</small></li>
+  </ol>
+  <p><strong>Sempre in vista:</strong> il verbale, che si riempie con le risposte. Quando è completo, il pulsante diventa «Manda su WhatsApp».</p>
+  <div class="pc">
+    <div><h4>Punti forti</h4><ul><li>È la strada più corta verso la telefonata: chi scrive non deve spiegare tutto da capo.</li><li>Il bivio è alla seconda schermata, dove va ancora la maggior parte dell'attenzione.</li><li>È la più corta da scorrere.</li></ul></div>
+    <div class="contro"><h4>Punti deboli</h4><ul><li>Alla vista è la meno particolare delle tre.</li><li>Chi non tocca niente vede una pagina più generica.</li><li>Che fare domande porti più telefonate non è provato: è un'ipotesi da controllare.</li></ul></div>
+  </div>
+
+  <h2 id="p3">Proposta 3 · Il metro</h2>
+  <p><strong>L'idea.</strong> Una casa attraversa gli anni, e negli anni le regole cambiano: per questo capita che le carte non tornino. Lo studio è nato nel 1985, lo stesso anno della legge sul primo condono. La persona sceglie quando è stata costruita la sua casa e vede quante volte, da allora, sono cambiate le regole.</p>
+  <p class="fonte">Le dieci tappe sono leggi vere, lette una per una sul testo ufficiale (Normattiva e Regione Toscana). I link sono dentro la pagina, accanto a ogni anno.</p>
+  <h3>Le sezioni, in ordine</h3>
+  <ol class="scal">
+    <li>Apertura con il filmato</li>
+    <li>Quando è stata costruita la tua casa?<small>Cinque scelte, anche «non lo so».</small></li>
+    <li>La linea del tempo, dal 1942 al 2024<small>Con il 1985: nasce lo studio.</small></li>
+    <li>Oggi · Quello che facciamo, e i partner</li>
+    <li>Il controllo · Le carte sopra la casa, e la scheda</li>
+    <li>I tempi, come un diagramma<small>Pieno: dipende da noi. Tratteggiato: dipende dagli uffici.</small></li>
+    <li>Tre tempi, tre persone, e le tre regole</li>
+    <li>Chiusura · Il prossimo segno sul metro</li>
+  </ol>
+  <p><strong>Sempre in vista:</strong> il metro sul bordo sinistro, e in basso l'anno in cui ti trovi con il pulsante.</p>
+  <div class="pc">
+    <div><h4>Punti forti</h4><ul><li>«Dal 1985» smette di essere una frase e diventa una prova: lo studio c'era a ogni cambio di regole.</li><li>Spiega il problema senza dare colpe a nessuno.</li><li>È un contenuto che nessun concorrente della zona ha.</li></ul></div>
+    <div class="contro"><h4>Punti deboli</h4><ul><li>Parla soprattutto di carte: chi vuole costruire o comprare si ritrova meno.</li><li>C'è molto da leggere prima di arrivare a cosa fa lo studio.</li><li>Le frasi sulle leggi vanno rilette dal geometra, e tenute aggiornate.</li></ul></div>
+  </div>
+
+  <h2 id="confronto">Il confronto</h2>
+  <p class="fonte">È un mio giudizio, non una misura. Tre quadratini pieni vuol dire «forte».</p>
+  <table class="tab">
+    <thead><tr><th></th><th>Tre tavole</th><th>Sopralluogo</th><th>Metro</th></tr></thead>
+    <tbody id="conf"></tbody>
+  </table>
+
+  <h2 id="consiglio">Il mio consiglio</h2>
+  <div class="carta cons" style="margin-top:1.25rem">
+    <span class="n">Consiglio</span><span class="t">Le Tre tavole, con tre ritocchi.</span>
+    Lo scheletro della proposta 1, perché è la più riconoscibile e continua il filmato. Con dentro il pezzo migliore di ognuna delle altre due:
+  </div>
+  <ol class="p">
+    <li><strong>Dalla proposta 2: il verbale in chiusura.</strong> La stanza scelta nella pianta compila da sola il messaggio WhatsApp. Così la più bella porta anche alla telefonata più facile.</li>
+    <li><strong>Dalla proposta 3: la linea del tempo, ma non in home.</strong> Diventa la pagina «Lo studio». In home resta una riga sola: «1985: nasce lo studio. Lo stesso anno del primo condono.»</li>
+    <li><strong>La pianta con le quattro stanze sale subito sotto il filmato.</strong> L'indice delle tavole si riduce a una riga. Così il bivio sta nella seconda schermata.</li>
+  </ol>
+  <p><strong>Perché non la 2 da sola:</strong> funziona, ma a logo coperto potrebbe essere di un altro studio. <strong>Perché non la 3 da sola:</strong> è un contenuto forte, ma tiene lontano il pulsante da chi ha fretta.</p>
+  <p>Se preferisci una delle tre così com'è, va bene: sono tutte complete.</p>
+
+  <h2 id="mappa">Le altre pagine</h2>
+  <p>Vale per tutte e tre le proposte. L'apertura con il filmato resta solo in home, come hai deciso.</p>
+  <ol class="scal">
+    <li>Home</li>
+    <li>Vendere casa <span class="dc">quando apre l'agenzia</span></li>
+    <li>Comprare casa</li>
+    <li>Pratiche e Catasto</li>
+    <li>Progettare e ristrutturare</li>
+    <li>Come lavoriamo<small>I passi, la scheda di controllo per intero, tempi e costi.</small></li>
+    <li>Lo studio<small>Le persone, il 1985, la linea del tempo.</small></li>
+    <li>Partner</li>
+    <li>Case in vendita <span class="dc">quando apre l'agenzia</span><small>Ogni casa con la sua scheda di controllo.</small></li>
+    <li>Domande frequenti</li>
+    <li>Contatti, e pagina «Grazie»</li>
+  </ol>
+
+  <h2 id="serve">Cosa mi serve da te</h2>
+  <ul class="serve">
+    <li><strong>La scelta:</strong> 1, 2, 3, oppure «il tuo consiglio».</li>
+    <li><strong>Le tre regole sul conflitto di interessi</strong> vanno bene allo studio? La scheda è del cliente; il controllo ha il suo prezzo; nessuna decisione sul momento.</li>
+    <li><strong>I passi veri</strong> di come lavora lo studio, dal primo contatto alla consegna. Ora sono una mia ipotesi.</li>
+    <li><strong>Le citazioni prese dai forum</strong> («la mia paura sono i tempi»): le teniamo, con scritto da dove vengono, o le togliamo?</li>
+    <li><strong>Il giallo dentro il disegno sovrapposto:</strong> è il colore vero del mestiere, ma è un colore in più sul sito. Sì o no?</li>
+    <li>Restano aperti i punti di prima. Telefono e orari. Nome e numero d'Albo del geometra. Tempi e prezzi. E la misura dell'apertura dal tuo telefono.</li>
+  </ul>
+</div></div>
+
+<div class="vista prova tel" id="v-tavole"><div class="strum"><button type="button" aria-pressed="true" data-l="tel">Telefono</button><button type="button" aria-pressed="false" data-l="pc">Computer</button></div><iframe title="Proposta 1 · Tre tavole" data-src="tavole.html"></iframe></div>
+<div class="vista prova tel" id="v-sopralluogo"><div class="strum"><button type="button" aria-pressed="true" data-l="tel">Telefono</button><button type="button" aria-pressed="false" data-l="pc">Computer</button></div><iframe title="Proposta 2 · Il sopralluogo" data-src="sopralluogo.html"></iframe></div>
+<div class="vista prova tel" id="v-metro"><div class="strum"><button type="button" aria-pressed="true" data-l="tel">Telefono</button><button type="button" aria-pressed="false" data-l="pc">Computer</button></div><iframe title="Proposta 3 · Il metro" data-src="metro.html"></iframe></div>
+
+<script src="guida-dati.js"></script>
+<script>
+(function(){
+  var V=['guida','tavole','sopralluogo','metro'];
+  function apri(v,salta){
+    if(V.indexOf(v)<0) v='guida';
+    V.forEach(function(x){ document.getElementById('v-'+x).classList.toggle('su',x===v); });
+    document.querySelectorAll('.lg').forEach(function(b){ b.setAttribute('aria-selected',b.dataset.v===v?'true':'false'); if(b.dataset.v===v && b.scrollIntoView) b.scrollIntoView({block:'nearest',inline:'nearest'}); });
+    var f=document.querySelector('#v-'+v+' iframe'); if(f && !f.src) f.src=f.dataset.src;
+    if(!salta){ try{ history.replaceState(null,'','#'+v); }catch(e){ location.hash=v; } }
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll('[data-v]').forEach(function(b){ b.addEventListener('click',function(){ apri(b.dataset.v); }); });
+  window.addEventListener('hashchange',function(){ apri(location.hash.slice(1),true); });
+  apri(location.hash.slice(1)||'guida',true);
+  document.querySelectorAll('.strum button').forEach(function(b){ b.addEventListener('click',function(){
+    var p=b.closest('.prova'); p.classList.toggle('tel',b.dataset.l==='tel');
+    p.querySelectorAll('.strum button').forEach(function(x){ x.setAttribute('aria-pressed',x===b?'true':'false'); });
+  }); });
+  /* regole, cose lasciate fuori e confronto: i dati stanno in guida-dati.js */
+  var G=window.GUIDA||{regole:[],fuori:[],conf:[]};
+  document.getElementById('regole').innerHTML=G.regole.map(function(r,i){ return '<li><span class="k">'+(i+1)+'</span><span><b>'+r[0]+'</b>'+r[1]+'</span><span class="fonte">'+r[2]+'</span></li>'; }).join('');
+  document.getElementById('fuori').innerHTML=G.fuori.map(function(r){ return '<li><b>'+r[0]+'</b> '+r[1]+' <span class="fonte">'+r[2]+'</span></li>'; }).join('');
+  function liv(n){ return '<span class="liv" role="img" aria-label="'+n+' su 3"><i class="'+(n>0?'su':'')+'"></i><i class="'+(n>1?'su':'')+'"></i><i class="'+(n>2?'su':'')+'"></i></span>'; }
+  document.getElementById('conf').innerHTML=G.conf.map(function(r){ return '<tr><td>'+r[0]+'</td><td>'+liv(r[1])+'</td><td>'+liv(r[2])+'</td><td>'+liv(r[3])+'</td></tr>'; }).join('');
+})();
+</script>
+</body>
+</html>

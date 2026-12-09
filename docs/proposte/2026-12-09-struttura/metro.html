@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F1E38">
+<title>Studio Desideri · struttura 3 · Il metro</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* PROPOSTA 3 · IL METRO
+   L'idea: una casa attraversa gli anni, e negli anni le regole cambiano. Lo studio c'è dal 1985.
+   Un metro corre lungo tutta la pagina; la persona sceglie quando è stata costruita la sua casa
+   e vede quali cambi di regole ha attraversato. Le tappe sono leggi vere, con il link al testo ufficiale. */
+main{position:relative}
+:root{--metro:22px}
+@media (min-width:56rem){ :root{--metro:34px} }
+/* il metro: una striscia crema con le tacche, lunga quanto la pagina */
+.metro{position:absolute;left:0;top:0;bottom:0;width:var(--metro);z-index:30;pointer-events:none;
+  background:
+   repeating-linear-gradient(180deg,var(--notte) 0 1px,transparent 1px 50px) right top / 60% 100% no-repeat,
+   repeating-linear-gradient(180deg,var(--notte) 0 1px,transparent 1px 10px) right top / 30% 100% no-repeat,
+   var(--crema);
+  border-right:1px solid var(--notte)}
+.segno-m{position:fixed;left:0;top:50%;width:calc(var(--metro) + 8px);height:3px;background:var(--mattone);z-index:31;pointer-events:none}
+.dentro{padding-left:calc(var(--metro) + var(--bordo))}
+.testata .dentro{padding-left:var(--bordo)}
+
+/* scelta dell'epoca */
+.epoche{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:1.5rem}
+.ep{min-height:52px;padding:.6rem .8rem;border:1px solid var(--notte);background:#fff;font-weight:600;line-height:1.25;width:100%}
+.ep[aria-pressed="true"]{background:var(--notte);color:var(--crema)}
+.ep.larga{grid-column:1 / -1}
+@media (min-width:56rem){ .epoche{grid-template-columns:repeat(5,1fr)} .ep.larga{grid-column:auto} }
+.esito{margin-top:1.5rem;display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:center;padding:1rem 1.1rem;background:var(--crema);border-left:3px solid var(--mattone)}
+.esito .num{font:500 var(--t7)/.9 var(--titoli);color:var(--mattone);min-width:1.1em;text-align:center}
+.esito p{font-size:var(--t3);line-height:1.35}
+.esito small{display:block;font-size:var(--t1);color:var(--ardesia);margin-top:.35rem}
+
+/* la linea del tempo */
+.tl{margin-top:2rem;border-top:1px solid var(--notte)}
+.tl li{display:grid;grid-template-columns:4.6rem 1fr;gap:.2rem .9rem;padding:1.15rem 0;border-bottom:1px solid var(--filo);transition:opacity .3s}
+.tl .anno{font:500 var(--t5)/1 var(--titoli)}
+.tl .cosa{font-size:var(--t2)}
+.tl .cosa b{display:block;font:600 var(--t2)/1.35 var(--testo);margin-bottom:.15rem}
+.tl .fonte{grid-column:2;display:inline-flex;align-items:center;min-height:44px;font-size:var(--t1);color:var(--ardesia)}
+.tl .piccolo{display:block;font-size:var(--t1);color:var(--ardesia);margin-top:.35rem}
+.tl li.prima{opacity:.36}
+.tl li.studio{background:var(--notte);color:var(--crema);margin-inline:calc(var(--bordo) * -1 + .25rem);padding-inline:calc(var(--bordo) - .25rem);border-bottom-color:var(--notte)}
+.tl li.studio .anno{color:var(--cotto)}
+.tl li.studio .et{color:var(--cotto)}
+@media (min-width:56rem){ .tl li{grid-template-columns:9rem 1fr 12rem;align-items:baseline} .tl .fonte{grid-column:3;justify-self:end} .tl li.studio{margin-inline:-1.5rem;padding-inline:1.5rem} }
+.tl-nota{margin-top:1rem;font-size:var(--t1);color:var(--ardesia);max-width:38rem}
+
+/* oggi: cosa facciamo */
+.elenco{margin-top:1.5rem;border-top:1px solid var(--ln)}
+.elenco li{display:grid;grid-template-columns:2.4rem 1fr;gap:.2rem .5rem;padding:1rem 0;border-bottom:1px solid var(--ln)}
+.elenco .l{font:600 var(--t1)/1.7 var(--testo);letter-spacing:.14em;color:var(--et)}
+.elenco .nome{font:500 var(--t4)/1.2 var(--titoli)}
+.elenco .d{grid-column:2;color:var(--sec)}
+@media (min-width:56rem){ .elenco{display:grid;grid-template-columns:1fr 1fr;gap:0 3rem} }
+
+/* le carte sopra la casa */
+.sovra{margin-top:1.75rem;display:grid;gap:1.5rem}
+@media (min-width:56rem){ .sovra{grid-template-columns:1fr 1fr;gap:3rem;align-items:start} }
+.sovra svg{width:100%;height:auto;border:1px solid var(--filo);background:var(--sup)}
+.legenda{display:grid;gap:.55rem;margin-top:.9rem}
+.legenda span{display:grid;grid-template-columns:2.2rem 1fr;gap:.7rem;align-items:center}
+.legenda i{height:0;border-top:3px solid var(--mattone)}
+.legenda .g i{border-top:3px dashed #C99700}
+
+/* i tempi: una riga per passo; piena se dipende da noi, tratteggiata se dipende dagli uffici */
+.tempi{margin-top:1.75rem;display:grid;gap:.9rem}
+.tempi .r{display:grid;grid-template-columns:1fr;gap:.35rem}
+.tempi .nome{font-weight:600}
+.tempi .b{display:grid;grid-template-columns:repeat(12,1fr);height:18px}
+.tempi .b i{background:var(--crema)}
+.tempi .b i.uff{background:repeating-linear-gradient(90deg,var(--cotto) 0 6px,transparent 6px 11px);border:1px dashed var(--cotto)}
+.tempi .chiave{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-size:var(--t1);color:var(--sec);margin-top:.5rem}
+.tempi .chiave span{display:inline-flex;align-items:center;gap:.5rem}
+.tempi .chiave i{width:1.8rem;height:10px;background:var(--crema)}
+.tempi .chiave .u i{background:repeating-linear-gradient(90deg,var(--cotto) 0 6px,transparent 6px 11px);border:1px dashed var(--cotto)}
+@media (min-width:56rem){ .tempi .r{grid-template-columns:12rem 1fr;align-items:center} }
+
+/* tre tempi, tre persone */
+.gen{margin-top:1.75rem;display:grid;gap:0;border-top:1px solid var(--notte)}
+.gen li{padding:1.2rem 0;border-bottom:1px solid var(--filo);display:grid;grid-template-columns:4.6rem 1fr;gap:.2rem .9rem}
+.gen .q{font:500 var(--t5)/1 var(--titoli);color:var(--mattone)}
+.gen .nome{font:500 var(--t4)/1.2 var(--titoli);display:block;margin-bottom:.25rem}
+@media (min-width:56rem){ .gen{grid-template-columns:repeat(3,1fr);gap:0 2.5rem} .gen li{grid-template-columns:1fr;border-bottom:0} }
+.franco{margin-top:1.75rem;border-left:3px solid var(--mattone);padding:.2rem 0 .2rem 1.1rem;max-width:36rem}
+.franco p+p{margin-top:.5rem}
+
+.fine .azioni{display:grid;gap:.7rem;margin-top:1.75rem;max-width:24rem}
+.fine .azioni a{width:100%}
+
+/* barra in basso: dove sei sul metro, e il pulsante */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:50;height:calc(var(--barra) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:#fff;border-top:2px solid var(--notte);display:grid;grid-template-columns:1fr auto}
+.barra .v{display:flex;flex-direction:column;justify-content:center;gap:.25rem;padding:.5rem .9rem;min-width:0}
+.barra .v small{font:600 .6875rem/1 var(--testo);letter-spacing:.14em;text-transform:uppercase;color:var(--mattone)}
+.barra .v b{font:500 var(--t3)/1.15 var(--titoli);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barra .btn{border-radius:0;height:100%;padding-inline:1.1rem}
+@media (min-width:56rem){ .barra{left:auto;right:1.5rem;bottom:1.5rem;width:26rem;border:2px solid var(--notte);box-shadow:0 10px 30px rgba(15,30,56,.18)} body{padding-bottom:0} }
+</style>
+</head>
+<body>
+<a class="vai" href="#epoca">Vai al contenuto</a>
+<header class="testata"><div class="dentro">
+  <a href="#cima" aria-label="Studio Desideri, inizio pagina"><img src="logo/logo-per-fondi-chiari.svg" alt="Studio Desideri" width="180" height="80"></a>
+  <nav aria-label="Sezioni"><a href="#epoca">La tua casa</a><a href="#oggi">Oggi</a><a href="#tempi">Tempi</a><a href="#contatti">Contatti</a></nav>
+</div></header>
+<button class="note-btn" type="button" aria-pressed="false">Note</button>
+
+<main id="cima">
+<div class="metro" aria-hidden="true"></div>
+<div class="segno-m" aria-hidden="true"></div>
+
+<section class="apertura" data-nota="apertura" data-anno="Oggi">
+  <span class="film" style="left:calc(var(--metro) + var(--bordo))">Qui parte il filmato già approvato</span>
+  <div class="dentro">
+    <p class="et">Dal 1985 · Lamporecchio, Toscana</p>
+    <h1 class="tit7" style="margin-top:.6rem">Dal progetto alla casa.</h1>
+    <p class="sub">Immobiliare e progettazione, con una rete di partner di fiducia.</p>
+    <div class="azioni"><a class="btn" href="#contatti">Chiama lo studio</a><a class="btn-l" href="#epoca">Quanti anni ha la tua casa?</a></div>
+  </div>
+</section>
+
+<section class="sez" id="epoca" data-nota="epoca" data-anno="La tua casa"><div class="dentro">
+  <p class="et">La tua casa sul metro</p>
+  <h2 class="tit6" style="margin-top:.7rem">Una casa attraversa gli anni. E negli anni le regole cambiano.</h2>
+  <p class="intro" style="margin-top:1rem">Per questo capita che le carte non tornino con la casa. Quando è stata costruita la tua?</p>
+  <div class="epoche" role="group" aria-label="Quando è stata costruita la casa">
+    <button class="ep" type="button" aria-pressed="false" data-da="1900" data-n="8 o più">Prima del 1967</button>
+    <button class="ep" type="button" aria-pressed="false" data-da="1967" data-n="fino a 7">Dal 1967 al 1985</button>
+    <button class="ep" type="button" aria-pressed="false" data-da="1985" data-n="fino a 5">Dal 1986 al 2003</button>
+    <button class="ep" type="button" aria-pressed="false" data-da="2003" data-n="fino a 3">Dal 2004 a oggi</button>
+    <button class="ep larga" type="button" aria-pressed="false" data-da="0" data-n="?">Non lo so</button>
+  </div>
+  <div class="esito" id="esito" aria-live="polite">
+    <span class="num" id="e-num">9</span>
+    <p id="e-testo">tappe, dal 1942 a oggi. Scegli un'epoca: vedi quante ne ha attraversate la tua casa.<small>Sono le tappe principali, non tutte le leggi.</small></p>
+  </div>
+
+  <ol class="tl" id="tl">
+    <li data-a="1942" data-anno="1942"><span class="anno">1942</span><span class="cosa"><b>Nei centri abitati serve la licenza.</b>Per costruire in paese bisogna chiedere il permesso al Comune.</span><a class="fonte" href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1942-08-17;1150~art31@originale">Legge 1150 del 1942</a></li>
+    <li data-a="1967" data-anno="1967"><span class="anno">1967</span><span class="cosa"><b>La licenza serve dappertutto.</b>Dal 1° settembre vale in tutto il Comune, anche in campagna.<span class="piccolo">Da qui viene il modo di dire «ante '67». Non vuol dire «in regola»: si guarda caso per caso.</span></span><a class="fonte" href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1967-08-06;765~art10">Legge 765 del 1967</a></li>
+    <li data-a="1977" data-anno="1977"><span class="anno">1977</span><span class="cosa"><b>La licenza diventa «concessione».</b>E chi costruisce paga una parte di strade e servizi.</span><a class="fonte" href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1977-01-28;10~art1@originale">Legge 10 del 1977</a></li>
+    <li data-a="1985" data-anno="1985"><span class="anno">1985</span><span class="cosa"><b>Il primo condono.</b>E da qui, per vendere, nell'atto va scritto il permesso con cui la casa è stata costruita.</span><a class="fonte" href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1985-02-28;47~art40">Legge 47 del 1985</a></li>
+    <li class="studio" data-a="1985" data-anno="1985 · nasce lo studio"><span class="anno">1985</span><span class="cosa"><span class="et">Lo stesso anno</span><b style="font:500 var(--t4)/1.2 var(--titoli);margin-top:.3rem">Nasce lo studio, a Lamporecchio.</b>Da allora ogni cambio di regole lo abbiamo visto arrivare sul tavolo. <span class="dc">continuità da confermare</span></span></li>
+    <li data-a="1994" data-anno="1994"><span class="anno">1994</span><span class="cosa"><b>Il secondo condono.</b>Per i lavori finiti entro il 1993.</span><a class="fonte" href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1994-12-23;724~art39@originale">Legge 724 del 1994</a></li>
+    <li data-a="2003" data-anno="2003"><span class="anno">2003</span><span class="cosa"><b>Il terzo condono, e il Testo unico.</b>Le regole dell'edilizia stanno in un solo testo. La concessione diventa «permesso di costruire».</span><a class="fonte" href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2003-09-30;269~art32">Decreto 269 del 2003</a></li>
+    <li data-a="2010" data-anno="2010"><span class="anno">2010</span><span class="cosa"><b>La planimetria deve essere uguale alla casa.</b>Dal 1° luglio, per vendere, si dichiara nell'atto che le carte del Catasto corrispondono alla casa vera.<span class="piccolo">Vale per il Catasto. I permessi del Comune sono un'altra cosa.</span></span><a class="fonte" href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2010-05-31;78~art19">Decreto 78 del 2010</a></li>
+    <li data-a="2014" data-anno="2014"><span class="anno">2014</span><span class="cosa"><b>La Toscana riscrive le sue regole.</b>Quali lavori chiedono un permesso, quali una comunicazione, quali sono liberi.</span><a class="fonte" href="https://raccoltanormativa.consiglio.regione.toscana.it/articolo?urndoc=urn:nir:regione.toscana:legge:2014-11-10;65">Legge regionale 65 del 2014</a></li>
+    <li data-a="2024" data-anno="2024"><span class="anno">2024</span><span class="cosa"><b>Il «Salva Casa».</b>Le piccole differenze dal progetto diventano più facili da mettere a posto.</span><a class="fonte" href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2024-05-29;69~art1">Decreto 69 del 2024</a></li>
+  </ol>
+  <p class="tl-nota"><strong>Non vuol dire che la tua casa abbia un problema.</strong> Vuol dire che conviene guardare le carte prima di vendere, comprare o fare lavori. <span class="dc">frasi da far rileggere al geometra dello studio</span></p>
+</div></section>
+
+<section class="sez scuro" id="oggi" data-nota="oggi" data-anno="2026 · oggi"><div class="dentro">
+  <p class="et">2026 · Oggi</p>
+  <h2 class="tit6" style="margin-top:.7rem">Immobiliare e progettazione, nello stesso studio.</h2>
+  <ul class="elenco">
+    <li><span class="l">A</span><span class="nome">Vendere casa</span><span class="d">Prima controlliamo le carte, poi la mettiamo in vendita. <span class="dc">quando apre l'agenzia</span></span></li>
+    <li><span class="l">B</span><span class="nome">Comprare casa</span><span class="d">Ti diciamo cosa stai comprando, prima che tu firmi.</span></li>
+    <li><span class="l">C</span><span class="nome">Pratiche e Catasto</span><span class="d">Le carte della casa, in regola.</span></li>
+    <li><span class="l">D</span><span class="nome">Progettare o ristrutturare</span><span class="d">Dal disegno alle pratiche in Comune, fino al Catasto.</span></li>
+  </ul>
+  <p class="nota-p" style="margin-top:1rem">Qui vanno le due sezioni già fatte: «Quello che facciamo» e «Partner».</p>
+</div></section>
+
+<section class="sez" id="carte" data-nota="scheda" data-anno="Il controllo"><div class="dentro">
+  <p class="et">Il controllo</p>
+  <h2 class="tit6" style="margin-top:.7rem;max-width:14em">Le carte da una parte, il metro dall'altra.</h2>
+  <p class="intro" style="margin-top:1rem">Misuriamo la casa, la confrontiamo con le carte e ti scriviamo cosa abbiamo trovato. E anche cosa non abbiamo guardato.</p>
+  <div class="sovra">
+    <div>
+      <svg viewBox="0 0 340 230" role="img" aria-label="Disegno di esempio: la pianta sulle carte e la casa vera, una sopra l'altra. Un muro è in un punto diverso e c'è una veranda che sulle carte non c'è.">
+        <g fill="none" stroke="#0F1E38" stroke-width="2.6"><rect x="30" y="34" width="220" height="140"/><path d="M30 118h110M200 118h50"/></g>
+        <path d="M140 34v84M140 118h30" fill="none" stroke="#C99700" stroke-width="3" stroke-dasharray="7 5"/>
+        <g fill="none" stroke="#B8432F" stroke-width="3"><path d="M170 34v84M170 118h30"/><path d="M250 118h46v56h-46"/></g>
+        <path d="M250 118h46v56h-46z" fill="rgba(184,67,47,.12)"/>
+        <g font-family="Raleway,sans-serif" font-size="10" font-weight="600" letter-spacing="1" fill="#4A5568"><text x="30" y="22">ESEMPIO · NON È UNA CASA VERA</text><text x="256" y="194" fill="#B8432F">VERANDA</text></g>
+      </svg>
+      <div class="legenda">
+        <span class="g"><i></i>Giallo tratteggiato: sulle carte c'è, nella casa no.</span>
+        <span><i></i>Rosso: nella casa c'è, sulle carte no.</span>
+      </div>
+    </div>
+    <article class="scheda">
+      <header><span>Scheda di controllo</span><span class="dc">esempio · voci da confermare</span></header>
+      <div class="gr ok"><h4><span class="segno"></span>Controllato</h4><ul><li>La planimetria del Catasto, confrontata con la casa</li><li>I permessi trovati in Comune</li><li>Proprietari e dati del Catasto</li></ul></div>
+      <div class="gr da"><h4><span class="segno"></span>Da sistemare</h4><ul><li>Veranda chiusa senza permesso<small>Cosa serve, quanto tempo, quanto costa: scritto qui.</small></li></ul></div>
+      <div class="gr no"><h4><span class="segno"></span>Non controllato</h4><ul><li>Impianti<small>Li controlla un impiantista: te lo presentiamo noi.</small></li><li>Strutture e fondazioni<small>Le controlla un ingegnere: te lo presentiamo noi.</small></li><li>Confini sul terreno<small>Serve un rilievo a parte.</small></li></ul></div>
+      <footer>Controllo sui documenti, fatto dal geometra dello studio iscritto all'Albo <span class="dc">nome e numero</span>. Non sostituisce l'atto del notaio.</footer>
+    </article>
+  </div>
+</div></section>
+
+<section class="sez scuro" id="tempi" data-nota="tempi" data-anno="I tempi"><div class="dentro">
+  <p class="et">I tempi, sul metro</p>
+  <h2 class="tit6" style="margin-top:.7rem;max-width:15em">Quanto dipende da noi. E quanto dagli uffici.</h2>
+  <p class="intro" style="margin-top:1rem">Te lo diciamo prima, per scritto. La parte tratteggiata non la decidiamo noi.</p>
+  <div class="tempi" role="img" aria-label="Schema di esempio: telefonata, sopralluogo e scheda dipendono dallo studio; le carte chieste a Comune e Catasto dipendono dagli uffici.">
+    <div class="r"><span class="nome">La telefonata</span><span class="b"><i style="grid-column:1 / 2"></i></span></div>
+    <div class="r"><span class="nome">Il sopralluogo</span><span class="b"><i style="grid-column:2 / 4"></i></span></div>
+    <div class="r"><span class="nome">Le carte, in Comune e al Catasto</span><span class="b"><i class="uff" style="grid-column:4 / 11"></i></span></div>
+    <div class="r"><span class="nome">La scheda e il preventivo</span><span class="b"><i style="grid-column:11 / 13"></i></span></div>
+    <div class="chiave"><span><i></i>Dipende da noi</span><span class="u"><i></i>Dipende dagli uffici</span></div>
+  </div>
+  <p class="nota-p" style="margin-top:1rem">Le lunghezze sono un esempio. <span class="dc">tempi veri e passi da confermare</span></p>
+</div></section>
+
+<section class="sez chiaro" id="persone" data-nota="persone" data-anno="Chi c'è"><div class="dentro">
+  <p class="et">Chi c'è</p>
+  <h2 class="tit6" style="margin-top:.7rem">Tre tempi, tre persone.</h2>
+  <ul class="gen">
+    <li><span class="q">1985</span><span><span class="nome">Il fondatore</span>Ha aperto lo studio. Oggi risponde al telefono e segue il lavoro. <span class="dc">nome</span></span></li>
+    <li><span class="q">Oggi</span><span><span class="nome">Il geometra</span>Iscritto all'Albo: misura, controlla e firma. <span class="dc">nome e numero d'Albo</span></span></li>
+    <li><span class="q">Poi</span><span><span class="nome">L'agente immobiliare</span>Segue la vendita, con un incarico separato. <span class="dc">quando apre l'agenzia</span></span></li>
+  </ul>
+  <div class="franco">
+      <p><strong>Chi controlla la casa non è chi la vende.</strong> Te lo diciamo noi per primi. E abbiamo tre regole:</p>
+      <ol class="regole">
+        <li>La scheda è tua. La puoi portare a un'altra agenzia o al tuo notaio.</li>
+        <li>Il controllo ha il suo prezzo, staccato dalla vendita.</li>
+        <li>Non devi decidere niente sul momento.</li>
+      </ol>
+      <p><span class="dc">regole proposte: le decide lo studio, con commercialista e Collegio</span></p>
+    </div>
+</div></section>
+
+<section class="sez scuro fine" id="contatti" data-nota="chiusura" data-anno="La tua telefonata"><div class="dentro">
+  <p class="et">Il prossimo segno sul metro</p>
+  <h2 class="tit6" style="margin-top:.7rem">È una telefonata.</h2>
+  <p class="intro" style="margin-top:.9rem">Dicci quanti anni ha la casa e cosa devi farci. Ti diciamo da dove cominciare.</p>
+  <div class="azioni">
+    <a class="btn" href="#contatti">Chiama lo studio <span class="dc">numero</span></a>
+    <a class="btn-l" href="#contatti">Scrivi su WhatsApp</a>
+    <a class="btn-l" href="#contatti">Fai controllare la tua casa</a>
+  </div>
+  <div class="dopo"><h3>Cosa succede dopo</h3><ul>
+    <li>Ti risponde una persona dello studio. <span class="dc">orari · entro quanto</span></li>
+    <li>Ti dice cosa serve per cominciare, e cosa no.</li>
+    <li>Se vuoi, fissate il sopralluogo. Niente impegni prima.</li></ul></div>
+</div></section>
+<footer class="pie"><div class="dentro"><span>Studio Desideri · Lamporecchio (PT) <span class="dc">indirizzo, partita IVA, Albo</span></span><span>Privacy · Cookie</span></div></footer>
+</main>
+
+<div class="barra" role="region" aria-label="Dove sei e contatto rapido">
+  <div class="v"><small>Sul metro</small><b id="m-anno">Oggi</b></div>
+  <a class="btn" href="#contatti">Chiama lo studio</a>
+</div>
+
+<script src="note-testi.js"></script>
+<script src="note.js"></script>
+<script>
+(function(){
+  var ep=document.querySelectorAll('.ep'), righe=document.querySelectorAll('#tl li'), num=document.getElementById('e-num'), te=document.getElementById('e-testo');
+  ep.forEach(function(b){ b.addEventListener('click',function(){
+    var era=b.getAttribute('aria-pressed')==='true';
+    ep.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+    var da=era?-1:+b.dataset.da;
+    if(!era) b.setAttribute('aria-pressed','true');
+    righe.forEach(function(r){ r.classList.toggle('prima', da>0 && +r.dataset.a<=da && !(da===1900) && !r.classList.contains('studio')); });
+    if(era){ num.textContent='9'; te.innerHTML='tappe, dal 1942 a oggi. Scegli un\'epoca: vedi quante ne ha attraversate la tua casa.<small>Sono le tappe principali, non tutte le leggi.</small>'; return; }
+    if(da===0){ num.textContent='?'; te.innerHTML='Non lo sai? È scritto nelle carte: lo troviamo noi.<small>Qui sotto vedi tutte le tappe.</small>'; return; }
+    var n=b.dataset.n.replace('fino a ','').replace(' o più','');
+    num.textContent=n;
+    te.innerHTML=(b.dataset.n.indexOf('fino')===0?'Fino a '+n:(n+' o più'))+' cambi di regole, da quando la tua casa è stata costruita.<small>Le tappe prima della tua casa sono in grigio. Sono le principali, non tutte le leggi.</small>';
+  }); });
+  var ma=document.getElementById('m-anno');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) ma.textContent=e.target.dataset.anno; }); },{rootMargin:'-49% 0px -50% 0px'});
+    document.querySelectorAll('[data-anno]').forEach(function(x){ io.observe(x); });
+  }
+})();
+</script>
+</body>
+</html>

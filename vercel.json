@@ -36,7 +36,7 @@
       ]
     },
     {
-      "source": "/(scorrimento|dieci|home)/(film|fonts|img|logo)/(.*)",
+      "source": "/(scorrimento|dieci|home|struttura)/(film|fonts|img|logo)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
