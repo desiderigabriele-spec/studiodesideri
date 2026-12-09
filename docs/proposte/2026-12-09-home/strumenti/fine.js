@@ -127,11 +127,20 @@
     else if(!gia) SD.carica().then(function(){ return SD.avvia(); }).catch(function(){});
   }
 
-  /* pannello delle prove: segna la scelta attiva e fa ripartire l'apertura */
-  var bottoni=d.querySelectorAll('.prove button');
-  function segna(){ [].forEach.call(bottoni,function(b){ var k=b.getAttribute('data-k'), v=b.getAttribute('data-v'); b.setAttribute('aria-pressed',String(k==='modo'?P.modo===v:(P.lenta?'lenta':'')===v)); }); }
+  /* pannello delle prove: segna la scelta attiva. «Come parte» e «Rete» fanno ripartire l'apertura;
+     «Sfondo» e «Riga» cambiano la pagina sul posto e lasciano il pannello aperto, per confrontare in fretta. */
+  var bottoni=d.querySelectorAll('.prove button, .tono'), RE=d.querySelectorAll('.re');
+  [].forEach.call(RE,function(e){ e.setAttribute('data-re',e.textContent); });
+  function adesso(k){ return k==='modo'?P.modo:k==='rete'?(P.lenta?'lenta':''):k==='fondo'?String(P.fondo):(P.immo?'immo':''); }
+  function segna(){
+    [].forEach.call(bottoni,function(b){ b.setAttribute('aria-pressed',String(adesso(b.getAttribute('data-k'))===b.getAttribute('data-v'))); });
+    /* le parole nei testi e la voce del logo seguono la riga scelta */
+    [].forEach.call(RE,function(e){ var t=e.getAttribute('data-re'); e.textContent=P.immo?(t.charAt(0)==='R'?'Immobiliare':'immobiliare'):t; });
+    [].forEach.call(d.querySelectorAll('svg.logo[aria-label]'),function(s){ s.setAttribute('aria-label','Studio Desideri, geometri, '+(P.immo?'immobiliare':'real estate')+' e partner, dal 1985'); });
+  }
   [].forEach.call(bottoni,function(b){ b.addEventListener('click',function(){
     var k=b.getAttribute('data-k'), v=b.getAttribute('data-v');
+    if(k==='fondo'||k==='riga'){ if(k==='fondo') P.fondo=+v; else P.immo=v==='immo'; P.tinta(); segna(); return; }
     if(k==='modo') P.modo=v; else P.lenta=v==='lenta';
     segna(); d.getElementById('prove').open=false; riparti();
   }); });
