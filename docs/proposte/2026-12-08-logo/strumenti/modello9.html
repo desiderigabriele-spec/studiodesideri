@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Studio Desideri · logo, i colori della ricerca</title>
+<meta name="claude:search" content="Logo di uno studio di geometri e immobiliare: tre colori scelti con una ricerca sulla psicologia del colore (blu, terracotta, verde) con fonti scientifiche, varianti della riga sotto con real estate e partner, frasi di accompagnamento e uno strumento per provare le combinazioni.">
+<style>
+/* Pagina di presentazione. I loghi sono file SVG disegnati con i caratteri veri (Playfair Display e Raleway, licenza OFL),
+   trasformati in tracciati: la pagina non carica caratteri esterni. */
+:root{--inchiostro:#1E2724;--mattone:#8E2B11;--carta:#F3EEE4;--riga:#DDD5C6;--grigio:#5E6663}
+*{box-sizing:border-box}
+body{margin:0;background:var(--carta);color:var(--inchiostro);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+header,main,.cfg{border:1px solid var(--riga);background:#fff;padding:1rem}
+.cfg-vista{--t:#1E2724;--a:#C29A64;--f:#F3EEE4;background:var(--f);border:1px solid var(--riga);padding:1.25rem;min-height:9rem;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.cfg-vista svg{width:100%;height:auto;max-height:14rem}
+fieldset{border:0;padding:0;margin:1rem 0 0}
+legend{font-weight:600;font-size:.9375rem;margin-bottom:.4rem}
+.opz{display:flex;flex-wrap:wrap;gap:.4rem}
+.opz button{min-height:44px;padding:.5rem .8rem;border:1px solid var(--riga);background:var(--carta);color:var(--inchiostro);font:inherit;font-size:.875rem;border-radius:2rem;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem}
+.opz button[aria-pressed=true]{background:var(--inchiostro);color:#fff;border-color:var(--inchiostro)}
+.opz button:focus-visible,#cfg-copia:focus-visible{outline:2px solid var(--mattone);outline-offset:2px}
+.opz i{width:.9rem;height:.9rem;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.cfg-scelta{margin:1rem 0 0;font-size:.9375rem}
+#cfg-copia{min-height:44px;padding:.5rem 1rem;border:1px solid var(--mattone);background:#fff;color:var(--mattone);font:inherit;font-weight:600;border-radius:2rem;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.cfg-vista{transition:none}}
+footer{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+header{padding-top:2.25rem}
+.m{font-size:.8125rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mattone);margin:0 0 .5rem;font-weight:600}
+h1,h2{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:clamp(2rem,6vw,3.25rem);line-height:1.05;margin:0 0 1rem}
+h2{font-size:1.5rem;margin:2.75rem 0 1rem;padding-top:1.5rem;border-top:1px solid var(--riga)}
+h3{font-size:1.0625rem;margin:1.75rem 0 .75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--grigio)}
+p{margin:0 0 1rem;max-width:44rem}
+.nota{color:var(--grigio);font-size:.9375rem}
+img{display:block;max-width:100%;height:auto}
+/* foglio 10 in 1 */
+.foglio{display:grid;grid-template-columns:repeat(2,1fr);gap:0;background:#fff;border:1px solid var(--riga)}
+.foglio .f{position:relative;margin:0;padding:1.25rem .9rem .75rem;border:0 solid var(--riga);border-width:0 1px 1px 0;display:flex;flex-direction:column;justify-content:space-between;gap:.5rem}
+.foglio .f:nth-child(2n){border-right:0}
+.foglio .f img{width:100%;aspect-ratio:16/10;object-fit:contain}
+.foglio .n{position:absolute;top:.5rem;left:.6rem;font-size:.75rem;font-weight:700;color:var(--mattone);letter-spacing:.08em}
+.foglio figcaption{font-size:.8125rem;color:var(--grigio);text-align:center}
+.foglio .cons{background:#FBF6EC}
+@media (min-width:52rem){.foglio{grid-template-columns:repeat(5,1fr)}.foglio .f:nth-child(2n){border-right:1px solid var(--riga)}.foglio .f:nth-child(5n){border-right:0}}
+/* schede */
+.lista{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+.logo{border:1px solid var(--riga);background:#fff}
+.logo .vista{background:var(--carta);padding:1.5rem 1rem;border-bottom:1px solid var(--riga)}
+.logo .vista img{width:100%;aspect-ratio:16/9;object-fit:contain}
+.logo .t{padding:.9rem 1rem 1rem}
+.logo b{display:block;font-size:1.0625rem}
+.logo span{display:block;color:var(--grigio);font-size:.9375rem}
+.logo.consiglio{outline:2px solid var(--mattone)}
+.logo.consiglio b::after{content:"  · consigliato";color:var(--mattone)}
+details{margin-top:.75rem}
+summary{cursor:pointer;color:var(--mattone);font-weight:600;font-size:.9375rem;padding:.35rem 0}
+details img{margin-top:.5rem;background:var(--carta);border:1px solid var(--riga)}
+/* prove */
+.griglia{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));padding:1rem;border:1px solid var(--riga)}
+.griglia figure{margin:0}
+.griglia img{width:100%;aspect-ratio:16/10;object-fit:contain}
+.griglia figcaption{font-size:.75rem;text-align:center;margin-top:.25rem}
+.scuro{background:var(--inchiostro);color:#C9CFC9}
+.chiaro{background:#fff;color:var(--grigio)}
+.piccoli{background:#fff;border:1px solid var(--riga);padding:.5rem 1rem;overflow-x:auto}
+.riga-p{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center;padding:.75rem 0;border-bottom:1px solid var(--riga)}
+.riga-p:last-child{border-bottom:0}
+.riga-p b{width:100%;color:var(--mattone);font-size:.8125rem}
+.icone{display:flex;flex-wrap:wrap;gap:2rem;align-items:flex-end;background:#fff;border:1px solid var(--riga);padding:1rem}
+.icone figure{margin:0;display:flex;gap:1rem;align-items:flex-end}
+.icone figcaption{font-size:.8125rem;color:var(--grigio)}
+.tab{background:#E9E4DA;border-radius:.6rem .6rem 0 0;display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .8rem;font-size:.8125rem;color:#333}
+/* biglietti */
+.biglietti{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+.bv{aspect-ratio:85/55;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.12),0 6px 18px rgba(30,39,36,.12);display:flex;align-items:center;justify-content:center;padding:9%}
+.bv.fronte{background:var(--carta)}
+.bv.retro{background:var(--inchiostro)}
+.bv img{max-height:100%;width:auto}
+.bv.retro img{height:52%}
+.bvc{font-size:.875rem;color:var(--grigio);margin:.4rem 0 1rem}
+.cfg{border:1px solid var(--riga);background:#fff;padding:1rem}
+.cfg-vista{--t:#1E2724;--a:#C29A64;--f:#F3EEE4;background:var(--f);border:1px solid var(--riga);padding:1.25rem;min-height:9rem;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.cfg-vista svg{width:100%;height:auto;max-height:14rem}
+fieldset{border:0;padding:0;margin:1rem 0 0}
+legend{font-weight:600;font-size:.9375rem;margin-bottom:.4rem}
+.opz{display:flex;flex-wrap:wrap;gap:.4rem}
+.opz button{min-height:44px;padding:.5rem .8rem;border:1px solid var(--riga);background:var(--carta);color:var(--inchiostro);font:inherit;font-size:.875rem;border-radius:2rem;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem}
+.opz button[aria-pressed=true]{background:var(--inchiostro);color:#fff;border-color:var(--inchiostro)}
+.opz button:focus-visible,#cfg-copia:focus-visible{outline:2px solid var(--mattone);outline-offset:2px}
+.opz i{width:.9rem;height:.9rem;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.cfg-scelta{margin:1rem 0 0;font-size:.9375rem}
+#cfg-copia{min-height:44px;padding:.5rem 1rem;border:1px solid var(--mattone);background:#fff;color:var(--mattone);font:inherit;font-weight:600;border-radius:2rem;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.cfg-vista{transition:none}}
+footer{padding:1.5rem 1.25rem 3rem;color:var(--grigio);font-size:.8125rem;border-top:1px solid var(--riga);margin-top:2.75rem}
+.righe{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+.righe figure{margin:0;border:1px solid var(--riga);background:#fff}
+.righe img{background:var(--carta);padding:.75rem;width:100%;aspect-ratio:16/8;object-fit:contain;border-bottom:1px solid var(--riga)}
+.righe figcaption{padding:.7rem .9rem;font-size:.9375rem;color:var(--grigio)}
+.righe b{color:var(--inchiostro)}
+.righe .si{outline:2px solid var(--mattone)}
+.righe .no figcaption b{text-decoration:line-through;text-decoration-color:var(--mattone)}
+.fonti{font-size:.875rem;color:var(--grigio);padding-left:1.1rem}
+.fonti li{margin-bottom:.5rem}
+.fonti a{color:var(--mattone);word-break:break-word}
+main ul{padding-left:1.1rem;max-width:44rem}
+main ul li{margin-bottom:.6rem}
+.top3{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));margin:1rem 0}
+.top3 article{border:1px solid var(--riga);background:#fff;padding:1rem}
+.top3 .pos{font-size:.75rem;font-weight:700;letter-spacing:.12em;color:var(--mattone);text-transform:uppercase}
+.top3 h3{margin:.25rem 0 .5rem;color:var(--inchiostro)}
+.camp{display:flex;gap:.4rem;margin:.5rem 0}
+.camp span{width:2.5rem;height:2.5rem;border-radius:.3rem;border:1px solid rgba(0,0,0,.12)}
+.avviso{background:#FFF6D6;border-left:4px solid #E0B400;padding:.75rem 1rem;margin:1rem 0}
+</style>
+</head>
+<body>
+<header>
+  <p class="m">Logo · i colori · 9 dicembre 2026</p>
+  <h1>Tre colori al posto del sabbia</h1>
+  <p>La tua scelta resta questa: <strong>Playfair + Raleway, tetto col comignolo, DESIDERI maiuscolo, data nel tetto, «GEOMETRI &amp; REAL ESTATE»</strong>. Qui cambio solo il colore, con i tre che escono dalla ricerca, e ti propongo varianti della riga sotto e una frase che racconta la rete di collaboratori.</p>
+  <figure style="margin:0 0 1rem;max-width:30rem"><img src="img/g9/q1-colore.svg" alt="La scelta del cliente in sabbia" style="border:1px solid var(--riga);background:var(--carta);padding:1rem"><figcaption class="nota" style="margin-top:.4rem">61 · la tua scelta, in sabbia: il punto di partenza.</figcaption></figure>
+</header>
+<main>
+  <h2>Cosa dice la ricerca</h2>
+  <p><strong>Prima una cosa onesta:</strong> la psicologia del colore è una scienza giovane. Una rassegna scientifica del 2015 dice che gli studi sono «a uno stadio iniziale» e consiglia «pazienza e prudenza» prima di applicarli nella vita reale [1]. Quindi il colore aiuta, ma non decide da solo se un cliente si fida.</p>
+  <p>Quello che regge meglio:</p>
+  <ul>
+    <li><strong>Uno studio su 30 paesi e 4.598 persone</strong> ha trovato che le associazioni tra colori ed emozioni sono in gran parte le stesse in tutto il mondo, Italia compresa [2]. Le più forti sono: nero con tristezza, paura e odio; rosso con amore e rabbia; grigio con tristezza e delusione; giallo e arancione con gioia. Il <strong>marrone</strong> è il colore meno «emotivo» di tutti, in ogni paese [2]: non suscita emozioni forti, né belle né brutte.</li>
+    <li><strong>Labrecque e Milne</strong>, uno studio di marketing molto citato su colore e personalità del marchio [3], collegano il <strong>blu</strong> e il <strong>marrone</strong> alla <em>competenza</em>, e il marrone e il <strong>verde</strong> alla <em>robustezza</em> (solido, concreto). Il rosso e l'arancione vanno con l'«eccitazione», il nero e il viola con la raffinatezza [3][4].</li>
+    <li><strong>Bottomley e Doyle</strong> hanno visto che un colore funziona meglio quando «va d'accordo» con quello che vendi: prodotti «funzionali» con colori funzionali, prodotti legati ai sensi e allo stare insieme con colori «sensoriali» [5]. Voi offrite competenza tecnica e casa: la mia deduzione è che servano colori che dicano serietà e calore insieme.</li>
+  </ul>
+  <p class="nota">Il sabbia e l'oro non compaiono in questi studi come colori a sé: non posso dirti niente di scientifico su di loro. Il problema pratico resta il contrasto basso (2,2 : 1) e l'effetto «pacchetto di sigarette».</p>
+
+  <h2>La top 3</h2>
+  <div class="top3">
+    <article><span class="pos">1 · per la ricerca</span><h3>Blu</h3><div class="camp"><span style="background:#3D6A96"></span><span style="background:#1D2A3F"></span><span style="background:#8FB3D9"></span></div><p class="nota">Il colore più legato alla <strong>competenza</strong> [3][4]. Nello studio su 30 paesi non ha legami forti con emozioni negative [2]. Contro: è molto usato da banche e assicurazioni (osservazione mia, non un dato), quindi vi distingue poco. Contrasto del tetto sul fondo chiaro: 4,9 : 1.</p></article>
+    <article><span class="pos">2 · per la ricerca, 1 per me</span><h3>Terracotta</h3><div class="camp"><span style="background:#B4623A"></span><span style="background:#3B2A22"></span><span style="background:#D9774F"></span></div><p class="nota">Famiglia del marrone: è l'unico colore legato sia alla <strong>competenza</strong> sia alla <strong>robustezza</strong> [3][4], ed è il colore meno carico di emozioni [2]. In più è il colore dei coppi toscani: vi distingue dalle banche e parla del territorio. Contrasto: 3,8 : 1.</p></article>
+    <article><span class="pos">3 · per la ricerca</span><h3>Verde</h3><div class="camp"><span style="background:#4F7A5A"></span><span style="background:#1F3A2E"></span><span style="background:#9DBF9E"></span></div><p class="nota">Legato alla <strong>robustezza</strong> [3][4], alla natura e alla campagna. Nello studio su 30 paesi non ha legami forti con emozioni negative [2]. Contro: dice meno «studio tecnico» e più «verde, giardino». Contrasto: 4,3 : 1.</p></article>
+  </div>
+  <p class="nota">Tutti e tre si vedono meglio del sabbia sul fondo chiaro (sabbia 2,2 : 1; il minimo consigliato per linee e disegni è 3 : 1 [6]). Le scritte restano scure: contrasto da 10,7 : 1 in su.</p>
+
+  <h2>Il foglio: 7 in 1</h2>
+  <div class="foglio">{{FOGLIO}}</div>
+  <p class="nota" style="margin-top:.75rem">Per ogni colore due versioni: solo tetto e linea colorati (scritte inchiostro), oppure anche le scritte nella stessa famiglia di colore.</p>
+
+  <h2>Le prime cinque</h2>
+  <div class="lista">{{SCHEDE_A}}</div>
+  <h2>Le altre due</h2>
+  <div class="lista">{{SCHEDE_B}}</div>
+
+  <h3>Su fondo scuro, per biglietto e social</h3>
+  <div class="biglietti">
+    <div><div class="bv retro" style="background:#1D2A3F"><img src="img/g9/fblu.svg" alt="Logo su fondo blu" style="height:auto;width:100%"></div><p class="bvc">Su blu notte</p></div>
+    <div><div class="bv retro" style="background:#3B2A22"><img src="img/g9/fterra.svg" alt="Logo su fondo marrone" style="height:auto;width:100%"></div><p class="bvc">Su marrone</p></div>
+    <div><div class="bv retro" style="background:#1F3A2E"><img src="img/g9/fverde.svg" alt="Logo su fondo verde" style="height:auto;width:100%"></div><p class="bvc">Su verde bosco</p></div>
+  </div>
+
+  <h2>La riga sotto: al posto di «geometri»?</h2>
+  <p>Hai ragione che «geometri» non dice tutto: con voi un cliente trova anche imprese edili, architetti, mediatori creditizi. Ma quelli <strong>non sono vostri</strong>: sono partner a cui lo segnalate. Il logo deve dire <strong>chi siete</strong>; la rete va detta con una frase, sul sito e sul biglietto. Altrimenti un cliente può pensare che l'architetto o l'impresa siano dello studio.</p>
+  <p>Sette prove sulla versione terracotta. Quella col bordo rosso è quella che consiglio.</p>
+  <div class="righe"><figure class="si"><img src="img/g9/riga-gre.svg" alt="Logo con la riga «GEOMETRI & REAL ESTATE»" loading="lazy"><figcaption><b>GEOMETRI & REAL ESTATE</b><br>La tua scelta. Dice le due cose che fate in casa. Consigliata.</figcaption></figure><figure class=""><img src="img/g9/riga-grep.svg" alt="Logo con la riga «GEOMETRI · REAL ESTATE»" loading="lazy"><figcaption><b>GEOMETRI · REAL ESTATE</b><br>Col punto. Più pulita, stessa sostanza.</figcaption></figure><figure class=""><img src="img/g9/riga-prog.svg" alt="Logo con la riga «PROGETTI & REAL ESTATE»" loading="lazy"><figcaption><b>PROGETTI & REAL ESTATE</b><br>«Progetti» al posto di «geometri». Più larga: comprende anche il lavoro di architetti e imprese. Ma «geometri» dice chi siete e ha un albo; «progetti» no.</figcaption></figure><figure class=""><img src="img/g9/riga-tec.svg" alt="Logo con la riga «SERVIZI TECNICI & REAL ESTATE»" loading="lazy"><figcaption><b>SERVIZI TECNICI & REAL ESTATE</b><br>Servizi tecnici. Comprende geometri e rete, ma è lunga e un po' fredda.</figcaption></figure><figure class=""><img src="img/g9/riga-repart.svg" alt="Logo con la riga «REAL ESTATE & PARTNER»" loading="lazy"><figcaption><b>REAL ESTATE & PARTNER</b><br>Real estate e partner. Mette avanti la rete, ma perde la parola «geometri», che è il vostro mestiere dal 1985.</figcaption></figure><figure class=""><img src="img/g9/riga-partner.svg" alt="Logo con la riga «GEOMETRI · REAL ESTATE · PARTNER»" loading="lazy"><figcaption><b>GEOMETRI · REAL ESTATE · PARTNER</b><br>Tutte e tre. La più completa, ma con tre parole le lettere diventano più piccole.</figcaption></figure><figure class=""><img src="img/g9/riga-gi.svg" alt="Logo con la riga «GEOMETRI & IMMOBILIARE»" loading="lazy"><figcaption><b>GEOMETRI & IMMOBILIARE</b><br>Tutto italiano. Come prima, per confronto.</figcaption></figure></div>
+
+  <h2>La frase per la rete</h2>
+  <p>Una frase corta, sotto il logo quando c'è spazio (sito, biglietto, insegna) e da togliere quando il logo è piccolo. Dice che con voi si trova tutto, senza far credere che sia tutto in casa.</p>
+  <div class="righe"><figure class="si"><img src="img/g9/frase-rif.svg" alt="Logo con la frase «Un solo riferimento per la tua casa»" loading="lazy"><figcaption><b>«Un solo riferimento per la tua casa»</b><br>Dice il vantaggio della rete senza promettere servizi che non sono vostri. Consigliata.</figcaption></figure><figure class=""><img src="img/g9/frase-carta.svg" alt="Logo con la frase «Dalle carte alle chiavi»" loading="lazy"><figcaption><b>«Dalle carte alle chiavi»</b><br>Corta e concreta: dalle pratiche del geometra alle chiavi di casa.</figcaption></figure><figure class=""><img src="img/g9/frase-rete.svg" alt="Logo con la frase «Con una rete di professionisti di fiducia»" loading="lazy"><figcaption><b>«Con una rete di professionisti di fiducia»</b><br>Dice chiaramente che c'è una rete, ma è lunga.</figcaption></figure></div>
+  <div class="avviso"><strong>Da controllare prima di pubblicarlo:</strong> la segnalazione con il 10 % sui lavori. Va chiesto al commercialista e al Collegio dei Geometri se e come si può fare e se va detta ai clienti. Per i mediatori creditizi ci sono regole specifiche sulle segnalazioni. Finché non abbiamo la risposta, sul sito parlo di «professionisti di fiducia» e non di compensi.</div>
+
+  <h2>Prova tu le combinazioni</h2>
+  <p>Scegli colori, riga sotto e frase: il logo cambia subito. Quando trovi quello giusto, copia la descrizione e mandamela.</p>
+  <div class="cfg">
+    <div id="cfg-vista" class="cfg-vista" aria-live="polite"></div>
+    <fieldset><legend>Colori</legend><div class="opz" id="o-pal"></div></fieldset>
+    <fieldset><legend>Riga sotto</legend><div class="opz" id="o-riga"></div></fieldset>
+    <fieldset><legend>Frase</legend><div class="opz" id="o-frase"></div></fieldset>
+    <p class="cfg-scelta"><span id="cfg-testo"></span> <button type="button" id="cfg-copia">Copia</button></p>
+  </div>
+
+  <h2>Le prove</h2>
+  <h3>Su fondo scuro</h3>
+  <div class="griglia scuro">{{SCURO}}</div>
+  <h3>A un colore solo</h3>
+  <p class="nota">Per timbri, fax, fotocopie, incisioni e ricami: ognuno nel suo colore più scuro.</p>
+  <div class="griglia chiaro">{{UNCO}}</div>
+  <h3>In piccolo</h3>
+  <p class="nota">240, 160 e 110 pixel di larghezza. A 110 la data nel tetto non si legge: per i formati piccolissimi useremo una versione senza data.</p>
+  <div class="piccoli">{{PICCOLI}}</div>
+
+  <h2>Cosa ti consiglio</h2>
+  <p><strong>Colore: 64 · Terracotta, solo tetto e linea.</strong> È l'unico dei tre che la ricerca collega sia alla competenza sia alla solidità; non porta emozioni forti; è il colore dei tetti toscani e vi distingue dalle banche, che usano il blu. Seconda scelta: <strong>62 · Blu, solo tetto e linea</strong>, se volete l'aria più «tecnica».</p>
+  <p><strong>Riga sotto: «GEOMETRI &amp; REAL ESTATE»</strong>, come hai scelto: dice le due cose che fate voi.</p>
+  <p><strong>Frase: «Un solo riferimento per la tua casa»</strong>, sotto il logo sul sito e sul biglietto. Racconta la rete senza far credere che architetti e imprese siano dello studio.</p>
+
+  <h2>Fonti</h2>
+  <ol class="fonti">
+    <li>Elliot, A. J. (2015). <em>Color and psychological functioning: a review of theoretical and empirical work.</em> Frontiers in Psychology, 6, 368. <a href="https://doi.org/10.3389/fpsyg.2015.00368">doi.org/10.3389/fpsyg.2015.00368</a> (letto: riassunto e conclusioni).</li>
+    <li>Jonauskaite, D. e altri (2020). <em>Universal patterns in color-emotion associations are further shaped by linguistic and geographic proximity.</em> Psychological Science, 31(10), 1245–1260. <a href="https://doi.org/10.1177/0956797620948810">doi.org/10.1177/0956797620948810</a> (letto: testo completo, versione dell'autore).</li>
+    <li>Labrecque, L. I. e Milne, G. R. (2012). <em>Exciting red and competent blue: the importance of color in marketing.</em> Journal of the Academy of Marketing Science, 40, 711–729. <a href="https://doi.org/10.1007/s11747-010-0245-y">doi.org/10.1007/s11747-010-0245-y</a> (testo completo a pagamento: letto il riassunto; l'abbinamento colore–personalità viene dalla fonte 4).</li>
+    <li><em>The Personality of Visual Elements: A Framework for the Development of Visual Identity Based on Brand Personality Dimensions</em> (2024), tabella che riassume Labrecque e Milne (2012). <a href="https://edirlei.com/papers/The-personality-of-visual-elements-2024.pdf">PDF</a>.</li>
+    <li>Bottomley, P. A. e Doyle, J. R. (2006). <em>The interactive effects of colors and products on perceptions of brand logo appropriateness.</em> Marketing Theory, 6(1), 63–83. <a href="https://orca.cardiff.ac.uk/id/eprint/2579/">orca.cardiff.ac.uk/id/eprint/2579</a> (letto: riassunto).</li>
+    <li>W3C, <em>Web Content Accessibility Guidelines 2.1</em>, criterio 1.4.11 «Contrasto non testuale» (minimo 3 : 1). <a href="https://www.w3.org/TR/WCAG21/#non-text-contrast">w3.org/TR/WCAG21/#non-text-contrast</a>.</li>
+  </ol>
+</main>
+<footer>
+  Bozze di proposta, non ancora approvate. Disegnate in vettoriale. Caratteri: Playfair Display e Raleway, con licenza SIL Open Font License 1.1. Fonti e crediti in <code>docs/CREDITI.md</code>.
+</footer>
+<script>
+{
+const S={"righe": {"gre": "GEOMETRI & REAL ESTATE", "grep": "GEOMETRI · REAL ESTATE", "prog": "PROGETTI & REAL ESTATE", "tec": "SERVIZI TECNICI & REAL ESTATE", "repart": "REAL ESTATE & PARTNER", "partner": "GEOMETRI · REAL ESTATE · PARTNER", "gi": "GEOMETRI & IMMOBILIARE"}, "frasi": {"no": "Nessuna frase", "rif": "Un solo riferimento per la tua casa", "carta": "Dalle carte alle chiavi", "rete": "Con una rete di professionisti di fiducia"}, "palette": {"sabbia": ["#1E2724", "#C29A64", "#F3EEE4", "Sabbia (la tua scelta)"], "blu1": ["#1E2724", "#3D6A96", "#F3EEE4", "Blu: solo tetto e linea"], "blu2": ["#1D2A3F", "#3D6A96", "#F3EEE4", "Blu: tutto blu"], "terra1": ["#1E2724", "#B4623A", "#F3EEE4", "Terracotta: solo tetto e linea"], "terra2": ["#3B2A22", "#B4623A", "#F3EEE4", "Terracotta: scritte marrone"], "verde1": ["#1E2724", "#4F7A5A", "#F3EEE4", "Verde: solo tetto e linea"], "verde2": ["#1F3A2E", "#4F7A5A", "#F3EEE4", "Verde: tutto verde"], "fblu": ["#F3EEE4", "#8FB3D9", "#1D2A3F", "Su fondo blu"], "fterra": ["#F3EEE4", "#D9774F", "#3B2A22", "Su fondo marrone"], "fverde": ["#F3EEE4", "#9DBF9E", "#1F3A2E", "Su fondo verde"]}};
+const st={pal:'terra1',riga:'gre',frase:'no'};
+const cache={};
+const vista=document.getElementById('cfg-vista'),testo=document.getElementById('cfg-testo');
+function bottoni(id,voci,chiave,pallini){
+  const box=document.getElementById(id);
+  box.innerHTML=Object.entries(voci).map(([k,v])=>{
+    const nome=Array.isArray(v)?v[3]:v;
+    const p=pallini?`<i style="background:${v[1]}"></i><i style="background:${v[0]}"></i>`:'';
+    return `<button type="button" data-k="${k}" aria-pressed="${st[chiave]===k}">${p}${nome}</button>`}).join('');
+  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[chiave]=b.dataset.k;
+    box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));aggiorna()});
+}
+async function aggiorna(){
+  const [t,a,f]=S.palette[st.pal];
+  vista.style.setProperty('--t',t);vista.style.setProperty('--a',a);vista.style.setProperty('--f',f);
+  testo.textContent=`Colori: ${S.palette[st.pal][3]} · Riga: ${S.righe[st.riga]} · Frase: ${S.frasi[st.frase]}`;
+  const k=st.riga+'-'+st.frase;
+  try{
+    if(!cache[k]){const r=await fetch('img/g9/cfg/'+k+'.svg');if(!r.ok)throw 0;cache[k]=await r.text()}
+    if(st.riga+'-'+st.frase===k)vista.innerHTML=cache[k];
+  }catch(e){vista.textContent='Anteprima non disponibile in questo momento.'}
+}
+bottoni('o-pal',S.palette,'pal',true);bottoni('o-riga',S.righe,'riga');bottoni('o-frase',S.frasi,'frase');
+document.getElementById('cfg-copia').addEventListener('click',async e=>{
+  try{await navigator.clipboard.writeText(testo.textContent);e.target.textContent='Copiato'}catch(_){e.target.textContent='Seleziona il testo e copialo'}
+  setTimeout(()=>e.target.textContent='Copia',2000)});
+aggiorna();
+}
+</script>
+</body>
+</html>
