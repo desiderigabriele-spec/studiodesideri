@@ -71,7 +71,7 @@
   /* Il filmato parte. Il disegno che si accende sul foglio è dentro il filmato. */
   function lancia(){
     if(finito) return;
-    SD.via=true;
+    SD.via=true; if(!SD.m.via) SD.m.via=performance.now();
     try{ film.currentTime=0; }catch(e){}
     film.playbackRate=1;
     var p=film.play();
@@ -80,16 +80,16 @@
     if(!giro) giro=requestAnimationFrame(passo);
   }
 
-  /* Logo finito e filmato pronto: il logo lascia il centro, va nella testata
-     e il filmato parte mentre il velo scuro si alza. */
+  /* Logo finito e filmato pronto: il filmato parte subito, senza altre attese, e intanto il logo lascia il centro
+     e va nella testata mentre il velo scuro si alza. */
   function vai(){
     if(partito) return; partito=true;
     var r=d.querySelector('.testata .marchio').getBoundingClientRect(), w=parseFloat(grande.style.width)||1;
     R.classList.remove('intro'); R.classList.add('vola');
     grande.style.transform='translate('+r.left.toFixed(1)+'px,'+r.top.toFixed(1)+'px) scale('+(r.width/w).toFixed(5)+')';
     var v=volta;
-    setTimeout(function(){ if(v===volta || finito){ R.classList.add('arrivato'); R.classList.remove('vola'); } },820);
-    setTimeout(function(){ if(v===volta) lancia(); },300);
+    setTimeout(function(){ if(v===volta || finito){ R.classList.add('arrivato'); R.classList.remove('vola'); } },670);
+    lancia();
   }
 
   /* Rivedere il filmato: il logo resta nella testata */
@@ -120,12 +120,12 @@
 
   /* L'apertura con il logo. Serve all'inizio e a ogni ripartenza dal pannello «Prove».
      Due cose separate:
-     - il LOGO si disegna con il suo tempo (1,7 secondi), sempre uguale e senza fermarsi mai, qualunque sia la rete:
-       serve a tenere occupato l'occhio mentre arriva il filmato. Se il filmato è già pronto, la penna accelera
-       (un logo intero in non meno di 0,9 secondi), così nessuno aspetta il logo;
+     - il LOGO si disegna con il suo tempo (1,5 secondi), senza fermarsi mai, qualunque sia la rete:
+       serve a tenere occupato l'occhio mentre arriva il filmato. Appena il filmato è pronto la penna va al doppio
+       (un logo intero in 0,7 secondi), così nessuno aspetta il logo;
      - la LINEA sotto il logo, con il numero da 0 a 100, segue lo scaricamento vero (SD.quanto: quanto manca perché
        il filmato possa scorrere senza fermarsi). Può rallentare o fermarsi, se la rete si ferma. Non torna mai indietro.
-     Si parte quando il logo è finito e la linea è arrivata in fondo. */
+     Si parte appena il logo è finito e il filmato è pronto: la linea a quel punto va a 100 da sola. */
   var barra=d.getElementById('carica'), numero=d.getElementById('percento');
   /* solo nella prova: una rete lenta per finta, che si ferma a 20, 40 e 60 */
   function finta(s){
@@ -138,13 +138,18 @@
     t0=performance.now(); partito=false; finito=false;
     comando.textContent='Salta';
     disegna(0); barra.style.transform='scaleX(0)'; numero.textContent='0%';
-    /* se dopo 15 secondi il filmato non è ancora pronto non si tiene fermo nessuno: se manca poco si parte lo stesso,
-       altrimenti si mostra il testo con l'ultima immagine (il filmato si può vedere dopo, con «Guarda») */
-    setTimeout(function(){ if(v!==volta || pronto || partito || finito) return; if(q>=.6) pronto=true; else fine(); },15000);
+    /* se dopo 15 secondi il filmato non è ancora pronto non si tiene fermo nessuno: si mostra il testo con l'ultima
+       immagine (il filmato si può vedere dopo, con «Guarda»). Solo se mancano meno di 3 secondi si aspetta ancora quel poco. */
+    function scade(ancora){
+      if(v!==volta || pronto || partito || finito) return;
+      if(ancora && SD.manca && SD.manca()<=3){ SD.m.r15='aspettato ancora un attimo'; setTimeout(function(){ scade(false); },3500); }
+      else{ SD.m.r15='saltato'; fine(); }
+    }
+    setTimeout(function(){ scade(true); },15000);
     function traccia(ora){
       if(v!==volta || partito || finito) return;
       var dt=prima?Math.min(.1,(ora-prima)/1000):0, s=(ora-t0)/1000; prima=ora;
-      p=Math.min(1,p+dt/(pronto?.9:1.7));
+      p=Math.min(1,p+dt/(pronto?.7:1.5));
       disegna(p);
       var vero=SD.quanto?SD.quanto():0;
       if(P.lenta) vero=Math.min(vero,finta(s));
@@ -154,7 +159,7 @@
       if(meta-linea<.004) linea=meta;
       barra.style.transform='scaleX('+linea.toFixed(4)+')';
       var n=Math.round(linea*100); if(n!==scritto){ scritto=n; numero.textContent=n+'%'; }
-      if(p>=1 && pronto && linea>=1){ vai(); return; }
+      if(p>=1 && pronto){ barra.style.transform='scaleX(1)'; numero.textContent='100%'; vai(); return; }
       requestAnimationFrame(traccia);
     }
     requestAnimationFrame(traccia);
@@ -169,7 +174,7 @@
     window.scrollTo(0,0);
     SD.via=false; film.pause(); film.playbackRate=1; try{ film.currentTime=0; }catch(e){}
     R.classList.remove('via','arrivato','vola'); R.classList.add('gira','intro');
-    d.getElementById('prima').src='film/inizio-'+SD.serie()+'-v6.webp';
+    d.getElementById('prima').src='film/inizio-'+SD.serie()+'-v7.webp';
     avanza.style.transform='scaleX(0)';
     if(!SD.logoPosto) SD.logoPosto=function(){
       var W=window.innerWidth, H=window.innerHeight, w=Math.min(W*.8,620), h=w/FORMA;
@@ -184,15 +189,38 @@
     else if(!gia) SD.carica().then(function(){ return SD.avvia(); }).catch(function(){});
   }
 
+  /* Solo per la prova: i tempi veri di questa apertura, su questo dispositivo, da mandare a chi fa il sito.
+     I secondi si contano dall'apertura della pagina. */
+  function misura(){
+    var m=SD.m, cn=navigator.connection, u=navigator.userAgent;
+    function sec(x){ return (x/1000).toFixed(1).replace('.',',')+' secondi'; }
+    var chi=(/iPhone|iPad|Android|Macintosh|Windows|Linux/.exec(u)||['?'])[0]+' '+((/(?:OS|Android|Version)[ \/]([\d_.]+)/.exec(u)||[0,''])[1])+' '+
+      ((/CriOS|FxiOS|EdgA?|SamsungBrowser|Firefox|Chrome|Safari/.exec(u)||['?'])[0]);
+    return ['filmato '+(film.getAttribute('data-formato')||'?')+' '+(SD.livello?'media':'alta')+' '+SD.serie(),
+      m.pronto?'pronto dopo '+sec(m.pronto):'non ancora pronto', m.via?'partito dopo '+sec(m.via):'non partito',
+      'fermate a metà '+(m.ferme||0), m.media?'passato alla media':'', m.r15?'regola dei 15 secondi: '+m.r15:'',
+      m.mb?'rete misurata '+(m.mb*8).toFixed(1).replace('.',',')+' megabit':'',
+      cn?'il browser dice '+(cn.effectiveType||'?')+' '+(cn.downlink||'?')+' megabit':'', chi.replace(/\s+/g,' ').trim(),
+      window.innerWidth+'×'+window.innerHeight].filter(Boolean).join(' · ');
+  }
+
   /* pannello delle prove (è in fondo alla pagina, questo pezzo arriva prima): segna la scelta attiva e fa ripartire l'apertura */
   function pannello(){
-    var bottoni=d.querySelectorAll('.prove button');
+    var bottoni=d.querySelectorAll('.prove .scelte button'), prove=d.getElementById('prove'), testo=d.getElementById('misura'), copia=d.getElementById('copia');
     function segna(){ [].forEach.call(bottoni,function(b){ b.setAttribute('aria-pressed',String((P.lenta?'lenta':'')===b.getAttribute('data-v'))); }); }
     [].forEach.call(bottoni,function(b){ b.addEventListener('click',function(){
       P.lenta=b.getAttribute('data-v')==='lenta'?6:0;
-      segna(); d.getElementById('prove').open=false; riparti();
+      segna(); prove.open=false; riparti();
     }); });
     segna();
+    prove.addEventListener('toggle',function(){ if(prove.open) testo.textContent=misura(); });
+    copia.addEventListener('click',function(){
+      var t='Misura Studio Desideri: '+misura();
+      function fatto(){ copia.textContent='Copiata'; setTimeout(function(){ copia.textContent='Copia la misura'; },1600); }
+      function amano(){ var r=d.createRange(); r.selectNodeContents(testo); var g=window.getSelection(); g.removeAllRanges(); g.addRange(r);
+        try{ if(d.execCommand('copy')) fatto(); else copia.textContent='Tieni premuto sul testo per copiarlo'; }catch(e){ copia.textContent='Tieni premuto sul testo per copiarlo'; } }
+      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(fatto,amano); else amano();
+    });
   }
   if(d.readyState==='loading') d.addEventListener('DOMContentLoaded',pannello); else pannello();
 })();

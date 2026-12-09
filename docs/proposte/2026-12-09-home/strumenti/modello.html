@@ -101,7 +101,7 @@ h1,h2,h3{font-family:var(--titoli);font-weight:500;text-wrap:balance}
 .quadro .fine:not([src]){visibility:hidden}
 .gira .quadro .fine{opacity:0}
 /* velo blu dietro il logo, finché il logo è al centro */
-.velo-logo{position:absolute;inset:0;pointer-events:none;background:rgba(9,18,34,.74);opacity:0;transition:opacity .45s ease}
+.velo-logo{position:absolute;inset:0;pointer-events:none;background:rgba(9,18,34,.74);opacity:0;transition:opacity .3s ease}
 .intro .velo-logo{opacity:1}
 /* velo dietro il testo, solo alla fine */
 .velo{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(9,18,34,.96) 0,rgba(9,18,34,.9) 40%,rgba(9,18,34,.72) 62%,rgba(9,18,34,.3) 82%,rgba(9,18,34,.05) 95%);transition:opacity .7s ease}
@@ -110,7 +110,7 @@ h1,h2,h3{font-family:var(--titoli);font-weight:500;text-wrap:balance}
 /* Il logo grande al centro. La posizione la mette la pagina (in pixel), così poi può volare nella testata. */
 .logo-grande{position:fixed;z-index:25;left:0;top:0;width:10px;transform-origin:0 0;pointer-events:none;display:none}
 .intro .logo-grande,.vola .logo-grande{display:block}
-.vola .logo-grande{transition:transform .8s cubic-bezier(.6,0,.2,1)}
+.vola .logo-grande{transition:transform .65s cubic-bezier(.6,0,.2,1)}
 .gira:not(.arrivato) .testata .marchio{visibility:hidden}
 /* Il logo si disegna a penna. Quanto è disegnato lo decide la pagina (vedi in fondo): qui c'è solo l'aspetto di ogni pezzo. */
 .logo-grande svg{opacity:0}
@@ -238,6 +238,7 @@ html:not(.js) .comando{display:none}
 .prove .scelte{display:grid;gap:.4rem;margin-bottom:.9rem}
 .prove button{display:block;width:100%;text-align:left;min-height:44px;padding:.6rem .75rem;border:1px solid var(--notte);background:#fff;color:var(--notte);font:inherit;line-height:1.3;cursor:pointer}
 .prove button[aria-pressed="true"]{background:var(--notte);color:#fff}
+.prove .misura{font-weight:400;line-height:1.4;margin:0 0 .5rem;-webkit-user-select:all;user-select:all;overflow-wrap:anywhere}
 
 @media (prefers-reduced-motion:reduce){ *{transition:none !important;animation:none !important} html{scroll-behavior:auto} }
 </style>
@@ -266,13 +267,13 @@ html:not(.js) .comando{display:none}
 <section class="apertura scuro" id="apertura" aria-label="Presentazione">
   <div class="quadro" id="quadro">
     <!-- Filmato illustrativo, senza audio. Origine e licenza in docs/CREDITI.md -->
-    <video id="filmato" muted playsinline preload="auto" disablepictureinpicture aria-label="Presentazione: due mani tengono il disegno di una casa davanti a un terreno in collina; le linee del disegno si accendono; sul terreno nascono le fondamenta, i muri e la casa finita, poi si entra in salotto."></video>
+    <video id="filmato" muted playsinline preload="auto" disablepictureinpicture aria-label="Presentazione: due mani tengono il disegno di una casa davanti a un terreno in collina; le linee del disegno si accendono, una casa di luce si alza dal foglio, vola sul terreno e si posa; lì nascono le fondamenta, i muri e la casa finita, poi si entra in salotto."></video>
     <!-- La prima immagine del filmato: resta ferma finché il filmato non parte -->
     <img class="prima" id="prima" alt="" decoding="async">
     <img class="fine" id="ultima" alt="Il salotto di una casa in collina, al tramonto." decoding="async">
     <noscript><picture>
-      <source media="(max-aspect-ratio: 1/1)" srcset="film/fine-verticale-v6.webp">
-      <img class="fine" src="film/fine-orizzontale-v6.webp" alt="Il salotto di una casa in collina, al tramonto.">
+      <source media="(max-aspect-ratio: 1/1)" srcset="film/fine-verticale-v7.webp">
+      <img class="fine" src="film/fine-orizzontale-v7.webp" alt="Il salotto di una casa in collina, al tramonto.">
     </picture></noscript>
     <script>
 {{SCRIPT_FILM}}
@@ -441,34 +442,38 @@ html:not(.js) .comando{display:none}
 <section class="blocco spiega" id="spiega">
   <p class="m">Note sulla prova</p>
   <h2>Cosa stai guardando</h2>
-  <h3>L'apertura</h3>
+  <h3>Il filmato: è tornato il trasferimento</h3>
   <ul>
-    <li><strong>Il logo si disegna sempre con il suo tempo</strong>, 1,7 secondi, qualunque sia la rete. Non rallenta e non si ferma: serve a tenere occupato l'occhio mentre arriva il resto.</li>
-    <li><strong>Sotto il logo c'è la linea di caricamento, da 0 a 100.</strong> È lei che segue lo scaricamento vero del filmato: con una rete lenta rallenta o si ferma, per esempio a 20, a 40, a 60, e poi riprende.</li>
-    <li><strong>Quando il logo è finito e la linea è a 100</strong>, il logo va nella testata e il filmato parte.</li>
-    <li><strong>Se il filmato è già pronto</strong>, la penna accelera: il logo intero in 0,9 secondi invece di 1,7. Così con una rete veloce nessuno aspetta il logo.</li>
-    <li><strong>Se dopo 15 secondi il filmato non è ancora pronto</strong>, la pagina non tiene nessuno fermo: mostra subito il testo con l'ultima immagine, e il filmato si può vedere con il tasto «Guarda». È una regola che ho messo io.</li>
+    <li><strong>Sul foglio le linee del disegno si accendono, la casa di luce si alza, vola sul terreno e si posa</strong> come un rettangolo luminoso. Da lì parte lo scavo e la casa si costruisce.</li>
+    <li><strong>Il filmato dura 6 secondi, come prima</strong> (prima 5,9). Per farci stare il trasferimento, la costruzione va più svelta: dura 2,5 secondi invece di 3,8. Se ti sembra troppo di corsa la rallento, e il filmato diventa di 6,5 secondi.</li>
+    <li>È lo stesso spezzone già fatto: <strong>nessun credito Higgsfield speso</strong>.</li>
   </ul>
-  <p>Con il tasto giallo «Prove» puoi fingere una rete lenta: la linea si ferma a 20, a 40 e a 60, e il logo intanto si disegna lo stesso.</p>
+  <h3>L'apertura: più corta</h3>
+  <ul>
+    <li><strong>Il logo si disegna sempre per intero</strong>, senza fermarsi. Dura 1,5 secondi; appena il filmato è pronto la penna va al doppio (un logo intero in 0,7 secondi).</li>
+    <li><strong>Il filmato parte nell'attimo in cui il logo è finito</strong>, mentre il logo vola nella testata. Prima c'erano tre decimi di secondo di pausa: tolti.</li>
+    <li><strong>Sotto il logo resta la linea di caricamento, da 0 a 100.</strong> Segue l'attesa vera: con una rete lenta rallenta o si ferma, poi riprende.</li>
+    <li><strong>Se dopo 15 secondi il filmato non è ancora pronto</strong>, la pagina non tiene nessuno fermo: mostra il testo con l'ultima immagine, e il filmato si può vedere con il tasto «Guarda». Se mancano meno di 3 secondi, aspetta ancora quel poco. È una regola che ho messo io.</li>
+  </ul>
+  <p>Con il tasto giallo «Prove» puoi fingere una rete lenta. Lì sotto c'è anche la <strong>misura di questa apertura</strong> sul tuo telefono: se ti sembra lenta, tocca «Copia la misura» e mandamela, così vedo i numeri veri.</p>
   <h3>Velocità, sempre a 1080</h3>
   <ul>
-    <li><strong>Il filmato è sempre a 1080.</strong> La versione più piccola (720) non c'è più.</li>
-    <li><strong>È già un video vero</strong>, un file MP4 che parte da solo: non è una serie di immagini legate allo scorrimento. È la soluzione giusta per questa apertura.</li>
-    <li><strong>Due file, tutti e due a 1080:</strong> uno di qualità alta e uno un po' più leggero. Si parte dall'alto; si passa al leggero solo se con l'alto l'attesa supererebbe 4 secondi.</li>
-    <li><strong>Lo scaricamento parte subito</strong>, appena si apre la pagina. Prima c'era una piccola misura della rete che lo faceva aspettare: l'ho tolta, la velocità si misura sul filmato stesso mentre arriva.</li>
-    <li><strong>Il filmato non aspetta di essere arrivato tutto:</strong> parte quando il resto arriverà di sicuro in tempo, così non si ferma a metà.</li>
+    <li><strong>Il filmato è sempre a 1080.</strong></li>
+    <li><strong>I file sono più leggeri di prima, a parità di grandezza dell'immagine.</strong> Ho stretto un po' la compressione: sul telefono il file pesa 3,0 MB invece di 3,5 (4,7 invece di 5,6 sugli iPhone meno recenti). Ho confrontato i fotogrammi a grandezza piena e a occhio non vedo differenze; la misura tecnica della qualità scende di poco, da 43,7 a 42,4 (più alto è meglio). Se a te sembra peggio, torno indietro.</li>
+    <li><strong>Due file, tutti e due a 1080:</strong> uno di qualità alta e uno più leggero. Si parte dall'alto; si passa al leggero solo se con l'alto l'attesa supererebbe 3 secondi.</li>
+    <li><strong>La pagina ora sa quanto pesa ogni tratto del filmato</strong> (la fine pesa più dell'inizio). Così decide meglio quando partire: nelle prove con il filmato nuovo, senza questo, a 2,5 megabit si fermava tre volte verso la fine.</li>
     <li><strong>Dalla seconda visita</strong> il filmato è già nel telefono e parte subito (vale sull'anteprima all'indirizzo di Vercel).</li>
   </ul>
   <p>Tempi misurati il 9 dicembre 2026, dall'apertura della pagina alla partenza del filmato. Sono prove fatte al computer con il browser Chromium e una rete rallentata apposta: su un telefono vero i numeri possono cambiare.</p>
   <div class="scorri"><table>
-    <tr><th>Rete</th><th>Telefono</th><th>Computer</th><th>Filmato usato</th></tr>
-    <tr><td>Veloce (quella di prova)</td><td>1,3 s</td><td>1,3 s</td><td>1080 alta</td></tr>
-    <tr><td>10 megabit</td><td>1,5 s</td><td>1,6 s</td><td>1080 alta</td></tr>
-    <tr><td>5 megabit</td><td>1,9 s</td><td>2,6 s</td><td>1080 alta</td></tr>
-    <tr><td>2,5 megabit</td><td>3,4 s</td><td>6,3 s</td><td>1080 più leggero</td></tr>
-    <tr><td>1,5 megabit</td><td>8,7 s</td><td>11,3 s</td><td>1080 più leggero</td></tr>
+    <tr><th>Rete</th><th>Telefono</th><th>Computer</th><th>Prima (telefono)</th></tr>
+    <tr><td>Veloce (quella di prova)</td><td>0,8 s</td><td>0,8 s</td><td>1,3 s</td></tr>
+    <tr><td>10 megabit</td><td>1,2 s</td><td>1,2 s</td><td>1,5 s</td></tr>
+    <tr><td>5 megabit</td><td>1,7 s</td><td>2,1 s</td><td>1,9 s</td></tr>
+    <tr><td>2,5 megabit (file più leggero)</td><td>3,5 s</td><td>7,3 s</td><td>3,4 s</td></tr>
+    <tr><td>1,5 megabit (file più leggero)</td><td>9,1 s</td><td>12,3 s</td><td>8,7 s</td></tr>
   </table></div>
-  <p>In tutte queste prove il logo si è disegnato per intero senza fermarsi, e il filmato, una volta partito, non si è mai fermato a metà.</p>
+  <p>In tutte queste prove il logo si è disegnato per intero e il filmato, una volta partito, non si è mai fermato a metà. Con le reti lente i tempi cambiano da una prova all'altra anche di un paio di secondi. Con il file che usano gli iPhone meno recenti (provato sempre con Chromium, non su un iPhone): 10 megabit 1,2 secondi; 5 megabit 2,4 secondi, passando al file più leggero; 2,5 megabit 5,0 secondi.</p>
   <h3>Le scelte già fatte</h3>
   <ul>
     <li><strong>Fondo bianco puro e «Blu marina»</strong> (#0F1E38), il blu numero 4. Le scritte blu sul bianco staccano 16,6 : 1, le scritte chiare sul blu 14,4 : 1, il rosso mattone sul bianco 5,4 : 1 (calcolati con la formula usata per l'accessibilità).</li>
@@ -495,7 +500,10 @@ html:not(.js) .comando{display:none}
   <div class="dentro">
     <p>Rete</p>
     <div class="scelte"><button type="button" data-v="">Quella vera</button><button type="button" data-v="lenta">Lenta, per finta: la linea si ferma a 20, 40 e 60</button></div>
-    <p style="font-weight:400;margin:0">Ogni scelta fa ripartire l'apertura da capo.</p>
+    <p style="font-weight:400;margin:0 0 .9rem">Ogni scelta fa ripartire l'apertura da capo.</p>
+    <p>Misura di questa apertura</p>
+    <p class="misura" id="misura"></p>
+    <button type="button" id="copia">Copia la misura</button>
   </div>
 </details>
 

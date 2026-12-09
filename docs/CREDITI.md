@@ -61,6 +61,8 @@ Dal 9 dicembre 2026 in `proposte/2026-12-09-home/film/` c'era il filmato v5: lo 
 
 Sempre dal 9 dicembre 2026 il filmato v5 è stato sostituito dal v6 (5,9 secondi): dello spezzone Higgsfield restano solo i primi 16 fotogrammi (le linee del disegno che si accendono sul foglio), poi si passa al cantiere e la costruzione va a 1,2 volte la velocità. È un nuovo montaggio con ffmpeg degli stessi spezzoni: non è stato generato niente di nuovo e non sono stati spesi altri crediti. L'animazione del logo disegnato a penna nella stessa pagina è scritta a mano per questo progetto, senza librerie.
 
+Sempre dal 9 dicembre 2026 il v6 è stato sostituito dal v7 (6,0 secondi): torna il passaggio dal foglio al terreno. Dello spezzone Higgsfield si usano tutti i 106 fotogrammi, velocizzati (i primi 12 a 1,25 volte, il resto a 2,2 volte); la costruzione va a 1,8 volte la velocità. Anche questo è un nuovo montaggio con ffmpeg degli stessi spezzoni: niente di nuovo generato, nessun credito speso. I file sono salvati con ffmpeg (codificatori SVT-AV1 e x264, usati solo sul computer di lavoro).
+
 | Cosa | Come è fatto | Licenza |
 |---|---|---|
 | Filmato «dal progetto alla casa» (10 immagini chiave e 8 spezzoni da 5 secondi, orizzontali e verticali) | Creato l'8 dicembre 2026 con Higgsfield, dall'account dello studio, su nostra descrizione. Poi tagliato in fotogrammi con ffmpeg | I termini d'uso di Higgsfield, punto 4.4, dicono che Higgsfield non rivendica la proprietà di ciò che si crea e non ne limita l'uso commerciale. Letti l'8 dicembre 2026: https://higgsfield.ai/terms-of-use-agreement |

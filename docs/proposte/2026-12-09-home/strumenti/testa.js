@@ -8,7 +8,7 @@
   var risparmio=navigator.connection && navigator.connection.saveData;
   var gira=!(fermo||risparmio);
   d.documentElement.className='js'+(gira?' gira':'');
-  var SD=w.SD={gira:gira};
+  var SD=w.SD={gira:gira,m:{}};   /* m: le misure di questa apertura, per il pannello «Prove» */
   /* Due livelli del filmato, tutti e due a 1080: 0 alta qualità, 1 media (stessa grandezza dell'immagine, file più leggero).
      Si parte sempre dall'alta e si misura come scarica davvero la rete; solo se l'attesa sarebbe lunga si passa alla media.
      Una rete che il browser dichiara lenta (2G, 3G, o meno di 2,5 megabit al secondo) parte subito dalla media,
@@ -19,7 +19,7 @@
   SD.serie=function(){ return mm && mm('(max-aspect-ratio: 1/1)').matches?'verticale':'orizzontale'; };
   /* la sola immagine che serve subito: la prima del filmato oppure, senza filmato, l'ultima */
   var l=d.createElement('link'); l.rel='preload'; l.as='image';
-  l.href='film/'+(gira?'inizio-'+SD.serie()+'-v6':'fine-'+SD.serie()+'-v6')+'.webp';
+  l.href='film/'+(gira?'inizio-'+SD.serie()+'-v7':'fine-'+SD.serie()+'-v7')+'.webp';
   l.setAttribute('fetchpriority','high');
   d.head.appendChild(l);
   var v=d.createElement('video');
