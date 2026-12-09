@@ -141,7 +141,7 @@ Il testo completo è nella cronologia di Higgsfield (lavoro del 8 dicembre 2026,
 - **Pagina pubblicata:** https://claude.ai/artifact/F6kRuuXq2WmiC9cE4AX7JM
 - **Crediti Higgsfield:** nessuno.
 - **Consiglio:** 71 · Terracotta classica con linee più spesse (regge sia sul blu sia sulla carta); seconda scelta 73 · Terracotta rossiccia. 68 e 69 sono belli sul blu ma sulla carta stanno sotto 3 : 1.
-- **Scelta:** in attesa.
+- **Scelta (9 dicembre 2026):** 75 · Mattone rosso, linee normali, con la riga del giro 11. Vedi «Logo scelto» in fondo.
 
 ## Tre fondi scuri e sei colori ben diversi (9 dicembre 2026)
 
@@ -155,4 +155,13 @@ Il testo completo è nella cronologia di Higgsfield (lavoro del 8 dicembre 2026,
 - **Pagina pubblicata:** https://claude.ai/artifact/Q6qfaHWnZzMp5HcXY8vqmt
 - **Crediti Higgsfield:** nessuno.
 - **Consiglio:** 81 · Blu notte e arancio cotto con linee più spesse; seconda scelta 80 · Blu notte e oro sabbia; per il verde 92 · Verde bosco e oro sabbia.
-- **Scelta:** in attesa.
+- **Scelta (9 dicembre 2026):** nessuno dei sei colori; tenuta solo la riga «GEOMETRI · REAL ESTATE · PARTNER». Vedi «Logo scelto» qui sotto.
+
+## Logo scelto (9 dicembre 2026)
+
+- **Scelta del cliente:** «La scritta sotto GEOMETRI • REAL ESTATE • PARTNER. Colori e resto così», su una schermata della 75 · Mattone rosso del giro 10.
+- **Com'è fatto:** comignolo, DESIDERI maiuscolo in Playfair Display 500, STUDIO e riga sotto in Raleway, data «DAL 1985» nel tetto; scritte crema #F3EEE4, tetto e linea mattone #B8432F, fondo blu quasi nero #131B2B; linee a 4,95 (spessore normale).
+- **Contrasti (WCAG 2.1):** mattone sul blu quasi nero 3,2 : 1 (sopra la soglia 3 : 1 per gli elementi grafici, criterio 1.4.11); mattone sulla carta 4,7 : 1; crema sul blu quasi nero 14,9 : 1.
+- **File, in `finale/`:** `logo-su-blu.svg` (con il fondo), `logo-per-fondi-scuri.svg` (senza fondo, scritte crema), `logo-per-fondi-chiari.svg` (scritte blu, tetto mattone), `logo-un-colore-blu.svg`, `logo-un-colore-crema.svg`, `logo-animato.svg` (un nome per ogni pezzo, serve alla pagina per disegnarlo). Li fa `strumenti/costruisci_finale.py`.
+- **Da decidere:** nella riga i tre nomi sono separati dal punto piccolo a mezza altezza «·», come nel giro 9; il cliente ha scritto il punto grosso «•». La versione per la carta bianca (`logo-per-fondi-chiari.svg`) è una proposta, non ancora vista dal cliente.
+- **Usato in:** proposta della pagina iniziale, cartella [../2026-12-09-home/](../2026-12-09-home/).

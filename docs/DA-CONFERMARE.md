@@ -66,6 +66,12 @@ I riferimenti di legge sono in [ricerca/01-regole.md](ricerca/01-regole.md).
 | 35 | Elenco vero dei servizi dei geometri da mettere sotto «Mi serve un geometra» | Manca. In anteprima ci sono tre esempi segnati in giallo |
 | 36 | Quale delle dieci soluzioni per la schermata di scelta, e quindi quale linea guida (colori, caratteri, segno) per tutto il sito | Da scegliere. Proposta in `proposte/2026-12-08-dieci-soluzioni/` |
 | 37 | Segnalazioni ai partner (imprese edili, architetti, mediatori creditizi) con un compenso del 10 % sui lavori: si può fare? Va detto ai clienti? Per i mediatori creditizi ci sono regole specifiche sulle segnalazioni | Da chiedere a commercialista e Collegio. Fino alla risposta, sul sito solo «professionisti di fiducia», senza parlare di compensi |
+| 38 | L'agenzia seguirà anche gli affitti, oltre a vendite e acquisti? Nella proposta del 9 dicembre c'è il riquadro «Affittare casa» | Da chiedere alla cugina. In anteprima è segnato in giallo |
+| 39 | Testi dei riquadri «Vendere casa», «Comprare casa», «Affittare casa», «Progettare o ristrutturare» e delle righe sotto; titolo «Dal progetto alla casa.» | Provvisori. Li scriviamo insieme |
+| 40 | «Progettare o ristrutturare»: dipende dal punto 29. Se lo studio fa solo pratiche e catasto, il riquadro diventa «Pratiche, catasto e misure» e progetto e lavori passano ai partner | Da chiedere al babbo |
+| 41 | Riga sotto il logo: punto piccolo «·» (com'è ora) o punto grosso «•» tra GEOMETRI, REAL ESTATE e PARTNER | Da scegliere |
+| 42 | Partenza A o B dell'apertura, e quale delle quattro varianti dei riquadri | Da scegliere. Proposta in `proposte/2026-12-09-home/` |
+| 43 | Versione del logo per la carta bianca (scritte blu, tetto mattone) | Proposta in `proposte/2026-12-08-logo/finale/logo-per-fondi-chiari.svg`, da vedere |
 
 ---
 

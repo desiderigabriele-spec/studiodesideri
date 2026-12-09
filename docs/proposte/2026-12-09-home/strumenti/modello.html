@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#131B2B">
+<title>Studio Desideri · apertura con il logo e riquadri</title>
+<meta name="claude:search" content="Prova della pagina iniziale del sito di Studio Desideri, geometri, real estate e partner: il logo si disegna al centro mentre il filmato si carica, poi va nella testata; il disegno sul foglio si accende e si alza verso il terreno; quattro varianti della sezione che presenta i servizi con i riquadri vendere, comprare, affittare, progettare e ristrutturare casa.">
+<script>
+/* Scelte della prova (solo in questa proposta): ?modo=b fa partire il filmato appena è pronto; ?rete=lenta finge una rete lenta. */
+window.PROVA=(function(){ var q=new URLSearchParams(location.search); return {modo:q.get('modo')==='b'?'b':'a', lenta:q.get('rete')==='lenta'}; })();
+</script>
+<script>
+{{SCRIPT_TESTA}}
+</script>
+<style>
+/* Linea guida «Blu e mattone» (9 dicembre 2026): nasce dal logo scelto.
+   Caratteri: Playfair Display e Raleway, gli stessi del logo, licenza SIL OFL 1.1 (vedi docs/CREDITI.md) */
+@font-face{font-family:"Playfair Display";src:url(fonts/playfair-display-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Raleway";src:url(fonts/raleway-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Raleway";src:url(fonts/raleway-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+
+:root{
+  /* Colori: ognuno ha un compito */
+  --notte:#131B2B;     /* fondo, testata e bande: il blu quasi nero del logo */
+  --blu:#1D2A3F;       /* riquadri e superfici sopra il fondo */
+  --crema:#F3EEE4;     /* scritte sul blu; fondo delle sezioni chiare */
+  --mattone:#B8432F;   /* tetto e linee del logo, righe, pulsante pieno (con scritta crema: 4,7 : 1) */
+  --cotto:#E3866C;     /* mattone schiarito: solo per le scritte piccole sul blu (6,5 : 1) */
+  --grigio:#A9B1BF;    /* testi secondari sul blu (8,0 : 1) */
+  --riga:#2C3A52;      /* linee di separazione sul blu */
+  --giallo:#F2C230;    /* solo per i dati ancora da confermare */
+  --testo:"Raleway",system-ui,sans-serif;
+  --titoli:"Playfair Display",Georgia,serif;
+  /* Una sola scala, sette gradini: nota, testo, introduzione, voce, capitolo, sezione, titolo di testa */
+  --t1:.875rem; --t2:1rem; --t3:1.1875rem; --t4:1.5rem;
+  --t5:clamp(1.625rem,1.3rem + 1vw,2.25rem);
+  --t6:clamp(2rem,1.4rem + 2.6vw,3.5rem);
+  --t7:clamp(2.5rem,1.2rem + 6vw,5.5rem);
+  --testata:68px;
+  --banda:52px;
+  --bordo:clamp(1.25rem,3.5vw,2.5rem);
+}
+@media (min-width:51.25rem){ :root{--testata:84px} }
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:var(--testata);background:var(--notte)}
+body{margin:0;background:var(--notte);color:var(--crema);font-family:var(--testo);font-size:var(--t2);line-height:1.55}
+a{color:inherit}
+img,video{max-width:100%}
+h1,h2,h3{font-family:var(--titoli);font-weight:500;text-wrap:balance}
+:focus-visible{outline:3px solid var(--cotto);outline-offset:3px}
+/* etichetta: come la riga sotto il logo, maiuscola e spaziata */
+.m{font-weight:600;font-size:var(--t1);letter-spacing:.22em;text-transform:uppercase;color:var(--cotto);margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.6rem 1.4rem;background:var(--mattone);color:var(--crema);font-weight:600;font-size:var(--t2);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.btn:hover{background:var(--crema);color:var(--notte)}
+.btn.secondo{background:transparent;color:var(--crema);box-shadow:inset 0 0 0 1px var(--crema)}
+.btn.secondo:hover{background:var(--crema);color:var(--notte)}
+.btn.piccolo{min-height:44px;padding:.4rem 1rem;font-size:var(--t1);white-space:nowrap}
+.dc{display:inline-block;background:var(--giallo);color:#131B2B;font-family:var(--testo);font-size:var(--t1);font-weight:400;letter-spacing:0;text-transform:none;line-height:1.35;padding:.05rem .4rem}
+.salta{position:absolute;left:var(--bordo);top:-100px;z-index:60;background:var(--crema);color:var(--notte);padding:.7rem 1rem}
+.salta:focus{top:.5rem}
+
+/* Il logo: i colori arrivano da qui */
+.logo{--t:var(--crema);--a:var(--mattone);display:block;width:100%;height:auto;overflow:visible}
+
+/* Testata: banda blu in alto, con il logo e il pulsante sempre visibile */
+.testata{position:fixed;top:0;left:0;right:0;z-index:20;height:var(--testata);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 var(--bordo);background:var(--notte);border-bottom:1px solid transparent;transition:border-color .3s ease}
+.oltre .testata{border-bottom-color:var(--riga)}
+.marchio{display:block;flex:none;width:calc((var(--testata) - 16px) * 2.637);text-decoration:none}
+.voci{display:none;gap:1.75rem;margin-left:auto;font-weight:600;font-size:var(--t1);letter-spacing:.14em;text-transform:uppercase}
+.voci a{text-decoration:none;padding:.6rem 0}
+.voci a:hover{color:var(--cotto)}
+@media (min-width:60rem){ .voci{display:flex} }
+
+/* ---------- APERTURA ----------
+   1. Subito: la prima immagine del filmato (ferma) e il logo che si disegna al centro. Intanto il filmato si scarica.
+   2. Quando il filmato è pronto: il logo va nella testata e il disegno sul foglio si accende (il foglio resta com'è).
+   3. Il disegno si stacca dal foglio e vola sul terreno, mentre il filmato parte.
+   Senza JavaScript, con «riduci movimento» o con il risparmio dati: logo già nella testata e ultima immagine con il testo. */
+.apertura{position:relative;height:100vh;height:100svh;min-height:36rem;overflow:hidden;background:var(--notte)}
+.quadro{position:absolute;left:0;right:0;top:var(--testata);bottom:calc(var(--banda) + env(safe-area-inset-bottom,0px));overflow:hidden}
+.quadro>img,.quadro>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% 50%;display:block}
+.gira .quadro{background:#8A7F78 url({{B64_O}}) 38% 50%/cover no-repeat}
+.quadro video{opacity:0}
+.via .quadro video{opacity:1}
+.quadro .prima{display:none}
+.gira .quadro .prima{display:block;transition:opacity .25s ease}
+.via .quadro .prima{opacity:0}
+.quadro .fine{transition:opacity .7s ease}
+.quadro .fine:not([src]){visibility:hidden}
+.gira .quadro .fine{opacity:0}
+/* velo blu dietro il logo, finché il logo è al centro */
+.velo-logo{position:absolute;inset:0;pointer-events:none;background:rgba(19,27,43,.74);opacity:0;transition:opacity .6s ease}
+.intro .velo-logo{opacity:1}
+/* velo dietro il testo, solo alla fine */
+.velo{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(19,27,43,.96) 0,rgba(19,27,43,.9) 40%,rgba(19,27,43,.72) 62%,rgba(19,27,43,.3) 82%,rgba(19,27,43,.05) 95%);transition:opacity .7s ease}
+.gira .velo{opacity:0}
+
+/* Il logo grande al centro. La posizione la mette la pagina (in pixel), così poi può volare nella testata. */
+.logo-grande{position:fixed;z-index:25;left:0;top:0;width:10px;transform-origin:0 0;pointer-events:none;display:none}
+.intro .logo-grande,.vola .logo-grande{display:block}
+.vola .logo-grande{transition:transform .8s cubic-bezier(.6,0,.2,1)}
+.gira:not(.arrivato) .testata .marchio{visibility:hidden}
+/* il logo si disegna: prima le scritte, poi il tetto, la linea e la riga sotto */
+@keyframes appare{from{opacity:0}to{opacity:1}}
+@keyframes traccia{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.logo-grande .l-studio,.logo-grande .l-nome,.logo-grande .l-data,.logo-grande .l-riga{opacity:0;animation:appare .8s ease forwards}
+.logo-grande .l-tetto,.logo-grande .l-terra,.logo-grande .l-comignolo{stroke-dasharray:1;stroke-dashoffset:1;animation:traccia .9s cubic-bezier(.5,0,.2,1) forwards}
+.logo-grande .l-studio{animation-delay:.1s}
+.logo-grande .l-nome{animation-delay:.3s}
+.logo-grande .l-tetto{animation-delay:.5s}
+.logo-grande .l-comignolo{animation-delay:1.15s;animation-duration:.35s}
+.logo-grande .l-data{animation-delay:1.2s;animation-duration:.5s}
+.logo-grande .l-terra{animation-delay:.9s;animation-duration:.7s}
+.logo-grande .l-riga{animation-delay:1.3s;animation-duration:.5s}
+/* la linea sotto il logo dice quanto filmato è arrivato */
+.carica{height:2px;margin-top:6%;background:rgba(243,238,228,.18);opacity:0;animation:appare .4s ease 1.7s forwards;overflow:hidden}
+.carica i{display:block;height:100%;background:var(--cotto);transform-origin:0 50%;transform:scaleX(0);transition:transform .3s linear}
+.vola .carica{animation:none;opacity:0}
+
+/* Il disegno sul foglio. Questo livello ha le misure del fotogramma (1920 × 1080 oppure 1080 × 1920) e la pagina
+   lo mette esattamente sopra l'immagine. Dentro: la pianta e la facciata, prese dal disegno vero sul foglio. */
+.disegno{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
+.disegno img{position:absolute;max-width:none;opacity:0}
+.disegno .linee{filter:drop-shadow(0 0 2px rgba(255,236,205,.95)) drop-shadow(0 0 10px rgba(240,150,100,.85)) drop-shadow(0 0 26px rgba(184,67,47,.8));will-change:transform,opacity}
+@keyframes accendi{0%{opacity:0;clip-path:inset(100% 0 0 0)}100%{opacity:1;clip-path:inset(0 0 0 0)}}
+.accende .disegno .linee{animation:accendi var(--acc,.7s) ease forwards}
+.accende .disegno .fa{animation-delay:calc(var(--acc,.7s) * .35)}
+/* si alza: la pianta si stende sul terreno, la facciata si mette in piedi sopra; poi svaniscono nel filmato */
+.alza .disegno .linee{animation:none;opacity:1;clip-path:none;transition:transform 1.25s cubic-bezier(.4,0,.2,1)}
+.alza .disegno .pi{transform:var(--verso-pi)}
+.alza .disegno .fa{transform:var(--verso-fa)}
+.svanisce .disegno .linee{opacity:0;transition:transform 1.25s cubic-bezier(.4,0,.2,1),opacity .7s ease 1.3s}
+
+/* Alla fine del filmato: poche parole e due pulsanti */
+.chiusa{position:absolute;left:0;right:0;top:var(--testata);bottom:calc(var(--banda) + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--bordo) clamp(1.5rem,5svh,3.5rem);transition:opacity .7s ease .25s,transform .7s cubic-bezier(.2,.7,.2,1) .25s}
+.chiusa h1{margin:.6rem 0 1rem;font-size:var(--t7);line-height:1.02;max-width:14ch}
+.chiusa p.intro{margin:0 0 1.5rem;font-size:var(--t3);max-width:44ch}
+.gira .chiusa{opacity:0;transform:translateY(20px);visibility:hidden;pointer-events:none;transition:opacity .3s ease,transform .3s ease,visibility 0s .3s}
+.azioni{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+
+/* Banda in basso: nota, comando del filmato e linea che avanza */
+.sotto{position:absolute;left:0;right:0;bottom:0;z-index:2;height:calc(var(--banda) + env(safe-area-inset-bottom,0px));padding:0 var(--bordo) env(safe-area-inset-bottom,0px);display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--notte);border-top:1px solid var(--riga)}
+.sotto p{margin:0;font-size:.8125rem;color:var(--grigio)}
+.comando{font-family:var(--testo);font-weight:600;font-size:.8125rem;letter-spacing:.12em;text-transform:uppercase;min-height:44px;padding:.3rem .9rem;background:transparent;color:var(--crema);border:0;box-shadow:inset 0 0 0 1px rgba(243,238,228,.55);cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.comando:hover{background:var(--crema);color:var(--notte)}
+html:not(.js) .comando{display:none}
+.avanza{position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--mattone);transform-origin:0 50%;transform:scaleX(0);will-change:transform;opacity:0}
+.via .avanza{opacity:1}
+
+@media (min-width:51.25rem){
+  .velo{background:linear-gradient(90deg,rgba(19,27,43,.92) 0,rgba(19,27,43,.78) 34%,rgba(19,27,43,.32) 60%,rgba(19,27,43,.05) 82%),linear-gradient(0deg,rgba(19,27,43,.6) 0,rgba(19,27,43,0) 40%)}
+}
+@media (max-aspect-ratio:1/1){
+  .quadro>img,.quadro>video{object-position:50% 50%}
+  .gira .quadro{background-image:url({{B64_V}});background-position:50% 50%}
+}
+
+/* ---------- DOPO L'APERTURA ---------- */
+.blocco{padding:clamp(3.5rem,9vw,6.5rem) var(--bordo);border-top:1px solid var(--riga)}
+.blocco h2{font-size:var(--t6);line-height:1.08;margin:.75rem 0 1.25rem;max-width:22ch}
+.blocco .intro{font-size:var(--t3);max-width:56ch;margin:0 0 2.25rem}
+.blocco.chiaro{background:var(--crema);color:var(--notte);border-top:0}
+.blocco.chiaro .m{color:var(--mattone)}
+.blocco.chiaro :focus-visible{outline-color:var(--mattone)}
+
+/* fascia gialla: separa le varianti. È della prova, non del sito */
+.variante{position:relative;z-index:1;background:var(--giallo);color:#131B2B;padding:.9rem var(--bordo);font-size:var(--t1);line-height:1.4}
+.variante b{font-size:var(--t2)}
+
+/* Variante 1: quattro riquadri sul blu */
+.quattro{list-style:none;margin:0;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr))}
+.quattro a{position:relative;display:flex;flex-direction:column;gap:.5rem;height:100%;padding:1.5rem 1.25rem 1.25rem;background:var(--blu);text-decoration:none;border-top:2px solid var(--mattone);transition:background-color .2s ease}
+.quattro a:hover{background:#24344E}
+.quattro .n{font-weight:600;font-size:var(--t1);letter-spacing:.2em;color:var(--cotto)}
+.quattro b{font-family:var(--titoli);font-weight:500;font-size:var(--t5);line-height:1.1}
+.quattro span.cosa{color:var(--grigio)}
+.quattro span.v,.riq span.v{margin-top:auto;padding-top:1rem;font-weight:600;font-size:var(--t1);letter-spacing:.14em;text-transform:uppercase}
+.quattro .dc,.riq .dc,.parti .dc,.indice .dc{align-self:flex-start}
+
+/* Variante 2: tre parti, come la riga del logo */
+.parti{display:grid;gap:2.5rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.parte h3{margin:0 0 .25rem;font-family:var(--testo);font-weight:600;font-size:var(--t2);letter-spacing:.26em;text-transform:uppercase;padding-bottom:.9rem;border-bottom:2px solid var(--mattone)}
+.parte p{margin:.9rem 0 .5rem;color:var(--grigio)}
+.parte ul{list-style:none;margin:0;padding:0}
+.parte li a,.parte li>span{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:56px;padding:.6rem 0;border-bottom:1px solid var(--riga);font-family:var(--titoli);font-size:var(--t4);line-height:1.15;text-decoration:none}
+.parte li a:hover{color:var(--cotto)}
+.parte svg.fr,.indice svg.fr,.quattro svg.fr,.riq svg.fr{width:22px;height:22px;flex:none}
+
+/* Variante 3: riquadri chiari con il disegno */
+.riquadri{list-style:none;margin:0;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.riq{display:flex;flex-direction:column;gap:.35rem;height:100%;padding:1.1rem 1rem 1rem;background:#fff;border:1px solid #D9D2C3;text-decoration:none;transition:border-color .2s ease,transform .2s ease}
+.riq:hover{border-color:var(--mattone);transform:translateY(-3px)}
+.riq svg.dis{width:3.5rem;height:3.5rem;margin-bottom:.4rem;fill:none;stroke:var(--mattone);stroke-width:2.2;stroke-linejoin:miter;stroke-linecap:butt}
+.riq b{font-family:var(--titoli);font-weight:500;font-size:var(--t4);line-height:1.12}
+.riq span.cosa{font-size:var(--t1);color:#3D4657}
+.riq span.v{color:var(--mattone);display:flex;align-items:center;gap:.5rem}
+@media (min-width:60rem){ .riquadri{grid-template-columns:repeat(4,minmax(0,1fr))} .riq{padding:1.75rem 1.5rem 1.5rem} .riq svg.dis{width:4.5rem;height:4.5rem} .riq span.cosa{font-size:var(--t2)} }
+.con-chi{margin:2.5rem 0 0;padding-top:1.25rem;border-top:1px solid #D9D2C3;max-width:60ch}
+
+/* Variante 4: indice */
+.indice{list-style:none;margin:0;padding:0;max-width:60rem}
+.indice .gruppo{padding:2rem 0 .6rem;font-weight:600;font-size:var(--t1);letter-spacing:.26em;text-transform:uppercase;color:var(--cotto);border-bottom:2px solid var(--mattone)}
+.indice a{display:grid;grid-template-columns:3rem minmax(0,1fr) 1.5rem;gap:.75rem;align-items:baseline;padding:1.1rem 0;border-bottom:1px solid var(--riga);text-decoration:none}
+.indice .n{font-weight:600;font-size:var(--t1);letter-spacing:.14em;color:var(--grigio)}
+.indice b{display:block;font-family:var(--titoli);font-weight:500;font-size:var(--t5);line-height:1.1;transition:color .2s ease}
+.indice a:hover b{color:var(--cotto)}
+.indice .cosa{display:block;margin-top:.3rem;color:var(--grigio)}
+.indice svg.fr{align-self:center}
+
+.spiega{background:var(--crema);color:var(--notte)}
+.spiega h2{max-width:none}
+.spiega h3{font-size:var(--t4);margin:2rem 0 .5rem}
+.spiega p,.spiega li{max-width:64ch}
+.spiega .m{color:var(--mattone)}
+.piede{padding:1.25rem var(--bordo) calc(1.25rem + env(safe-area-inset-bottom,0px));border-top:1px solid var(--riga);display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between;font-size:.8125rem;color:var(--grigio)}
+
+/* Pannello delle prove: è della proposta, non del sito */
+.prove{position:fixed;z-index:40;right:.75rem;bottom:calc(var(--banda) + env(safe-area-inset-bottom,0px) + .75rem);font-size:var(--t1);color:#131B2B}
+.prove summary{list-style:none;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;padding:.3rem 1rem;background:var(--giallo);font-weight:600;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 4px 18px rgba(0,0,0,.35);float:right}
+.prove summary::-webkit-details-marker{display:none}
+.prove[open] summary{margin-bottom:.5rem}
+.prove .dentro{clear:both;width:min(20rem,calc(100vw - 1.5rem));background:#fff;padding:1rem;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.prove p{margin:0 0 .4rem;font-weight:600}
+.prove .scelte{display:grid;gap:.4rem;margin-bottom:.9rem}
+.prove button{display:block;width:100%;text-align:left;min-height:44px;padding:.6rem .75rem;border:1px solid #131B2B;background:#fff;color:#131B2B;font:inherit;line-height:1.3;cursor:pointer}
+.prove button[aria-pressed="true"]{background:#131B2B;color:var(--crema)}
+
+@media (prefers-reduced-motion:reduce){ *{transition:none !important;animation:none !important} html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+<a class="salta" href="#cosa" id="salta-film">Salta la presentazione</a>
+
+<header class="testata">
+  <a class="marchio" href="#" aria-label="Studio Desideri, inizio pagina">{{LOGO}}</a>
+  <nav class="voci" aria-label="Sezioni">
+    <a href="#cosa">Cosa facciamo</a>
+    <a href="#contatti">Contatti</a>
+  </nav>
+  <a class="btn piccolo" href="#contatti">Parla con noi</a>
+</header>
+
+<!-- Il logo grande dell'apertura: si disegna al centro e poi vola nella testata -->
+<div class="logo-grande" id="logo-grande" aria-hidden="true">{{LOGO_DISEGNO}}<div class="carica"><i id="carica"></i></div></div>
+
+<main>
+<section class="apertura" id="apertura" aria-label="Presentazione">
+  <div class="quadro" id="quadro">
+    <!-- Filmato illustrativo, senza audio. Origine e licenza in docs/CREDITI.md -->
+    <video id="filmato" muted playsinline preload="auto" disablepictureinpicture aria-label="Presentazione: due mani tengono il disegno di una casa davanti a un terreno in collina; sul terreno nascono le fondamenta, i muri e la casa finita, poi si entra in salotto."></video>
+    <!-- La prima immagine del filmato: resta ferma finché il filmato non parte -->
+    <img class="prima" id="prima" alt="" decoding="async">
+    <img class="fine" id="ultima" alt="Il salotto di una casa in collina, al tramonto." decoding="async">
+    <noscript><picture>
+      <source media="(max-aspect-ratio: 1/1)" srcset="film/fine-verticale.webp">
+      <img class="fine" src="film/fine-orizzontale.webp" alt="Il salotto di una casa in collina, al tramonto.">
+    </picture></noscript>
+    <div class="disegno" id="disegno" aria-hidden="true">
+      <img class="linee pi" id="d-pi" alt=""><img class="linee fa" id="d-fa" alt="">
+    </div>
+    <script>
+{{SCRIPT_FILM}}
+    </script>
+    <div class="velo-logo"></div>
+    <div class="velo"></div>
+  </div>
+
+  <!-- Testi provvisori: i definitivi arrivano dopo -->
+  <div class="chiusa" id="chiusa">
+    <p class="m">Dal 1985 · Lamporecchio, Toscana</p>
+    <h1>Dal progetto alla casa.</h1>
+    <p class="intro">Geometri, real estate e una rete di partner di fiducia. <span class="dc">testi provvisori</span></p>
+    <div class="azioni"><a class="btn" href="#cosa">Cosa facciamo</a><a class="btn secondo" href="#contatti">Parla con noi</a></div>
+  </div>
+
+  <div class="sotto">
+    <p>Filmato illustrativo</p>
+    <button type="button" class="comando" id="comando">Guarda</button>
+    <div class="avanza" id="avanza" aria-hidden="true"></div>
+  </div>
+</section>
+
+<div class="variante" id="cosa"><b>Variante 1 di 4 · Quattro riquadri sul blu.</b> Una presentazione corta e quattro riquadri uguali, uno per bisogno.</div>
+<section class="blocco">
+  <p class="m">Cosa facciamo</p>
+  <h2>Uno studio di geometri, un'agenzia immobiliare e i partner giusti.</h2>
+  <p class="intro">Partiamo sempre dalle carte della casa: catasto, Comune, conformità. Poi ti aiutiamo a venderla, a comprarla o ad affittarla. E se c'è da progettare o ristrutturare, ti seguiamo noi insieme a imprese e professionisti di fiducia. <span class="dc">testi provvisori</span></p>
+  <ul class="quattro">
+    <li><a href="#contatti"><span class="n">01</span><b>Vendere casa</b><span class="cosa">Prima controlliamo le carte, poi la mettiamo in vendita.</span><span class="dc">quando apre l'agenzia</span><span class="v">Scopri come</span></a></li>
+    <li><a href="#contatti"><span class="n">02</span><b>Comprare casa</b><span class="cosa">Ti diciamo cosa stai comprando, prima che tu firmi.</span><span class="v">Scopri come</span></a></li>
+    <li><a href="#contatti"><span class="n">03</span><b>Affittare casa</b><span class="cosa">Contratto e documenti in regola, per chi affitta e per chi cerca.</span><span class="dc">da confermare</span><span class="v">Scopri come</span></a></li>
+    <li><a href="#contatti"><span class="n">04</span><b>Progettare o ristrutturare</b><span class="cosa">Dal disegno alle pratiche in Comune, fino ai lavori.</span><span class="dc">da confermare</span><span class="v">Scopri come</span></a></li>
+  </ul>
+</section>
+
+<div class="variante"><b>Variante 2 di 4 · Tre parti, come il logo.</b> Le tre parole sotto il logo diventano tre colonne: sotto ognuna, le cose che uno può chiedere.</div>
+<section class="blocco">
+  <p class="m">Cosa facciamo</p>
+  <h2>Geometri, real estate, partner: tre cose che di solito si cercano in tre posti diversi.</h2>
+  <p class="intro">Qui le trovi insieme, e parli sempre con le stesse persone. <span class="dc">testi provvisori</span></p>
+  <div class="parti">
+    <div class="parte">
+      <h3>Geometri</h3>
+      <p>Lo studio, dal 1985.</p>
+      <ul>
+        <li><a href="#contatti">Progettare casa {{FRECCIA}}</a></li>
+        <li><a href="#contatti">Ristrutturare casa {{FRECCIA}}</a></li>
+        <li><a href="#contatti">Mettere in regola le carte {{FRECCIA}}</a></li>
+      </ul>
+      <p><span class="dc">progetti e lavori: da confermare</span></p>
+    </div>
+    <div class="parte">
+      <h3>Real estate</h3>
+      <p>L'agenzia immobiliare.</p>
+      <ul>
+        <li><a href="#contatti">Vendere casa {{FRECCIA}}</a></li>
+        <li><a href="#contatti">Comprare casa {{FRECCIA}}</a></li>
+        <li><a href="#contatti">Affittare casa {{FRECCIA}}</a></li>
+      </ul>
+      <p><span class="dc">quando apre l'agenzia</span></p>
+    </div>
+    <div class="parte">
+      <h3>Partner</h3>
+      <p>Persone di cui ci fidiamo, a cui ti presentiamo noi.</p>
+      <ul>
+        <li><span>Imprese edili</span></li>
+        <li><span>Architetti</span></li>
+        <li><span>Mediatori creditizi</span></li>
+      </ul>
+      <p><span class="dc">nomi da confermare</span></p>
+    </div>
+  </div>
+</section>
+
+<div class="variante"><b>Variante 3 di 4 · Riquadri chiari con il disegno.</b> Fondo crema dopo il filmato scuro; ogni riquadro ha un piccolo disegno a linee, nello stile del tetto del logo.</div>
+<section class="blocco chiaro">
+  <p class="m">Cosa facciamo</p>
+  <h2>Quello che facciamo per la tua casa.</h2>
+  <p class="intro">Siamo uno studio di geometri dal 1985, con un'agenzia immobiliare e una rete di partner. <span class="dc">testi provvisori</span></p>
+  <ul class="riquadri">
+    <li><a class="riq" href="#contatti">
+      <svg class="dis" viewBox="0 0 64 64" aria-hidden="true"><path d="M5 30 32 10l27 20"/><path d="M43 18.5V11h6v12"/><path d="M12 25v30h40V25"/><path d="M22 35h20v11H22z"/><path d="M27 39h10M27 42.5h6"/></svg>
+      <b>Vendere casa</b><span class="cosa">Prima controlliamo le carte, poi la mettiamo in vendita.</span><span class="dc">quando apre l'agenzia</span><span class="v">Scopri come {{FRECCIA}}</span></a></li>
+    <li><a class="riq" href="#contatti">
+      <svg class="dis" viewBox="0 0 64 64" aria-hidden="true"><circle cx="19" cy="32" r="11"/><circle cx="15.500" cy="32" r="2.500"/><path d="M30 32h29M49 32v9M56 32v6"/></svg>
+      <b>Comprare casa</b><span class="cosa">Ti diciamo cosa stai comprando, prima che tu firmi.</span><span class="v">Scopri come {{FRECCIA}}</span></a></li>
+    <li><a class="riq" href="#contatti">
+      <svg class="dis" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 56h52"/><path d="M18 56V9h28v47"/><path d="M18 9l17 6v47"/><circle cx="30.500" cy="37" r="1.600"/></svg>
+      <b>Affittare casa</b><span class="cosa">Contratto e documenti in regola, per chi affitta e per chi cerca.</span><span class="dc">da confermare</span><span class="v">Scopri come {{FRECCIA}}</span></a></li>
+    <li><a class="riq" href="#contatti">
+      <svg class="dis" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 56V14l42 42z"/><path d="M17 47V35l12 12z"/><path d="M36 8l20 20-4 4-20-20z"/><path d="M32 12l-3-7 7 3"/></svg>
+      <b>Progettare o ristrutturare</b><span class="cosa">Dal disegno alle pratiche in Comune, fino ai lavori.</span><span class="dc">da confermare</span><span class="v">Scopri come {{FRECCIA}}</span></a></li>
+  </ul>
+  <p class="con-chi"><strong>Con chi lavoriamo.</strong> Per i lavori e per il mutuo ti presentiamo imprese edili, architetti e mediatori creditizi di cui ci fidiamo. <span class="dc">nomi da confermare</span></p>
+</section>
+
+<div class="variante"><b>Variante 4 di 4 · Indice.</b> Niente riquadri: un elenco grande, in due gruppi, come l'indice di un libro.</div>
+<section class="blocco">
+  <p class="m">Cosa facciamo</p>
+  <h2>Tutto quello che serve a una casa, in un solo studio.</h2>
+  <p class="intro">Geometri dal 1985, agenzia immobiliare e una rete di partner. <span class="dc">testi provvisori</span></p>
+  <ul class="indice">
+    <li class="gruppo">Real estate <span class="dc">quando apre l'agenzia</span></li>
+    <li><a href="#contatti"><span class="n">01</span><span><b>Vendere casa</b><span class="cosa">Prima controlliamo le carte, poi la mettiamo in vendita.</span></span>{{FRECCIA}}</a></li>
+    <li><a href="#contatti"><span class="n">02</span><span><b>Comprare casa</b><span class="cosa">Ti diciamo cosa stai comprando, prima che tu firmi.</span></span>{{FRECCIA}}</a></li>
+    <li><a href="#contatti"><span class="n">03</span><span><b>Affittare casa</b><span class="cosa">Contratto e documenti in regola.</span></span>{{FRECCIA}}</a></li>
+    <li class="gruppo">Geometri <span class="dc">progetti e lavori: da confermare</span></li>
+    <li><a href="#contatti"><span class="n">04</span><span><b>Progettare casa</b><span class="cosa">Dal disegno alle pratiche in Comune.</span></span>{{FRECCIA}}</a></li>
+    <li><a href="#contatti"><span class="n">05</span><span><b>Ristrutturare casa</b><span class="cosa">Pratiche, lavori e imprese di fiducia.</span></span>{{FRECCIA}}</a></li>
+  </ul>
+</section>
+
+<section class="blocco contatti" id="contatti">
+  <p class="m">Contatti</p>
+  <h2>Raccontaci la tua casa.</h2>
+  <div class="azioni"><a class="btn" href="#">Chiama lo studio</a><a class="btn secondo" href="#">Scrivi su WhatsApp</a><span class="dc">telefono da confermare</span></div>
+</section>
+
+<section class="blocco spiega" id="spiega">
+  <p class="m">Note sulla prova</p>
+  <h2>Cosa stai guardando</h2>
+  <h3>L'apertura</h3>
+  <ul>
+    <li><strong>Subito</strong> si vede la prima immagine del filmato, ferma, e il logo che si disegna al centro. La linea sotto il logo dice quanto filmato è già arrivato.</li>
+    <li><strong>Quando il filmato è pronto</strong> il logo va nella testata e il disegno sul foglio si accende. Il foglio resta com'è.</li>
+    <li><strong>Poi</strong> il disegno si stacca dal foglio e vola sul terreno: la pianta si stende dove nasceranno le fondamenta, la facciata si alza lì sopra. Intanto il filmato parte.</li>
+  </ul>
+  <p>Con il tasto giallo «Prove» puoi scegliere due modi di partire e fingere una rete lenta, per vedere l'attesa.</p>
+  <p>L'effetto del foglio è fatto con le linee vere del nostro disegno, prese dal primo fotogramma. Non usa nessun pezzo del sito che mi hai mostrato come esempio.</p>
+  <h3>Cosa ti consiglio</h3>
+  <p><strong>Partenza A, «Prima il logo».</strong> Il logo ha il tempo di farsi vedere e l'attesa sembra voluta. Con la B il filmato parte prima, ma il logo e il foglio si vedono per meno tempo.</p>
+  <p><strong>Riquadri: variante 3.</strong> Sono i quattro riquadri che hai chiesto, si leggono in un colpo d'occhio e il fondo chiaro fa respirare dopo il filmato scuro. Come seconda scelta la 2, perché usa le tre parole del logo.</p>
+  <p>È il mio parere. Tutti i testi sono provvisori.</p>
+</section>
+</main>
+
+<footer class="piede">
+  <span>Studio Desideri · Geometri · Real estate · Partner · dal 1985</span>
+  <span>Anteprima privata</span>
+</footer>
+
+<details class="prove" id="prove">
+  <summary>Prove</summary>
+  <div class="dentro">
+    <p>Come parte il filmato</p>
+    <div class="scelte"><button type="button" data-k="modo" data-v="a">A · Prima il logo, poi il disegno e il filmato</button><button type="button" data-k="modo" data-v="b">B · Il filmato parte appena è pronto</button></div>
+    <p>Rete</p>
+    <div class="scelte"><button type="button" data-k="rete" data-v="">Quella vera</button><button type="button" data-k="rete" data-v="lenta">Lenta, per finta (5 secondi di attesa)</button></div>
+    <p style="font-weight:400;margin:0">Ogni scelta fa ripartire l'apertura da capo.</p>
+  </div>
+</details>
+
+<script>
+{{SCRIPT_FINE}}
+</script>
+</body>
+</html>

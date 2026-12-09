@@ -3,9 +3,13 @@
 # /             apertura scelta: il filmato che parte da solo e le tre scelte
 # /scorrimento/ la versione di prima, con il film che avanza scorrendo (per confronto)
 # /dieci/       le dieci soluzioni per la schermata di scelta
+# /home/        proposta del 9 dicembre: apertura con il logo e riquadri (il filmato è lo stesso della pagina principale)
 set -e
 P=docs/proposte
-mkdir -p _anteprima/scorrimento _anteprima/dieci
+mkdir -p _anteprima/scorrimento _anteprima/dieci _anteprima/home
 cp -r "$P/2026-12-08-presentazione/." _anteprima/
 cp -r "$P/2026-12-08-esperienza/." _anteprima/scorrimento/
 cp -r "$P/2026-12-08-dieci-soluzioni/." _anteprima/dieci/
+# -L: nella cartella «home» il filmato è un collegamento a quello della presentazione, qui serve la copia vera
+cp -rL "$P/2026-12-09-home/." _anteprima/home/
+rm -rf _anteprima/home/strumenti
