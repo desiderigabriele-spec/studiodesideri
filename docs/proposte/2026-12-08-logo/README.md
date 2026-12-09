@@ -142,3 +142,17 @@ Il testo completo è nella cronologia di Higgsfield (lavoro del 8 dicembre 2026,
 - **Crediti Higgsfield:** nessuno.
 - **Consiglio:** 71 · Terracotta classica con linee più spesse (regge sia sul blu sia sulla carta); seconda scelta 73 · Terracotta rossiccia. 68 e 69 sono belli sul blu ma sulla carta stanno sotto 3 : 1.
 - **Scelta:** in attesa.
+
+## Tre fondi scuri e sei colori ben diversi (9 dicembre 2026)
+
+- **Richiesta:** il cliente ha mandato tre foto del giro 9 (su fondo verde, marrone e blu, riga «GEOMETRI · REAL ESTATE · PARTNER») e chiede le varianti su questa impostazione, perché i terracotta del giro 10 «sono sempre uguali».
+- **Misura della differenza:** formula CIEDE2000 (Sharma, Wu e Dalal, 2005, Color Research & Application 30(1):21–30), codice in `strumenti/colori.py`. Nel giro 10 due terracotta vicini distavano 3,1–4,5 punti; qui i sei colori distano tra loro almeno 20,6 punti (la coppia più vicina è oro sabbia e arancio cotto).
+- **Sei colori per tetto e linea:** azzurro polvere #8FB3D9, verde salvia #9DBF9E, oro sabbia #D9B26F, arancio cotto #E07A45, rosa cipria #E3A3A8, tutto crema #F3EEE4.
+- **Tre fondi (quelli del giro 9):** blu notte #1D2A3F (78–83), caffè #3B2A22 (84–89), verde bosco #1F3A2E (90–95). Il primo di ogni fondo è il colore del giro 9. Nello strumento anche blu navy #16233F, blu quasi nero #131B2B, cioccolato #2C1E18, noce #4A3329, verde inglese #173226, verde petrolio #1E3B3A.
+- **Contrasti (WCAG 2.1):** tutti i colori sopra 3 : 1 su tutti i nove fondi; il più basso è arancio cotto su noce, 3,9 : 1. Scritte crema da 10,1 : 1 (noce) a 14,9 : 1 (blu quasi nero).
+- **Carta bianca:** i sei colori sono chiari e non vanno sulla carta; dopo la scelta va fatta la versione per la carta.
+- **File:** `giro-11.html`, `img/g11/*.svg` (24 file), `strumenti/costruisci9.py`, `strumenti/costruisci_pagina11.py`, `strumenti/colori.py`. Montaggio: `python3 costruisci9.py` e poi `python3 costruisci_pagina11.py`.
+- **Pagina pubblicata:** https://claude.ai/artifact/Q6qfaHWnZzMp5HcXY8vqmt
+- **Crediti Higgsfield:** nessuno.
+- **Consiglio:** 81 · Blu notte e arancio cotto con linee più spesse; seconda scelta 80 · Blu notte e oro sabbia; per il verde 92 · Verde bosco e oro sabbia.
+- **Scelta:** in attesa.
