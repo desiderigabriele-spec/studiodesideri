@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#06090F">
+<title>Studio Desideri · i colori del sito</title>
+<meta name="claude:search" content="Colori del sito di Studio Desideri: blu quasi nero per testata e punti forti, rosso mattone per i dettagli, e quattro alternative per il fondo chiaro (bianco puro, bianco caldo, crema, bianco freddo) con contrasti e fonti.">
+<style>
+@font-face{font-family:"Playfair Display";src:url(fonts/playfair-display-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Raleway";src:url(fonts/raleway-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Raleway";src:url(fonts/raleway-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{
+  /* Sei colori, ognuno con il suo compito */
+  --notte:#06090F;    /* testata, piede, fasce forti; colore delle scritte sul chiaro */
+  --mattone:#B8432F;  /* dettagli: righe, etichette, pulsante principale, collegamenti */
+  --fondo:#FAF8F4;    /* fondo principale del sito: si prova qui sotto */
+  --sup:#F3EEE4;      /* superficie: riquadri e fasce alternate sopra il fondo */
+  --secondo:#4A5568;  /* testi secondari sul chiaro */
+  --chiaro:#F3EEE4;   /* scritte sul blu quasi nero */
+  --giallo:#F2C230;   /* solo per i dati ancora da confermare */
+  --testo:"Raleway",system-ui,sans-serif; --titoli:"Playfair Display",Georgia,serif;
+  /* Sei misure: nota, testo, introduzione, voce, sezione, titolo */
+  --t1:.875rem; --t2:1rem; --t3:1.1875rem; --t4:1.5rem; --t5:clamp(1.75rem,1.3rem + 1.8vw,2.5rem); --t6:clamp(2.25rem,1.4rem + 4vw,4rem);
+  --bordo:clamp(1.25rem,3.5vw,2.5rem);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:170px}
+body{margin:0;background:var(--fondo);color:var(--notte);font-family:var(--testo);font-size:var(--t2);line-height:1.6;transition:background-color .3s ease}
+h1,h2,h3{font-family:var(--titoli);font-weight:500;margin:0;line-height:1.1}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--mattone);outline-offset:3px}
+.m{font-weight:600;font-size:var(--t1);letter-spacing:.2em;text-transform:uppercase;color:var(--mattone)}
+.dc{display:inline-block;background:var(--giallo);color:#06090F;font-size:var(--t1);font-weight:400;letter-spacing:0;text-transform:none;line-height:1.35;padding:.05rem .4rem}
+.largo{max-width:72rem;margin:0 auto;padding-left:var(--bordo);padding-right:var(--bordo)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:.6rem 1.4rem;font-weight:600;font-size:var(--t1);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;background:var(--mattone);color:#fff;border:1px solid var(--mattone)}
+.btn.secondo{background:transparent;color:var(--notte);border-color:var(--notte)}
+.scuro .btn.secondo{color:var(--chiaro);border-color:var(--chiaro)}
+
+/* Testata blu quasi nero, con il logo e il pulsante sempre visibile */
+.testata{position:sticky;top:0;z-index:10;background:var(--notte);color:var(--chiaro)}
+.testata .largo{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:68px}
+.logo{--t:var(--chiaro);--a:var(--mattone);display:block;height:52px;width:auto;overflow:visible}
+.testata .btn{min-height:44px;padding:.4rem 1rem}
+/* Barra di prova: è della proposta, non del sito */
+.prova{position:sticky;top:68px;z-index:9;background:var(--giallo);color:#06090F;font-size:var(--t1)}
+.prova .largo{display:grid;grid-template-columns:repeat(4,1fr);gap:.3rem;padding-top:.4rem;padding-bottom:.5rem}
+.prova b{grid-column:1/-1}
+@media (min-width:48rem){ .prova .largo{display:flex;align-items:center;gap:.4rem} .prova b{margin-right:.4rem} .prova button{padding:.3rem .8rem} }
+.prova button{font:inherit;min-height:44px;padding:.3rem .4rem;white-space:nowrap;border:1px solid #06090F;background:transparent;color:#06090F;cursor:pointer}
+.prova button[aria-pressed="true"]{background:#06090F;color:#F3EEE4}
+.prova i{display:inline-block;width:.9rem;height:.9rem;margin-right:.4rem;vertical-align:-.1rem;border:1px solid #06090F}
+
+.scuro{background:var(--notte);color:var(--chiaro)}
+.scuro .m{color:#E3866C}  /* mattone schiarito: sul blu quasi nero il mattone pieno non basta per le scritte piccole */
+.apre{padding:3.5rem 0 4rem}
+.apre h1{font-size:var(--t6);margin:.9rem 0 1.1rem;max-width:14ch}
+.apre p.intro{font-size:var(--t3);max-width:52ch;margin-bottom:1.75rem}
+.azioni{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.blocco{padding:3.5rem 0}
+.blocco h2{font-size:var(--t5);margin:.75rem 0 1rem;max-width:24ch}
+.blocco p.intro{font-size:var(--t3);max-width:60ch;margin-bottom:2rem}
+.blocco p.testo{max-width:64ch;color:var(--secondo)}
+.fascia{background:var(--sup);transition:background-color .3s ease}
+.quattro{list-style:none;margin:0;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.quattro li{background:var(--sup);border-top:2px solid var(--mattone);padding:1.4rem 1.2rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;transition:background-color .3s ease}
+.fascia .quattro li{background:var(--fondo)}
+.quattro h3{font-size:var(--t4)}
+.quattro p{color:var(--secondo)}
+.quattro a{margin-top:auto;padding-top:.6rem;font-weight:600;font-size:var(--t1);letter-spacing:.14em;text-transform:uppercase;color:var(--mattone);text-decoration:none;min-height:44px;display:flex;align-items:center}
+.due{display:grid;gap:2rem}
+@media (min-width:56rem){ .due{grid-template-columns:1fr 1fr;align-items:start} }
+.lista{margin:1rem 0 0;padding:0;list-style:none;border-top:1px solid var(--notte)}
+.lista li{padding:.8rem 0;border-bottom:1px solid color-mix(in srgb,var(--notte) 18%,transparent)}
+
+/* Confronto dei quattro fondi */
+.toni{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr));margin:1.5rem 0}
+.tono{font:inherit;text-align:left;cursor:pointer;border:1px solid color-mix(in srgb,var(--notte) 25%,transparent);padding:0;background:var(--f);color:#06090F;display:flex;flex-direction:column}
+.tono[aria-pressed="true"]{outline:3px solid var(--mattone);outline-offset:3px}
+.tono .su{display:block;height:2.2rem;background:#06090F}
+.tono .dentro{display:flex;flex-direction:column;gap:.35rem;padding:1rem}
+.tono .tit{font-family:var(--titoli);font-size:var(--t4);line-height:1.15}
+.tono .et{font-weight:600;font-size:var(--t1);letter-spacing:.18em;text-transform:uppercase;color:#B8432F}
+.tono .riq{align-self:stretch;background:var(--s);padding:.6rem .75rem;border-top:2px solid #B8432F;color:#4A5568;font-size:var(--t1)}
+.tono b{font-size:var(--t2);margin-top:.5rem}
+.tono small{font-size:var(--t1);color:#4A5568;line-height:1.45}
+table{border-collapse:collapse;width:100%;min-width:38rem;font-size:var(--t1);margin:1rem 0}
+th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid color-mix(in srgb,var(--notte) 18%,transparent);vertical-align:top}
+th{font-weight:600}
+.scorri{overflow-x:auto}
+.note h3{font-size:var(--t4);margin:2rem 0 .6rem}
+.note p,.note li{max-width:66ch}
+.note p + p{margin-top:.7rem}
+.note ul{padding-left:1.2rem;margin:.6rem 0}
+.note a{color:var(--mattone)}
+.note .ruoli{list-style:none;margin:1rem 0;padding:0;display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.ruoli li{display:flex;gap:.75rem;align-items:flex-start;max-width:none}
+.ruoli i{flex:none;width:2.75rem;height:2.75rem;border:1px solid color-mix(in srgb,var(--notte) 25%,transparent)}
+.piede{padding:1.5rem 0 calc(1.5rem + env(safe-area-inset-bottom,0px));font-size:var(--t1)}
+@media (prefers-reduced-motion:reduce){ *{transition:none !important} }
+</style>
+</head>
+<body>
+<header class="testata"><div class="largo">
+  {{LOGO}}
+  <a class="btn" href="#scelta">Parla con noi</a>
+</div></header>
+<div class="prova"><div class="largo">
+  <b>Prova il fondo chiaro:</b>
+  <button type="button" data-f="0"><i style="background:#FFFFFF"></i>Puro</button>
+  <button type="button" data-f="1"><i style="background:#FAF8F4"></i>Caldo</button>
+  <button type="button" data-f="2"><i style="background:#F3EEE4"></i>Crema</button>
+  <button type="button" data-f="3"><i style="background:#F5F7FA"></i>Freddo</button>
+</div></div>
+
+<main>
+<section class="scuro apre"><div class="largo">
+  <p class="m">Dal 1985 · Lamporecchio, Toscana</p>
+  <h1>Dal progetto alla casa.</h1>
+  <p class="intro">Geometri, immobiliare e una rete di partner di fiducia. <span class="dc">testi provvisori</span></p>
+  <div class="azioni"><a class="btn" href="#cosa">Cosa facciamo</a><a class="btn secondo" href="#scelta">Guarda i colori</a></div>
+</div></section>
+
+<section class="blocco" id="cosa"><div class="largo">
+  <p class="m">Quello che facciamo</p>
+  <h2>Qui il fondo è chiaro e la scritta è scura.</h2>
+  <p class="intro">Questa è una pagina di esempio, per vedere i colori su testi veri: titoli, paragrafi, riquadri, pulsanti. Cambia il fondo dalla barra gialla in alto.</p>
+  <ul class="quattro">
+    <li><h3>Vendere casa</h3><p>Prima controlliamo le carte, poi la mettiamo in vendita.</p><a href="#scelta">Scopri come</a></li>
+    <li><h3>Comprare casa</h3><p>Ti diciamo cosa stai comprando, prima che tu firmi.</p><a href="#scelta">Scopri come</a></li>
+    <li><h3>Affittare casa</h3><p>Contratto e documenti in regola, per chi affitta e per chi cerca.</p><a href="#scelta">Scopri come</a></li>
+    <li><h3>Progettare o ristrutturare</h3><p>Dal disegno alle pratiche in Comune, fino ai lavori.</p><a href="#scelta">Scopri come</a></li>
+  </ul>
+  <p style="margin-top:1rem"><span class="dc">testi provvisori; vendere, comprare e affittare solo quando l'agenzia sarà aperta</span></p>
+</div></section>
+
+<section class="blocco fascia"><div class="largo due">
+  <div>
+    <p class="m">Una fascia alternata</p>
+    <h2>Per staccare una sezione dall'altra.</h2>
+    <p class="testo">Un testo lungo si legge qui: scritta quasi nera sul chiaro, righe non troppo larghe, interlinea comoda. Il rosso mattone resta per le cose piccole che devono farsi notare: un'etichetta, una riga, un pulsante, un collegamento. Se fosse dappertutto, non si noterebbe più niente.</p>
+  </div>
+  <ul class="lista">
+    <li><strong>Titoli</strong> in Playfair Display, blu quasi nero</li>
+    <li><strong>Testi</strong> in Raleway, blu quasi nero</li>
+    <li><strong>Testi secondari</strong> <span style="color:var(--secondo)">in grigio blu, come questo</span></li>
+    <li><strong>Collegamenti</strong> <a href="#scelta" style="color:var(--mattone)">in rosso mattone, come questo</a></li>
+  </ul>
+</div></section>
+
+<section class="scuro blocco"><div class="largo">
+  <p class="m">Un punto forte</p>
+  <h2>Il blu quasi nero torna dove serve peso.</h2>
+  <p class="intro">Testata, piede, l'apertura con il filmato, una frase importante. Poco e nei punti giusti.</p>
+  <a class="btn" href="#scelta">Parla con noi</a>
+</div></section>
+
+<section class="blocco note" id="scelta"><div class="largo">
+  <p class="m">La scelta</p>
+  <h2>Quattro fondi chiari a confronto</h2>
+  <p class="intro">Tocca un riquadro e tutta la pagina cambia. I numeri dicono quanto stacca la scritta dal fondo: più alto è, più si legge. Per i testi servono almeno 4,5.</p>
+  <div class="toni">
+    <button type="button" class="tono" data-f="0" style="--f:#FFFFFF;--s:#F2F3F5"><span class="su"></span><span class="dentro"><span class="et">Etichetta</span><span class="tit">Studio Desideri</span><span class="riq">Riquadro sopra il fondo</span><b>Bianco puro</b><small>#FFFFFF · scritta 19,9 : 1 · rosso mattone 5,4 : 1</small></span></button>
+    <button type="button" class="tono" data-f="1" style="--f:#FAF8F4;--s:#F3EEE4"><span class="su"></span><span class="dentro"><span class="et">Etichetta</span><span class="tit">Studio Desideri</span><span class="riq">Riquadro sopra il fondo</span><b>Bianco caldo</b><small>#FAF8F4 · scritta 18,8 : 1 · rosso mattone 5,1 : 1</small></span></button>
+    <button type="button" class="tono" data-f="2" style="--f:#F3EEE4;--s:#E8E1D3"><span class="su"></span><span class="dentro"><span class="et">Etichetta</span><span class="tit">Studio Desideri</span><span class="riq">Riquadro sopra il fondo</span><b>Crema</b><small>#F3EEE4 · scritta 17,2 : 1 · rosso mattone 4,7 : 1</small></span></button>
+    <button type="button" class="tono" data-f="3" style="--f:#F5F7FA;--s:#E8ECF2"><span class="su"></span><span class="dentro"><span class="et">Etichetta</span><span class="tit">Studio Desideri</span><span class="riq">Riquadro sopra il fondo</span><b>Bianco freddo</b><small>#F5F7FA · scritta 18,6 : 1 · rosso mattone 5,0 : 1</small></span></button>
+  </div>
+  <div class="scorri"><table>
+    <tr><th>Fondo</th><th>Com'è</th><th>Punto forte</th><th>Punto debole</th></tr>
+    <tr><td>Bianco puro #FFFFFF</td><td>Il bianco dello schermo</td><td>Il contrasto più alto; pulito</td><td>È il più luminoso: accanto al blu quasi nero lo stacco è brusco. Con il crema del logo non lega</td></tr>
+    <tr><td>Bianco caldo #FAF8F4</td><td>Bianco appena scaldato, come una carta buona</td><td>Sembra bianco, ma lega con il crema del logo e con il rosso mattone</td><td>Su schermi tarati male può sembrare leggermente giallino</td></tr>
+    <tr><td>Crema #F3EEE4</td><td>Il crema delle scritte del logo</td><td>Il più caldo e il più «toscano»; un colore in meno da gestire</td><td>Non è più un bianco. Sui riquadri il rosso mattone piccolo scende a 4,2 : 1: lì andrebbe usato solo per righe e scritte grandi</td></tr>
+    <tr><td>Bianco freddo #F5F7FA</td><td>Bianco con una punta di azzurro</td><td>Lega con il blu; aria tecnica e precisa</td><td>Più freddo: accanto al rosso mattone e al crema del logo stona un po'</td></tr>
+  </table></div>
+
+  <h3>I colori e il loro compito</h3>
+  <ul class="ruoli">
+    <li><i style="background:#06090F"></i><span><strong>Blu quasi nero #06090F.</strong> Testata, piede, apertura, punti forti. È anche il colore delle scritte sul chiaro.</span></li>
+    <li><i style="background:#B8432F"></i><span><strong>Rosso mattone #B8432F.</strong> Solo dettagli: righe, etichette, pulsante principale, collegamenti.</span></li>
+    <li><i style="background:var(--fondo)"></i><span><strong>Fondo chiaro.</strong> Quasi tutta la pagina. È quello da scegliere qui.</span></li>
+    <li><i style="background:var(--sup)"></i><span><strong>Superficie.</strong> Un tono appena più scuro del fondo, per riquadri e fasce alternate.</span></li>
+    <li><i style="background:#4A5568"></i><span><strong>Grigio blu #4A5568.</strong> Testi secondari sul chiaro (almeno 5,8 : 1 su tutti i fondi provati).</span></li>
+    <li><i style="background:#F2C230"></i><span><strong>Giallo.</strong> Non è del sito: segna solo i dati ancora da confermare.</span></li>
+  </ul>
+  <p>Sul blu quasi nero le scritte restano crema #F3EEE4 (17,2 : 1) e il pulsante rosso mattone ha la scritta bianca (5,4 : 1). I contrasti li ho calcolati con la formula delle regole di accessibilità (WCAG).</p>
+
+  <h3>Cosa dice la ricerca</h3>
+{{RICERCA}}
+
+  <h3>Cosa ti consiglio</h3>
+{{CONSIGLIO}}
+</div></section>
+</main>
+
+<footer class="scuro piede"><div class="largo">Studio Desideri · Geometri · Immobiliare · Partner · dal 1985 — prova dei colori, anteprima privata</div></footer>
+
+<script>
+/* I quattro fondi in prova: fondo e superficie. La pagina si apre con quello consigliato. */
+(function(){
+  var F=[['#FFFFFF','#F2F3F5'],['#FAF8F4','#F3EEE4'],['#F3EEE4','#E8E1D3'],['#F5F7FA','#E8ECF2']], ora={{APRE}};
+  var q=parseInt(new URLSearchParams(location.search).get('fondo'),10); if(q>=0&&q<4) ora=q;
+  var b=document.querySelectorAll('[data-f]');
+  function metti(){ var s=document.documentElement.style; s.setProperty('--fondo',F[ora][0]); s.setProperty('--sup',F[ora][1]);
+    [].forEach.call(b,function(e){ e.setAttribute('aria-pressed',String(+e.getAttribute('data-f')===ora)); }); }
+  [].forEach.call(b,function(e){ e.addEventListener('click',function(){ ora=+e.getAttribute('data-f'); metti(); }); });
+  metti();
+})();
+</script>
+</body>
+</html>
