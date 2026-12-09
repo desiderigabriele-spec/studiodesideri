@@ -29,6 +29,7 @@ Per le dieci soluzioni della schermata di scelta (`proposte/2026-12-08-dieci-sol
 | Newsreader | Soluzione 06, titoli | `@fontsource-variable/newsreader` |
 | Barlow Condensed | Soluzione 07, titoli; dall'8 dicembre 2026 anche nella pagina principale (`proposte/2026-12-08-presentazione/fonts/`, pesi 600 e 700) | `@fontsource/barlow-condensed` |
 | Barlow e IBM Plex Mono | Soluzioni 03, 07 e 09; pagina delle proposte | già in elenco sopra |
+| Playfair Display (peso 500) e Raleway (pesi 400 e 600) | Proposta della pagina iniziale del 9 dicembre 2026 (`proposte/2026-12-09-home/fonts/`), gli stessi caratteri del logo scelto | `@fontsource/playfair-display` e `@fontsource/raleway`, versione 5.3.1, licenza SIL OFL 1.1 |
 
 Quando viene scelta una soluzione, gli altri caratteri si tolgono.
 
@@ -56,6 +57,7 @@ Schermate piccole usate solo nella pagina delle proposte, per mostrare da dove v
 ## Filmato di apertura
 
 Usato in `proposte/2026-12-08-esperienza/film/` (fotogrammi), in `proposte/2026-12-08-presentazione/film/` (gli stessi spezzoni uniti in un filmato di 7 secondi senza audio, orizzontale e verticale, salvato in due formati, AV1 e H.264, in tre livelli di qualità (alta, media e leggera a 720p); preparati con ffmpeg) e in `proposte/2026-12-08-dieci-soluzioni/img/` (sei immagini ferme prese da quei filmati).
+Dal 9 dicembre 2026 anche in `proposte/2026-12-09-home/`: lo stesso filmato (la cartella `film` è un collegamento a quella della presentazione) e quattro immagini trasparenti con le linee del disegno sul foglio (`img/linee-*.png`), ricavate dal primo fotogramma del nostro filmato con lo script `strumenti/linee.py` (Pillow e NumPy, usati solo sul computer di lavoro). L'idea del progetto che dal foglio va sul terreno viene da un video di un altro sito che il cliente ha mostrato come esempio: di quel video non è stato preso niente, né immagini né codice.
 
 | Cosa | Come è fatto | Licenza |
 |---|---|---|
@@ -71,7 +73,7 @@ Da sapere:
 
 ## Codice di terzi
 
-Nessuno, per ora. Le proposte sono HTML, CSS e poco JavaScript scritti a mano, compresi il film che avanza con lo scorrimento, la presentazione che parte da sola e le dieci schermate di scelta.
+Nessuno, per ora. Le proposte sono HTML, CSS e poco JavaScript scritti a mano, compresi il film che avanza con lo scorrimento, la presentazione che parte da sola, le dieci schermate di scelta e l'apertura con il logo che si disegna e il disegno che vola (proposta del 9 dicembre 2026).
 Se nel sito definitivo servirà una libreria, entra qui prima di essere usata. GSAP si usa solo dopo il tuo sì.
 
 ## Fonti della ricerca
@@ -89,4 +91,5 @@ Ogni numero e ogni citazione ha il suo link nei file in [ricerca/](ricerca/) e n
 - Varianti 61–67 (`docs/proposte/2026-12-08-logo/img/g9/`): stessi caratteri (Playfair Display dritto e corsivo, Raleway). Fonti della ricerca sui colori elencate in `docs/proposte/2026-12-08-logo/README.md` (sezione del 9 dicembre) e nella pagina `giro-9.html`: Elliot 2015, Jonauskaite e altri 2020, Labrecque e Milne 2012, «The Personality of Visual Elements» 2024, Bottomley e Doyle 2006, WCAG 2.1.
 - Varianti 68–77 (`docs/proposte/2026-12-08-logo/img/g10/`): stessi caratteri (Playfair Display, Raleway). Soglia di contrasto 3 : 1 per gli elementi grafici dalla WCAG 2.1, criterio 1.4.11.
 - Varianti 78–95 (`docs/proposte/2026-12-08-logo/img/g11/`): stessi caratteri (Playfair Display, Raleway). Differenza tra colori con la formula CIEDE2000 (Sharma, Wu e Dalal, 2005, Color Research & Application 30(1):21–30), scritta da zero in `strumenti/colori.py`.
+- Logo scelto (`docs/proposte/2026-12-08-logo/finale/`): stessi caratteri (Playfair Display, Raleway), lettere trasformate in tracciati.
 - Strumenti per disegnarle (licenza MIT o simile, usati solo sul computer di lavoro, non nel sito): fontTools (MIT) e uharfbuzz (Apache 2.0).
