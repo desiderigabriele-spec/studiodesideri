@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#06090F">
 <title>Studio Desideri · apertura con il logo e riquadri</title>
-<meta name="claude:search" content="Prova della pagina iniziale del sito di Studio Desideri, geometri, immobiliare e partner: il logo si disegna al centro mentre il filmato si carica, poi va nella testata; il disegno sul foglio si accende, si alza come una casa di luce e si posa sul terreno; quattro varianti della sezione che presenta i servizi con i riquadri vendere, comprare, affittare, progettare e ristrutturare casa.">
+<meta name="claude:search" content="Prova della pagina iniziale del sito di Studio Desideri, geometri, immobiliare e partner: il logo si disegna a penna al centro seguendo lo scaricamento del filmato, poi va nella testata; il disegno sul foglio si accende e si passa al cantiere, dove la casa viene costruita; quattro varianti della sezione che presenta i servizi con i riquadri vendere, comprare, affittare, progettare e ristrutturare casa.">
 <script>
-/* Scelte della prova (solo in questa proposta): ?modo=b fa partire il filmato appena è pronto; ?rete=lenta finge una rete lenta. */
-window.PROVA=(function(){ var q=new URLSearchParams(location.search); return {modo:q.get('modo')==='b'?'b':'a', lenta:q.get('rete')==='lenta'}; })();
+/* Scelta della prova (solo in questa proposta): ?rete=lenta finge una rete lenta. */
+window.PROVA=(function(){ var q=new URLSearchParams(location.search); return {lenta:q.get('rete')==='lenta'}; })();
 </script>
 <script>
 {{SCRIPT_TESTA}}
@@ -75,9 +75,9 @@ h1,h2,h3{font-family:var(--titoli);font-weight:500;text-wrap:balance}
 @media (min-width:60rem){ .voci{display:flex} }
 
 /* ---------- APERTURA ----------
-   1. Subito: la prima immagine del filmato (ferma) e il logo che si disegna al centro. Intanto il filmato si scarica.
-   2. Quando il filmato è pronto: il logo va nella testata.
-   3. Il filmato parte. L'effetto del disegno che si accende, si alza dal foglio e atterra sul terreno è dentro il filmato.
+   1. Subito: la prima immagine del filmato (ferma) e il logo che si disegna a penna al centro, seguendo lo scaricamento del filmato.
+   2. Quando il filmato è pronto il logo è finito: va nella testata.
+   3. Il filmato parte. Le linee del disegno che si accendono sul foglio sono dentro il filmato.
    Senza JavaScript, con «riduci movimento» o con il risparmio dati: logo già nella testata e ultima immagine con il testo. */
 .apertura{position:relative;height:100vh;height:100svh;min-height:36rem;overflow:hidden;background:var(--notte)}
 .quadro{position:absolute;left:0;right:0;top:var(--testata);bottom:calc(var(--banda) + env(safe-area-inset-bottom,0px));overflow:hidden}
@@ -92,7 +92,7 @@ h1,h2,h3{font-family:var(--titoli);font-weight:500;text-wrap:balance}
 .quadro .fine:not([src]){visibility:hidden}
 .gira .quadro .fine{opacity:0}
 /* velo blu dietro il logo, finché il logo è al centro */
-.velo-logo{position:absolute;inset:0;pointer-events:none;background:rgba(6,9,15,.74);opacity:0;transition:opacity .6s ease}
+.velo-logo{position:absolute;inset:0;pointer-events:none;background:rgba(6,9,15,.74);opacity:0;transition:opacity .45s ease}
 .intro .velo-logo{opacity:1}
 /* velo dietro il testo, solo alla fine */
 .velo{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(6,9,15,.96) 0,rgba(6,9,15,.9) 40%,rgba(6,9,15,.72) 62%,rgba(6,9,15,.3) 82%,rgba(6,9,15,.05) 95%);transition:opacity .7s ease}
@@ -103,22 +103,15 @@ h1,h2,h3{font-family:var(--titoli);font-weight:500;text-wrap:balance}
 .intro .logo-grande,.vola .logo-grande{display:block}
 .vola .logo-grande{transition:transform .8s cubic-bezier(.6,0,.2,1)}
 .gira:not(.arrivato) .testata .marchio{visibility:hidden}
-/* il logo si disegna: prima le scritte, poi il tetto, la linea e la riga sotto */
-@keyframes appare{from{opacity:0}to{opacity:1}}
-@keyframes traccia{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.logo-grande .l-studio,.logo-grande .l-nome,.logo-grande .l-data,.logo-grande .l-riga{opacity:0;animation:appare .8s ease forwards}
-.logo-grande .l-tetto,.logo-grande .l-terra,.logo-grande .l-comignolo{stroke-dasharray:1;stroke-dashoffset:1;animation:traccia .9s cubic-bezier(.5,0,.2,1) forwards}
-.logo-grande .l-studio{animation-delay:.1s}
-.logo-grande .l-nome{animation-delay:.3s}
-.logo-grande .l-tetto{animation-delay:.5s}
-.logo-grande .l-comignolo{animation-delay:1.15s;animation-duration:.35s}
-.logo-grande .l-data{animation-delay:1.2s;animation-duration:.5s}
-.logo-grande .l-terra{animation-delay:.9s;animation-duration:.7s}
-.logo-grande .l-riga{animation-delay:1.3s;animation-duration:.5s}
-/* la linea sotto il logo dice quanto filmato è arrivato */
-.carica{height:2px;margin-top:6%;background:rgba(243,238,228,.18);opacity:0;animation:appare .4s ease 1.7s forwards;overflow:hidden}
-.carica i{display:block;height:100%;background:var(--cotto);transform-origin:0 50%;transform:scaleX(0);transition:transform .3s linear}
-.vola .carica{animation:none;opacity:0}
+/* Il logo si disegna a penna. Non ci sono tempi fissi: quanto è disegnato lo decide la pagina,
+   seguendo lo scaricamento del filmato (vedi in fondo). Qui c'è solo l'aspetto di ogni pezzo. */
+.logo-grande svg{opacity:0}
+.logo-grande svg.pr{opacity:1}
+.logo-grande .lt,.logo-grande .fd{opacity:0;transition:opacity .3s ease}
+.logo-grande .on{opacity:1}
+.logo-grande .ln{stroke-dasharray:1;stroke-dashoffset:1}
+.logo-grande .pen{opacity:1;fill-opacity:0;stroke:var(--crema);stroke-width:1.1;stroke-dasharray:1;stroke-dashoffset:1;transition:fill-opacity .3s ease,stroke-width .3s ease}
+.logo-grande .pen.pieno{fill-opacity:1;stroke-width:0}
 
 
 /* Alla fine del filmato: poche parole e due pulsanti */
@@ -230,20 +223,20 @@ html:not(.js) .comando{display:none}
   <a class="btn piccolo" href="#contatti">Parla con noi</a>
 </header>
 
-<!-- Il logo grande dell'apertura: si disegna al centro e poi vola nella testata -->
-<div class="logo-grande" id="logo-grande" aria-hidden="true">{{LOGO_DISEGNO}}<div class="carica"><i id="carica"></i></div></div>
+<!-- Il logo grande dell'apertura: si disegna a penna al centro mentre il filmato arriva, poi vola nella testata -->
+<div class="logo-grande" id="logo-grande" aria-hidden="true">{{LOGO_DISEGNO}}</div>
 
 <main>
 <section class="apertura" id="apertura" aria-label="Presentazione">
   <div class="quadro" id="quadro">
     <!-- Filmato illustrativo, senza audio. Origine e licenza in docs/CREDITI.md -->
-    <video id="filmato" muted playsinline preload="auto" disablepictureinpicture aria-label="Presentazione: due mani tengono il disegno di una casa davanti a un terreno in collina; il disegno si accende, si alza dal foglio come una casa di luce e si posa sul terreno; lì nascono le fondamenta, i muri e la casa finita, poi si entra in salotto."></video>
+    <video id="filmato" muted playsinline preload="auto" disablepictureinpicture aria-label="Presentazione: due mani tengono il disegno di una casa davanti a un terreno in collina; le linee del disegno si accendono; sul terreno nascono le fondamenta, i muri e la casa finita, poi si entra in salotto."></video>
     <!-- La prima immagine del filmato: resta ferma finché il filmato non parte -->
     <img class="prima" id="prima" alt="" decoding="async">
     <img class="fine" id="ultima" alt="Il salotto di una casa in collina, al tramonto." decoding="async">
     <noscript><picture>
-      <source media="(max-aspect-ratio: 1/1)" srcset="film/fine-verticale-v5.webp">
-      <img class="fine" src="film/fine-orizzontale-v5.webp" alt="Il salotto di una casa in collina, al tramonto.">
+      <source media="(max-aspect-ratio: 1/1)" srcset="film/fine-verticale-v6.webp">
+      <img class="fine" src="film/fine-orizzontale-v6.webp" alt="Il salotto di una casa in collina, al tramonto.">
     </picture></noscript>
     <script>
 {{SCRIPT_FILM}}
@@ -368,20 +361,22 @@ html:not(.js) .comando{display:none}
   <h2>Cosa stai guardando</h2>
   <h3>L'apertura</h3>
   <ul>
-    <li><strong>Subito</strong> si vede la prima immagine del filmato, ferma, e il logo che si disegna al centro. La linea sotto il logo dice quanto filmato è già arrivato.</li>
-    <li><strong>Quando il filmato è pronto</strong> il logo va nella testata e il filmato parte.</li>
-    <li><strong>Nel filmato</strong> il disegno sul foglio si accende, la casa si alza dal foglio fatta di linee di luce, vola sul terreno e si posa dove nasceranno le fondamenta. Poi il filmato continua come prima.</li>
+    <li><strong>Subito</strong> si vede la prima immagine del filmato, ferma, e al centro il logo che si disegna a penna: una lettera dopo l'altra, poi il tetto e la riga sotto.</li>
+    <li><strong>Il disegno segue lo scaricamento vero del filmato.</strong> Non ha una velocità sua: va avanti man mano che il filmato arriva. Con una rete veloce si disegna in fretta, con una lenta più piano.</li>
+    <li><strong>Quando il filmato è pronto</strong> il logo è finito: va nella testata e il filmato parte, senza attese in mezzo.</li>
+    <li><strong>Nel filmato</strong> le linee del disegno si accendono sul foglio e si passa subito al cantiere, dove la casa viene costruita. Non c'è più la casa di luce che si alza dal foglio.</li>
   </ul>
-  <p>Con il tasto giallo «Prove» puoi scegliere due modi di partire e fingere una rete lenta, per vedere l'attesa.</p>
-  <p>L'effetto del foglio è uno spezzone nuovo, creato apposta partendo da due immagini del nostro filmato: la prima (il foglio in mano) e quella dello scavo. Sostituisce il primo secondo del filmato di prima, che ora dura 8,5 secondi invece di 7. Non usa nessun pezzo del sito che mi hai mostrato come esempio.</p>
+  <p>Con il tasto giallo «Prove» puoi fingere una rete lenta e vedere il logo che si disegna più piano.</p>
+  <p>Due regole che ho messo io, perché il disegno si veda bene: il primo tratto parte subito, anche prima che arrivi il primo pezzo di filmato; e la penna non corre mai più di tanto (il logo intero in non meno di 0,9 secondi), anche se il filmato è già tutto arrivato.</p>
+  <p>Il filmato ora dura 5,9 secondi invece di 8,5: ho tolto la casa che si alza dal foglio e la costruzione va un po' più veloce (1,2 volte). L'ultimo tratto, quando si entra in casa, ha la velocità di prima. L'effetto delle linee che si accendono è uno spezzone creato apposta partendo dalla prima immagine del nostro filmato. Non usa nessun pezzo del sito che mi hai mostrato come esempio.</p>
   <h3>Le scelte già fatte</h3>
   <ul>
     <li><strong>Sfondo «Quasi nero»</strong> (#06090F), al posto del blu di prima. Le scritte chiare staccano 17,2 : 1 e il rosso mattone 3,7 : 1 (calcolati con la formula usata per l'accessibilità).</li>
     <li><strong>Riga sotto il logo: «Geometri · Immobiliare · Partner».</strong> Nella versione inglese del sito diventerà «Real estate».</li>
+    <li><strong>Logo disegnato a penna</strong>, la variante 02 che hai scelto tra le sei.</li>
     <li><strong>Questa apertura è solo per la pagina iniziale.</strong> Nelle altre pagine, come l'elenco delle case, si arriva subito al contenuto.</li>
   </ul>
   <h3>Cosa ti consiglio</h3>
-  <p><strong>Partenza A, «Prima il logo».</strong> Il logo ha il tempo di farsi vedere e l'attesa sembra voluta. Con la B il filmato parte prima, ma il logo si vede per meno tempo.</p>
   <p><strong>Riquadri: variante 3.</strong> Sono i quattro riquadri che hai chiesto, si leggono in un colpo d'occhio e il fondo chiaro fa respirare dopo il filmato scuro. Come seconda scelta la 2, perché usa le tre parole del logo.</p>
   <p>È il mio parere. Tutti i testi sono provvisori.</p>
 </section>
@@ -395,10 +390,8 @@ html:not(.js) .comando{display:none}
 <details class="prove" id="prove">
   <summary>Prove</summary>
   <div class="dentro">
-    <p>Come parte il filmato</p>
-    <div class="scelte"><button type="button" data-k="modo" data-v="a">A · Prima il logo, poi il filmato</button><button type="button" data-k="modo" data-v="b">B · Il filmato parte appena è pronto</button></div>
     <p>Rete</p>
-    <div class="scelte"><button type="button" data-k="rete" data-v="">Quella vera</button><button type="button" data-k="rete" data-v="lenta">Lenta, per finta (5 secondi di attesa)</button></div>
+    <div class="scelte"><button type="button" data-v="">Quella vera</button><button type="button" data-v="lenta">Lenta, per finta (5 secondi)</button></div>
     <p style="font-weight:400;margin:0">Ogni scelta fa ripartire l'apertura da capo.</p>
   </div>
 </details>
