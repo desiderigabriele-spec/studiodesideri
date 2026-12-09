@@ -102,3 +102,25 @@ Il testo completo è nella cronologia di Higgsfield (lavoro del 8 dicembre 2026,
 - **Crediti Higgsfield:** nessuno.
 - **Consiglio:** 57 · Coppo e comignolo; seconda scelta 53 · Il comignolo (se si vuole tenere il sabbia). Riga sotto: GEOMETRI & IMMOBILIARE.
 - **Scelta:** in attesa.
+
+## I colori della ricerca e la riga sotto (9 dicembre 2026)
+
+- **Richiesta:** il cliente ha scelto «Tetto: Con il comignolo · Nome: DESIDERI maiuscolo · Colori: Sabbia · Riga: GEOMETRI & REAL ESTATE». Al posto del sabbia chiede una ricerca approfondita sulla psicologia dei colori con una top 3. Chiede anche alternative a «geometri», perché lo studio (geometri e agente immobiliare) segnala ai clienti partner esterni (imprese edili, architetti, mediatori creditizi) e riceve circa il 10 % sui lavori.
+- **Ricerca, fonti lette:**
+  1. Elliot (2015), Frontiers in Psychology 6:368, doi:10.3389/fpsyg.2015.00368: campo «a uno stadio iniziale», «pazienza e prudenza» (letti riassunto e conclusioni).
+  2. Jonauskaite e altri (2020), Psychological Science 31(10):1245–1260, doi:10.1177/0956797620948810: 4.598 persone, 30 paesi (Italia compresa); associazioni forti (probabilità ≥ 0,4): nero–tristezza/paura/odio, rosso–amore/rabbia, rosa–amore/gioia/piacere, grigio–tristezza/delusione, giallo–gioia, arancione–gioia/divertimento, bianco–sollievo; il marrone è il colore meno associato a emozioni in ogni paese (testo completo, versione dell'autore su serval.unil.ch).
+  3. Labrecque e Milne (2012), J. Acad. Mark. Sci. 40:711–729, doi:10.1007/s11747-010-0245-y: testo completo a pagamento, letto il riassunto.
+  4. «The Personality of Visual Elements» (2024), https://edirlei.com/papers/The-personality-of-visual-elements-2024.pdf: tabella che riassume Labrecque e Milne (competenza: blu e marrone; robustezza: marrone e verde; sincerità: bianco, giallo, rosa; raffinatezza: nero, viola, rosa).
+  5. Bottomley e Doyle (2006), Marketing Theory 6(1): colori «funzionali» per prodotti funzionali, «sensoriali-sociali» per prodotti sensoriali-sociali (riassunto).
+  6. WCAG 2.1, criterio 1.4.11: contrasto minimo 3 : 1 per elementi grafici.
+- **Top 3:** per la ricerca 1 blu (#3D6A96, 4,91 : 1), 2 terracotta (#B4623A, 3,82 : 1), 3 verde (#4F7A5A, 4,26 : 1). Il sabbia (#C29A64) è a 2,24 : 1. Versioni scure per il negativo: #8FB3D9, #D9774F, #9DBF9E. Scritte nella stessa famiglia: blu notte #1D2A3F (12,48 : 1), marrone #3B2A22 (11,79 : 1), verde bosco #1F3A2E (10,66 : 1).
+- **Le sette:** 61 la scelta in sabbia; 62 blu, solo tetto e linea; 63 tutto blu; 64 terracotta, solo tetto e linea; 65 terracotta con scritte marrone; 66 verde, solo tetto e linea; 67 tutto verde. Più tre versioni su fondo scuro (blu, marrone, verde).
+- **Riga sotto, sette prove sulla 64:** GEOMETRI & REAL ESTATE (consigliata), GEOMETRI · REAL ESTATE, PROGETTI & REAL ESTATE, SERVIZI TECNICI & REAL ESTATE, REAL ESTATE & PARTNER, GEOMETRI · REAL ESTATE · PARTNER, GEOMETRI & IMMOBILIARE.
+- **Frasi per la rete (Playfair corsivo, sotto il logo):** «Un solo riferimento per la tua casa» (consigliata), «Dalle carte alle chiavi», «Con una rete di professionisti di fiducia». Il logo dice chi siete; la rete va in una frase, così nessuno crede che architetti e imprese siano dello studio.
+- **Da controllare:** compenso del 10 % sulle segnalazioni, punto 37 di `docs/DA-CONFERMARE.md`; domande aggiunte ai messaggi per commercialista e Collegio.
+- **Strumento «Prova tu»:** 7 righe × 4 frasi = 28 disegni in `img/g9/cfg/`, 10 colori dalla pagina.
+- **File:** `giro-9.html`, `img/g9/*.svg` (41 file) e `img/g9/cfg/*.svg` (28 file), `strumenti/costruisci7.py`, `strumenti/corpo9.html`, `strumenti/costruisci_pagina9.py`, `strumenti/modello9.html`. Montaggio: `python3 costruisci_pagina9.py` e poi `python3 pagina.py out9 modello9.html giro-9.html 61 q4 g9`.
+- **Pagina pubblicata:** https://claude.ai/artifact/4f29Z14qX8FLpTBkfTBagk
+- **Crediti Higgsfield:** nessuno.
+- **Consiglio:** 64 · Terracotta, solo tetto e linea; seconda scelta 62 · Blu, solo tetto e linea. Riga «GEOMETRI & REAL ESTATE». Frase «Un solo riferimento per la tua casa».
+- **Scelta:** in attesa.

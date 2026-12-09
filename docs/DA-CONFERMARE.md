@@ -65,6 +65,7 @@ I riferimenti di legge sono in [ricerca/01-regole.md](ricerca/01-regole.md).
 | 34 | Le scelte «Voglio vendere casa» e «Voglio vedere le case» si possono mostrare solo quando l'agenzia è aperta e in regola. Prima di allora: si nascondono, oppure portano a «Avvisami quando apre»? | Da decidere |
 | 35 | Elenco vero dei servizi dei geometri da mettere sotto «Mi serve un geometra» | Manca. In anteprima ci sono tre esempi segnati in giallo |
 | 36 | Quale delle dieci soluzioni per la schermata di scelta, e quindi quale linea guida (colori, caratteri, segno) per tutto il sito | Da scegliere. Proposta in `proposte/2026-12-08-dieci-soluzioni/` |
+| 37 | Segnalazioni ai partner (imprese edili, architetti, mediatori creditizi) con un compenso del 10 % sui lavori: si può fare? Va detto ai clienti? Per i mediatori creditizi ci sono regole specifiche sulle segnalazioni | Da chiedere a commercialista e Collegio. Fino alla risposta, sul sito solo «professionisti di fiducia», senza parlare di compensi |
 
 ---
 
@@ -101,6 +102,7 @@ I riferimenti di legge sono in [ricerca/01-regole.md](ricerca/01-regole.md).
 > 1. Possiamo usare un solo nome e un solo sito per due soggetti distinti (studio tecnico e agenzia)? Come vanno indicati partita IVA, REA e dati di ciascuno?
 > 2. L'articolo 5, comma 3, della legge 39/1989 parla di incompatibilità e conflitto di interessi tra mediazione e professioni dello stesso settore. Nel nostro caso geometra e agente sono due persone diverse: ci sono limiti da rispettare se lavorano sotto lo stesso marchio?
 > 3. Il fondatore dello studio non è più iscritto all'Albo. Può avere un ruolo nella nuova struttura? Quale?
+> 4. Lo studio e l'agenzia segnaleranno ai clienti imprese edili, architetti e mediatori creditizi di fiducia, ricevendo un compenso (circa il 10 % sui lavori). È possibile? Come va fatturato? Va comunicato ai clienti? Per le segnalazioni ai mediatori creditizi servono iscrizioni o accordi particolari?
 >
 > Grazie.
 
@@ -111,5 +113,6 @@ I riferimenti di legge sono in [ricerca/01-regole.md](ricerca/01-regole.md).
 > 1. Sul sito possiamo indicare come «fondatore» un geometra non più iscritto all'Albo, chiarendo che le pratiche sono firmate da un collega iscritto?
 > 2. Lo studio collaborerà con un'agenzia immobiliare sotto lo stesso marchio. Possiamo scrivere sugli annunci «documenti controllati dai geometri dello studio», con una nota sui limiti del controllo? Ci sono indicazioni deontologiche?
 > 3. Ci sono regole sull'uso della parola «Studio» in un marchio che comprende anche l'agenzia?
+> 4. Un geometra iscritto può ricevere un compenso per segnalare ai clienti imprese o altri professionisti? Ci sono limiti deontologici o obblighi di trasparenza verso il cliente?
 >
 > Grazie.
