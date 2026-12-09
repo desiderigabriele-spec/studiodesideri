@@ -21,7 +21,8 @@ Ogni proposta mostrata, con data, motivo, link e scelta fatta.
 | 9 dicembre 2026 | Logo su tre fondi scuri (blu, marrone, verde) con sei colori ben diversi per tetto e linea (78–95), riga «GEOMETRI · REAL ESTATE · PARTNER» | Il cliente ha scelto l'impostazione dei fondi scuri del giro 9 e trova i terracotta del giro 10 troppo simili | Cartella [2026-12-08-logo/](2026-12-08-logo/) (`giro-11.html`) · pagina pubblicata: https://claude.ai/artifact/Q6qfaHWnZzMp5HcXY8vqmt | **Scelta il 9 dicembre 2026: nessuno di questi.** Il cliente torna al giro 10 e sceglie 75 · Mattone rosso su blu quasi nero, con la riga «GEOMETRI · REAL ESTATE · PARTNER» (vedi sotto) |
 | 9 dicembre 2026 | Pagina iniziale con il logo scelto: il logo si disegna al centro mentre il filmato si carica, poi va nella testata; nel filmato il disegno sul foglio si accende, si alza come una casa di luce e si posa sul terreno (spezzone rifatto con Higgsfield, stima 20 crediti); sfondo più scuro in quattro toni da provare e riga del logo REAL ESTATE o IMMOBILIARE da provare; quattro varianti della sezione «quello che facciamo» con i riquadri vendere, comprare, affittare, progettare o ristrutturare | Il cliente: il filmato non sempre si carica in fretta, meglio tenere l'immagine ferma e mostrare il logo; gli piaceva l'effetto del progetto che dal foglio va sulla casa; non gli piace la scritta «cosa vuoi fare», vuole una presentazione di quello che facciamo con 4 riquadri | Cartella [2026-12-09-home/](2026-12-09-home/) · pagina pubblicata: https://claude.ai/artifact/LNQW1tMqZCwtxhK3oJGa2e · su Vercel: https://studiodesideri.vercel.app/home/ | Scelti il 9 dicembre 2026: sfondo «Quasi nero», riga IMMOBILIARE, logo disegnato a penna legato allo scaricamento del filmato, filmato accorciato a 5,9 secondi (v6). In attesa: variante dei riquadri. Consiglio: variante 3 · Riquadri chiari con il disegno; seconda scelta variante 2 · Tre parti come il logo |
 | 9 dicembre 2026 | Sei varianti del logo che si compone mentre il sito carica | Il cliente: «varianti di animazione del logo che si compone, con la linea o un tipo di caricamento che funziona e dà l'impressione che carichi, che si compongano le lettere e le linee» | [2026-12-09-logo-animato/](2026-12-09-logo-animato/) · https://claude.ai/artifact/Tp9zDu7M6KvCL5tS7jT58M | **Scelta il 9 dicembre 2026: la 02 «Disegnato a penna»**, senza velocità fisse: deve finire quando il filmato è pronto e parte. Messa nella pagina iniziale di prova (`2026-12-09-home`) |
-| 9 dicembre 2026 | Colori del sito: blu quasi nero per testata e punti forti, rosso mattone per i dettagli, quattro alternative per il fondo chiaro | Il cliente: «lo sfondo blu e nero va bene su l'header e su alcuni punti, ma poi il resto deve restare la scritta nera sul bianco, che è più leggibile… oppure trovami un'alternativa migliore se non lo vuoi fare proprio bianco bianco, sempre studiato a livello di psicologia dei colori» | [2026-12-09-colori/](2026-12-09-colori/) · https://claude.ai/artifact/Ra8wcRja9Gs6sWJEJoZG8v | In attesa. Consigliato Bianco caldo #FAF8F4 con il crema del logo per i riquadri |
+| 9 dicembre 2026 | Colori del sito: blu quasi nero per testata e punti forti, rosso mattone per i dettagli, quattro alternative per il fondo chiaro | Il cliente: «lo sfondo blu e nero va bene su l'header e su alcuni punti, ma poi il resto deve restare la scritta nera sul bianco, che è più leggibile… oppure trovami un'alternativa migliore se non lo vuoi fare proprio bianco bianco, sempre studiato a livello di psicologia dei colori» | [2026-12-09-colori/](2026-12-09-colori/) · https://claude.ai/artifact/Ra8wcRja9Gs6sWJEJoZG8v | **Scelto il 9 dicembre 2026: Bianco puro #FFFFFF.** Il blu va rifatto «non così tanto nero, ma leggermente più blu»: vedi la riga sotto |
+| 9 dicembre 2026 | Fondo bianco puro, cinque blu a confronto (dal Quasi nero di adesso a un blu più acceso) e tre scritture della riga sotto il logo con «immobiliare e progettazione» | Il cliente: «Il fondo chiaro puro, però il blu non così tanto nero, ma leggermente più blu. Poi metti nel logo sotto immobiliare e progettazione (meglio, poi per i partner ci facciamo una sezione)» | [2026-12-09-blu-e-riga/](2026-12-09-blu-e-riga/) · https://claude.ai/artifact/LYwek2pzoEquWjPg2yAnho | In attesa. Consiglio: blu 3 «Blu marina scuro» #0C182C e riga A «IMMOBILIARE · PROGETTAZIONE» |
 
 ## Tavola dei marchi in Adobe Express
 
@@ -203,6 +204,37 @@ Proposta del 9 dicembre 2026. Solo confronto: le altre pagine di prova non sono 
 - **Provato** con Chromium a 390 × 844 e 1440 × 900, i quattro fondi: nessun errore, nessuno scorrimento di lato. **Non provato su un iPhone vero.**
 - **Pagina pubblicata:** https://claude.ai/artifact/Ra8wcRja9Gs6sWJEJoZG8v
 - **Scelta:** in attesa.
+
+## Cosa c'è nella cartella 2026-12-09-blu-e-riga
+
+Proposta del 9 dicembre 2026. Solo confronto: la pagina iniziale di prova e i file del logo non sono cambiati.
+
+- `index.html`: una pagina di esempio su **fondo bianco puro #FFFFFF** (scelto dal cliente; riquadri e fasce #F2F3F5), con testata, fasce scure, riquadri, pulsanti. Dalla barra gialla o toccando i riquadri si cambiano il blu e la riga sotto il logo, e tutta la pagina segue.
+- **Cinque blu**, stesso tono (circa 218° sulla ruota dei colori), ogni volta più chiaro e più acceso. Contrasti calcolati con la formula WCAG 2.1 (li calcola `monta.py`):
+
+  | Blu | Scritta blu sul bianco | Crema sul blu | Rosso mattone #B8432F sul blu | Cotto #E3866C sul blu |
+  |---|---|---|---|---|
+  | 1 · Quasi nero #06090F (adesso) | 19,9 | 17,2 | 3,7 | 7,5 |
+  | 2 · Blu fondo #0A1220 | 18,7 | 16,2 | 3,5 | 7,0 |
+  | 3 · Blu marina scuro #0C182C | 17,8 | 15,4 | 3,3 | 6,7 |
+  | 4 · Blu marina #0F1E38 | 16,6 | 14,4 | 3,1 | 6,2 |
+  | 5 · Blu reale scuro #122544 | 15,3 | 13,2 | 2,8 (sotto 3) | 5,8 |
+
+  Sul bianco: rosso mattone 5,4 : 1 (4,9 sui riquadri #F2F3F5); grigio blu #4A5568 dei testi secondari 7,5 : 1 (6,8 sui riquadri).
+- **Cosa cambia schiarendo il blu:** le scritte restano sopra 13 : 1 in tutti i casi. Scende il rosso mattone del tetto e della linea del logo sul blu: con il 5 va sotto 3 (la soglia per i segni grafici), e bisognerebbe schiarire il rosso del logo sul blu.
+- **Consiglio: il 3, «Blu marina scuro» #0C182C.** Si vede che è blu, resta scuro, il rosso del logo stacca ancora 3,3 : 1. È un parere: la ricerca letta per la pagina dei colori non dice quale blu sia meglio tra questi.
+- **Tre scritture della riga sotto il logo**, ognuna mostrata sul blu, piccola come nella testata, e sulla carta bianca:
+  - A · «IMMOBILIARE · PROGETTAZIONE» (consigliata: è quello che ha chiesto il cliente, lettere più grandi, stesso punto della riga di adesso);
+  - B · «IMMOBILIARE & PROGETTAZIONE»;
+  - C · «GEOMETRI · IMMOBILIARE · PROGETTAZIONE» (resta «Geometri»; riga più lunga, lettere più piccole di un quinto rispetto alla A).
+  - Misurato sulla pagina: nel logo della testata (alto 52 pixel) le lettere della riga sono alte 3,75 pixel nella A, 3,8 nella B, 3,0 nella C. Si leggono bene solo nel logo grande.
+- **I partner** escono dalla riga del logo e avranno una sezione del sito (detto dal cliente). Nella pagina c'è un segnaposto.
+- **Segnato in giallo:** «Progettazione» nel logo dipende da cosa progetta lo studio, ancora da chiedere al babbo ([../DA-CONFERMARE.md](../DA-CONFERMARE.md), punto 29).
+- Tutto scritto qui, nessuna libreria e niente preso da fuori. Caratteri in `fonts/` (gli stessi del logo).
+- `strumenti/`: `loghi.py` disegna il logo con le tre righe usando gli strumenti della cartella del logo (scrive `loghi.json`); `stile.css` e `corpo.html` sono la pagina; `monta.py` la monta e calcola i contrasti. Montaggio: `python3 loghi.py` (serve la cartella dei caratteri degli strumenti del logo), poi `python3 monta.py`.
+- **Provato** con Chromium a 390 × 844 e 1440 × 900: cambio del blu e della riga dalla barra e dai riquadri, nessun errore, nessuno scorrimento di lato, nessun pulsante sotto i 44 pixel. **Non provato su un iPhone vero.**
+- **Pagina pubblicata:** https://claude.ai/artifact/LYwek2pzoEquWjPg2yAnho
+- **Scelta:** in attesa (quale blu, quale riga). Dopo la scelta: rifare i file del logo, portare fondo bianco, blu e logo nuovi nella pagina iniziale di prova.
 
 ## Anteprima su Vercel
 
