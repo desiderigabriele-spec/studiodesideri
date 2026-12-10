@@ -96,7 +96,7 @@ I riferimenti di legge sono in [ricerca/01-regole.md](ricerca/01-regole.md).
 | 65 | Il giallo dentro il disegno «le carte sopra la casa»: è il colore tradizionale di quello che si toglie negli elaborati di stato sovrapposto (Comune di Firenze, scheda SUE R03), ma è un colore in più sul sito | Da decidere. Se no, si usa il tratteggio blu |
 | 66 | Nome della prima tavola: «Stato di fatto» (com'è nelle proposte) o «Stato attuale» (com'è scritto nella scheda del Comune di Firenze)? Quale usa lo studio? | Da chiedere al geometra |
 | 67 | Linea del tempo delle leggi (1942–2024): le dieci frasi vanno rilette dal geometra; i link a Normattiva e Regione Toscana vanno riaperti prima di pubblicare; dopo ogni nuova legge va aggiornata | Da fare. Testi e fonti in `ricerca/06-struttura/leggi.md` |
-| 68 | «Lo studio è nato nel 1985, a Lamporecchio»: lavora senza interruzioni da allora, sempre a Lamporecchio? | Da confermare |
+| 68 | «Lo studio è nato nel 1985, a Lamporecchio»: lavora senza interruzioni da allora, sempre a Lamporecchio? | **Confermato il 1985** (cliente, 10 dicembre 2026: il babbo ha avviato lo studio di geometri nel 1985 e da allora ha sempre seguito anche le compravendite). Resta da sapere se sempre a Lamporecchio: la storia completa la racconta il babbo |
 | 69 | «Cosa succede dopo»: chi risponde al telefono e su WhatsApp, in che orari, ed entro quanto. Si scrive solo un tempo che lo studio rispetta sempre | Manca |
 | 70 | Zone in cui lavora lo studio (per la domanda «Dov'è la casa?» della proposta 2 e per i testi) | Manca |
 | 71 | Elenco «da tenere a portata di mano» prima della telefonata (per esempio: atto di provenienza, planimetria, vecchi permessi) | Manca. Nelle proposte è una mia ipotesi |
@@ -108,13 +108,15 @@ I riferimenti di legge sono in [ricerca/01-regole.md](ricerca/01-regole.md).
 | 77 | Un numero di telefono o due (agenzia e studio)? Da qui dipende se il pulsante dice «Chiama l'agenzia» / «Chiama lo studio» o solo «Chiama» | Manca |
 | 78 | La parte Immobiliare prima che apra l'agenzia: nascosta, «L'agenzia apre presto» con il solo controllo delle carte, o tutto il sito aspetta l'agenzia (vedi punto 34) | Da decidere, sentito il commercialista. Mio consiglio: «apre presto» con il solo controllo delle carte |
 | 79 | Nel sito vero Immobiliare e Progettazione diventano due pagine con il loro indirizzo (`/immobiliare/`, `/progettazione/`), per Google e per poterle mandare con un link | Da confermare. Nella prova la pagina cambia sul posto |
-| 80 | Home con le due porte: aspetto dei riquadri (1 Carta e progetto, 2 Sopra il filmato, 3 La riga del logo, 4 Con le foto). Proposta in `proposte/2026-12-10-scelta/` | Da scegliere. Consiglio: 1 adesso, 4 quando ci sono le foto C e D |
-| 81 | Barra in basso sul telefono: A (Immobiliare, Progettazione, Chiama, WhatsApp) o B (i due nomi e «Contatti», che apre un foglio) | Da scegliere. Consiglio: A, «Chiama» a un tocco |
+| 80 | Home con le due porte: aspetto dei riquadri (1 Carta e progetto, 2 Sopra il filmato, 3 La riga del logo, 4 Con le foto). Proposta in `proposte/2026-12-10-scelta/` | **Scelto: 2 «Sopra il filmato»** (cliente, 10 dicembre 2026). Da provare su un telefono vecchio: il vetro sfocato può rallentare |
+| 81 | Barra in basso sul telefono: A (Immobiliare, Progettazione, Chiama, WhatsApp) o B (i due nomi e «Contatti», che apre un foglio) | **Scelta: A** (cliente, 10 dicembre 2026) |
 | 82 | Comuni e zone per il filtro «Comune» degli immobili (oggi solo Lamporecchio) | Manca. Vedi anche il punto 70 |
 | 83 | L'agenzia farà anche gli affitti? Da qui dipende se nel menu e nei filtri resta «In affitto» | Da chiedere alla cugina |
-| 84 | Filtri degli immobili: comune, tipo, prezzo da–a (canone per gli affitti), superficie, locali, giardino / garage / terrazzo, classe energetica, «solo con la scheda di controllo completa». Le fasce di prezzo e di superficie sono mie | Da confermare con la cugina |
+| 84 | Filtri degli immobili: comune, tipo, prezzo da–a (canone per gli affitti), superficie, locali, giardino / garage / terrazzo, classe energetica, «solo con la scheda di controllo completa». Le fasce di prezzo e di superficie sono mie | Il cliente: «prendi spunto… dai filtri di Immobiliare.it o Idealista; all'inizio non ci saranno tante case». Rifatti così (fonti nella guida della proposta); da far vedere alla cugina |
 | 85 | La linea del tempo nella home: «1985 nasce lo studio», «Presto apre l'agenzia». Quando si pensa di aprire l'agenzia? | Manca la data (vedi anche il punto 68) |
 | 86 | Foto d'atmosfera C, D, A, B (ed E) da generare con i prompt di `proposte/2026-12-10-scelta/PROMPT.md`. Non sono case dello studio: non vanno mai negli annunci | Da fare (le genera il cliente) |
+| 87 | Le case nella pagina «Immobili» della prova sono d'esempio, finte (prezzi e metrature scelti da me, vicini agli annunci di Lamporecchio su idealista.it). Hanno la scritta «Esempio · non in vendita» | Da togliere tutte prima di pubblicare: sul sito vero solo annunci veri dell'agenzia |
+| 88 | «Te la cerchiamo noi»: un messaggio WhatsApp già scritto con i filtri scelti, al posto della «ricerca salvata» dei portali (che chiede un account). Chi risponde e come si tiene la lista delle richieste? | Da decidere con la cugina. Vedi anche i punti 69 e 72 |
 
 ---
 

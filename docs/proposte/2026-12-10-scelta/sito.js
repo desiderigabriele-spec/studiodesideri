@@ -3,7 +3,7 @@
   var H=document.documentElement, Q=new URLSearchParams(location.search);
 
   /* modi da provare (riquadri 1-4, barra a-b): arrivano dalla guida e restano uguali passando da una pagina all'altra */
-  var opz={riquadri:'1',barra:'a'};
+  var opz={riquadri:'2',barra:'a'};
   try{ var s=JSON.parse(sessionStorage.getItem('sd-opz')||'{}'); for(var k in s) opz[k]=s[k]; }catch(e){}
   ['riquadri','barra'].forEach(function(k){ if(Q.get(k)) opz[k]=Q.get(k); });
   try{ sessionStorage.setItem('sd-opz',JSON.stringify(opz)); }catch(e){}
@@ -40,6 +40,15 @@
   });
   document.addEventListener('click',function(e){ if(aperta && !e.target.closest('.mega,.voce')) chiudi(); });
 
+  /* riquadri 2, sul computer: tenendo il mouse su una porta, dietro compare la sua foto (oggi c'è solo la D, le chiavi) */
+  var primo=document.querySelector('.primo');
+  if(primo && mouse){
+    document.querySelectorAll('.porta2').forEach(function(a){
+      var su=function(){ primo.classList.add('vede-'+a.dataset.lato); }, giu=function(){ primo.classList.remove('vede-'+a.dataset.lato); };
+      a.addEventListener('mouseenter',su); a.addEventListener('mouseleave',giu); a.addEventListener('focus',su); a.addEventListener('blur',giu);
+    });
+  }
+
   /* menu del telefono */
   var am=document.querySelector('.apri-menu'), mt=document.getElementById('menu-tel');
   function chiudiMenu(){ if(!mt||mt.hidden) return; mt.hidden=true; am.setAttribute('aria-expanded','false'); document.body.classList.remove('menu-aperto'); }
@@ -64,29 +73,7 @@
     fg.addEventListener('click',function(e){ if(e.target===fg||e.target.closest('.chiudi-foglio')) chiudiFoglio(true); else if(e.target.closest('a')) chiudiFoglio(false); });
   }
 
-  /* immobili: vendita o affitto, e i filtri (sul telefono in un foglio che sale dal basso) */
-  var radios=document.querySelectorAll('input[name="c"]');
-  if(radios.length){
-    var PREZZI={vendita:['Qualsiasi','50.000 €','100.000 €','150.000 €','200.000 €','300.000 €','400.000 €','600.000 €'],
-                affitto:['Qualsiasi','400 € al mese','600 € al mese','800 € al mese','1.000 € al mese','1.500 € al mese']};
-    var contratto=function(c){
-      document.querySelectorAll('[data-contr]').forEach(function(x){ x.textContent = c==='affitto'?'in affitto':'in vendita'; });
-      var l=document.querySelector('[data-prezzo]'); if(l) l.textContent = c==='affitto'?'Canone':'Prezzo';
-      document.querySelectorAll('[data-p]').forEach(function(sel){ sel.innerHTML=PREZZI[c].map(function(p){ return '<option>'+p+'</option>'; }).join(''); });
-    };
-    var iniz=Q.get('contratto')==='affitto'?'affitto':'vendita';
-    radios.forEach(function(r){ r.checked = r.value===iniz; r.addEventListener('change',function(){ contratto(r.value); }); });
-    contratto(iniz);
-  }
-  var fi=document.getElementById('filtri'), ap=document.querySelector('.apri-filtri');
-  function chiudiFiltri(){ if(!fi||!fi.classList.contains('su')) return; fi.classList.remove('su'); ap.setAttribute('aria-expanded','false'); ap.focus(); }
-  if(fi&&ap){
-    ap.addEventListener('click',function(){ fi.classList.add('su'); ap.setAttribute('aria-expanded','true'); var x=fi.querySelector('select'); if(x) x.focus(); });
-    fi.querySelector('.chiudi-filtri').addEventListener('click',chiudiFiltri);
-    fi.addEventListener('submit',function(e){ e.preventDefault(); chiudiFiltri(); var c=document.querySelector('.conta'); if(c) c.textContent='0 immobili: l’agenzia apre presto'; });
-  }
-
-  document.addEventListener('keydown',function(e){ if(e.key!=='Escape') return; if(aperta){ var b=aperta; chiudi(); b.focus(); } chiudiMenu(); chiudiFoglio(true); chiudiFiltri(); });
+  document.addEventListener('keydown',function(e){ if(e.key!=='Escape') return; if(aperta){ var b=aperta; chiudi(); b.focus(); } chiudiMenu(); chiudiFoglio(true); });
 
   /* le carte sopra la casa (pagina Progettazione) */
   var v=document.getElementById('v'), so=document.getElementById('sovra');

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it" data-riquadri="1" data-barra="a" data-qui="imm">
+<html lang="it" data-riquadri="2" data-barra="a" data-qui="imm">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -31,10 +31,10 @@
       <label><input type="radio" name="contratto" value="vendita" checked><span>In vendita</span></label>
       <label><input type="radio" name="contratto" value="affitto"><span>In affitto</span></label></fieldset>
     <div class="campi">
-      <label>Comune<select name="comune"><option>Tutti i comuni</option><option>Lamporecchio</option><option>Altri comuni: da confermare</option></select></label>
-      <label>Tipo<select name="tipo"><option>Tutti</option><option>Appartamento</option><option>Casa indipendente</option><option>Rustico o casale</option><option>Villa</option><option>Terreno</option><option>Negozio o ufficio</option></select></label>
-      <label>Prezzo fino a<select name="prezzo"><option>Qualsiasi</option><option>150.000 €</option><option>250.000 €</option><option>400.000 €</option></select></label>
-      <label>Locali<select name="locali"><option>Tutti</option><option>1</option><option>2</option><option>3</option><option>4 e più</option></select></label>
+      <label>Comune<select name="comune"><option value="">Tutti i comuni</option><option>Lamporecchio</option></select></label>
+      <label>Tipo<select name="tipo"><option value="">Tutti</option><option value="app">Appartamento</option><option value="terra">Terratetto o villetta a schiera</option><option value="indip">Casa indipendente o villa</option><option value="casale">Casale o rustico</option><option value="terreno">Terreno</option><option value="garage">Garage o magazzino</option><option value="negozio">Negozio o ufficio</option></select></label>
+      <label>Prezzo fino a<select name="a"><option value="">Qualsiasi</option><option value="150000">150.000 €</option><option value="200000">200.000 €</option><option value="300000">300.000 €</option><option value="400000">400.000 €</option></select></label>
+      <label>Locali almeno<select name="locmin"><option value="">Tutti</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5 e più</option></select></label>
     </div>
     <button class="btn" type="submit">Vedi gli immobili <svg class="fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   </form>
@@ -95,28 +95,45 @@
     <label><input type="radio" name="c" value="affitto"><span>In affitto</span></label>
   </div>
 </div></section>
-<div class="filtri-barra dentro"><button type="button" class="btn-l apri-filtri" aria-expanded="false" aria-controls="filtri"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Filtri</button><span class="conta">0 immobili</span></div>
+<div class="esempi dentro" role="note"><p><b>Prova:</b> queste case sono d'esempio, finte, per vedere come funzionano i filtri. Oggi gli annunci non ci sono ancora.</p><button type="button" class="btn-t" data-oggi>Vedi com'è oggi, senza case</button></div>
+<div class="filtri-barra dentro"><button type="button" class="btn-l apri-filtri" aria-expanded="false" aria-controls="filtri"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Filtri<span class="n-filtri" data-attivi></span></button>
+  <label class="ordina"><span class="sr">Ordina</span><select id="ordina"><option value="nuovi">Più recenti</option><option value="pu">Prezzo più basso</option><option value="pg">Prezzo più alto</option><option value="mq">Più grandi</option></select></label>
+  <span class="conta" aria-live="polite" data-conta></span></div>
 <section class="sez elenco-imm" style="padding-top:1rem"><div class="dentro griglia-imm">
   <form class="filtri" id="filtri" aria-label="Filtri">
     <div class="filtri-capo"><p class="mt">Filtri</p><button type="button" class="chiudi-filtri btn-t"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Chiudi</button></div>
-    <label>Comune<select><option>Tutti i comuni</option><option>Lamporecchio</option><option>Altri comuni: da confermare</option></select></label>
-    <label>Tipo<select><option>Tutti</option><option>Appartamento</option><option>Casa indipendente</option><option>Rustico o casale</option><option>Villa</option><option>Terreno</option><option>Negozio o ufficio</option></select></label>
+    <label>Comune<select name="comune"><option value="">Tutti i comuni</option><option>Lamporecchio</option></select></label>
+    <fieldset><legend>Tipo</legend><div class="pill"><label><input type="checkbox" name="tipo" value="app"><span>Appartamento<small data-n></small></span></label><label><input type="checkbox" name="tipo" value="terra"><span>Terratetto o villetta a schiera<small data-n></small></span></label><label><input type="checkbox" name="tipo" value="indip"><span>Casa indipendente o villa<small data-n></small></span></label><label><input type="checkbox" name="tipo" value="casale"><span>Casale o rustico<small data-n></small></span></label><label><input type="checkbox" name="tipo" value="terreno"><span>Terreno<small data-n></small></span></label><label><input type="checkbox" name="tipo" value="garage"><span>Garage o magazzino<small data-n></small></span></label><label><input type="checkbox" name="tipo" value="negozio"><span>Negozio o ufficio<small data-n></small></span></label></div></fieldset>
     <fieldset><legend><span data-prezzo>Prezzo</span></legend><div class="due-campi">
-      <label>da<select data-p="da"></select></label><label>a<select data-p="a"></select></label></div></fieldset>
-    <label>Superficie almeno<select><option>Qualsiasi</option><option>50 m²</option><option>80 m²</option><option>120 m²</option><option>200 m²</option></select></label>
-    <fieldset><legend>Locali</legend><div class="pill"><label><input type="checkbox"><span>1</span></label><label><input type="checkbox"><span>2</span></label><label><input type="checkbox"><span>3</span></label><label><input type="checkbox"><span>4+</span></label></div></fieldset>
-    <fieldset><legend>Altro</legend><div class="pill"><label><input type="checkbox"><span>Giardino</span></label><label><input type="checkbox"><span>Garage</span></label><label><input type="checkbox"><span>Terrazzo</span></label></div></fieldset>
-    <label>Classe energetica almeno<select><option>Qualsiasi</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></label>
-    <label class="spunta"><input type="checkbox"><span>Solo con la scheda di controllo completa</span></label>
-    <button class="btn" type="submit">Mostra gli immobili</button>
+      <label>da<select name="da" data-p="da"></select></label><label>a<select name="a" data-p="a"></select></label></div></fieldset>
+    <fieldset><legend>Locali</legend><div class="pill"><label><input type="checkbox" name="locali" value="1"><span>1<small data-n></small></span></label><label><input type="checkbox" name="locali" value="2"><span>2<small data-n></small></span></label><label><input type="checkbox" name="locali" value="3"><span>3<small data-n></small></span></label><label><input type="checkbox" name="locali" value="4"><span>4<small data-n></small></span></label><label><input type="checkbox" name="locali" value="5"><span>5+<small data-n></small></span></label></div></fieldset>
+    <details class="altri"><summary>Altri filtri <span data-altri></span></summary><div class="altri-in">
+      <fieldset><legend>Superficie</legend><div class="due-campi">
+        <label>da<select name="mqda"><option value="">Qualsiasi</option><option value="50">50 m²</option><option value="80">80 m²</option><option value="100">100 m²</option><option value="150">150 m²</option><option value="200">200 m²</option></select></label>
+        <label>a<select name="mqa"><option value="">Qualsiasi</option><option value="80">80 m²</option><option value="100">100 m²</option><option value="150">150 m²</option><option value="200">200 m²</option><option value="300">300 m²</option></select></label></div></fieldset>
+      <fieldset><legend>Bagni</legend><div class="pill"><label><input type="checkbox" name="bagni" value="1"><span>1<small data-n></small></span></label><label><input type="checkbox" name="bagni" value="2"><span>2<small data-n></small></span></label><label><input type="checkbox" name="bagni" value="3"><span>3+<small data-n></small></span></label></div></fieldset>
+      <fieldset><legend>Stato</legend><div class="pill"><label><input type="checkbox" name="stato" value="nuovo"><span>Nuovo<small data-n></small></span></label><label><input type="checkbox" name="stato" value="buono"><span>Buono<small data-n></small></span></label><label><input type="checkbox" name="stato" value="ristr"><span>Da ristrutturare<small data-n></small></span></label></div></fieldset>
+      <fieldset><legend>Piano</legend><div class="pill"><label><input type="checkbox" name="piano" value="terra"><span>Piano terra<small data-n></small></span></label><label><input type="checkbox" name="piano" value="mezzo"><span>Intermedio<small data-n></small></span></label><label><input type="checkbox" name="piano" value="ultimo"><span>Ultimo<small data-n></small></span></label></div></fieldset>
+      <fieldset><legend>Caratteristiche</legend><div class="pill"><label><input type="checkbox" name="car" value="giardino"><span>Giardino<small data-n></small></span></label><label><input type="checkbox" name="car" value="garage"><span>Garage o posto auto<small data-n></small></span></label><label><input type="checkbox" name="car" value="terrazzo"><span>Terrazzo o balcone<small data-n></small></span></label><label><input type="checkbox" name="car" value="ascensore"><span>Ascensore<small data-n></small></span></label><label><input type="checkbox" name="car" value="cantina"><span>Cantina<small data-n></small></span></label><label><input type="checkbox" name="car" value="piscina"><span>Piscina<small data-n></small></span></label><label><input type="checkbox" name="car" value="arredato"><span>Arredato<small data-n></small></span></label></div></fieldset>
+      <fieldset><legend>Classe energetica</legend><div class="pill"><label><input type="checkbox" name="classe" value="AB"><span>A–B<small data-n></small></span></label><label><input type="checkbox" name="classe" value="CD"><span>C–D<small data-n></small></span></label><label><input type="checkbox" name="classe" value="EG"><span>E–G<small data-n></small></span></label></div></fieldset>
+      <label class="spunta"><input type="checkbox" name="pianta"><span>Con la planimetria</span></label>
+    </div></details>
+    <label class="spunta forte"><input type="checkbox" name="scheda"><span>Solo con la scheda di controllo completa</span></label>
+    <div class="filtri-piede"><button type="button" class="btn-t" data-togli>Togli i filtri</button><button class="btn" type="submit" data-mostra>Mostra le case</button></div>
   </form>
-  <div>
-    <div class="vuoto"><p class="tit4">Gli annunci arrivano quando apre l'agenzia.</p><p>Nel frattempo, se cerchi casa o vuoi vendere la tua, chiamaci: ti diciamo come possiamo aiutarti. <span class="dc">data di apertura</span></p></div>
-    <ul class="case">
-      <li class="casa"><div class="foto">Qui la foto vera della casa</div><div class="dati"><span class="tit4"><span class="dc">Comune</span></span><span><span class="dc">m²</span> · <span class="dc">prezzo</span></span><span class="bollino"><span class="segno"></span>Scheda di controllo allegata</span></div></li>
-      <li class="casa"><div class="foto">Qui la foto vera della casa</div><div class="dati"><span class="tit4"><span class="dc">Comune</span></span><span><span class="dc">m²</span> · <span class="dc">prezzo</span></span><span class="bollino"><span class="segno"></span>Scheda di controllo allegata</span></div></li>
-      <li class="casa"><div class="foto">Qui la foto vera della casa</div><div class="dati"><span class="tit4"><span class="dc">Comune</span></span><span><span class="dc">m²</span> · <span class="dc">prezzo</span></span><span class="bollino"><span class="segno"></span>Scheda di controllo allegata</span></div></li>
-    </ul>
+  <div class="risultati">
+    <div class="attivi" data-chip></div>
+    <div class="vuoto" data-vuoto hidden><p class="tit4" data-vuoto-t>Gli annunci arrivano quando apre l'agenzia.</p><p data-vuoto-d>Nel frattempo, se cerchi casa o vuoi vendere la tua, chiamaci: ti diciamo come possiamo aiutarti. <span class="dc">data di apertura</span></p><p class="vuoto-az" data-vuoto-az></p></div>
+    <ul class="case" data-case></ul>
+    <p class="altre-t mt" data-altre-t hidden>Le altre case</p>
+    <ul class="case altre" data-altre></ul>
+    <aside class="avvisami" aria-labelledby="avv-t">
+      <p class="mt" id="avv-t">Non c'è la casa che cerchi?</p>
+      <p class="tit4">Te la cerchiamo noi, e ti avvisiamo quando arriva.</p>
+      <p class="msg-t">Il messaggio, già scritto con i tuoi filtri. Lo cambi come vuoi prima di mandarlo:</p>
+      <blockquote class="msg" data-msg></blockquote>
+      <p class="az"><a class="btn" href="#contatti"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6Z"/><path d="M9 10.5c.5 2 2 3.6 4.3 4.2"/></svg>Mandalo su WhatsApp</a><a class="btn-l" href="#contatti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" stroke-linejoin="round"/></svg>Chiama</a> <span class="dc">numero</span></p>
+    </aside>
   </div>
 </div></section>
 <section class="sez scuro chiusura" id="contatti"><div class="dentro">
@@ -159,6 +176,6 @@
     <button type="button" class="chiudi-foglio btn-t"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Chiudi</button>
   </div>
 </div>
-<script src="sito.js"></script>
+<script src="sito.js"></script><script src="immobili.js"></script>
 </body>
 </html>

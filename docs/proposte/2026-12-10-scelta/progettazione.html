@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it" data-riquadri="1" data-barra="a" data-qui="pro">
+<html lang="it" data-riquadri="2" data-barra="a" data-qui="pro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -31,10 +31,10 @@
       <label><input type="radio" name="contratto" value="vendita" checked><span>In vendita</span></label>
       <label><input type="radio" name="contratto" value="affitto"><span>In affitto</span></label></fieldset>
     <div class="campi">
-      <label>Comune<select name="comune"><option>Tutti i comuni</option><option>Lamporecchio</option><option>Altri comuni: da confermare</option></select></label>
-      <label>Tipo<select name="tipo"><option>Tutti</option><option>Appartamento</option><option>Casa indipendente</option><option>Rustico o casale</option><option>Villa</option><option>Terreno</option><option>Negozio o ufficio</option></select></label>
-      <label>Prezzo fino a<select name="prezzo"><option>Qualsiasi</option><option>150.000 €</option><option>250.000 €</option><option>400.000 €</option></select></label>
-      <label>Locali<select name="locali"><option>Tutti</option><option>1</option><option>2</option><option>3</option><option>4 e più</option></select></label>
+      <label>Comune<select name="comune"><option value="">Tutti i comuni</option><option>Lamporecchio</option></select></label>
+      <label>Tipo<select name="tipo"><option value="">Tutti</option><option value="app">Appartamento</option><option value="terra">Terratetto o villetta a schiera</option><option value="indip">Casa indipendente o villa</option><option value="casale">Casale o rustico</option><option value="terreno">Terreno</option><option value="garage">Garage o magazzino</option><option value="negozio">Negozio o ufficio</option></select></label>
+      <label>Prezzo fino a<select name="a"><option value="">Qualsiasi</option><option value="150000">150.000 €</option><option value="200000">200.000 €</option><option value="300000">300.000 €</option><option value="400000">400.000 €</option></select></label>
+      <label>Locali almeno<select name="locmin"><option value="">Tutti</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5 e più</option></select></label>
     </div>
     <button class="btn" type="submit">Vedi gli immobili <svg class="fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   </form>
