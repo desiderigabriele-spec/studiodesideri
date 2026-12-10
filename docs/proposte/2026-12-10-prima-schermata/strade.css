@@ -1,0 +1,130 @@
+/* Studio Desideri · due strade dopo il filmato: Immobiliare e Progettazione (9 dicembre 2026)
+   Parti comuni alle tre varianti. Ogni variante cambia solo la scelta nell'apertura e il pulsante fisso per cambiare parte.
+   Nessun codice di terzi. */
+
+/* ogni parte ha il suo colore per le etichette: mattone per l'Immobiliare, blu per la Progettazione */
+[data-lato="imm"]{--et:var(--mattone);--acc:var(--mattone)}
+[data-lato="pro"]{--et:#24385B;--acc:#24385B}
+.scuro[data-lato="pro"],[data-lato="pro"] .scuro{--et:#9FB4D6}
+
+/* apertura: la scelta arriva subito, dentro la prima schermata */
+.apertura{min-height:min(86svh,760px)}
+.apertura h1{margin-top:.5rem}
+.apertura .nonso{margin-top:1rem;font-size:var(--t2);color:var(--crema)}
+.apertura .nonso a{font-weight:600;text-underline-offset:.25em;display:inline-flex;align-items:center;min-height:44px}
+.domanda{font:600 var(--t1)/1.3 var(--testo);letter-spacing:.14em;text-transform:uppercase;color:var(--crema);margin-top:1.6rem}
+
+/* la home senza scelta: due porte grandi */
+.bivio .porte{display:grid;gap:1rem;margin-top:1.75rem}
+@media (min-width:48rem){ .bivio .porte{grid-template-columns:1fr 1fr;gap:1.5rem} }
+.porta{display:block;border:1px solid var(--notte);padding:1.3rem 1.25rem 1.2rem;text-decoration:none;background:#fff;position:relative}
+.porta::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:4px;background:var(--acc)}
+.porta .k{display:block;font:600 var(--t1)/1 var(--testo);letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.porta .t{display:block;font:500 var(--t5)/1.12 var(--titoli);margin:.55rem 0 .8rem}
+.porta li{padding:.28rem 0 .28rem 1.2rem;position:relative}
+.porta li::before{content:"";position:absolute;left:0;top:.95rem;width:.6rem;height:1px;background:currentColor}
+.porta .vai{display:inline-flex;align-items:center;gap:.4rem;margin-top:1rem;font-weight:600;text-decoration:underline;text-underline-offset:.25em;min-height:44px}
+.porta:hover .t{color:var(--acc)}
+.bivio .nonso{margin-top:1.5rem}
+.bivio .nonso a{font-weight:600;text-underline-offset:.25em;display:inline-flex;align-items:center;min-height:44px}
+
+/* le due parti: se ne vede una sola alla volta */
+.lato[hidden]{display:none}
+.lato .testa{padding-top:clamp(2.5rem,8vw,4.5rem)}
+.lato .testa .et{display:flex;align-items:center;gap:.6rem}
+.lato .testa .et::before{content:"";width:1.6rem;height:3px;background:var(--acc)}
+.lato h2:focus{outline:none}
+
+/* due stanze: le due situazioni di ogni parte, disegnate come una pianta */
+.stanze{display:grid;grid-template-columns:1fr 1fr;border:5px solid var(--notte);margin-top:1.6rem;max-width:34rem;background:#fff}
+.stanze a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:118px;padding:.75rem .8rem;text-decoration:none}
+.stanze a+a{border-left:3px solid var(--notte)}
+.stanze a::after{content:"";position:absolute;left:-3px;top:22%;width:3px;height:26px;background:#fff}
+.stanze a:first-child::after{display:none}
+.stanze .l{font:600 .75rem/1 var(--testo);letter-spacing:.14em;color:var(--acc)}
+.stanze .nome{font:500 var(--t3)/1.15 var(--titoli);margin-top:.3rem}
+.stanze .giu{font-size:var(--t1);color:var(--ardesia);margin-top:.35rem;text-decoration:underline;text-underline-offset:.2em}
+.stanze a:hover{background:var(--crema)}
+
+/* case in vendita: riquadri vuoti finché non ci sono le case vere */
+.case{display:grid;gap:1rem;margin-top:1.5rem}
+@media (min-width:48rem){ .case{grid-template-columns:repeat(3,1fr)} }
+.casa{border:1px solid var(--notte);background:#fff}
+.casa .foto{aspect-ratio:4 / 3;border-bottom:1px dashed var(--ardesia);background:var(--sup);display:flex;align-items:center;justify-content:center;text-align:center;font-size:var(--t1);color:var(--ardesia);padding:1rem}
+.casa .dati{padding:.9rem 1rem 1rem;display:grid;gap:.35rem}
+.casa .bollino{display:inline-flex;align-items:center;gap:.5rem;font-size:var(--t1);font-weight:600}
+.casa .bollino .segno{background:var(--notte)}
+.casa .bollino .segno::after{content:"";position:absolute;left:.3rem;top:.33rem;width:.5rem;height:.26rem;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg)}
+
+/* il ponte verso l'altra parte */
+.ponte{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;margin-top:1.5rem;padding:1rem 1.1rem;border:1px dashed currentColor;max-width:36rem}
+.ponte p{flex:1 1 16rem}
+.ponte a{font-weight:600;text-decoration:underline;text-underline-offset:.25em;display:inline-flex;align-items:center;min-height:44px}
+
+/* quello che facciamo, tempi, persone: forme già viste nella proposta di struttura */
+.elenco{margin-top:1.5rem;border-top:1px solid var(--ln)}
+.elenco li{display:grid;grid-template-columns:2.4rem 1fr;gap:.2rem .5rem;padding:1rem 0;border-bottom:1px solid var(--ln)}
+.elenco .l{font:600 var(--t1)/1.7 var(--testo);letter-spacing:.14em;color:var(--et)}
+.elenco .nome{font:500 var(--t4)/1.2 var(--titoli)}
+.elenco .d{grid-column:2;color:var(--sec)}
+@media (min-width:56rem){ .elenco{display:grid;grid-template-columns:1fr 1fr;gap:0 3rem} }
+.passi{margin-top:1.75rem;border-left:1px solid var(--ln);margin-left:.4rem}
+.passi li{position:relative;padding:0 0 1.6rem 1.6rem}
+.passi li:last-child{padding-bottom:0}
+.passi li::before{content:"";position:absolute;left:-7px;top:.7rem;width:13px;height:1px;background:var(--ink);transform:rotate(-55deg)}
+.passi .n{font:600 var(--t1)/1 var(--testo);letter-spacing:.14em;color:var(--et)}
+.passi .nome{font:500 var(--t4)/1.2 var(--titoli);display:block;margin:.25rem 0 .2rem}
+.passi .chi{font-size:var(--t1);color:var(--sec);display:block;margin-top:.3rem}
+@media (min-width:56rem){ .passi{border-left:0;border-top:1px solid var(--ln);margin-left:0;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem} .passi li{padding:1.4rem 0 0} .passi li::before{left:0;top:-1px} }
+.due{margin-top:1.5rem;display:grid;border:1px solid var(--notte);max-width:46rem}
+.due>div{padding:1.1rem}
+.due>div+div{border-top:1px solid var(--notte);background:var(--sup)}
+.due h4{font:600 var(--t1)/1.3 var(--testo);letter-spacing:.12em;text-transform:uppercase;color:var(--et);margin-bottom:.6rem}
+.due li{padding:.35rem 0;border-bottom:1px solid var(--filo);display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
+.due li:last-child{border-bottom:0}
+@media (min-width:44rem){ .due{grid-template-columns:1fr 1fr} .due>div+div{border-top:0;border-left:1px solid var(--notte)} }
+.chi{margin-top:1.5rem;border-top:1px solid var(--notte);max-width:46rem}
+.chi li{display:grid;grid-template-columns:5.2rem 1fr;gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--filo);align-items:start}
+.chi .foto{aspect-ratio:4 / 5;background:var(--sup);border:1px dashed var(--ardesia);display:flex;align-items:center;justify-content:center;font-size:.6875rem;text-align:center;color:var(--ardesia);padding:.3rem;line-height:1.25}
+.chi .ruolo{font:600 var(--t1)/1.2 var(--testo);letter-spacing:.12em;text-transform:uppercase;color:var(--et)}
+.chi .nome{font:500 var(--t4)/1.2 var(--titoli);display:block;margin:.3rem 0}
+.partner{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.partner li{border:1px solid var(--ln);padding:.45rem .7rem;font-size:var(--t1);font-weight:600}
+.franco{margin-top:1.75rem;border-left:3px solid var(--acc);padding:.2rem 0 .2rem 1.1rem;max-width:36rem}
+.franco p+p{margin-top:.5rem}
+.due-col{display:grid;gap:2.5rem}
+@media (min-width:56rem){ .due-col{grid-template-columns:1fr 1fr;gap:4rem} }
+
+/* le carte sopra la casa (dalla proposta di struttura) */
+.sovra{margin-top:1.75rem;display:grid;gap:1.25rem}
+@media (min-width:56rem){ .sovra{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:3rem;align-items:center} }
+.sovra svg{width:100%;height:auto;border:1px solid var(--riga);background:var(--blu)}
+.sovra .reale{opacity:var(--v,1)}
+.sovra .diff{opacity:clamp(0,calc((var(--v,1) - .45) * 2.2),1)}
+.cursore{display:grid;gap:.5rem}
+.cursore label{font-weight:600}
+.cursore input{width:100%;height:44px;accent-color:var(--cotto);margin:0}
+.cursore .capi{display:flex;justify-content:space-between;font-size:var(--t1);color:var(--grigio)}
+.legenda{display:grid;gap:.55rem;margin-top:.5rem}
+.legenda span{display:grid;grid-template-columns:2.2rem 1fr;gap:.7rem;align-items:center}
+.legenda i{height:0;border-top:3px solid var(--cotto)}
+.legenda .g i{border-top:3px dashed var(--giallo)}
+
+/* chiusura */
+.chiusura .azioni{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+
+/* pulsante «Chiama» con il telefono disegnato */
+.btn svg{width:20px;height:20px;flex:none}
+
+/* la barra in basso: compare dopo l'apertura, porta il cambio di parte e «Chiama» */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--notte);padding:8px max(8px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:8px;transform:translateY(110%);transition:transform .25s ease}
+.barra.su{transform:none}
+.barra .btn{min-height:48px;padding:.6rem .95rem;flex:none}
+@media (max-width:22.5rem){ .barra .btn .p{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)} .barra .btn{padding-inline:.8rem} }
+
+/* nella testata del computer: il pulsante per chiamare */
+.testata .dentro>a.chiama{display:none}
+@media (min-width:56rem){ .testata .dentro>a.chiama{display:inline-flex;min-height:44px;padding:.55rem 1rem;font-size:var(--t1)} }
+
+/* cambio di parte: una dissolvenza breve dove il browser la sa fare; niente se «riduci movimento» */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
