@@ -216,7 +216,7 @@ HOME = f'''<section class="primo-c" aria-label="Benvenuto">
       </div>
       <div class="cart">
         <div class="cart-t">
-          <h1 class="ti"><span>Il geometra che ti segue,</span> <span>l'agenzia che ti affianca.</span></h1>
+          <h1 class="ti"><span>Il geometra che ti segue</span> <span>e l'agenzia che ti affianca.</span></h1>
           <p class="sf">Due servizi insieme, dalla tua parte, a Lamporecchio. Se vuoi vendere, ti aiutiamo a preparare prima le carte della casa. Decidi tu cosa ti serve.</p>
         </div>
         <div class="cc">
