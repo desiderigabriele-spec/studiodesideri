@@ -59,7 +59,8 @@
   /* barra in basso (telefono): nella home compare quando «Chiama lo studio» del cartiglio non si vede tutto
      (sopra, sotto la testata fissa, o sotto lo schermo su un telefono basso o in orizzontale),
      così un modo per chiamare c'è sempre; nelle altre pagine c'è sempre */
-  var barra=document.querySelector('.barra'), porte=document.querySelector('.cart .cc .btn');
+  var barra=document.querySelector('.barra'), porte=document.querySelector('.cart .cc .btn'), apre=document.documentElement.getAttribute('data-apertura');
+  /* nelle prove dell'apertura senza pulsanti nel quadro la barra c'è sempre: un modo per chiamare resta */
   if(barra){
     if(porte && 'IntersectionObserver' in window){
       var tt=document.querySelector('.testata'), alto=tt ? Math.round(tt.getBoundingClientRect().height) : 60;
@@ -126,12 +127,15 @@
       /* la serie orizzontale anche sul telefono girato; pc() resta solo per i video piccoli, che sul telefono non partono */
       var oriz=matchMedia('(min-width:56rem), (orientation:landscape)').matches, serie=oriz?'orizzontale':'verticale', d=box.querySelector('.didas'), b=d.querySelector('.ferma');
       var v=document.createElement('video'), finito=false, fermate=0, attesa=null;
+      /* prove dell'apertura: mentre gira il filmato il quadro è tutto per lui; le scritte compaiono alla fine.
+         Sul sito vero succederà solo la prima volta (poi si ricorda); nelle prove succede sempre, per poterlo rivedere */
+      var pc0=apre && box.closest('.primo-c'); if(pc0){ pc0.classList.add('attesa'); setTimeout(function(){ pc0.classList.remove('attesa'); },9000); }
       v.className='film'; v.muted=true; v.playsInline=true; v.setAttribute('playsinline',''); v.setAttribute('aria-hidden','true');
       v.setAttribute('disablepictureinpicture',''); v.tabIndex=-1;
       box.insertBefore(v,d);
       v.addEventListener('playing',function(){ if(finito) return; v.classList.add('va'); d.classList.add('gira'); b.hidden=false; },{once:true});
       var fine=function(){
-        if(finito) return; finito=true; clearTimeout(attesa);
+        if(finito) return; finito=true; clearTimeout(attesa); if(pc0) pc0.classList.remove('attesa');
         v.classList.add('via'); d.classList.remove('gira');
         /* se il fuoco era sul tasto (che sparisce), lo portiamo sul titolo: chi usa la tastiera non perde il segno */
         if(document.activeElement===b){ var h=document.querySelector('.cart h1'); h.setAttribute('tabindex','-1'); h.focus(); }
