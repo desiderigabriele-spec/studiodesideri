@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>Studio Desideri</title>
+<!-- Icona del sito: il tetto mattone e la D di DESIDERI, presi dal logo (proposte/2026-12-08-logo/finale/logo-per-fondi-chiari.svg) -->
+<rect width="64" height="64" rx="12" fill="#fff"/>
+<polyline points="9,25 32,13 55,25" fill="none" stroke="#B8432F" stroke-width="3.4" stroke-linejoin="miter"/>
+<polyline points="44.5,19 44.5,12 49,12 49,21.3" fill="none" stroke="#B8432F" stroke-width="3.4"/>
+<svg x="19" y="27" width="27" height="29" viewBox="0 -100 92 100" preserveAspectRatio="xMidYMid meet"><path d="M40.3 -100Q66.4 -100 79.1 -87.4Q91.8 -74.7 91.8 -51.1Q91.8 -35.7 85.6 -24.2Q79.4 -12.7 67.6 -6.4Q55.8 0 39 0Q36.9 0 33.3 -0.1Q29.7 -0.3 25.8 -0.4Q22 -0.4 18.9 -0.4Q13.6 -0.4 8.4 -0.4Q3.2 -0.3 0 0V-2.8Q4.8 -3.1 7.2 -4Q9.6 -4.8 10.4 -7.3Q11.2 -9.9 11.2 -15V-85Q11.2 -90.3 10.4 -92.7Q9.6 -95.2 7.1 -96.1Q4.7 -97 0 -97.2V-100Q3.2 -99.9 8.4 -99.6Q13.6 -99.4 18.6 -99.6Q23.7 -99.7 30 -99.9Q36.3 -100 40.3 -100ZM37.9 -97.5Q31.4 -97.5 29.4 -95.1Q27.4 -92.7 27.4 -85.3V-14.7Q27.4 -7.3 29.4 -4.9Q31.5 -2.5 38 -2.5Q52.3 -2.5 60.2 -8.1Q68.1 -13.7 71.3 -24.4Q74.6 -35.2 74.6 -50.6Q74.6 -66.4 71 -76.8Q67.5 -87.1 59.5 -92.3Q51.6 -97.5 37.9 -97.5Z" fill="#0F1E38"/></svg>
+</svg>

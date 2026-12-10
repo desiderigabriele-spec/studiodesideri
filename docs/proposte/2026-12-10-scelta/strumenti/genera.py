@@ -150,6 +150,9 @@ def pagina(nome, titolo, qui, corpo, classe='', extra=''):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0F1E38">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>{titolo} — Studio Desideri</title>
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="strade.css">

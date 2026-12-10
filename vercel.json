@@ -6,13 +6,18 @@
   "outputDirectory": "_anteprima",
   "redirects": [
     {
+      "source": "/",
+      "destination": "/scelta/home.html",
+      "permanent": false
+    },
+    {
       "source": "/presentazione",
-      "destination": "/",
+      "destination": "/apertura/",
       "permanent": false
     },
     {
       "source": "/presentazione/",
-      "destination": "/",
+      "destination": "/apertura/",
       "permanent": false
     }
   ],
@@ -27,7 +32,7 @@
       ]
     },
     {
-      "source": "/(film|fonts)/(.*)",
+      "source": "/apertura/(film|fonts)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -45,7 +50,7 @@
       ]
     },
     {
-      "source": "/film/(.*-v[0-9]+[-.].*)",
+      "source": "/apertura/film/(.*-v[0-9]+[-.].*)",
       "headers": [
         {
           "key": "Cache-Control",
