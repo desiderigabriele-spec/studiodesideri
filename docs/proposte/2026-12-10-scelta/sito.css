@@ -328,8 +328,9 @@ body.oggi .filtri,body.oggi .apri-filtri,body.oggi .ordina,body.oggi .attivi{dis
 /* il titolo ha due righe di peso diverso: la prima dice chi siete da quando, la seconda cosa c'è di nuovo.
    Le misure in cqi tengono ogni riga su una sola linea a qualunque larghezza: si va a capo solo dove l'ho deciso io.
    Niente «nowrap»: se qualcuno allarga lettere e parole (WCAG 1.4.12) la riga va a capo invece di uscire dalla tavola. */
-.cart .ti{margin:0;font:500 min(2.625rem,11.9cqi)/1.04 var(--titoli);letter-spacing:-.012em;font-variant-numeric:lining-nums}
-/* Le due righe del titolo hanno la stessa grandezza: studio tecnico e agenzia alla pari (richiesta del cliente, 10 dicembre sera). */
+.cart .ti{margin:0;font:500 min(2.625rem,9.2cqi)/1.04 var(--titoli);letter-spacing:-.012em;font-variant-numeric:lining-nums}
+/* Le due righe del titolo hanno la stessa grandezza: studio tecnico e agenzia alla pari (richiesta del cliente, 10 dicembre sera).
+   9,2cqi: la riga più lunga (26 caratteri, circa 10,7 em in Playfair) sta in una riga sola. Se cambia il titolo, va ricalcolato. */
 .cart .ti>span{display:block}
 .cart .sf::before{content:"";display:block;width:2.5rem;height:2px;margin-bottom:.7rem;background:var(--cotto)}
 .cart .ti:focus{outline:none}
@@ -402,7 +403,7 @@ body.oggi .filtri,body.oggi .apri-filtri,body.oggi .ordina,body.oggi .attivi{dis
   /* sul computer la sfocatura è più larga: sul muro chiaro l'ombra non deve sembrare un riquadro */
   .cart-t::before,.cart-p::before{inset:-4rem;filter:blur(40px)}
   .cart-t{padding:1.6rem 2rem 1.5rem}
-  .cart .ti{font-size:min(clamp(2.75rem,1.1rem + 2.9vw,4rem),11.9cqi,7svh);line-height:1.02}
+  .cart .ti{font-size:min(clamp(2.75rem,1.1rem + 2.9vw,4rem),9.2cqi,7svh);line-height:1.02}
   .cart .sf::before{width:3rem;margin-bottom:.9rem}
   .cart .sf{font-size:1.125rem;margin-top:.7rem}
   .cc .c{min-height:64px;padding:.6rem 1.2rem}

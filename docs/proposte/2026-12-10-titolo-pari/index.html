@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Studio Desideri · geometra e agenzia alla pari</title>
+<meta name="claude:search" content="Proposta per Studio Desideri del 10 dicembre 2026, sera: titolo della home con geometra e agenzia immobiliare della stessa grandezza, senza date, e un sottotitolo dalla parte del cliente. Quattro titoli sulla stessa foto, il consigliato già nel sito di prova.">
+<!-- Proposta del 10 dicembre 2026, sera. Pagina scritta da zero, niente librerie. Stile copiato dalla pagina 2026-12-10-cartiglio.
+     Caratteri Playfair Display e Raleway (SIL OFL 1.1). Le foto sono immagini illustrative, non immobili dello studio. -->
+<style>
+@font-face{font-family:'Playfair Display';font-weight:500;font-display:swap;src:url(fonts/playfair-display-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Raleway';font-weight:400;font-display:swap;src:url(fonts/raleway-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Raleway';font-weight:600;font-display:swap;src:url(fonts/raleway-latin-600-normal.woff2) format('woff2')}
+:root{color-scheme:light;--notte:#0F1E38;--mattone:#B8432F;--cotto:#E3866C;--crema:#F3EEE4;--ardesia:#4A5568;--filo:#D5D9E0;--giallo:#F2C230;--testo:'Raleway',system-ui,sans-serif;--titoli:'Playfair Display',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font:400 17px/1.6 var(--testo);color:var(--notte);background:#fff;-webkit-text-size-adjust:100%;font-variant-numeric:lining-nums;overflow-x:clip}
+h1,h2,h3{font-family:var(--titoli);font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.6rem,1.3rem + 1.4vw,2.2rem);margin-top:3.5rem;padding-top:1.4rem;border-top:2px solid var(--notte)}
+h3{font-size:1.3rem;margin-top:1.8rem}
+p{margin:.8rem 0 0;max-width:42rem}
+a{color:var(--notte)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--mattone);outline-offset:3px}
+.col{max-width:72rem;margin:0 auto;padding:0 clamp(1rem,4vw,3rem) 4rem}
+.k{font:600 .75rem/1.3 var(--testo);letter-spacing:.08em;text-transform:uppercase;color:var(--ardesia)}
+.dc{background:var(--giallo);color:var(--notte);border:1px dashed var(--notte);padding:0 .3em;font-weight:600;font-size:.85em}
+ul.p{padding-left:1.1rem;max-width:44rem}
+ul.p li{margin-top:.5rem}
+
+/* la testata: una tavola con il testo sulla foto e l'ombra nera dietro le righe, come nel sito */
+.tav{position:relative;margin:clamp(.5rem,2vw,1.4rem) clamp(.5rem,2vw,1.4rem) 0;padding:14px 8px 8px 22px}
+.tav-in{position:relative;border:2px solid var(--notte);display:flex;flex-direction:column;justify-content:flex-end;padding-top:3rem;min-height:clamp(28rem,66vh,38rem);background:var(--notte) center 62%/cover no-repeat url(img/fine-orizzontale-v7.webp);overflow:hidden}
+.zone{position:absolute;left:22px;right:8px;top:0;height:12px;display:flex;font:600 .625rem/12px var(--testo);color:var(--ardesia)}
+.zone span{flex:1;text-align:center;box-shadow:inset 1px 0 0 rgba(15,30,56,.3)}
+.zone span:first-child{box-shadow:none}
+.didas{position:absolute;z-index:4;left:0;top:0;margin:0;background:#fff;color:var(--ardesia);font-size:.75rem;line-height:1.3;padding:.4rem .65rem;border:solid var(--notte);border-width:0 1px 1px 0}
+.cart{position:relative;z-index:3;margin-left:auto;width:min(40rem,100%);color:#fff}
+.cart-t{position:relative;padding:1.2rem 1.4rem 1.3rem;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.cart-t::before,.ombra::before{content:"";position:absolute;z-index:-1;inset:-3rem -2.5rem -2.5rem;background:rgba(0,0,0,.62);filter:blur(30px);pointer-events:none}
+.cart-t .k{color:#fff}
+.cart h1{font-size:clamp(2.2rem,1.4rem + 3vw,3.6rem);margin-top:.5rem}
+.cart .sf{margin-top:.6rem}
+.cc{display:grid;grid-template-columns:1fr 1fr;background:#fff;color:var(--notte);border-top:2px solid var(--notte);border-left:2px solid var(--notte)}
+.cc div{padding:.55rem .9rem;border-bottom:1px solid var(--notte)}
+.cc div:nth-child(odd){border-right:1px solid var(--notte)}
+.cc div:nth-last-child(-n+2){border-bottom:0}
+.cc b{display:block;font-weight:600;font-size:.95rem;line-height:1.3}
+.apri{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:56px;background:var(--mattone);color:#fff;font-weight:600;text-decoration:none}
+.apri:hover{background:#a03a28}
+
+/* i campioni dei titoli: la stessa foto, lo stesso taglio, solo il testo cambia */
+.campioni{display:grid;gap:1.2rem;margin-top:1.4rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,17.5rem),1fr))}
+.campione{margin:0;display:flex;flex-direction:column}
+.foto{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:27rem;padding-top:6rem;overflow:hidden;border:2px solid var(--notte);background:var(--notte) 50% 100%/cover no-repeat url(img/fine-verticale-v7.webp);color:#fff;container-type:inline-size}
+.ombra{position:relative;padding:1rem 1.1rem 1.15rem;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.ombra::before{inset:-2.5rem -2rem -2.5rem;filter:blur(24px)}
+.ombra .r1{display:block;font:500 min(2.4rem,11.9cqi)/1.04 var(--titoli);letter-spacing:-.012em}
+.ombra .r1 span{display:block}
+.ombra .r2{display:block;margin-top:.7rem;font:500 min(1.3rem,6.6cqi)/1.15 var(--titoli)}
+.ombra .r2::before{content:"";display:block;width:2.5rem;height:2px;margin-bottom:.6rem;background:var(--cotto)}
+.ombra .s{margin:.6rem 0 0;font-size:.9375rem;line-height:1.45;text-wrap:balance}
+.foto .et{position:absolute;z-index:4;left:0;top:0;margin:0;background:#fff;color:var(--ardesia);font-size:.6875rem;padding:.3rem .55rem;border:solid var(--notte);border-width:0 1px 1px 0}
+.campione .nome{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;padding:.55rem 0 .2rem;border-bottom:1px solid var(--notte)}
+.campione .nome b{font:500 1.25rem/1.2 var(--titoli)}
+.campione .nome .k{color:var(--mattone)}
+.campione.consigliato .foto{outline:4px solid var(--mattone);outline-offset:2px}
+.campione p{font-size:.9375rem;margin-top:.5rem}
+
+/* prima e dopo nello stesso riquadro */
+.coppie{display:grid;gap:1.5rem;margin-top:1.4rem}
+@media (min-width:900px){.coppie{grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);align-items:start}}
+figure{margin:0}
+.pd{border:2px solid var(--notte);background:#fff}
+.pd .bar{display:flex;align-items:stretch;border-bottom:1px solid var(--notte)}
+.pd .bar .k{flex:1;display:flex;align-items:center;padding:0 .8rem;color:var(--notte)}
+.pd button{min-height:44px;min-width:4.6rem;border:0;border-left:1px solid var(--notte);background:#fff;color:var(--notte);font:600 .875rem var(--testo);cursor:pointer;padding:0 .8rem}
+.pd button[aria-pressed="true"]{background:var(--notte);color:#fff}
+.pd .im{display:grid}
+.pd .im img{grid-area:1/1;width:100%;height:auto;display:block}
+.pd .im img[hidden]{display:block;visibility:hidden}
+figcaption{font-size:.875rem;color:var(--ardesia);margin-top:.5rem;max-width:44rem}
+.tre{display:grid;gap:1.2rem;margin-top:1.4rem}
+@media (min-width:900px){.tre{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr);align-items:start}}
+.tre img{width:100%;height:auto;display:block;border:2px solid var(--notte)}
+
+/* perché: una legenda come quella di una tavola */
+.leg{display:grid;gap:0;margin-top:1.2rem;border-top:1px solid var(--notte)}
+.leg>div{display:grid;gap:.2rem .8rem;padding:.9rem 0;border-bottom:1px solid var(--filo)}
+@media (min-width:700px){.leg>div{grid-template-columns:3rem 13rem minmax(0,1fr)}}
+.leg .n{font:600 .875rem/1.6 var(--testo);color:var(--mattone)}
+.leg .t{font-weight:600}
+.leg p{margin:0}
+
+table{border-collapse:collapse;margin-top:1rem;font-size:.95rem;width:100%;max-width:52rem}
+th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--filo);vertical-align:top}
+th{font-weight:600;border-bottom:2px solid var(--notte)}
+td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums lining-nums}
+.scroll{overflow-x:auto}
+@media (max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:.6rem;border-bottom:1px solid var(--filo)}.stack td{display:flow-root;border:0;padding:.15rem 0;padding-inline-start:9.5em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:9em;margin-inline-start:-9.5em;color:var(--ardesia);font-size:.875rem}.stack td:first-child{padding-inline-start:0;font-weight:600}.stack td:first-child::before{content:none}}
+tr.vinta td{background:var(--crema)}
+.scatola{background:var(--crema);border-left:4px solid var(--mattone);padding:1rem 1.2rem;margin-top:1.4rem;max-width:46rem}
+.scatola p:first-child{margin-top:0}
+details{margin-top:1rem;max-width:52rem;border-top:1px solid var(--notte)}
+summary{min-height:48px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+ol.serve{padding-left:1.3rem;max-width:44rem}
+ol.serve li{margin-top:.7rem}
+.fonte{font-size:.875rem;color:var(--ardesia)}
+.fonte a{color:var(--ardesia);overflow-wrap:anywhere}
+@media (max-width:600px){.tav{padding:12px 6px 6px 12px}.zone{left:12px;right:6px}.zone span:nth-child(n+5){display:none}.tav-in{background-image:url(img/fine-verticale-v7.webp);background-position:50% 100%;min-height:40rem}.cart-t::before{inset:-2.5rem -2rem -2.5rem;filter:blur(24px)}}
+@media (prefers-reduced-motion:no-preference){.tav-in{animation:compare .6s ease both}}
+@keyframes compare{from{opacity:0}}
+
+/* titoli alla pari: le due righe della stessa grandezza; --k = quanto è grande rispetto alla larghezza, scelto perché la riga più lunga stia in una riga sola */
+.ombra{container-type:inline-size}
+.ombra .t{display:block;font:500 min(2.4rem,var(--k))/1.06 var(--titoli);letter-spacing:-.012em}
+.ombra .t span{display:block}
+.ombra .s::before{content:"";display:block;width:2.5rem;height:2px;margin-bottom:.6rem;background:var(--cotto)}
+.cart h1 span{display:block}
+.due{display:grid;gap:1.2rem;margin-top:1.4rem}
+@media (min-width:900px){.due{grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);align-items:start}}
+.due img{width:100%;height:auto;display:block;border:2px solid var(--notte)}
+</style>
+</head>
+<body>
+<header class="tav" aria-label="Riassunto">
+  <div class="zone" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+  <div class="tav-in">
+    <p class="didas">Immagine illustrativa</p>
+    <div class="cart">
+      <div class="cart-t">
+        <p class="k" style="margin:0">Studio Desideri · 10 dicembre 2026, sera</p>
+        <h1><span>Il geometra e l'agenzia,</span> <span>grandi uguali.</span></h1>
+        <p class="sf">Hai chiesto un titolo in cui l'agenzia conta quanto i geometri, senza «oggi», e un sottotitolo che non sembri un controllo ma un aiuto. Ecco quattro titoli sulla stessa foto. Quello che consiglio è già nel sito di prova.</p>
+      </div>
+      <div class="cc">
+        <div><span class="k">Titolo</span><b>Due righe, stessa grandezza</b></div>
+        <div><span class="k">Date</span><b>Nessuna nel titolo</b></div>
+        <div><span class="k">Sottotitolo</span><b>Dalla tua parte</b></div>
+        <a class="apri" href="https://studiodesideri.vercel.app/">Apri il sito di prova</a>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="col">
+  <h2 id="titoli">I quattro titoli</h2>
+  <p>Stessa foto, stessa ombra nera, misure del telefono. Le due righe del titolo sono sempre della stessa grandezza: nessuna delle due è più importante.</p>
+  <div class="campioni">
+    <figure class="campione consigliato">
+      <div class="foto" aria-hidden="true"><span class="et">Immagine illustrativa</span><div class="ombra"><span class="t" style="--k:8.7cqi"><span>Il geometra che ti segue,</span><span>l'agenzia che ti affianca.</span></span><p class="s">Due servizi insieme, dalla tua parte, a Lamporecchio. Se vuoi vendere, ti aiutiamo a preparare prima le carte della casa. Decidi tu cosa ti serve.</p></div></div>
+      <figcaption class="nome"><b>Quella che consiglio</b><span class="k">nel sito di prova</span></figcaption>
+      <p>Le due righe sono costruite allo stesso modo: chi è e cosa fa per te. Parlano tutte e due di stare dalla parte del cliente. Ha avuto il voto più alto da tutti e due i giudici (8,75 su 10). «Il geometra», al singolare, è preciso: oggi all'Albo è iscritto uno solo.</p>
+    </figure>
+    <figure class="campione">
+      <div class="foto" aria-hidden="true"><span class="et">Immagine illustrativa</span><div class="ombra"><span class="t" style="--k:9.9cqi"><span>Studio di geometri.</span><span>Agenzia immobiliare.</span></span><p class="s">Due servizi nello stesso studio, a Lamporecchio. Vendi o affitti con noi e, se vuoi, ti aiutiamo anche a preparare le carte della casa.</p></div></div>
+      <figcaption class="nome"><b>La più chiara</b><span class="k">alternativa 1</span></figcaption>
+      <p>Due nomi, uno per riga, quasi della stessa lunghezza. Si capisce in un attimo cosa fate. Più fredda della prima: dice cosa siete, non cosa fate per il cliente. Voto 8.</p>
+    </figure>
+    <figure class="campione">
+      <div class="foto" aria-hidden="true"><span class="et">Immagine illustrativa</span><div class="ombra"><span class="t" style="--k:7.9cqi"><span>Geometri a Lamporecchio.</span><span>Agenzia immobiliare.</span></span><p class="s">Due servizi sotto lo stesso tetto, dalla tua parte. Vuoi vendere o affittare? Se ti serve, prima prepariamo con te le pratiche in Comune e al Catasto.</p></div></div>
+      <figcaption class="nome"><b>Con il paese</b><span class="k">alternativa 2</span></figcaption>
+      <p>Dice anche dove siete, già nel titolo. Lamporecchio sta nella riga dei geometri ma vale per tutte e due. Voto 8.</p>
+    </figure>
+    <figure class="campione">
+      <div class="foto" aria-hidden="true"><span class="et">Immagine illustrativa</span><div class="ombra"><span class="t" style="--k:8.5cqi"><span>I geometri della tua casa.</span><span>L'agenzia della tua casa.</span></span><p class="s">Due servizi, un solo studio, a Lamporecchio. Ti seguiamo nella vendita o nell'affitto e, se ti va, prepariamo insieme le carte della casa.</p></div></div>
+      <figcaption class="nome"><b>La più personale</b><span class="k">alternativa 3</span></figcaption>
+      <p>Cambia solo una parola tra le due righe: l'agenzia vale esattamente quanto i geometri. «Della tua casa» è un modo di dire un po' insolito. Voto 7,5.</p>
+    </figure>
+  </div>
+
+  <h2 id="fatto">Cosa ho cambiato</h2>
+  <ul class="p">
+    <li><b>Titolo alla pari.</b> La riga dell'agenzia non è più piccola: le due righe hanno la stessa grandezza. Il trattino color cotto ora separa il titolo dal sottotitolo.</li>
+    <li><b>Niente «oggi».</b> Il titolo non dice da quando c'è l'agenzia.</li>
+    <li><b>Il sottotitolo è un aiuto, non un controllo.</b> Non dice più «controllano le carte» né «se trovano qualcosa». Dice «ti aiutiamo a preparare le carte», «se vuoi», «decidi tu».</li>
+    <li>Le righe sono più lunghe di prima, quindi il titolo è un po' più piccolo: sul telefono da 390 px ogni riga sta in una riga sola (30 px), sul computer arriva a 53 px.</li>
+  </ul>
+  <div class="due">
+    <figure><img src="img/home-tel.webp" width="390" height="844" alt="La home sul telefono con il titolo consigliato"><figcaption>Telefono, 390 px.</figcaption></figure>
+    <figure><img src="img/home-pc.webp" width="1440" height="900" alt="La home sul computer con il titolo consigliato"><figcaption>Computer, 1440 px.</figcaption></figure>
+  </div>
+
+  <h2 id="1985">Perché nel titolo non c'è il 1985</h2>
+  <div class="scatola">
+    <p>Mi hai chiesto che l'agenzia sembri esserci da sempre, senza dirlo. Non posso scrivere una frase che lo faccia credere: sarebbe pubblicità ingannevole. Il Codice del consumo (art. 22) vieta di omettere informazioni in un modo che porta il cliente a una scelta che non avrebbe fatto, e il regolamento dei geometri (DPR 137/2012, art. 4) chiede pubblicità «veritiera e corretta» e non «equivoca».</p>
+    <p>Ho fatto così: <b>nel titolo non c'è nessuna data</b>. L'agenzia non sembra né nuova né vecchia, e non diciamo niente di falso. Il 1985 resta in «Chi siamo», legato allo studio dei geometri. Un titolo con «Geometri dal 1985» sopra «Agenzia immobiliare» l'ho scartato: per contrasto fa capire che l'agenzia è più giovane, cioè il contrario di quello che vuoi.</p>
+  </div>
+
+  <h2 id="studio">Come l'ho scelto</h2>
+  <p>Tre autori hanno scritto 15 titoli, ognuno con un punto di vista: chiarezza, dalla parte del cliente, un solo studio con due mestieri. Due giudici li hanno votati da 1 a 10: uno per le regole e l'onestà, uno nei panni di chi vuole vendere casa a Lamporecchio e ha paura che gli trovino problemi. Ho corretto i sottotitoli dove i giudici hanno trovato un errore: per esempio «se vuoi comprare… sistemiamo le carte prima» non ha senso, perché chi compra non può sistemare le carte di una casa che non è sua.</p>
+  <details>
+    <summary>I 15 titoli, con il voto medio</summary>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>N.</th><th>Titolo</th><th class="r">Voto</th></tr></thead>
+      <tbody>
+        <tr class="vinta"><td>15</td><td>Il geometra che ti segue, / l'agenzia che ti affianca.</td><td class="r">8,75</td></tr>
+        <tr><td>2</td><td>Geometri a Lamporecchio / Agenzia immobiliare</td><td class="r">8,0</td></tr>
+        <tr><td>11</td><td>Studio di geometri. / Agenzia immobiliare.</td><td class="r">8,0</td></tr>
+        <tr><td>1</td><td>Studio tecnico di geometri / Agenzia immobiliare</td><td class="r">8,0</td></tr>
+        <tr><td>13</td><td>I geometri della tua casa. / L'agenzia della tua casa.</td><td class="r">7,5</td></tr>
+        <tr><td>9</td><td>Geometri per la tua casa. / Agenzia per la tua casa.</td><td class="r">7,25</td></tr>
+        <tr><td>6</td><td>Geometri a Lamporecchio. / Agenzia immobiliare.</td><td class="r">6,75</td></tr>
+        <tr><td>7</td><td>Studio tecnico. / Agenzia immobiliare.</td><td class="r">6,75</td></tr>
+        <tr><td>12</td><td>Progetti e pratiche. / Vendita e affitto.</td><td class="r">6,5</td></tr>
+        <tr><td>3</td><td>Progetti, pratiche, Catasto / Vendita e affitto di case</td><td class="r">6,25</td></tr>
+        <tr><td>4</td><td>Il tuo studio tecnico / La tua agenzia immobiliare</td><td class="r">6,0</td></tr>
+        <tr><td>8</td><td>Le carte della tua casa. / La vendita della tua casa.</td><td class="r">5,5</td></tr>
+        <tr><td>14</td><td>Studio Desideri, geometri / e agenzia immobiliare.</td><td class="r">5,0</td></tr>
+        <tr><td>5</td><td>Studio Desideri: geometri / e agenzia immobiliare</td><td class="r">4,5</td></tr>
+        <tr><td>10</td><td>Geometri dal 1985. / Agenzia immobiliare.</td><td class="r">4,0</td></tr>
+      </tbody></table></div>
+  </details>
+
+  <h2 id="attenzione">Una cosa da decidere</h2>
+  <div class="scatola">
+    <p>Il sottotitolo nuovo dice che la preparazione delle carte è una scelta del cliente («se vuoi»). Altre pagine del sito di prova però dicono il contrario: «Prima le carte, poi l'annuncio», «Ogni annuncio ha la sua scheda di controllo». Così il sito si contraddice. Va scelta una delle due strade e poi sistemo le frasi in tutto il sito (è la domanda 2 qui sotto).</p>
+  </div>
+
+  <h2 id="fonti">Fonti</h2>
+  <ul class="p fonte">
+    <li>Le tue parole, 10 dicembre 2026, sera: agenzia grande uguale ai geometri, niente «oggi», un servizio dalla parte del cliente.</li>
+    <li>Codice del consumo, D.Lgs. 206/2005, art. 22 (omissioni ingannevoli) e DPR 137/2012, art. 4: riassunti e citati in <code>docs/ricerca/01-regole.md</code>, domanda 5. Testo: <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-06;206~art22">Normattiva, art. 22</a>.</li>
+    <li>Dimensioni del titolo: misurate da me sul sito di prova, a 8 larghezze da 320 a 1920 px.</li>
+  </ul>
+
+  <h2 id="serve">Cosa mi serve da te</h2>
+  <ol class="serve">
+    <li><b>Quale titolo?</b> Quello che consiglio (già nel sito di prova) o una delle tre alternative.</li>
+    <li><b>La preparazione delle carte è facoltativa?</b> Se sì, tolgo dal sito «Prima le carte, poi l'annuncio» e «Ogni annuncio ha la sua scheda», e la scheda diventa un servizio che il cliente sceglie (ti consiglio questa, va d'accordo con quello che mi hai chiesto). Se no, il sottotitolo perde «se vuoi».</li>
+    <li><b>I controlli finali</b> (tutte le misure di schermo, il contrasto e una revisione indipendente) li rifaccio quando scegli il titolo finale, come mi hai chiesto.</li>
+  </ol>
+</main>
+</body>
+</html>
