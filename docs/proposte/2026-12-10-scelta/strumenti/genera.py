@@ -142,7 +142,7 @@ def barra(qui):
   </div>
 </div>'''
 
-def pagina(nome, titolo, qui, corpo, classe='', extra=''):
+def pagina(nome, titolo, qui, corpo, classe='', extra='', testa=''):
     return f'''<!DOCTYPE html>
 <html lang="it" data-riquadri="2" data-barra="c" data-cint="bianco" data-scorri="piccola" data-qui="{qui}">
 <head>
@@ -156,7 +156,7 @@ def pagina(nome, titolo, qui, corpo, classe='', extra=''):
 <title>{titolo} — Studio Desideri</title>
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="strade.css">
-<link rel="stylesheet" href="sito.css">
+<link rel="stylesheet" href="sito.css">{testa}
 </head>
 <body class="{classe}">
 <a class="vai" href="#corpo">Salta al contenuto</a>
@@ -173,10 +173,32 @@ def pagina(nome, titolo, qui, corpo, classe='', extra=''):
 '''
 
 # ------------------------------------------------------------ HOME
+def mini(lato):
+    """Video piccolo dentro il riquadro: gli stessi video delle pagine Immobiliare e Progettazione.
+    Non si scarica niente finché sito.js non lo fa partire (dopo il filmato d'apertura e solo se il riquadro si vede)."""
+    return (f'<video class="mini" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1">'
+            f'<source src="video/{lato}-pc.av1.mp4" type=\'video/mp4; codecs="av01.0.05M.08"\' media="(min-width:48rem)">'
+            f'<source src="video/{lato}-pc.mp4" type="video/mp4" media="(min-width:48rem)">'
+            f'<source src="video/{lato}-tel.av1.mp4" type=\'video/mp4; codecs="av01.0.05M.08"\'>'
+            f'<source src="video/{lato}-tel.mp4" type="video/mp4"></video>')
+
+# Il filmato d'apertura parte solo la prima volta che si apre la home in questa visita (si rivede con ?film=si),
+# e mai per chi ha chiesto meno movimento o il risparmio dati: per loro c'è subito l'ultima immagine.
+# Va deciso qui, nella testa, così il titolo e le porte non compaiono per un attimo prima del filmato.
+TESTA_HOME = """
+<script>
+/* il filmato parte ogni volta che si apre la home (deciso dal cliente il 9 dicembre 2026, punto 49 della lista);
+   non parte per chi ha chiesto meno movimento o il risparmio dati. «?film=no» lo salta (la guida lo usa quando cambi un comando) */
+(function(){ var d=document.documentElement, m=window.matchMedia, n=navigator.connection, q=location.search;
+  var fermo=m && m('(prefers-reduced-motion: reduce)').matches, risparmio=n && n.saveData;
+  if(!fermo && !risparmio && !/[?&]film=no/.test(q)) d.classList.add('in-film');
+})();
+</script>"""
+
 PORTE = f'''<nav class="porte2" aria-label="Le due parti dello studio">
     <a class="porta2" href="immobiliare.html" data-lato="imm">
       <svg class="tetto" viewBox="0 0 120 44" aria-hidden="true"><path d="M3 34 L60 12 L117 34"/><path d="M84 21V8h9v10"/></svg>
-      <span class="foto-p" aria-hidden="true"></span>
+      <span class="foto-p" aria-hidden="true">{mini('imm')}</span>
       <span class="k">01 · L'agenzia</span>
       <span class="t">Immobiliare</span>
       <span class="d">Vendita e affitto, con le carte controllate</span>
@@ -186,19 +208,24 @@ PORTE = f'''<nav class="porte2" aria-label="Le due parti dello studio">
     <span class="punto" aria-hidden="true">·</span>
     <a class="porta2" href="progettazione.html" data-lato="pro">
       <svg class="tetto" viewBox="0 0 120 44" aria-hidden="true"><path d="M3 34 L60 12 L117 34"/><path d="M84 21V8h9v10"/><path class="q" d="M3 42H117M3 38v8M117 38v8"/></svg>
-      <span class="foto-p" aria-hidden="true"></span>
+      <span class="foto-p" aria-hidden="true">{mini('pro')}</span>
       <span class="k">02 · Lo studio tecnico</span>
       <span class="t">Progettazione</span>
       <span class="d">Progetti, pratiche e Catasto</span>
       <span class="sotto"><span>Costruire e ristrutturare</span><span>Carte in regola</span><span>Catasto</span></span>
       <span class="vai">Entra {I_FRECCIA}</span>
     </a>
+    <p class="mini-nota" hidden>Scene d'esempio, non sono nostri clienti</p>
+    <button type="button" class="mini-btn" hidden aria-label="Ferma i video dei riquadri"><span class="ic" aria-hidden="true"></span></button>
   </nav>'''
 
 HOME = f'''<section class="primo" aria-label="Benvenuto">
   <div class="foto">
-    <picture><source media="(min-width:56rem)" srcset="img/apertura-orizzontale.webp"><img src="img/apertura-verticale.webp" alt="" width="720" height="1280"></picture>
-    <span class="film">Qui finisce il filmato</span>
+    <picture><source media="(min-width:56rem)" srcset="film/fine-orizzontale-v7.webp"><img src="film/fine-verticale-v7.webp" alt="" width="1080" height="1920"></picture>
+    <video class="apre" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+    <div class="film-barra" aria-hidden="true"><span></span></div>
+    <p class="film-nota">Filmato illustrativo</p>
+    <button type="button" class="salta">Salta</button>
     <div class="testo"><div class="dentro">
       <p class="et">Dal 1985 · Lamporecchio, Toscana</p>
       <h1 class="tit7">Dal progetto alla casa.</h1>
@@ -362,7 +389,7 @@ def con_video(html, lato):
     return resto
 
 PAGINE = [
-    ('home.html', 'Home', '', HOME, 'home'),
+    ('home.html', 'Home', '', HOME, 'home', '', TESTA_HOME),
     ('immobiliare.html', 'Immobiliare', 'imm', testa_pagina('imm', 'Immobiliare') + con_video(IMM, 'imm'), 'parte'),
     ('progettazione.html', 'Progettazione', 'pro', testa_pagina('pro', 'Progettazione') + con_video(PRO, 'pro'), 'parte'),
     ('immobili.html', 'Immobili in vendita e in affitto', 'imm', IMMOBILI, 'immobili', '<script src="immobili.js"></script>'),
