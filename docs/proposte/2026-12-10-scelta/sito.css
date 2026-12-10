@@ -242,14 +242,9 @@ body.menu-aperto{overflow:hidden}
 /* sul telefono il cartellino giallo sta sopra l'etichetta: le faccio spazio */
 @media (max-width:47.99rem){[data-riquadri="4"] .porta2{padding-top:2.1rem}}
 
-/* foto D (le chiavi): porta Immobiliare nei riquadri 4, e anteprima dietro le porte nei riquadri 2 sul computer */
+/* foto D (le chiavi): porta Immobiliare nei riquadri 4 e 2 */
 [data-riquadri="4"] .porta2[data-lato="imm"]{--f-imm:url(img/d-chiavi-900.webp)}
 [data-riquadri="4"] .porta2[data-lato="imm"] .foto-p{background-position:62% 70%}
-.primo .antep{position:absolute;inset:0;opacity:0;transition:opacity .45s ease;background:center/cover no-repeat;pointer-events:none}
-@media (min-width:56rem) and (hover:hover){ [data-riquadri="2"] .primo .antep[data-lato="imm"]{background-image:url(img/d-chiavi-1600.webp);background-position:60% 65%} }
-[data-riquadri="2"] .primo.vede-imm .antep[data-lato="imm"]{opacity:1}
-@media (prefers-reduced-motion:reduce){ .primo .antep{transition:none} }
-
 /* pagina Immobiliare: la foto in testa */
 .testa-foto{margin:0;position:relative;height:clamp(13rem,42vw,26rem);overflow:hidden;background:var(--notte)}
 .testa-foto img{width:100%;height:100%;object-fit:cover;object-position:62% 68%;display:block}
@@ -299,3 +294,24 @@ body.menu-aperto{overflow:hidden}
 .avvisami .btn-l{color:var(--crema);border-color:var(--crema)}
 body.oggi .filtri,body.oggi .apri-filtri,body.oggi .ordina,body.oggi .attivi{display:none!important}
 @media (min-width:56rem){ body.oggi .griglia-imm{grid-template-columns:1fr} }
+
+/* riquadri 2 con le foto (scelta del cliente, 10 dicembre): il riquadro di vetro della 2, con dentro la foto come nella 4.
+   Il velo blu tiene il testo leggibile; sul computer è più scuro a sinistra, dove c'è il testo */
+[data-riquadri="2"] .porta2 .foto-p{display:flex;position:absolute;inset:0;z-index:-2;align-items:flex-start;justify-content:flex-end;padding:.6rem;background-size:cover;background-position:center}
+[data-riquadri="2"] .porta2[data-lato="imm"]{background:var(--notte);color:var(--crema);--et:var(--cotto);--sec:#E6DFD2;-webkit-backdrop-filter:none;backdrop-filter:none}
+[data-riquadri="2"] .porta2[data-lato="imm"] .foto-p{background-image:linear-gradient(180deg,rgba(15,30,56,.62),rgba(15,30,56,.9)),url(img/d-chiavi-900.webp);background-position:70% 70%}
+[data-riquadri="2"] .porta2[data-lato="imm"] .tetto{display:none}
+@media (min-width:56rem){ [data-riquadri="2"] .porta2[data-lato="imm"] .foto-p{background-image:linear-gradient(90deg,rgba(15,30,56,.9) 0%,rgba(15,30,56,.7) 45%,rgba(15,30,56,.25) 100%),url(img/d-chiavi-1600.webp);background-position:60% 70%} }
+@media (max-width:47.99rem){ [data-riquadri="2"] .porta2[data-lato="pro"]{padding-top:2.1rem} }
+[data-riquadri="2"] .porta2 .foto-p .dc{font-size:.6875rem}
+
+/* zone dove ci sono case: in cima all'elenco e nei filtri */
+.zone-su{margin-bottom:1rem}
+.zone-su:empty{display:none}
+.zone-su .mt{margin-bottom:.45rem}
+.zone-su div{display:flex;flex-wrap:wrap;gap:.4rem}
+.zona{min-height:44px;padding:0 .85rem;border:1px solid var(--notte);background:#fff;font-weight:600;font-size:var(--t1);display:inline-flex;align-items:center;gap:.5rem}
+.zona b{display:inline-grid;place-items:center;min-width:1.5rem;height:1.5rem;padding:0 .3rem;background:var(--mattone);color:#fff;font-size:.75rem;border-radius:2px}
+.zona.on{background:var(--notte);color:var(--crema)}
+.filtri legend .leg{font-weight:400;font-size:.75rem;color:var(--ardesia);margin-left:.3rem}
+.filtri fieldset[hidden]{display:none}
