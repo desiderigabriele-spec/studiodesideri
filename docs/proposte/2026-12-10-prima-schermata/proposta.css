@@ -1,0 +1,235 @@
+/* Studio Desideri · la prima schermata della home: cinque proposte (10 dicembre 2026).
+   Scritto da zero, niente librerie. Caratteri: solo Playfair Display 500 e Raleway 400/600 (SIL OFL 1.1).
+   Regole comuni (dalla ricerca, fonti nella pagina della proposta):
+   - nessun testo sopra le parti chiare della foto: il testo sta su fondo pieno (bianco, crema o blu notte);
+     solo la proposta 5 lo lascia sulla foto, con una sfumatura neutra (nera) e solo dove serve;
+   - tre livelli di testo: riga piccola, titolo, sottotitolo; maiuscole spaziate .08em (non .14em);
+   - cifre «allineate» anche nelle maiuscole (font-variant-numeric dopo la scorciatoia «font:», che lo azzera);
+   - un solo bordo sinistro per testo e riquadri; il titolo si vede dal primo istante, anche mentre gira il filmato. */
+:root{--sx:max(var(--bordo),calc(50vw - var(--larg)/2 + var(--bordo)));--ph:9.5rem}
+/* --sx: il bordo sinistro della testata (che è centrata, larga al massimo 68rem): testo e riquadri partono da lì */
+body.prova{padding-bottom:3.5rem}
+.pr{display:none}
+html[data-p="1"] .e1,html[data-p="2"] .e2,html[data-p="3"] .e3,html[data-p="4"] .e4,html[data-p="5"] .e5{display:block}
+
+/* ------------------------------------------------------------- testo comune */
+.fo{font:600 .75rem/1.3 var(--testo);letter-spacing:.08em;text-transform:uppercase;font-variant-numeric:lining-nums;color:var(--ardesia);margin:0}
+.ti{font:500 2.375rem/1.06 var(--titoli);letter-spacing:-.01em;text-wrap:balance;font-variant-numeric:lining-nums;margin:0;color:var(--notte)}
+.ti>span{display:block}
+.sf{font:400 1.0625rem/1.5 var(--testo);text-wrap:pretty;max-width:34em;margin:0;color:var(--ardesia)}
+.azioni-e{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.4rem;margin:0}
+.azioni-e .btn svg{width:20px;height:20px;flex:none}
+.lk{display:inline-flex;align-items:center;min-height:48px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:1px}
+.lk:focus-visible,.btn:focus-visible,.po:focus-visible,.riga:focus-visible,.indice a:focus-visible{outline:3px solid var(--mattone);outline-offset:3px}
+.tetto-m{width:30px;height:11px;flex:none;fill:none;stroke:var(--mattone);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.testa,.impronta{display:flex;align-items:center;gap:.6rem;margin:0}
+@media (min-width:56rem){
+  .fo{font-size:.8125rem;letter-spacing:.1em}
+  .ti{font-size:clamp(3rem,1.2rem + 3.2vw,4.25rem);line-height:1.04;letter-spacing:-.015em}
+  .sf{font-size:1.25rem}
+}
+
+/* ------------------------------------------------------------- la foto e il filmato: niente velo */
+.media{position:relative;overflow:hidden;background:#2a2622}
+.media img,.media video.film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 50%);display:block}
+.media picture{display:contents}
+.media video.film{opacity:1;transition:opacity .6s ease}
+.media video.film.via{opacity:0}
+/* la didascalia: una sola etichetta, non più tre chip sparsi */
+.didas{display:flex;align-items:center;gap:0;font:400 .75rem/1.3 var(--testo);color:var(--ardesia)}
+.didas .dt{padding:.45rem .65rem}
+.didas-su{position:absolute;z-index:2;left:0;top:0;background:#fff}
+.didas-sotto{position:absolute;z-index:2;right:0;bottom:0;background:#fff}
+.didas-sotto .dt{display:none}
+.didas-sotto.gira .dt{display:block}
+.ferma{width:44px;height:44px;display:grid;place-items:center;border:0;border-left:1px solid var(--filo);background:#fff;color:var(--notte);cursor:pointer;padding:0}
+.ferma[hidden],.mini-n[hidden]{display:none}
+.ferma .ic,.mini-f .ic{width:.7rem;height:.8rem;border-left:3px solid currentColor;border-right:3px solid currentColor;box-sizing:border-box}
+.ferma.fermo .ic,.mini-f.fermi .ic{border:0;width:0;height:0;border-left:.7rem solid currentColor;border-top:.42rem solid transparent;border-bottom:.42rem solid transparent;margin-left:3px}
+.ferma:focus-visible,.mini-f:focus-visible{outline:3px solid var(--mattone);outline-offset:-3px}
+figcaption{font:400 .8125rem/1.4 var(--testo);color:var(--ardesia);margin-top:.5rem}
+
+/* ------------------------------------------------------------- i due riquadri: fondo pieno, foto in cornice (niente vetro, niente velo) */
+.porte-n{display:grid;grid-template-columns:1fr 1fr;position:relative;background:#fff;border-top:1px solid var(--filo)}
+.porte-n.crema{background:var(--crema);border-top-color:rgba(15,30,56,.18)}
+.po{display:flex;flex-direction:column;gap:.3rem;padding:1rem var(--bordo) 1.25rem;text-decoration:none;color:var(--notte);min-width:0}
+.po+.po{border-left:1px solid var(--filo)}
+.crema .po+.po{border-left-color:rgba(15,30,56,.18)}
+.po .th{position:relative;display:block;aspect-ratio:3/2;overflow:hidden;margin-bottom:.55rem;background:var(--sup)}
+.po .th img,.po .th video,.indice .th img,.indice .th video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.po .th video,.indice .th video{opacity:0;transition:opacity .6s}
+.con-video video{opacity:1}
+.po .k{font:600 .6875rem/1.3 var(--testo);letter-spacing:.08em;text-transform:uppercase;font-variant-numeric:lining-nums;color:var(--ardesia)}
+.po .t{font:500 clamp(1.3rem,1rem + 1.6vw,2.1rem)/1.1 var(--titoli);letter-spacing:-.005em}
+.po .d{font:400 .8125rem/1.4 var(--testo);color:var(--ardesia)}
+.po:hover .t{color:var(--mattone)}
+.mini-n{position:absolute;right:var(--sx);bottom:100%;z-index:4;display:flex;align-items:center;gap:0;margin:0;background:#fff;font:400 .75rem/1.3 var(--testo);color:var(--ardesia)}
+.mini-n>span{padding:0 .65rem}
+.mini-f{width:44px;height:44px;display:grid;place-items:center;border:0;border-left:1px solid var(--filo);background:#fff;color:var(--notte);cursor:pointer;padding:0}
+@media (min-width:56rem){
+  .porte-n{min-height:var(--ph);padding-inline:var(--sx);column-gap:0}
+  .po{display:grid;grid-template-columns:10.5rem 1fr;grid-template-rows:auto auto 1fr;column-gap:1.5rem;row-gap:.2rem;padding:1.1rem 2rem 1.1rem 0;align-content:center}
+  .po+.po{padding-left:2rem}
+  .po .th{grid-row:1/4;margin:0;align-self:center}
+  .po .k{font-size:.75rem;letter-spacing:.1em;align-self:end}
+  .po .t{font-size:2.125rem}
+  .po .d{font-size:1rem}
+}
+
+/* ------------------------------------------------------------- 1 · Il frontespizio */
+.e1{background:var(--crema)}
+.e1 .tx{padding:1.25rem var(--bordo) 0}
+.e1 .testa::after{content:"";flex:1;height:1px;background:rgba(15,30,56,.25)}
+.e1 .ti{margin-top:.9rem;font-size:min(2.25rem,9vw)}
+.e1 .sf{margin-top:.75rem}
+.e1 .impronta{margin-top:.9rem}
+.e1 .impronta .fo{color:var(--notte)}
+.e1 .azioni-e{margin-top:1.1rem}
+.e1 .tavola{margin:1.25rem var(--bordo) 0}
+.e1 .media{aspect-ratio:3/2;--op:50% 55%}
+.e1 .porte-n{margin-top:1.25rem}
+@media (min-width:56rem){
+  .e1 .gr{display:grid;grid-template-columns:5fr 7fr;column-gap:3.5rem;height:calc(100svh - var(--testata) - var(--ph));min-height:34rem;padding:2rem var(--bordo) 0 var(--sx)}
+  .e1 .tx{display:flex;flex-direction:column;justify-content:space-between;padding:0 0 1.75rem;container-type:inline-size}
+  .e1 .ti{font-size:min(3.75rem,9.6cqi)}
+  .e1 .ti>span{white-space:nowrap}
+  .e1 .sf{font-size:1.125rem}
+  .e1 .tavola{margin:0;display:flex;flex-direction:column;min-height:0;padding-bottom:1.25rem}
+  .e1 .media{aspect-ratio:auto;flex:1;min-height:0}
+  .e1 .porte-n{margin-top:0}
+  .e1 .porte-n .mini-n{right:var(--bordo)}
+  .e1 figcaption{max-width:calc(100% - 18rem)}
+}
+
+/* ------------------------------------------------------------- 2 · Il cartiglio */
+/* Riquadro bianco pieno con filo blu notte da 1px e un tratto mattone in alto a sinistra (il tetto del logo).
+   Contrasto 16,6 a 1 su ogni fotogramma: non dipende più dall'immagine (NN/g 2015; Smashing 2023, parte 2). */
+.e2{background:var(--crema)}
+.e2 .media{height:clamp(11rem,32svh,24rem);--op:32% 50%}
+.e2 .lettera{position:relative;z-index:3;margin:-2.75rem .75rem 0;background:#fff;padding:1.1rem 1.1rem 0;border:1px solid var(--notte)}
+.e2 .lettera::before{content:"";position:absolute;left:-1px;top:-1px;width:72px;height:3px;background:var(--mattone)}
+.e2 .fo{color:var(--ardesia)}
+.e2 .ti{margin-top:.55rem;font-size:min(2.5rem,10vw)}
+.e2 .sf{margin-top:.6rem}
+.campi{display:grid;grid-template-columns:1fr 1fr;margin:1rem -1.1rem 0;border-top:1px solid var(--notte)}
+.campo{margin:0;padding:.5rem .8rem .55rem;min-height:58px;display:flex;flex-direction:column;justify-content:center;gap:.1rem;border-bottom:1px solid var(--notte)}
+.campo:nth-child(odd){border-right:1px solid var(--notte)}
+.campo:nth-last-child(-n+2){border-bottom:0}
+.campo .k{font:600 .6875rem/1.25 var(--testo);letter-spacing:.08em;text-transform:uppercase;font-variant-numeric:lining-nums;color:var(--ardesia)}
+.campo .v{font:600 1rem/1.25 var(--testo);font-variant-numeric:lining-nums;color:var(--notte)}
+.campo.cella{padding:0}
+.campo.cella .btn{width:100%;height:100%;min-height:58px;border-radius:0;justify-content:center;padding:0 .6rem;margin:0}
+.e2 .porte-n{margin-top:1.25rem}
+@media (min-width:56rem){
+  .e2 .scena{position:relative;height:calc(100svh - var(--testata) - var(--ph));min-height:34rem}
+  .e2 .media{position:absolute;inset:0;height:auto;--op:50% 62%}
+  .e2 .lettera{position:absolute;right:var(--sx);bottom:3.75rem;width:min(37.5rem,48%);margin:0;padding:1.75rem 2.1rem 0}
+  .e2 .ti{font-size:clamp(2.75rem,1rem + 3vw,3.75rem)}
+  .e2 .sf{font-size:1.125rem}
+  .campi{margin:1.4rem -2.1rem 0}
+  .campo{padding:.6rem 1.1rem .65rem;min-height:64px}
+  .campo .k{font-size:.75rem}
+  .campo .v{font-size:1.0625rem}
+  .campo.cella .btn{min-height:64px}
+  .e2 .porte-n{margin-top:0}
+}
+
+/* ------------------------------------------------------------- 3 · Oggi e presto: il blu come campo pieno, non come filtro */
+.e3{background:var(--notte);color:var(--crema)}
+.e3 .media{aspect-ratio:16/9;--op:40% 55%}
+.e3 .pannello{padding:1.4rem var(--bordo) 1.75rem;container-type:inline-size}
+.e3 .fo{color:var(--cotto)}
+/* «L'agenzia apre presto.» è la riga più lunga: misurata 9,65 volte la dimensione del carattere, quindi 10cqi la tiene su una riga */
+.e3 .ti{color:var(--crema);margin-top:.8rem;font-size:min(2.375rem,10cqi)}
+.e3 .ti>span{white-space:nowrap}
+.e3 .ti .presto{color:var(--cotto)}
+.e3 .sf{color:var(--crema);opacity:.92;margin-top:.8rem}
+.e3 .righe{margin-top:1.6rem;border-top:1px solid rgba(243,238,228,.28)}
+.riga{display:grid;grid-template-columns:1fr auto;grid-template-areas:"t g" "d d";column-gap:.75rem;row-gap:.15rem;align-items:center;padding:.8rem 0;min-height:64px;border-bottom:1px solid rgba(243,238,228,.28);color:var(--crema);text-decoration:none}
+.riga .rt{grid-area:t;font:500 1.5rem/1.15 var(--titoli)}
+.riga .tag{grid-area:g;font:600 .75rem/1 var(--testo);letter-spacing:.08em;text-transform:uppercase;color:rgba(243,238,228,.86)}
+.riga.presto .tag{color:var(--cotto)}
+.riga .rd{grid-area:d;font:400 .875rem/1.4 var(--testo);color:rgba(243,238,228,.82)}
+.riga .fr{display:none}
+.riga:hover .rt{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.e3 .azioni-e{margin-top:1.25rem}
+@media (min-width:56rem){
+  html[data-p="3"] .e3{display:grid;grid-template-columns:calc(var(--sx) + 36rem) 1fr;min-height:calc(100svh - var(--testata) - 2.5rem)}
+  .e3 .pannello{grid-column:1;grid-row:1;align-self:center;padding:2.5rem 3.5rem 2.5rem var(--sx)}
+  .e3 .media{grid-column:2;grid-row:1;aspect-ratio:auto;--op:42% 50%}
+  .e3 .ti{font-size:min(clamp(2.75rem,1rem + 2.7vw,3.6rem),10cqi)}
+  .e3 .sf{font-size:1.1875rem}
+  .riga{grid-template-columns:auto 1fr auto;grid-template-areas:"t g a" "d d a";min-height:84px}
+  .riga .rt{font-size:1.875rem}
+  .riga .tag{justify-self:start}
+  .riga .fr{display:block;grid-area:a}
+}
+
+/* ------------------------------------------------------------- 4 · L'indice */
+.e4{background:#fff}
+.e4 .fronte{margin:0}
+.e4 .media{aspect-ratio:16/9;--op:35% 55%}
+.e4 figcaption{padding-inline:var(--bordo)}
+.e4 .colonna{padding:1.1rem var(--bordo) 1.5rem}
+.e4 .ti{font-size:min(2.375rem,9.4vw)}
+.e4 .sf{margin-top:.8rem}
+.e4 .azioni-e{margin-top:1.1rem}
+.indice{position:relative;margin-top:1.5rem;border-top:1px solid var(--notte)}
+.indice a{display:grid;grid-template-columns:2rem 1fr auto;align-items:center;column-gap:.6rem;padding:.75rem 0;min-height:64px;border-bottom:1px solid var(--filo);text-decoration:none;color:var(--notte)}
+.indice .n{font:500 1.25rem/1 var(--titoli);color:var(--mattone)}
+.indice .th{display:none}
+.indice .it{display:flex;flex-direction:column;gap:.15rem;min-width:0}
+.indice .t{font:500 1.5rem/1.1 var(--titoli)}
+.indice .d{font:400 .875rem/1.4 var(--testo);color:var(--ardesia)}
+.indice .st{font:600 .75rem/1 var(--testo);letter-spacing:.08em;text-transform:uppercase;color:var(--notte)}
+.indice a:hover .t{color:var(--mattone)}
+.indice .mini-n{position:static;justify-content:flex-end;margin-top:.5rem;background:none}
+.indice .mini-f{border:1px solid var(--filo)}
+@media (min-width:56rem){
+  html[data-p="4"] .e4{display:grid;grid-template-columns:1fr calc(var(--sx) + 36rem);height:calc(100svh - var(--testata));min-height:38rem}
+  .e4 .fronte{display:flex;flex-direction:column;min-height:0}
+  .e4 .media{aspect-ratio:auto;flex:1;min-height:0;--op:38% 50%}
+  .e4 figcaption{padding:.5rem 0 .9rem var(--bordo)}
+  .e4 .colonna{display:flex;flex-direction:column;justify-content:space-between;padding:3rem var(--sx) 1.5rem 3.5rem;min-height:0}
+  .e4 .ti{font-size:clamp(2.75rem,1rem + 2.9vw,3.9rem)}
+  .e4 .sf{font-size:1.1875rem}
+  .indice{margin-top:2rem}
+  .indice a{grid-template-columns:2rem 7rem 1fr auto;column-gap:1rem}
+  .indice .th{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--sup)}
+  .indice .t{font-size:1.75rem}
+}
+
+/* ------------------------------------------------------------- 5 · Sulla foto, senza blu */
+.e5 .scena{position:relative;overflow:hidden;height:calc(100svh - var(--testata) - 5.5rem);min-height:30rem;display:flex;flex-direction:column;justify-content:flex-end}
+.e5 .media{position:absolute;inset:0;--op:50% 45%}
+/* sfumatura neutra (nera, non blu) che segue il testo: parte 9rem sopra la prima riga e arriva al 72% sotto il testo,
+   così funziona su ogni schermo (anche 320 px e 1024 px). Tanti passaggi morbidi invece di due, per non vedere il
+   «gradino» (Larsen, CSS-Tricks 2017). In alto la foto resta com'è. */
+.e5 .tx::before{content:"";position:absolute;left:0;right:0;top:-9rem;bottom:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,.06) 1.5rem,rgba(0,0,0,.18) 3rem,rgba(0,0,0,.34) 4.5rem,rgba(0,0,0,.5) 6rem,rgba(0,0,0,.62) 7.5rem,rgba(0,0,0,.7) 9rem,rgba(0,0,0,.74) 100%)}
+.e5 .tx{position:relative;z-index:2;padding:0 var(--bordo) 1.6rem;color:#fff}
+.e5 .fo{color:#fff}
+.e5 .ti{color:#fff;margin-top:.7rem;font-size:min(2.75rem,10.5vw)}
+.e5 .filo{display:block;width:48px;height:2px;background:var(--cotto);margin-top:1rem}
+.e5 .sf{color:#fff;margin-top:.9rem}
+.e5 .azioni-e{margin-top:1.15rem}
+@media (min-width:56rem){
+  .e5 .scena{height:calc(100svh - var(--testata) - var(--ph));min-height:34rem}
+  .e5 .media{--op:50% 55%}
+  /* sul computer la sfumatura va da sinistra e finisce poco dopo il testo (--fx = bordo destro del testo) */
+  .e5 .scena{--fx:calc(var(--sx) + 32rem)}
+  .e5 .tx::before{display:none}
+  .e5 .media::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(90deg,rgba(0,0,0,.74) 0,rgba(0,0,0,.7) calc(var(--fx) - 10rem),rgba(0,0,0,.62) var(--fx),rgba(0,0,0,.48) calc(var(--fx) + 3rem),rgba(0,0,0,.32) calc(var(--fx) + 6rem),rgba(0,0,0,.17) calc(var(--fx) + 9rem),rgba(0,0,0,.06) calc(var(--fx) + 12rem),rgba(0,0,0,0) calc(var(--fx) + 15rem))}
+  .e5 .tx{padding:0 var(--bordo) 3rem var(--sx);max-width:var(--fx);box-sizing:border-box}
+  .e5 .ti{font-size:clamp(3rem,1rem + 3.6vw,4.5rem)}
+}
+
+/* ------------------------------------------------------------- i comandi della prova (non fanno parte del sito) */
+.scegli{position:fixed;left:50%;bottom:calc(.5rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:.25rem;padding:.25rem;background:var(--notte);color:#fff;border-radius:2rem;box-shadow:0 6px 20px rgba(0,0,0,.25);font:600 .8125rem/1 var(--testo);max-width:calc(100vw - 1rem)}
+.scegli select{appearance:none;-webkit-appearance:none;margin:0;min-height:40px;width:auto;border:0;background:transparent;color:#fff;font:600 .8125rem/1 var(--testo);padding:0 .5rem;text-align:center;max-width:12.5rem}
+.scegli select option{color:var(--notte)}
+.sc-f{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#fff;text-decoration:none;font-size:1.4rem;line-height:1}
+.sc-r{min-height:40px;padding:0 .8rem;border:1px solid rgba(255,255,255,.5);border-radius:2rem;background:transparent;color:#fff;font:inherit;cursor:pointer;white-space:nowrap}
+.scegli a:focus-visible,.scegli select:focus-visible,.scegli button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (max-width:22.5rem){ .sc-r{padding:0 .5rem} .scegli select{max-width:9.5rem} }

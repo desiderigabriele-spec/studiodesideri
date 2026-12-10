@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Studio Desideri · la prima schermata: 5 proposte, e niente più velo blu</title>
+<meta name="claude:search" content="Proposta per la prima schermata della home del sito Studio Desideri: cinque impaginazioni diverse con testi nuovi per titolo e sottotitolo, e cinque alternative alla sfumatura blu sopra foto e video. Contiene la diagnosi misurata della versione di oggi, schermate per telefono e computer, una prova cliccabile, le fonti, un consiglio e le domande per il cliente.">
+<!-- Proposta del 10 dicembre 2026. Pagina scritta da zero, niente librerie. Caratteri Playfair Display e Raleway (SIL OFL 1.1).
+     Le schermate sono prese dalla prova (prova.html in questa cartella). Foto e video sono quelli già usati nella prova del sito:
+     immagini illustrative, non immobili dello studio. -->
+<style>
+@font-face{font-family:'Playfair Display';font-weight:500;font-display:swap;src:url(fonts/playfair-display-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Raleway';font-weight:400;font-display:swap;src:url(fonts/raleway-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Raleway';font-weight:600;font-display:swap;src:url(fonts/raleway-latin-600-normal.woff2) format('woff2')}
+:root{--notte:#0F1E38;--mattone:#B8432F;--crema:#F3EEE4;--ardesia:#4A5568;--filo:#D8D1C4;--giallo:#F2C230;--cotto:#E3866C;--testo:'Raleway',system-ui,sans-serif;--titoli:'Playfair Display',Georgia,serif;--img:url(video/imm-pc.webp)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:400 17px/1.6 var(--testo);color:var(--notte);background:#fff;-webkit-text-size-adjust:100%;font-variant-numeric:lining-nums}
+.col{max-width:64rem;margin:0 auto;padding:2rem 1.25rem 4rem}
+.et{font:600 .75rem/1.3 var(--testo);letter-spacing:.1em;text-transform:uppercase;color:var(--mattone);margin:0;font-variant-numeric:lining-nums}
+h1,h2,h3{font-family:var(--titoli);font-weight:500;line-height:1.12;margin:0}
+h1{font-size:clamp(2.1rem,1.5rem + 3vw,3.4rem);margin-top:.6rem;text-wrap:balance}
+h2{font-size:clamp(1.6rem,1.3rem + 1.4vw,2.2rem);margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid var(--filo)}
+h3{font-size:1.35rem;margin-top:1.6rem}
+p{margin:.8rem 0 0;max-width:42rem}
+.intro{font-size:1.2rem;color:var(--ardesia)}
+a{color:var(--notte)}
+.scatola{background:var(--crema);border-left:4px solid var(--mattone);padding:1rem 1.2rem;margin-top:1.5rem}
+.scatola p{margin:.4rem 0 0}
+.scatola p:first-child{margin-top:0}
+.dc{background:var(--giallo);color:var(--notte);border:1px dashed var(--notte);padding:0 .3em;font-weight:600;font-size:.85em}
+.apri{display:inline-flex;align-items:center;min-height:48px;margin-top:1rem;padding:0 1.1rem;background:var(--notte);color:var(--crema);font-weight:600;text-decoration:none;border-radius:2px}
+.apri.chiaro{background:#fff;color:var(--notte);border:2px solid var(--notte)}
+.apri:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--mattone);outline-offset:3px}
+ul.p{padding-left:1.1rem;max-width:42rem}
+ul.p li{margin-top:.45rem}
+.fonte{font-size:.875rem;color:var(--ardesia)}
+.fonte a{color:var(--ardesia)}
+ol.serve{padding-left:1.3rem;max-width:42rem}
+ol.serve li{margin-top:.7rem}
+.foto{display:grid;gap:1.25rem;margin-top:1.25rem;align-items:start}
+@media (min-width:52rem){.foto.tp{grid-template-columns:minmax(0,17rem) minmax(0,1fr)}.foto.due{grid-template-columns:1fr 1fr}}
+.foto figure{margin:0}
+.foto img{display:block;width:100%;height:auto;border:1px solid var(--filo)}
+.foto .t img{max-width:300px;border:7px solid var(--notte);border-radius:26px}
+figcaption{font-size:.875rem;color:var(--ardesia);margin-top:.5rem;max-width:42rem}
+/* scheda di una proposta */
+.prop{margin-top:3.5rem;padding-top:1.5rem;border-top:2px solid var(--notte)}
+.prop .num{font:600 .75rem/1 var(--testo);letter-spacing:.1em;text-transform:uppercase;color:var(--mattone)}
+.prop h3{font-size:clamp(1.6rem,1.3rem + 1.2vw,2rem);margin-top:.4rem}
+.testi{margin-top:1.1rem;background:var(--crema);padding:1rem 1.2rem;max-width:42rem}
+.testi dl{margin:0;display:grid;grid-template-columns:7.5rem 1fr;gap:.35rem .9rem}
+.testi dt{font:600 .75rem/1.5 var(--testo);letter-spacing:.08em;text-transform:uppercase;color:var(--ardesia);padding-top:.2rem}
+.testi dd{margin:0}
+.testi dd.h{font:500 1.35rem/1.2 var(--titoli)}
+@media (max-width:30rem){.testi dl{grid-template-columns:1fr}.testi dd{margin-bottom:.35rem}}
+.due-col{display:grid;gap:0 2rem}
+@media (min-width:52rem){.due-col{grid-template-columns:1fr 1fr}}
+.due-col h4{font:600 .8125rem/1.3 var(--testo);letter-spacing:.08em;text-transform:uppercase;margin:1.4rem 0 0}
+.due-col ul{padding-left:1.1rem;margin:.4rem 0 0}
+.due-col li{margin-top:.45rem}
+/* tabella */
+.tab{width:100%;border-collapse:collapse;margin-top:1.1rem;font-size:.9375rem}
+.tab th,.tab td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--filo);vertical-align:top}
+.tab th{font:600 .75rem/1.3 var(--testo);letter-spacing:.08em;text-transform:uppercase;color:var(--ardesia)}
+.tab td.n{white-space:nowrap;font-weight:600}
+.no{color:var(--mattone)}
+.scorre{overflow-x:auto}
+/* ------------------------------------------------ le alternative al velo, dal vivo */
+.cambia{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem;align-items:center}
+.cambia span{font-size:.875rem;color:var(--ardesia);margin-right:.3rem}
+.cambia button{min-height:44px;padding:0 1rem;border:2px solid var(--notte);background:#fff;color:var(--notte);font:600 .9375rem/1 var(--testo);border-radius:2px;cursor:pointer}
+.cambia button[aria-pressed="true"]{background:var(--notte);color:var(--crema)}
+.veli{display:grid;gap:2rem 1.5rem;margin-top:1.5rem}
+@media (min-width:52rem){.veli{grid-template-columns:1fr 1fr}}
+.vf{margin:0}
+.vf .lab{font:600 .75rem/1.3 var(--testo);letter-spacing:.08em;text-transform:uppercase;color:var(--mattone)}
+.vf h3{font-size:1.3rem;margin-top:.3rem}
+.vf p{font-size:.9375rem;margin-top:.5rem}
+.vt{position:relative;margin-top:.8rem;aspect-ratio:16/10;overflow:hidden;background:#222;isolation:isolate}
+.vt .im{position:absolute;inset:0;background:var(--img) center/cover no-repeat}
+.vt .tx{position:absolute;left:0;bottom:0;z-index:2;padding:1rem 1.1rem 1.1rem;max-width:88%;color:var(--crema)}
+.vt .h{display:block;font:500 clamp(1.5rem,1.2rem + 1vw,1.9rem)/1.1 var(--titoli)}
+.vt .s{display:block;font:400 .9375rem/1.4 var(--testo);margin-top:.35rem}
+/* 0 · oggi: il velo blu delle pagine Immobiliare e Progettazione (sito.css, versione telefono) */
+.v0 .im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,30,56,.3) 0%,rgba(15,30,56,.15) 20%,rgba(15,30,56,.62) 38%,rgba(15,30,56,.88) 52%,rgba(15,30,56,.94) 100%)}
+/* A · foto pulita, testo sotto su crema */
+.va{aspect-ratio:auto;background:var(--crema)}
+.va .im{position:relative;aspect-ratio:16/9}
+.va .tx{position:static;max-width:none;color:var(--notte)}
+.va .s{color:var(--ardesia)}
+/* B · il blu come fondo pieno accanto alla foto */
+.vb{display:grid;grid-template-columns:1fr 1fr;aspect-ratio:16/9;background:var(--notte)}
+.vb .tx{position:static;grid-column:1;grid-row:1;align-self:center;max-width:none}
+.vb .im{position:relative;grid-column:2;grid-row:1}
+.vb .h{font-size:clamp(1.3rem,1rem + 1vw,1.7rem)}
+.vb .s{font-size:.875rem;color:#E6DFD2}
+/* C · foglio bianco pieno sopra la foto */
+.vc .tx{left:auto;right:.9rem;bottom:.9rem;max-width:62%;background:#fff;color:var(--notte);padding:.9rem 1rem;border:1px solid var(--notte)}
+.vc .tx::before{content:"";position:absolute;left:-1px;top:-1px;width:48px;height:3px;background:var(--mattone)}
+.vc .s{color:var(--ardesia);font-size:.875rem}
+/* D · ombra nera morbida solo dietro il testo (14 passaggi, Larsen) */
+.vd .im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 34%,rgba(0,0,0,.05) 40%,rgba(0,0,0,.14) 46%,rgba(0,0,0,.27) 52%,rgba(0,0,0,.41) 58%,rgba(0,0,0,.53) 64%,rgba(0,0,0,.62) 70%,rgba(0,0,0,.68) 78%,rgba(0,0,0,.72) 100%)}
+.vd .tx{color:#fff}
+/* E · velo nero uguale dappertutto (35%) */
+.ve .im::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.ve .tx{color:#fff}
+.voto{display:inline-block;margin-top:.5rem;font:600 .8125rem/1.3 var(--testo);padding:.2rem .5rem;border:1px solid currentColor}
+.voto.si{color:#1E6B3A}
+.voto.no{color:var(--mattone)}
+.consiglio{border:2px solid var(--notte);padding:1.1rem 1.25rem;margin-top:1.5rem;max-width:44rem}
+.consiglio .t{display:block;font:500 1.5rem/1.15 var(--titoli);margin-top:.3rem}
+.fonti li{margin-top:.5rem;font-size:.9375rem}
+</style>
+</head>
+<body>
+<main class="col">
+  <p class="et">Studio Desideri · 10 dicembre 2026 · proposta nuova</p>
+  <h1>La prima schermata: 5 proposte. E niente più velo blu.</h1>
+  <p class="intro">Mi hai detto che le scritte sopra la foto sembrano poco professionali e che la sfumatura blu rovina le immagini. Hai ragione, e l'ho misurato. Qui trovi 5 modi diversi di impaginare la prima schermata, ognuno con testi nuovi, e 5 alternative alla sfumatura blu, da vedere dal vivo.</p>
+  <div class="scatola">
+    <p><strong>Come provarle.</strong> Apri la prova: è la home vera (testata, menu, filmato), con un selettore in basso per passare da una proposta all'altra e un pulsante «Rivedi il filmato». Meglio sul telefono.</p>
+    <p>Si apre anche dal telefono, all'indirizzo della prova: <a href="https://studiodesideri.vercel.app/prima/prova.html">studiodesideri.vercel.app/prima/prova.html</a>. Il sito non cambia finché non scegli. I video piccoli nei riquadri girano solo sul computer, come hai deciso.</p>
+    <p><a class="apri" href="prova.html#p1">Apri la prova delle 5 proposte</a></p>
+  </div>
+
+  <!-- ===================================================================== DIAGNOSI -->
+  <h2>Cosa non va oggi</h2>
+  <p>Ho fotografato la home di oggi sul telefono (390 px) e sul computer (1440 px) e ho misurato il contrasto su ogni punto della foto dietro le scritte.</p>
+  <div class="foto tp">
+    <figure class="t"><img src="img/oggi-tel.webp" alt="La home di oggi sul telefono: foto della casa con velo blu e il titolo «Dal progetto alla casa.» in mezzo alla foto, sopra la finestra illuminata" width="780" height="1688" loading="lazy"><figcaption>Oggi, telefono.</figcaption></figure>
+    <figure><img src="img/oggi-pc.webp" alt="La home di oggi sul computer: foto con velo blu da sinistra, titolo grande sopra la finestra e i due riquadri blu in basso" width="1440" height="900" loading="lazy"><figcaption>Oggi, computer.</figcaption></figure>
+  </div>
+  <ul class="p">
+    <li><b>Le scritte stanno sopra la finestra illuminata</b>, il punto più chiaro della foto. Nel punto peggiore il titolo ha un contrasto di 1,3 a 1 e il sottotitolo di 1,8 a 1. La regola chiede almeno 3 a 1 per i titoli grandi e 4,5 a 1 per il testo normale. Sul telefono il 39% dei punti del titolo è sotto 3 a 1.</li>
+    <li><b>Il velo blu è debole dove servirebbe e fortissimo dove non serve.</b> In mezzo alla foto copre circa dal 12 al 50%, e non basta. Nelle pagine Immobiliare e Progettazione copre dall'88 al 94% dietro il testo, e il video quasi non si vede.</li>
+    <li><b>Il blu sopra i colori caldi li spegne.</b> L'ho misurato sulla foto della home. I colori caldi (cotto, pietra, legno) sono arancio. Con il velo blu a metà forza diventano grigi: resta un quarto del colore. Dove il velo è forte diventano viola-blu. È quello che descrivi quando dici che «sciupa la grafica». Un nero della stessa forza li scurisce, ma lascia il colore com'è.</li>
+    <li><b>Per 6 secondi il titolo non si vede</b>: compare solo quando finisce il filmato. Le linee guida dicono che il titolo deve essere visibile subito.</li>
+    <li><b>Il titolo non dice chi siete.</b> «Dal progetto alla casa» non contiene la parola «geometri». In più è una formula comune: su 16 siti di geometri e agenzie toscane che ho letto, 6 usano «Dal… al…».</li>
+    <li><b>Dettagli di stampa che si notano:</b> le maiuscole sono troppo spaziate. Il «1985» ha le cifre «basse», che in mezzo alle maiuscole sembrano storte. Ci sono parole da sole a capo («casa.», «fiducia.») e tre allineamenti diversi nella stessa schermata. «Scorri giù» è centrato, tutto il resto è a sinistra.</li>
+    <li><b>Sul telefono nella prima schermata non c'è modo di chiamare.</b> In testata c'è solo «Menu», e la barra in basso compare solo dopo aver scorso.</li>
+    <li><b>Etichette sparse sulla foto:</b> «Qui finisce il filmato», «Scene d'esempio», il pulsante di pausa. Sono tre riquadri scuri, in tre posti diversi.</li>
+  </ul>
+  <p class="fonte">Misure: schermata con il testo reso invisibile, poi il colore del testo confrontato con ogni punto dietro ogni riga (regola WCAG 1.4.3 e controllo F83). Cifre e spaziature: Butterick, <i>Practical Typography</i>; Bringhurst, regola 2.1.6.</p>
+
+  <!-- ===================================================================== REGOLE COMUNI -->
+  <h2>Cosa hanno in comune tutte e 5</h2>
+  <ul class="p">
+    <li><b>Il titolo si legge dal primo secondo.</b> Il filmato gira dentro la foto e i testi stanno fermi al loro posto, senza aspettare la fine.</li>
+    <li><b>Nessun colore steso sopra foto e video.</b> Le scritte stanno su un fondo pieno (crema, bianco o blu notte). Solo la proposta 5 tiene il testo sulla foto, con un'ombra nera leggera dietro le righe.</li>
+    <li><b>Una sola etichetta sull'immagine</b>, sempre nello stesso angolo: «Immagine illustrativa» (o «Filmato illustrativo») con la pausa accanto.</li>
+    <li><b>«Chiama lo studio» nella prima schermata</b>, anche sul telefono.</li>
+    <li><b>Stampa pulita:</b> maiuscole poco spaziate, «1985» con le cifre alte e niente parole sole a capo. Tutto è allineato sulla stessa linea del logo.</li>
+    <li><b>L'agenzia non sembra mai già aperta:</b> sempre «apre presto» o «in apertura». Chi fa il mediatore senza iscrizione rischia una multa da 7.500 a 15.000 € (legge 39/1989).</li>
+    <li><b>Contrasto misurato e superato</b> in tutte e 5, su ogni punto, a 320, 390, 1024 e 1440 px. Per la proposta 5 anche su 5 fotogrammi del filmato. Il valore più basso misurato è 5,4 a 1, il pulsante bianco su mattone; la regola chiede 4,5.</li>
+    <li><b>I due riquadri sotto</b> diventano chiari, con la foto senza velo e senza vetro blu.</li>
+    <li><b>Due revisori indipendenti</b> hanno giudicato le idee per professionalità, fiducia, leggibilità, onestà e fattibilità. Ho applicato le loro correzioni ai testi: per esempio «presto» da solo si legge anche come «in fretta», e «carte già controllate» sembra una garanzia.</li>
+  </ul>
+  <p>In 4 proposte su 5 c'è il controllo delle carte («controlliamo le carte», «scriviamo cosa abbiamo controllato e cosa no»). È il vostro tratto diverso, ma la frase esatta va confermata <span class="dc">da confermare</span>. Vedi la domanda 3 in fondo.</p>
+
+  <!-- ===================================================================== LE 5 PROPOSTE -->
+  <h2>Le 5 proposte</h2>
+
+  <section class="prop" id="p1">
+    <p class="num">Proposta 1</p>
+    <h3>Il frontespizio</h3>
+    <p>Come la prima pagina di una rivista di architettura. Fondo crema, prima il testo, poi la foto come una tavola con la sua didascalia. Sul computer il testo sta a sinistra e la tavola a destra.</p>
+    <div class="testi"><dl>
+      <dt>Occhiello</dt><dd>Studio di geometri</dd>
+      <dt>Titolo</dt><dd class="h">Progettiamo case.<br>Controlliamo le carte.</dd>
+      <dt>Sotto</dt><dd>Case nuove e ristrutturazioni, pratiche in Comune e Catasto. Presto anche l'agenzia immobiliare dello studio.</dd>
+      <dt>Firma</dt><dd>Lamporecchio (PT) · dal 1985</dd>
+      <dt>Pulsanti</dt><dd>Chiama lo studio · Come controlliamo le carte</dd>
+      <dt>Didascalia</dt><dd>Interno di casale toscano. Immagine illustrativa, non è un immobile dello studio.</dd>
+    </dl></div>
+    <div class="foto tp">
+      <figure class="t"><img src="img/p1-tel.webp" alt="Proposta 1 sul telefono: fondo crema, occhiello «Studio di geometri», titolo «Progettiamo case. Controlliamo le carte.», pulsante «Chiama lo studio» e sotto la foto come tavola con didascalia" width="780" height="1688" loading="lazy"><figcaption>Telefono: il pulsante è a 320 px dall'alto, il più in alto delle 5.</figcaption></figure>
+      <figure><img src="img/p1-pc.webp" alt="Proposta 1 sul computer: testo a sinistra su crema, foto grande a destra come una tavola, riquadri chiari sotto" width="1440" height="900" loading="lazy"><figcaption>Computer.</figcaption></figure>
+    </div>
+    <div class="due-col">
+      <div><h4>Perché</h4><ul>
+        <li>Il titolo dice cosa fate, con due verbi concreti. È la prima regola per chi non è un marchio famoso (NN/g 2002 e 2024).</li>
+        <li>«Controlliamo le carte» è la vostra differenza, detta senza promettere: non dice «garantiamo».</li>
+        <li>Il testo non tocca mai la foto, quindi si legge sempre, qualunque cosa mostri il filmato (contrasto 14 a 1).</li>
+        <li>Testatina con filo, foto come una tavola, didascalia: l'impaginazione delle riviste di architettura, cioè il vostro mondo.</li>
+        <li>Non serve confermare niente per pubblicarla, tranne il numero di telefono.</li>
+      </ul></div>
+      <div><h4>Attenzione a</h4><ul>
+        <li>Sul telefono la foto è più piccola e sta sotto il testo. Il filmato si vede dentro la tavola, non a tutto schermo.</li>
+        <li>«1985» c'è, ma piccolo, nella firma.</li>
+      </ul></div>
+    </div>
+    <a class="apri chiaro" href="prova.html#p1">Apri la proposta 1</a>
+  </section>
+
+  <section class="prop" id="p2">
+    <p class="num">Proposta 2 · la consiglio</p>
+    <h3>Il cartiglio</h3>
+    <p>La foto resta grande e pulita, senza velo, e il filmato gira a tutta larghezza. Le parole stanno in un riquadro bianco pieno, come il cartiglio in basso a destra di ogni tavola di progetto. In alto c'è il titolo, sotto i campi da leggere al volo (dal, sede, agenzia) e il pulsante nella cella in basso a destra. Sul telefono il riquadro si appoggia sul bordo basso della foto. Sul computer sta a destra, sopra il divano, e lascia libere le finestre.</p>
+    <div class="testi"><dl>
+      <dt>Occhiello</dt><dd>Studio di geometri</dd>
+      <dt>Titolo</dt><dd class="h">Prima le carte, poi la casa.</dd>
+      <dt>Sotto</dt><dd>Progetti, pratiche in Comune e Catasto. Se vendi o compri casa, controlliamo i documenti e scriviamo cosa abbiamo controllato e cosa no. <span class="dc">da confermare</span></dd>
+      <dt>Campi</dt><dd>Dal: 1985 · Sede: Lamporecchio (PT) · Agenzia immobiliare: In apertura</dd>
+      <dt>Pulsante</dt><dd>Chiama lo studio (nella cella in basso a destra)</dd>
+    </dl></div>
+    <div class="foto tp">
+      <figure class="t"><img src="img/p2-tel.webp" alt="Proposta 2 sul telefono: foto senza velo in alto, sotto un riquadro bianco con bordo blu: occhiello «Studio di geometri», titolo «Prima le carte, poi la casa.», sottotitolo, i campi Dal 1985, Sede Lamporecchio (PT), Agenzia immobiliare In apertura e la cella mattone «Chiama lo studio»" width="780" height="1688" loading="lazy"><figcaption>Telefono.</figcaption></figure>
+      <figure><img src="img/p2-pc.webp" alt="Proposta 2 sul computer: foto a tutta larghezza senza velo, riquadro bianco a destra con titolo, sottotitolo, campi e la cella del pulsante; finestre libere a sinistra" width="1440" height="900" loading="lazy"><figcaption>Computer.</figcaption></figure>
+    </div>
+    <div class="due-col">
+      <div><h4>Perché</h4><ul>
+        <li>È la scelta di tutti e due i revisori: la più professionale e la più legata al vostro mestiere.</li>
+        <li>Il cartiglio esiste davvero: è il riquadro con i campi in basso a destra delle tavole, previsto da una norma (ISO 7200). Lo studio si presenta nella lingua dei suoi disegni: fatti nei campi, nessun aggettivo.</li>
+        <li>Tiene la foto e il filmato grandi, come hai scelto, ma senza velo. Il riquadro è pieno, quindi il testo si legge su ogni fotogramma (16,6 a 1).</li>
+        <li>Nella prima schermata del telefono ci sono il titolo, lo stato dell'agenzia («In apertura») e il pulsante. Conta, perché nel logo «Immobiliare» si legge per primo.</li>
+        <li>Il titolo dice la vostra differenza e nessun concorrente può copiarlo uguale (NN/g 2001). «Scriviamo cosa abbiamo controllato e cosa no» è concreto, e le frasi concrete vengono credute di più (Hansen e Wänke, 2010).</li>
+      </ul></div>
+      <div><h4>Attenzione a</h4><ul>
+        <li>La seconda frase del sottotitolo va confermata. Se no resta «Prima di vendere o comprare casa, controlliamo le carte».</li>
+        <li>I campi devono restare 3: se se ne aggiungono, sembra un modulo da compilare.</li>
+        <li>Niente numeri di tavola, scala, firme o timbri: sarebbero dati finti, e il timbro lo rilascia solo il Collegio.</li>
+        <li>Sul telefono la foto è più bassa di oggi, e il riquadro ne copre il bordo. Su telefoni molto piccoli (320 px) il pulsante tocca il bordo in basso.</li>
+        <li>Il titolo uguale c'è già più giù nella pagina («La differenza»): lì va cambiato.</li>
+      </ul></div>
+    </div>
+    <a class="apri chiaro" href="prova.html#p2">Apri la proposta 2</a>
+  </section>
+
+  <section class="prop" id="p3">
+    <p class="num">Proposta 3</p>
+    <h3>Oggi e presto</h3>
+    <p>Il blu dello studio smette di essere un velo e diventa un fondo pieno, accanto alla foto. Sul telefono la foto (e il filmato) sta in alto e il testo sotto, sul blu. Sul computer il blu sta a sinistra e la foto a destra. Due righe dicono cosa c'è oggi e cosa arriva.</p>
+    <div class="testi"><dl>
+      <dt>Occhiello</dt><dd>Lamporecchio (PT) · Toscana</dd>
+      <dt>Titolo</dt><dd class="h">Geometri dal 1985.<br><span style="color:var(--mattone)">L'agenzia apre presto.</span></dd>
+      <dt>Sotto</dt><dd>Progetti, pratiche in Comune e Catasto. E prima di vendere o comprare casa, controlliamo le carte.</dd>
+      <dt>Pulsante</dt><dd>Chiama lo studio</dd>
+      <dt>Righe</dt><dd>Progettazione — Case nuove, ristrutturazioni, pratiche e Catasto — <b>Attiva</b><br>Immobiliare — Vendita e affitto, con le carte controllate dallo studio — <b>In apertura</b></dd>
+    </dl></div>
+    <div class="foto tp">
+      <figure class="t"><img src="img/p3-tel-film.webp" alt="Proposta 3 sul telefono mentre gira il filmato: in alto il disegno della casa tenuto davanti alle colline, sotto il fondo blu con il titolo «Geometri dal 1985. L'agenzia apre presto.», il pulsante e le due righe con Attiva e In apertura" width="780" height="1688" loading="lazy"><figcaption>Telefono, mentre gira il filmato: il titolo si legge già.</figcaption></figure>
+      <figure><img src="img/p3-pc.webp" alt="Proposta 3 sul computer: fondo blu notte a sinistra con titolo, pulsante e righe, foto della casa a destra senza velo" width="1440" height="900" loading="lazy"><figcaption>Computer.</figcaption></figure>
+    </div>
+    <div class="due-col">
+      <div><h4>Perché</h4><ul>
+        <li>In due frasi brevi dice chi siete, da quando e cosa arriva. Gli anni di attività sono un segnale di fiducia (NN/g), e oggi è il più forte che avete senza recensioni né numeri inventati.</li>
+        <li>Lo stato dell'agenzia è scritto chiaro: niente equivoci con la legge sui mediatori.</li>
+        <li>Tiene il vostro blu, ma come fondo: la foto resta calda e pulita. Testo chiaro sul blu: da 6 a 14 a 1.</li>
+        <li>Le righe al posto delle schede blu tolgono l'aria da «modello già fatto».</li>
+      </ul></div>
+      <div><h4>Attenzione a</h4><ul>
+        <li>La prima schermata è scura, più «seria» e meno solare della 1.</li>
+        <li>Metà del titolo parla di una cosa che ancora non c'è. Per i revisori è il punto debole.</li>
+        <li>Sul telefono la foto è una fascia in alto, non a tutto schermo.</li>
+        <li>«L'agenzia apre presto.» va cambiato il giorno in cui l'agenzia apre.</li>
+      </ul></div>
+    </div>
+    <a class="apri chiaro" href="prova.html#p3">Apri la proposta 3</a>
+  </section>
+
+  <section class="prop" id="p4">
+    <p class="num">Proposta 4</p>
+    <h3>L'indice</h3>
+    <p>Come l'indice di un libro. La foto sta in alto (sul computer a sinistra) con la didascalia sotto. Accanto ci sono chi siete, il pulsante e le due attività come capitoli, con «Dal 1985» e «In apertura» al posto dei numeri di pagina.</p>
+    <div class="testi"><dl>
+      <dt>Titolo</dt><dd class="h">Geometri dal 1985, a Lamporecchio.</dd>
+      <dt>Sotto</dt><dd>Prima di vendere o comprare casa, controlliamo le carte e scriviamo cosa abbiamo controllato e cosa no. <span class="dc">da confermare</span></dd>
+      <dt>Pulsante</dt><dd>Chiama lo studio</dd>
+      <dt>Indice</dt><dd>I · Progettazione — Progetti, pratiche in Comune, Catasto — Dal 1985<br>II · Immobiliare — Vendita e affitto, con le carte controllate dallo studio — In apertura</dd>
+    </dl></div>
+    <div class="foto tp">
+      <figure class="t"><img src="img/p4-tel.webp" alt="Proposta 4 sul telefono: foto in alto con didascalia sotto, titolo «Geometri dal 1985, a Lamporecchio.», pulsante e indice con I Progettazione dal 1985 e II Immobiliare in apertura" width="780" height="1688" loading="lazy"><figcaption>Telefono.</figcaption></figure>
+      <figure><img src="img/p4-pc.webp" alt="Proposta 4 sul computer: foto grande a sinistra, a destra titolo, pulsante e indice delle due attività" width="1440" height="900" loading="lazy"><figcaption>Computer.</figcaption></figure>
+    </div>
+    <div class="due-col">
+      <div><h4>Perché</h4><ul>
+        <li>Ordinata e seria: chi arriva capisce subito che ci sono due attività e in che stato sono.</li>
+        <li>Il titolo è un fatto verificabile, non un aggettivo. Le pagine scritte in modo oggettivo risultano più facili da usare di quelle promozionali (NN/g, 1997).</li>
+        <li>Niente testo sopra la foto, quindi si legge sempre.</li>
+      </ul></div>
+      <div><h4>Attenzione a</h4><ul>
+        <li>«A Lamporecchio» dice dove siete oggi. Che siate sempre stati lì non è confermato, quindi non lo scrivo.</li>
+        <li>Sul computer resta uno spazio vuoto tra il pulsante e l'indice.</li>
+        <li>È la più fredda delle 5: informa bene ma scalda poco.</li>
+        <li>La sezione «Chi siamo» ha già un titolo simile («Geometri a Lamporecchio dal 1985.»): lì va cambiato.</li>
+      </ul></div>
+    </div>
+    <a class="apri chiaro" href="prova.html#p4">Apri la proposta 4</a>
+  </section>
+
+  <section class="prop" id="p5">
+    <p class="num">Proposta 5</p>
+    <h3>Sulla foto, senza blu</h3>
+    <p>La più vicina a oggi: foto e filmato a tutto schermo, testo sopra. Ma il velo blu sparisce. Al suo posto c'è un'ombra nera morbida, solo dietro il testo, che parte poco sopra la prima riga. Il testo sta in basso a sinistra, lontano dalla finestra illuminata.</p>
+    <div class="testi"><dl>
+      <dt>Occhiello</dt><dd>Geometri a Lamporecchio · dal 1985</dd>
+      <dt>Titolo</dt><dd class="h">Dal progetto alla casa.</dd>
+      <dt>Sotto</dt><dd>Progetti, pratiche in Comune e Catasto. Presto anche l'agenzia immobiliare dello studio.</dd>
+      <dt>Pulsante</dt><dd>Chiama lo studio</dd>
+    </dl></div>
+    <div class="foto tp">
+      <figure class="t"><img src="img/p5-tel.webp" alt="Proposta 5 sul telefono: foto a tutto schermo, in basso ombra scura con occhiello, titolo «Dal progetto alla casa.», sottotitolo e pulsante" width="780" height="1688" loading="lazy"><figcaption>Telefono.</figcaption></figure>
+      <figure><img src="img/p5-pc.webp" alt="Proposta 5 sul computer: foto a tutta larghezza, ombra scura solo a sinistra dietro il testo, riquadri chiari sotto" width="1440" height="900" loading="lazy"><figcaption>Computer.</figcaption></figure>
+    </div>
+    <div class="due-col">
+      <div><h4>Perché</h4><ul>
+        <li>Tiene l'effetto «a tutto schermo» del filmato che avevi scelto.</li>
+        <li>L'ombra è nera, non blu, quindi non cambia i colori della foto. È fatta di tanti passaggi morbidi, così non si vede il «gradino» (Larsen, CSS-Tricks).</li>
+        <li>Supera il controllo su tutte le misure e sopra i fotogrammi del filmato: il titolo non scende sotto 8,7 a 1.</li>
+      </ul></div>
+      <div><h4>Attenzione a</h4><ul>
+        <li>La parte bassa della foto è scura. Sul computer anche la metà sinistra.</li>
+        <li>Il titolo l'ho lasciato uguale a oggi solo per confronto: non dice «geometri» ed è una formula comune. Si può prendere il titolo di un'altra proposta.</li>
+        <li>Con altre foto o altri filmati va rimisurato ogni volta.</li>
+      </ul></div>
+    </div>
+    <a class="apri chiaro" href="prova.html#p5">Apri la proposta 5</a>
+  </section>
+
+  <!-- ===================================================================== IL VELO -->
+  <h2 id="velo">Al posto della sfumatura blu</h2>
+  <p>Qui sotto ci sono le stesse scritte sulla stessa immagine, trattate in 6 modi: quello di oggi e 5 alternative. Sono dal vivo, non schermate. Puoi cambiare l'immagine con i pulsanti.</p>
+  <div class="cambia" role="group" aria-label="Cambia l'immagine di prova">
+    <span>Immagine:</span>
+    <button type="button" data-img="video/imm-pc.webp" aria-pressed="true">Video Immobiliare</button>
+    <button type="button" data-img="video/pro-pc.webp" aria-pressed="false">Video Progettazione</button>
+    <button type="button" data-img="film/fine-orizzontale-v7.webp" aria-pressed="false">Foto della home</button>
+  </div>
+  <div class="veli">
+    <figure class="vf">
+      <p class="lab">Oggi</p><h3>Velo blu</h3>
+      <div class="vt v0"><div class="im"></div><p class="tx"><span class="h">Immobiliare</span><span class="s">Vendita e affitto, con le carte controllate dallo studio.</span></p></div>
+      <p>Copre la foto fino al 94% e la tinge di blu. Dove il testo è basso si legge, ma il video sparisce. In home, dove il velo è più leggero, il testo non si legge.</p>
+      <span class="voto no">Da togliere</span>
+    </figure>
+    <figure class="vf">
+      <p class="lab">Alternativa A</p><h3>Foto pulita, testo sotto</h3>
+      <div class="vt va"><div class="im"></div><p class="tx"><span class="h">Immobiliare</span><span class="s">Vendita e affitto, con le carte controllate dallo studio.</span></p></div>
+      <p>Nessun velo. La foto resta com'è e il testo va sotto, su crema. È la soluzione più semplice e quella che si legge meglio. È il modo delle proposte 1 e 4.</p>
+      <span class="voto si">Consigliata</span>
+    </figure>
+    <figure class="vf">
+      <p class="lab">Alternativa B</p><h3>Il blu come fondo, non come velo</h3>
+      <div class="vt vb"><p class="tx"><span class="h">Immobiliare</span><span class="s">Vendita e affitto, con le carte controllate dallo studio.</span></p><div class="im"></div></div>
+      <p>Il blu dello studio resta, ma pieno, accanto alla foto. La foto non è toccata. Sul telefono il blu va sotto la foto. È il modo della proposta 3.</p>
+      <span class="voto si">Consigliata, se scegli la 3</span>
+    </figure>
+    <figure class="vf">
+      <p class="lab">Alternativa C</p><h3>Il riquadro pieno (cartiglio)</h3>
+      <div class="vt vc"><div class="im"></div><p class="tx"><span class="h">Immobiliare</span><span class="s">Vendita e affitto, con le carte controllate dallo studio.</span></p></div>
+      <p>Un riquadro bianco pieno sopra la foto, con un filo blu notte. Si legge sempre e la foto resta grande, ma ne copre un pezzo: va messo dove l'immagine non ha il suo punto forte (qui non sulle finestre). È il modo della proposta 2.</p>
+      <span class="voto si">Consigliata</span>
+    </figure>
+    <figure class="vf">
+      <p class="lab">Alternativa D</p><h3>Ombra nera solo dietro il testo</h3>
+      <div class="vt vd"><div class="im"></div><p class="tx"><span class="h">Immobiliare</span><span class="s">Vendita e affitto, con le carte controllate dallo studio.</span></p></div>
+      <p>Se il testo deve stare sulla foto: un'ombra nera morbida, solo in basso, che parte poco sopra il testo. In alto la foto resta com'è. È il modo della proposta 5.</p>
+      <span class="voto si">Solo se serve il testo sulla foto</span>
+    </figure>
+    <figure class="vf">
+      <p class="lab">Alternativa E</p><h3>Velo nero uguale dappertutto</h3>
+      <div class="vt ve"><div class="im"></div><p class="tx"><span class="h">Immobiliare</span><span class="s">Vendita e affitto, con le carte controllate dallo studio.</span></p></div>
+      <p>La soluzione «facile»: togliere il blu e mettere un nero leggero (35%) su tutta la foto. Spegne tutta l'immagine e sulle parti chiare non basta. La mostro perché si capisca che non basta cambiare colore.</p>
+      <span class="voto no">Sconsigliata</span>
+    </figure>
+  </div>
+
+  <h3>Le misure</h3>
+  <p>Contrasto nel punto peggiore dietro le scritte, sulle tre immagini. La regola chiede almeno 3 a 1 per il titolo e 4,5 a 1 per la riga sotto. In rosso i casi che non passano. Il velo di oggi passa solo perché qui il testo sta in basso, dove copre il 94%: l'immagine quasi sparisce. In home, dove il testo sta in mezzo, non passa.</p>
+  <div class="scorre"><table class="tab" id="misure">
+    <thead><tr><th>Modo</th><th>Video Immobiliare<br>titolo · riga</th><th>Video Progettazione<br>titolo · riga</th><th>Foto della home<br>titolo · riga</th><th>Effetto sulla foto</th></tr></thead>
+    <tbody>
+      <tr><td>Oggi · velo blu</td><td class="n">11,1 · 11,8</td><td class="n">11,5 · 12,0</td><td class="n">11,3 · 12,1</td><td>Tinta blu, coperta fino al 94%</td></tr>
+      <tr><td>A · foto pulita, testo sotto</td><td class="n">14,4 · 6,5</td><td class="n">14,4 · 6,5</td><td class="n">14,4 · 6,5</td><td>Nessuno</td></tr>
+      <tr><td>B · blu come fondo pieno</td><td class="n">14,4 · 12,5</td><td class="n">14,4 · 12,5</td><td class="n">14,4 · 12,5</td><td>Nessuno</td></tr>
+      <tr><td>C · riquadro pieno</td><td class="n">16,6 · 7,5</td><td class="n">16,6 · 7,5</td><td class="n">16,6 · 7,5</td><td>Copre un angolo</td></tr>
+      <tr><td>D · ombra nera dietro il testo</td><td class="n">7,4 · 9,1</td><td class="n">8,2 · 9,8</td><td class="n">7,8 · 9,9</td><td>Scurisce solo la parte bassa</td></tr>
+      <tr><td>E · velo nero uguale (35%)</td><td class="n"><span class="no">2,8</span> · <span class="no">2,8</span></td><td class="n">3,3 · <span class="no">3,1</span></td><td class="n"><span class="no">2,9</span> · <span class="no">3,3</span></td><td>Scurisce tutta l'immagine</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fonte">Misurato su queste figure, larghe 480 px, con il testo reso invisibile: per ogni riga, il punto dell'immagine più vicino al colore del testo.</p>
+
+  <h3>Il mio consiglio per la sfumatura</h3>
+  <div class="consiglio">
+    <p class="et">Consiglio</p>
+    <span class="t">Nessun velo. Foto e video come sono, le parole su un fondo pieno: il riquadro bianco (C), il crema (A) o il blu notte (B).</span>
+    <p>Vale per tutto il sito:</p>
+    <ul class="p">
+      <li><b>Home:</b> come la proposta che scegli. Con la 2 il riquadro bianco, con la 3 il blu accanto alla foto.</li>
+      <li><b>Pagine Immobiliare e Progettazione:</b> il video gira pulito in una fascia (sul telefono più alta che larga, sul computer larga). Titolo e testo stanno sotto, o accanto, sul blu pieno. Il video si vede tutto, non più coperto al 94%.</li>
+      <li><b>I due riquadri della home:</b> niente vetro blu. Fondo chiaro, foto o video piccolo pulito dentro una cornice.</li>
+      <li><b>Le etichette sull'immagine:</b> una sola, bianca e piena, con la pausa accanto. Al posto di «Qui finisce il filmato», «Scene d'esempio» e del pulsante tondo sparsi sulla foto.</li>
+      <li><b>Se un giorno serve per forza il testo sopra un'immagine:</b> solo l'ombra nera D, mai il blu, e misurata su quell'immagine.</li>
+    </ul>
+    <p class="fonte">Perché: le linee guida trattano un colore steso su tutta la foto come decorazione, non come protezione del testo (Material). La protezione va messa solo dove sta il testo, e deve passare inosservata (Material; Larsen). Il modo più sicuro è togliere il testo dalla foto o mettergli dietro una forma piena (Smashing 2023, parte 2).</p>
+  </div>
+
+  <!-- ===================================================================== CONSIGLIO -->
+  <h2>Il mio consiglio</h2>
+  <div class="consiglio">
+    <p class="et">Consiglio</p>
+    <span class="t">La proposta 2, «Il cartiglio», senza nessun velo.</span>
+    <p>È l'unica che risponde a tutte e due le tue critiche senza toglierti la foto e il filmato a tutto schermo. Le scritte sono grandi e su bianco pieno, quindi si leggono sempre, anche durante il filmato. La foto non ha più nessun colore sopra. E l'aria professionale non viene da un effetto, ma dal modo in cui lavorate voi: campi, fili sottili, il pulsante dove si guarda per primo. È anche la scelta dei due revisori.</p>
+    <p>Seconda scelta: la <b>proposta 1</b>, «Il frontespizio». È la più sicura: le scritte vengono per prime, su crema, e non c'è niente da confermare tranne il telefono. In cambio la foto diventa più piccola.</p>
+    <p>Prima di pubblicarla servono il numero di telefono vero e la conferma sulla frase del controllo. Poi, se vuoi, una prova con 3–5 persone del posto: se i campi sembrano troppo tecnici, si passa a frasi semplici nello stesso riquadro.</p>
+  </div>
+
+  <!-- ===================================================================== FONTI -->
+  <h2>Fonti lette</h2>
+  <ul class="p fonti">
+    <li>Nielsen Norman Group: <a href="https://www.nngroup.com/articles/text-over-images/">Text over images</a> (2015, rivisto 2026); <a href="https://www.nngroup.com/articles/homepage-design-principles/">Homepage design principles</a> (2024); <a href="https://www.nngroup.com/articles/tagline-blues-whats-the-site-about/">Tagline blues</a> (2001); <a href="https://www.nngroup.com/articles/top-ten-guidelines-for-homepage-usability/">Top 10 guidelines for homepage usability</a> (2002); <a href="https://www.nngroup.com/articles/trustworthy-design/">Trustworthy design</a> (2016); <a href="https://www.nngroup.com/articles/scrolling-and-attention/">Scrolling and attention</a> (2018); <a href="https://www.nngroup.com/articles/illusion-of-completeness/">Illusion of completeness</a> (2016); <a href="https://www.nngroup.com/articles/concise-scannable-and-objective-how-to-write-for-the-web/">Concise, scannable and objective</a> (Morkes e Nielsen, 1997); <a href="https://media.nngroup.com/media/reports/free/Presenting_Company_Information_on_Corporate_Websites_3rd_Edition.pdf">Presenting company information</a> (rapporto, 3ª edizione).</li>
+    <li>Stanford Persuasive Technology Lab: <a href="https://credibility.stanford.edu/guidelines/index.html">Stanford guidelines for web credibility</a> (Fogg, 2002).</li>
+    <li>W3C: <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">WCAG 2.2, criterio 1.4.3, contrasto minimo</a>; <a href="https://www.w3.org/WAI/WCAG22/Techniques/failures/F83">errore F83, testo su immagini di sfondo</a>.</li>
+    <li>Google: <a href="https://material.io/archive/guidelines/style/imagery.html">Material Design, Imagery</a> (archivio: protezione del testo con le ombre). Apple: <a href="https://developer.apple.com/design/human-interface-guidelines/materials">Human Interface Guidelines, Materials</a>.</li>
+    <li>Andreas Larsen, <a href="https://css-tricks.com/easing-linear-gradients/">Easing linear gradients</a>, CSS-Tricks (2017).</li>
+    <li>Hannah Milan, Smashing Magazine (2023): <a href="https://www.smashingmagazine.com/2023/08/designing-accessible-text-over-images-part1/">testo accessibile sulle immagini, parte 1</a> e <a href="https://www.smashingmagazine.com/2023/08/designing-accessible-text-over-images-part2/">parte 2</a>.</li>
+    <li>Matthew Butterick, <i>Practical Typography</i>: <a href="https://practicaltypography.com/letterspacing.html">letterspacing</a>, <a href="https://practicaltypography.com/alternate-figures.html">alternate figures</a>, <a href="https://practicaltypography.com/all-caps.html">all caps</a>, <a href="https://practicaltypography.com/centered-text.html">centered text</a>. Richard Rutter da Bringhurst, <a href="http://webtypography.net/2.1.6">regola 2.1.6</a>.</li>
+    <li>Andrew Clarke, Smashing Magazine (2019): <a href="https://www.smashingmagazine.com/2019/08/inspired-design-decisions-ernest-journal/">Ernest Journal</a> e <a href="https://www.smashingmagazine.com/2019/06/inspired-design-decisions-avaunt-magazine/">Avaunt</a> (impaginazione da rivista). Fontstand, <a href="https://fontstand.com/news/essays/a-matter-of-taste">A matter of taste</a> (su Casabella).</li>
+    <li>Hansen e Wänke, <a href="https://pubmed.ncbi.nlm.nih.gov/20947772/">«Truth from language and truth from fit»</a>, 2010 (letto solo il riassunto).</li>
+    <li>Camera di Commercio di Vicenza, <a href="https://www.vi.camcom.it/it/aprire-un-attivita/attivita-con-requisiti/agenti-d-affari-in-mediazione-mediatori-immobiliari/sanzioni-mediazione.html">sanzioni per la mediazione senza iscrizione</a>. <a href="https://www.collegiogeometri.rg.it/wp-content/uploads/2023/11/Codice-di-Deontologia-Professionale-dei-Geometri-%E2%80%93-Modificato-con-delibera-C.N.-del-18-Ottobre-2023.pdf">Codice deontologico dei geometri</a>, art. 12 (pubblicità informativa). Collegio Geometri Forlì-Cesena, <a href="https://www.colgeofc.it/uso-timbro">uso del timbro</a>.</li>
+    <li>Il cartiglio: <a href="https://www.iso.org/standard/35446.html">ISO 7200:2004</a> (campi dei cartigli nei disegni tecnici; letto solo il riassunto) e la guida <a href="https://isogram.design/guides/iso-7200-title-block/">ISO 7200 title block</a> di isogram.</li>
+    <li>Siti di geometri e agenzie toscane: 16 home lette per contare le formule ricorrenti, per esempio <a href="https://www.duccioquercioli.it/">questo</a>. Non li copio e non li nomino nel sito.</li>
+    <li>Misure fatte da me sulla prova del sito e su questa pagina: contrasto punto per punto, posizioni e misure in pixel.</li>
+  </ul>
+
+  <!-- ===================================================================== DOMANDE -->
+  <h2>Cosa mi serve da te</h2>
+  <ol class="serve">
+    <li><b>Quale proposta?</b> Io consiglio la 2, il cartiglio; la seconda scelta è la 1. Va bene anche un misto, per esempio l'impaginazione di una con il titolo di un'altra.</li>
+    <li><b>Quale alternativa alla sfumatura blu?</b> Io consiglio: nessun velo, parole su fondo pieno (C, A, oppure B se scegli la 3), in tutto il sito: home, pagine Immobiliare e Progettazione, riquadri.</li>
+    <li><b>Il controllo delle carte: possiamo scriverlo?</b> Per esempio «controlliamo i documenti e scriviamo cosa abbiamo controllato e cosa no». Serve il sì del fondatore e, se serve, del Collegio. Senza il sì tolgo la frase sullo scritto e resta «Prima di vendere o comprare casa, controlliamo le carte».</li>
+    <li><b>Il numero di telefono vero</b> per «Chiama lo studio», e l'indirizzo della sede.</li>
+    <li><b>«Dal progetto alla casa»: lo togliamo?</b> Io dico di sì: non dice «geometri» ed è una formula che usano in tanti.</li>
+  </ol>
+  <p class="fonte">Dopo la tua scelta cambio la home e le pagine Immobiliare e Progettazione sulla prova (studiodesideri.vercel.app). Il dominio vero non lo tocco.</p>
+</main>
+<script>
+/* cambia l'immagine dietro le 6 figure del velo */
+(function(){ var bb=document.querySelectorAll('.cambia button');
+  bb.forEach(function(b){ b.addEventListener('click',function(){
+    document.documentElement.style.setProperty('--img','url('+b.getAttribute('data-img')+')');
+    bb.forEach(function(x){ x.setAttribute('aria-pressed', x===b ? 'true':'false'); }); }); }); })();
+</script>
+</body>
+</html>
