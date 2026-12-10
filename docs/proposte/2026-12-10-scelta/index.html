@@ -125,8 +125,9 @@ html{scroll-padding-top:64px}
   <div class="scatola" style="background:#fff;border-left-color:var(--notte)">
     <p><strong>Cosa ho cambiato dopo le tue risposte.</strong></p>
     <ul class="p">
+      <li><b>Nuovo: il video in alto</b> nelle pagine Immobiliare e Progettazione, come l'hai pensato tu: gira da solo dietro al titolo, cinque scene, con una parola sopra che dice cosa si vede. Dettagli in «Il video in alto».</li>
+      <li><b>Le tue foto sono dentro i riquadri:</b> il tavolo con la pianta per la Progettazione, la finestra sulla campagna per l'Immobiliare. Perché la finestra, e quanto pesano le foto, in «Le foto».</li>
       <li><b>Riquadri 2 e barra A</b>, come hai scelto: ora sono quelli di partenza.</li>
-      <li><b>I riquadri sono quelli della 2 con la foto dentro, come nella 4.</b> Per ora c'è la foto delle chiavi, che va cambiata: le proposte nuove sono più sotto, in «Le foto da fare».</li>
       <li><b>Zone:</b> nel filtro e nel menu compaiono solo le zone dove ci sono case, con quante. In cima all'elenco: «Dove abbiamo case».</li>
       <li><b>Affitti sì:</b> restano nel menu e nei filtri.</li>
       <li><b>La pagina «Immobili» è rifatta</b> sul modello di Immobiliare.it e Idealista, pensata per quando le case sono poche. Dettagli più sotto.</li>
@@ -135,7 +136,48 @@ html{scroll-padding-top:64px}
   </div>
   <div class="sommario">
     <button class="carta cons" data-v="prova"><span class="n">Prova</span><span class="t">Apri la home</span>Con i riquadri 2 e la barra A, quelli che hai scelto.<span class="apri">Apri la prova</span></button>
+    <button class="carta" data-v="prova" data-pagina="immobiliare.html"><span class="n">Nuovo</span><span class="t">Il video in alto</span>Apri la pagina Immobiliare: il video parte da solo. Poi prova anche Progettazione.<span class="apri">Apri l'Immobiliare</span></button>
   </div>
+
+  <h2 id="video">Il video in alto</h2>
+  <p>Apri la pagina Immobiliare o Progettazione e, dietro al titolo, parte un video senza audio che gira da solo. Sono <b>cinque scene di 3 secondi</b>, una dentro l'altra, per 13 secondi in tutto; poi ricomincia. In alto a sinistra, sopra il titolo, una parola dice cosa si vede, con il numero della scena.</p>
+  <div class="pc">
+    <div><h4>Immobiliare</h4><ol class="p"><li>La vista: la tua finestra sulla campagna.</li><li>La porta di casa: la tua porta ad arco che si apre.</li><li>La visita: due persone, di spalle, entrano in una stanza.</li><li>Le carte, controllate: una mano indica i documenti, accanto le chiavi.</li><li>Le chiavi: la tua chiave nella porta blu.</li></ol></div>
+    <div><h4>Progettazione</h4><ol class="p"><li>Il progetto: il tuo tavolo con la pianta.</li><li>Il disegno: la mano che disegna, il metro laser.</li><li>Il sopralluogo: il geometra, di spalle, con il tablet in un casale da sistemare.</li><li>Il rilievo: lo strumento sul treppiede nella campagna.</li><li>La casa finita: il casale sistemato, al tramonto.</li></ol></div>
+  </div>
+  <p><b>Come l'ho fatto.</b> Per le scene che partono dalle tue foto (vista, porta, chiave, tavolo) ho dato a Higgsfield la tua foto come primo fotogramma: così i colori e la porta blu sono gli stessi dei riquadri. Per le altre ho fatto prima una foto di partenza, poi il movimento. Ho tagliato i pezzi venuti male (una faccia che si girava, un cartellino che volava strano). Tutto è in <code>VIDEO.md</code> e il montaggio si rifà con <code>strumenti/montaggio.py</code>.</p>
+  <p><b>Cosa ho curato:</b></p>
+  <ul class="p">
+    <li><b>Niente facce:</b> persone di spalle o solo le mani. Nessuno sembra un cliente vero e non serve il consenso di nessuno.</li>
+    <li><b>Sul telefono</b> il video è verticale e ritagliato su chi si muove, non è il video largo rimpicciolito.</li>
+    <li><b>Il testo si legge su ogni fotogramma.</b> Un velo blu, più scuro dove c'è il testo. L'ho misurato pixel per pixel su 11 fotogrammi per pagina, su telefono e computer: il contrasto peggiore è 7,2 a 1 sul computer e 8,3 a 1 sul telefono (ne basta 4,5). Le scritte piccole sono in un cotto chiaro: il cotto pieno, sui fotogrammi chiari, scendeva a 2,5.</li>
+    <li><b>«Ferma il video»</b> c'è sempre, in alto a destra (lo chiedono le regole di accessibilità per tutto ciò che si muove da solo per più di 5 secondi). Fonte: <a href="https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html">W3C, WCAG 2.2, criterio 2.2.2</a>.</li>
+    <li><b>A chi ha chiesto al telefono meno movimento</b> il video non si scarica nemmeno: resta il primo fotogramma, fermo.</li>
+    <li><b>Mentre carica</b> si vede già il primo fotogramma, che pesa 20–38 KB.</li>
+  </ul>
+  <h3>Quanto pesano i video</h3>
+  <p>Ho fatto una prova su due scene (il tavolo e il disegno, 5,5 secondi), misurando quanto il video compresso resta uguale all'originale (SSIM: 1 vuol dire identico; sopra 0,98 a occhio non si vede differenza).</p>
+  <table class="tab"><thead><tr><th>Formato</th><th>Peso</th><th>Somiglianza</th></tr></thead><tbody>
+    <tr><td>H.264, qualità alta (CRF 23)</td><td>754 KB</td><td>0,990</td></tr>
+    <tr><td>H.264, media (CRF 27)</td><td>462 KB</td><td>0,985</td></tr>
+    <tr><td>H.264, bassa (CRF 31)</td><td>300 KB</td><td>0,977</td></tr>
+    <tr><td>AV1 (CRF 34)</td><td>388 KB</td><td>0,990</td></tr>
+    <tr><td><b>AV1 (CRF 40) · scelto</b></td><td><b>276 KB</b></td><td><b>0,988</b></td></tr>
+  </tbody></table>
+  <p><b>Scelta:</b> AV1 CRF 40, che pesa il 40% meno dell'H.264 ed è più fedele. Lo leggono quasi tutti i browser (81% del tutto, più il 15% in parte, cioè Safari): <a href="https://caniuse.com/av1">caniuse.com, «AV1 video format»</a>. Per chi non lo legge c'è la riserva in H.264 CRF 27: il browser sceglie da solo.</p>
+  <table class="tab"><thead><tr><th>Video (13 s)</th><th>AV1</th><th>Riserva H.264</th></tr></thead><tbody>
+    <tr><td>Immobiliare, telefono</td><td>354 KB</td><td>550 KB</td></tr>
+    <tr><td>Immobiliare, computer</td><td>455 KB</td><td>819 KB</td></tr>
+    <tr><td>Progettazione, telefono</td><td>593 KB</td><td>860 KB</td></tr>
+    <tr><td>Progettazione, computer</td><td>1.099 KB</td><td>1.673 KB</td></tr>
+  </tbody></table>
+  <p>La Progettazione pesa di più perché ha più dettagli che si muovono (i mattoni, gli ulivi). Una sola foto grande di un sito, di solito, pesa già 300–500 KB.</p>
+  <p><b>Costo su Higgsfield:</b> 6 foto di partenza (2 crediti l'una) e 10 scene (6 crediti l'una, a 768) = circa 72 crediti. Prima ne avevi 152.</p>
+  <p><b>Due cose di legge</b> (non è un parere legale):</p>
+  <ul class="p">
+    <li><b>Video che sembrano veri.</b> Dal 2 agosto 2026 il regolamento europeo sull'IA (articolo 50, comma 4) chiede di dire che sono generati. Va contro la tua regola di non nominarlo nei testi. Nel video c'è una scritta neutra, «Scene d'esempio, non sono nostri clienti», con il cartellino giallo: l'avvocato ci dice se basta. Fonte: <a href="https://artificialintelligenceact.eu/article/50/">testo dell'articolo 50</a>.</li>
+    <li><b>La visita con l'agente</b> e le carte sul tavolo mostrano il lavoro dell'agenzia: vanno online solo quando l'agenzia apre (punti 34 e 78 della lista). Fino ad allora, nella pagina Immobiliare può restare il video senza la visita.</li>
+  </ul>
 
   <h2 id="fatta">Com'è fatta</h2>
   <ol class="reg">
@@ -176,11 +218,11 @@ html{scroll-padding-top:64px}
   <h3>1 · Carta e progetto</h3>
   <p>Immobiliare su crema, con la riga color mattone in alto. Progettazione su blu, con la quadrettatura leggera delle tavole. Sono i due colori del marchio.</p>
   <h3>2 · Sopra il filmato</h3>
-  <p><b>Scelta da te, con le foto dentro.</b> L'ultima immagine del filmato prende tutto lo schermo; le porte sono due riquadri appoggiati sopra, con bordo sottile e angoli appena arrotondati. Dentro ogni porta c'è la sua foto, con sopra un velo blu che tiene il testo leggibile: sul computer il velo è più scuro a sinistra, dove sta il testo. Finché manca la C, la Progettazione resta col vetro blu a quadretti.</p>
+  <p><b>Scelta da te, con le foto dentro.</b> L'ultima immagine del filmato prende tutto lo schermo; le porte sono due riquadri appoggiati sopra, con bordo sottile e angoli appena arrotondati. Dentro: la finestra sulla campagna (Immobiliare) e il tavolo con la pianta (Progettazione), con sopra un velo blu che tiene il testo leggibile; sul computer il velo è più scuro a sinistra, dove sta il testo. Contrasto misurato: mai sotto 5 a 1.</p>
   <h3>3 · La riga del logo</h3>
   <p>Fondo bianco, le due parole in maiuscolo distanziato come nel logo, il punto mattone in mezzo. La più pulita e la più leggera.</p>
   <h3>4 · Con le foto</h3>
-  <p>Come la 1, ma dietro ogni porta una foto: le chiavi sulla soglia per l'Immobiliare (c'è già), il tavolo da disegno per la Progettazione (manca la C).</p>
+  <p>Come la 1, ma dietro ogni porta una foto: le stesse della 2, a tutta porta.</p>
 
   <h2 id="barra">Le due barre del telefono</h2>
   <div class="pc">
@@ -193,26 +235,37 @@ html{scroll-padding-top:64px}
     <span class="n">Scelto il 10 dicembre</span><span class="t">Riquadri 2, barra A.</span>
     Le porte di vetro sopra l'ultima immagine del filmato; sul telefono, in basso, Immobiliare, Progettazione, Chiama e WhatsApp.
   </div>
-  <p><strong>La foto delle chiavi va bene.</strong> Ha i colori del marchio (porta blu, cuoio rosso mattone, luce calda), niente persone e niente scritte leggibili. Le chiavi stanno in basso a destra: nei ritagli le tengo in vista. Puoi passare alla C.</p>
 
   <h2 id="legge">Una cosa di legge: l'Immobiliare prima dell'agenzia</h2>
   <p>Finché l'agenzia non è aperta e in regola, non si possono proporre case in vendita né raccogliere incarichi (punti 34 e 78 della lista). Per questo nella prova l'elenco è vuoto e dice «arrivano quando apre l'agenzia», e nel menu «in vendita» e «in affitto» hanno il cartellino «presto». La porta Immobiliare oggi porta al controllo delle carte, che fa già lo studio dei geometri. Va sentito il commercialista.</p>
 
-  <h2 id="foto">Le foto da fare</h2>
-  <p><b>Perché la foto delle chiavi non funziona</b> (la mia lettura): le chiavi buttate a terra sembrano perse; la vernice scrostata fa pensare a una casa trascurata; la chiave moderna sembra quella di un'auto; ed è molto scura, col velo blu sopra si spegne.</p>
-  <p><b>La regola nuova, per tutte:</b> il soggetto nel terzo di destra, a sinistra spazio calmo per il testo. Casa curata e pulita, luce calda del pomeriggio. Modello Gemini 3 (Nano Banana Pro), 16:9, 2K. I prompt sono in chat e in <code>PROMPT.md</code>.</p>
-  <ol class="p">
-    <li><b>D1 · La porta che si apre</b> (consigliata): la porta blu socchiusa, dentro la luce e in fondo le colline. Dice «entra, è casa tua» senza mostrare una casa precisa che qualcuno potrebbe scambiare per un annuncio.</li>
-    <li><b>D2 · La chiave nella serratura</b>: la stessa idea di prima, fatta bene. Chiave d'ottone, cartellino di cuoio rosso, porta blu liscia.</li>
-    <li><b>D3 · Le persiane aperte</b>: da dentro una stanza vuota, la finestra con le persiane blu spalancate sulla campagna.</li>
-    <li><b>D4 · Le chiavi sul tavolo con la planimetria</b>: un ponte tra le due parti. Ma con questa la C va cambiata, se no ci sono due tavoli.</li>
-  </ol>
-  <p>Ho aggiornato anche il prompt della <b>C</b> (il tavolo da disegno) con la stessa regola: oggetti a destra.</p>
+  <h2 id="foto">Le foto</h2>
+  <p>Le quattro foto che hai fatto con Firefly sono tutte usate: il tavolo (C) nel riquadro Progettazione, la finestra (D3) nel riquadro Immobiliare, la porta ad arco (D1) e la chiave (D2) nel video.</p>
+  <h3>Per l'Immobiliare: la finestra sulla campagna</h3>
+  <p>Ho scelto la <b>D3, la finestra con le persiane aperte sulla campagna</b>. Perché:</p>
+  <ul class="p">
+    <li><b>Vedere la natura dalla finestra fa stare bene.</b> In uno studio su chi abita in condominio, gli alberi e il verde visti da casa contano molto per la soddisfazione e il benessere; i palazzi visti dalla finestra, no. Fonte: <a href="https://journals.sagepub.com/doi/10.1177/00139160121973115">Rachel Kaplan, «The Nature of the View from Home», Environment and Behavior, 2001</a>. Una revisione di 28 studi trova lo stesso effetto, positivo anche se moderato: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12352305/">Soga e Gaston, BioScience, 2025</a>.</li>
+    <li><b>Chi cerca casa guarda soprattutto le foto di dentro.</b> Su circa 14.000 foto di 600 annunci, le più guardate sono camera, cucina e soggiorno; la facciata viene solo quinta. Fonte: studio HomeJab con Restb.ai, raccontato da <a href="https://www.apartmenttherapy.com/order-real-estate-listing-photos-37113652">Apartment Therapy, 2022</a>. Limite: sono annunci americani, e non l'ho letto sullo studio originale.</li>
+    <li>La D3 mette insieme le due cose: <b>sei dentro casa e vedi le colline</b>. Dice «ecco come vivresti qui», cosa che a chi compra e a chi affitta interessa più della porta.</li>
+    <li>La <b>porta aperta (D1)</b> era la seconda: invita a entrare, ma dentro si vede poco. La <b>chiave (D2)</b> dice «affare fatto», più adatta alla fine del video che all'inizio. Le ho messe tutte e due nel video, nell'ordine: vista, porta, visita, carte, chiavi.</li>
+  </ul>
+  <h3>Per la Progettazione: il tavolo, con la pianta ingrandita</h3>
+  <p>Sul telefono il riquadro è stretto: lì metto un ritaglio ingrandito della foto, sulla pianta e sugli strumenti, così si vede bene il disegno. Sul computer, dove il riquadro è largo, la foto intera.</p>
+  <h3>Quanto pesano le foto</h3>
+  <p>Ho provato tre formati a più qualità sulle tue foto, larghe 1600 pixel, misurando quanto restano uguali all'originale (SSIM).</p>
+  <table class="tab"><thead><tr><th>Foto</th><th>AVIF 65</th><th>WebP 90</th><th>JPEG 88</th></tr></thead><tbody>
+    <tr><td>Tavolo (C)</td><td>80 KB · 0,914</td><td>224 KB · 0,933</td><td>225 KB · 0,922</td></tr>
+    <tr><td>Finestra (D3)</td><td>28 KB · 0,957</td><td>65 KB · 0,960</td><td>127 KB · 0,962</td></tr>
+    <tr><td>Chiave (D2)</td><td>29 KB · 0,975</td><td>65 KB · 0,976</td><td>109 KB · 0,978</td></tr>
+    <tr><td>Porta (D1)</td><td>20 KB · 0,964</td><td>47 KB · 0,964</td><td>103 KB · 0,966</td></tr>
+  </tbody></table>
+  <p><b>Scelta: AVIF</b>, che a qualità quasi uguale pesa da un quinto a un terzo del JPEG, con il <b>WebP</b> di riserva per i browser vecchi (sceglie il browser). Il tavolo ha i numeri più bassi per la grana della carta, non per il disegno: ho guardato da vicino le linee della pianta e non si vede differenza dall'originale. Nel sito ho messo AVIF 60 e WebP 82, un filo più leggeri e a occhio uguali. Ogni foto ha tre misure (800, 1600, 2400 pixel) più il ritaglio per il telefono.</p>
 
   <h2 id="serve">Cosa mi serve da te</h2>
   <ul class="serve">
-    <li><strong>Quale D</strong> fai: D1, D2, D3 o D4 (io consiglio la D1).</li>
-    <li><strong>La C</strong> con il prompt aggiornato (oggetti a destra).</li>
+    <li><strong>Il video ti piace?</strong> Le scene, l'ordine, le parole sopra. Se una scena non va, la rifaccio (6 crediti).</li>
+    <li><strong>La dicitura sul video:</strong> va chiesto all'avvocato se «Scene d'esempio, non sono nostri clienti» basta o se serve dire che sono generate.</li>
+    <li><strong>Prima che apra l'agenzia:</strong> togliamo la visita e le carte dal video dell'Immobiliare, o lo lasciamo così? Io consiglio di toglierle finché non c'è il patentino.</li>
     <li><strong>Le zone vere</strong> quando arrivano le prime case: nella prova Lamporecchio, Mastromarco, Giugnano e Vinci sono solo d'esempio.</li>
     <li><strong>La storia dello studio</strong>, quando te la racconta il babbo.</li>
   </ul>
@@ -238,7 +291,9 @@ html{scroll-padding-top:64px}
     if(!salta){ try{ history.replaceState(null,'','#'+v); }catch(e){ location.hash=v; } }
     window.scrollTo(0,0);
   }
-  document.querySelectorAll('[data-v]').forEach(function(b){ b.addEventListener('click',function(){ apri(b.dataset.v); }); });
+  document.querySelectorAll('[data-v]').forEach(function(b){ b.addEventListener('click',function(){
+    if(b.dataset.pagina){ O.pag=b.dataset.pagina; document.getElementById('pag').value=O.pag; carica(); }
+    apri(b.dataset.v); }); });
   window.addEventListener('hashchange',function(){ apri(location.hash.slice(1),true); });
   apri(location.hash.slice(1)||'guida',true);
   document.querySelectorAll('[data-o]').forEach(function(b){ b.addEventListener('click',function(){

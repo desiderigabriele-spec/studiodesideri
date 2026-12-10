@@ -1,5 +1,7 @@
 # Immagini da generare per la home con le due porte (10 dicembre 2026)
 
+**Aggiornamento 10 dicembre 2026:** C e D sono fatte (C tavolo, D1 porta, D2 chiave, D3 finestra). Nel riquadro Immobiliare va la **D3**; D1 e D2 sono nel video in alto (vedi `VIDEO.md`). Mancano A, B, E.
+
 Le fa il cliente con Adobe Firefly; io le metto nel sito. Questo elenco sostituisce quello di prima (A–L per le dieci varianti): servono solo queste.
 
 **Regole**

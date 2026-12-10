@@ -108,62 +108,15 @@ I riferimenti di legge sono in [ricerca/01-regole.md](ricerca/01-regole.md).
 | 77 | Un numero di telefono o due (agenzia e studio)? Da qui dipende se il pulsante dice «Chiama l'agenzia» / «Chiama lo studio» o solo «Chiama» | Manca |
 | 78 | La parte Immobiliare prima che apra l'agenzia: nascosta, «L'agenzia apre presto» con il solo controllo delle carte, o tutto il sito aspetta l'agenzia (vedi punto 34) | Da decidere, sentito il commercialista. Mio consiglio: «apre presto» con il solo controllo delle carte |
 | 79 | Nel sito vero Immobiliare e Progettazione diventano due pagine con il loro indirizzo (`/immobiliare/`, `/progettazione/`), per Google e per poterle mandare con un link | Da confermare. Nella prova la pagina cambia sul posto |
-| 80 | Home con le due porte: aspetto dei riquadri (1 Carta e progetto, 2 Sopra il filmato, 3 La riga del logo, 4 Con le foto). Proposta in `proposte/2026-12-10-scelta/` | **Scelto: il riquadro della 2 con dentro la foto, come nella 4** (cliente, 10 dicembre 2026). La foto delle chiavi non è piaciuta: quattro proposte nuove in `PROMPT.md` (D1–D4) |
+| 80 | Home con le due porte: aspetto dei riquadri (1 Carta e progetto, 2 Sopra il filmato, 3 La riga del logo, 4 Con le foto). Proposta in `proposte/2026-12-10-scelta/` | **Scelto: il riquadro della 2 con dentro la foto, come nella 4** (cliente, 10 dicembre 2026). Le foto le ha fatte il cliente con Firefly (C, D1, D2, D3); per l'Immobiliare ho scelto io la D3, la finestra sulla campagna, come mi ha chiesto (motivi e fonti nella guida, sezione «Le foto») |
 | 81 | Barra in basso sul telefono: A (Immobiliare, Progettazione, Chiama, WhatsApp) o B (i due nomi e «Contatti», che apre un foglio) | **Scelta: A** (cliente, 10 dicembre 2026) |
 | 82 | Comuni e zone per il filtro «Comune» degli immobili (oggi solo Lamporecchio) | Il cliente (10 dicembre 2026): nel filtro e nel menu si scelgono **solo le zone dove ci sono case**, le altre restano nascoste. Fatto così nella prova. Mancano ancora le zone vere: arrivano con i primi annunci |
 | 83 | L'agenzia farà anche gli affitti? Da qui dipende se nel menu e nei filtri resta «In affitto» | **Sì, l'agenzia farà anche gli affitti** (cliente, 10 dicembre 2026) |
 | 84 | Filtri degli immobili: comune, tipo, prezzo da–a (canone per gli affitti), superficie, locali, giardino / garage / terrazzo, classe energetica, «solo con la scheda di controllo completa». Le fasce di prezzo e di superficie sono mie | **Vanno bene così per ora** (cliente, 10 dicembre 2026). Fonti nella guida della proposta |
 | 85 | La linea del tempo nella home: «1985 nasce lo studio», «Presto apre l'agenzia». Quando si pensa di aprire l'agenzia? | Manca la data (vedi anche il punto 68) |
-| 86 | Foto d'atmosfera C, D, A, B (ed E) da generare con i prompt di `proposte/2026-12-10-scelta/PROMPT.md`. Non sono case dello studio: non vanno mai negli annunci | Da fare (le genera il cliente) |
+| 86 | Foto d'atmosfera C, D, A, B (ed E) da generare con i prompt di `proposte/2026-12-10-scelta/PROMPT.md`. Non sono case dello studio: non vanno mai negli annunci | C e D (D1, D2, D3) fatte dal cliente il 10 dicembre 2026. Mancano A, B, E |
 | 87 | Le case nella pagina «Immobili» della prova sono d'esempio, finte (prezzi e metrature scelti da me, vicini agli annunci di Lamporecchio su idealista.it). Hanno la scritta «Esempio · non in vendita» | Da togliere tutte prima di pubblicare: sul sito vero solo annunci veri dell'agenzia |
 | 88 | «Te la cerchiamo noi»: un messaggio WhatsApp già scritto con i filtri scelti, al posto della «ricerca salvata» dei portali (che chiede un account). Chi risponde e come si tiene la lista delle richieste? | Da decidere con la cugina. Vedi anche i punti 69 e 72 |
-
----
-
-## Messaggio pronto per il babbo
-
-> Ciao babbo, per il sito mi servono alcune cose. Rispondi pure a voce, me le segno io.
->
-> 1. L'indirizzo preciso dello studio, il telefono da mettere sul sito e gli orari in cui rispondi tu o qualcuno.
-> 2. Lo studio è sempre stato lo stesso dal 1985? Stessa sede, stesso nome?
-> 3. Il nome completo del geometra che firma oggi, il suo numero d'Albo e il Collegio.
-> 4. L'elenco dei lavori che fate davvero oggi: catasto, pratiche in Comune, stime, successioni, altro?
-> 5. Hai un'idea di quante pratiche avete seguito in tutti questi anni? Anche solo un conto dai registri. Se non c'è un numero vero non lo scriviamo.
-> 6. In quali comuni avete lavorato di più?
-> 7. La prima chiacchierata con un cliente nuovo la fate pagare o no?
-> 8. Hai tre o quattro clienti storici a cui chiedere una recensione su Google?
-> 9. Hai una pianta di una casa che avete seguito, con un proprietario disposto a farcela usare? Serve per un disegno sul sito, senza nomi.
-> 10. Ci sono foto vecchie dello studio, dei cantieri, degli strumenti? Anche di carta, le scansioniamo.
-> 11. Lo studio segue anche progetti e lavori (case nuove, ristrutturazioni, direzione lavori) o solo pratiche, catasto e stime?
-> 12. Con quali aziende e professionisti lavorate di solito (imprese, impiantisti, notai, altri)? Mi servono nome e mestiere. Poi chiediamo a ognuno se possiamo scriverlo sul sito.
-
-## Messaggio pronto per la cugina
-
-> Ciao, sto preparando il sito che unisce lo studio e l'agenzia. Mi servono tre cose:
->
-> 1. Quando pensi di avere il patentino?
-> 2. Hai già deciso con il commercialista come aprire: ditta tua, società con lo studio, altro?
-> 3. Che provvigione pensi di chiedere, e la vuoi scrivere sul sito oppure no?
-
-## Messaggio pronto per il commercialista
-
-> Buongiorno, stiamo preparando un sito con un marchio unico per lo studio di geometri di famiglia (attivo dal 1985) e per una nuova agenzia immobiliare che aprirà una parente appena avrà l'abilitazione.
->
-> Vorremmo sapere:
-> 1. Possiamo usare un solo nome e un solo sito per due soggetti distinti (studio tecnico e agenzia)? Come vanno indicati partita IVA, REA e dati di ciascuno?
-> 2. L'articolo 5, comma 3, della legge 39/1989 parla di incompatibilità e conflitto di interessi tra mediazione e professioni dello stesso settore. Nel nostro caso geometra e agente sono due persone diverse: ci sono limiti da rispettare se lavorano sotto lo stesso marchio?
-> 3. Il fondatore dello studio non è più iscritto all'Albo. Può avere un ruolo nella nuova struttura? Quale?
-> 4. Lo studio e l'agenzia segnaleranno ai clienti imprese edili, architetti e mediatori creditizi di fiducia, ricevendo un compenso (circa il 10 % sui lavori). È possibile? Come va fatturato? Va comunicato ai clienti? Per le segnalazioni ai mediatori creditizi servono iscrizioni o accordi particolari?
->
-> Grazie.
-
-## Messaggio pronto per il Collegio dei Geometri di Pistoia
-
-> Buongiorno, stiamo preparando il sito di uno studio di geometri della provincia. Avremmo tre domande sulla comunicazione:
->
-> 1. Sul sito possiamo indicare come «fondatore» un geometra non più iscritto all'Albo, chiarendo che le pratiche sono firmate da un collega iscritto?
-> 2. Lo studio collaborerà con un'agenzia immobiliare sotto lo stesso marchio. Possiamo scrivere sugli annunci «documenti controllati dai geometri dello studio», con una nota sui limiti del controllo? Ci sono indicazioni deontologiche?
-> 3. Ci sono regole sull'uso della parola «Studio» in un marchio che comprende anche l'agenzia?
-> 4. Un geometra iscritto può ricevere un compenso per segnalare ai clienti imprese o altri professionisti? Ci sono limiti deontologici o obblighi di trasparenza verso il cliente?
->
-> Grazie.
+| 89 | Scritta sul video in alto delle pagine Immobiliare e Progettazione: oggi «Scene d'esempio, non sono nostri clienti». Il regolamento europeo sull'IA (art. 50, c. 4, dal 2 agosto 2026) chiede di dire quando un video che sembra vero è generato; la regola del cliente è di non nominarlo nei testi | Da chiedere all'avvocato se la scritta basta. Fonte: https://artificialintelligenceact.eu/article/50/ |
+| 90 | Nel video dell'Immobiliare ci sono la visita con l'agente e le carte sul tavolo: mostrano il lavoro dell'agenzia, che non c'è ancora (punti 34 e 78) | Da decidere. Mio consiglio: toglierle dal video finché non c'è il patentino, e lasciare vista, porta e chiavi |
+| 91 | Il video in alto: scene, ordine e parole sopra (Immobiliare: la vista, la porta di casa, la visita, le carte controllate, le chiavi; Progettazione: il progetto, il disegno, il sopralluogo, il rilievo, la casa finita) | Da confermare dal cliente. Una scena rifatta costa 6 crediti Higgsfield |
