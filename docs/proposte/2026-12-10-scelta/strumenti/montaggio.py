@@ -1,6 +1,6 @@
 """Monta i video in alto delle pagine Immobiliare e Progettazione dai clip di Higgsfield.
 
-Uso: python3 strumenti/montaggio.py CARTELLA_CLIP   (dalla cartella della proposta)
+Uso: python3 strumenti/montaggio.py CARTELLA_CLIP [pc|tel]   (dalla cartella della proposta; senza il secondo argomento fa tutte e due)
 Ogni scena: (file, inizio in secondi, centro del soggetto da 0 a 1 per il ritaglio verticale del telefono).
 Ogni scena dura 3 s, dissolvenza di 0,5 s tra una e l'altra. Niente audio.
 Escono, per ogni pagina e versione (pc 1280x720, tel 576x768 ritagliato sul soggetto):
@@ -8,6 +8,9 @@ Escono, per ogni pagina e versione (pc 1280x720, tel 576x768 ritagliato sul sogg
   video/<pag>-<v>.mp4      H.264 CRF 27: la riserva per tutti gli altri (es. iPhone senza AV1);
   video/<pag>-<v>.webp     l'immagine ferma (per chi ha chiesto meno movimento, e mentre il video carica).
 Perché questi numeri: vedi la tabella «Quanto pesano i video» nella guida (studio fatto su 2 scene, misura SSIM).
+Sul computer il testo sta in basso a destra: le scene con il soggetto a destra (centro oltre 0,55) si ribaltano
+in orizzontale, così il soggetto va a sinistra e il testo non lo copre (revisione del 10 dicembre 2026).
+Prima di ribaltarle ho guardato che non ci fossero scritte leggibili che verrebbero a specchio: non ce ne sono.
 """
 import subprocess, sys, os
 CL = sys.argv[1]
@@ -28,7 +31,7 @@ def monta(pag, versione):
     for n, (f, t0, cx) in enumerate(sc):
         ins += ['-ss', str(t0), '-t', str(DUR), '-i', os.path.join(CL, f)]
         if versione == 'pc':
-            v = 'scale=1280:720:flags=lanczos'
+            v = 'scale=1280:720:flags=lanczos' + (',hflip' if cx > .55 else '')
         else:  # 3:4 dal 1376x768, centrato sul soggetto
             x0 = max(0, min(1376 - 576, round(cx * 1376 - 288)))
             v = f'scale=1376:768,crop=576:768:{x0}:0'
@@ -52,5 +55,5 @@ def monta(pag, versione):
     print(out, os.path.getsize(out) // 1024, 'KB')
 
 for pag in SCENE:
-    for v in ('pc', 'tel'):
+    for v in (sys.argv[2:] or ('pc', 'tel')):
         monta(pag, v)

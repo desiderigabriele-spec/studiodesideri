@@ -67,10 +67,12 @@
   function scheda(h){
     var pr= h.c==='affitto'? eur(h.prezzo)+' al mese' : eur(h.prezzo);
     var mq= h.c==='vendita'? '<span class="mqp">'+Math.round(h.prezzo/h.mq).toLocaleString('it-IT')+' €/m²</span>' : '';
-    var cl={AB:'A–B',CD:'C–D',EG:'E–G'}[h.classe];
     return '<li class="casa"><div class="foto"><span class="es">Esempio · non in vendita</span>Qui la foto vera della casa</div><div class="dati">'+
       '<span class="pr">'+pr+' '+mq+'</span><span class="tp">'+TIPI[h.tipo]+' · '+(h.zona===h.comune?h.comune:h.zona+', '+h.comune)+'</span>'+
-      '<span class="nn">'+h.mq+' m² · '+h.locali+' locali · '+h.bagni+(h.bagni>1?' bagni':' bagno')+' · classe '+cl+'</span>'+
+      '<span class="nn">'+h.mq+' m² · '+h.locali+' locali · '+h.bagni+(h.bagni>1?' bagni':' bagno')+'</span>'+
+      /* l'annuncio deve dire la classe energetica esatta e i due indici, globale e dell'involucro (D.Lgs. 192/2005, art. 6, c. 8;
+         testo in docs/ricerca/01-regole.md). Le case qui sono d'esempio: la fascia (A–B, C–D, E–G) serve solo al filtro, i dati veri vengono dall'APE */
+      '<span class="nn"><span class="dc">classe energetica e indici APE</span></span>'+
       (h.scheda?'<span class="bollino"><span class="segno"></span>Scheda di controllo completa</span>':'<span class="bollino in-corso"><span class="segno"></span>Scheda di controllo in preparazione</span>')+
       '</div></li>';
   }

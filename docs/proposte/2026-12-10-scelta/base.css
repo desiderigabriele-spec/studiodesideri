@@ -24,6 +24,8 @@ body{--fondo:var(--bianco);--ink:var(--notte);--et:var(--mattone);--sec:var(--ar
 
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--testata) + 12px)}
+/* sul telefono il link a fuoco non finisce sotto la barra in basso */
+@media (max-width:55.99rem){ html{scroll-padding-bottom:calc(var(--barra,5.75rem) + 12px)} }
 body{margin:0;background:var(--bianco);color:var(--notte);font-family:var(--testo);font-size:var(--t2);line-height:1.55;font-variant-numeric:lining-nums;padding-bottom:calc(var(--barra) + env(safe-area-inset-bottom,0px))}
 img,svg{max-width:100%;display:block}
 a{color:inherit}

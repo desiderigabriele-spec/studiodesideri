@@ -74,7 +74,7 @@ body.menu-aperto{overflow:hidden}
 
 /* briciole di pane, nelle pagine interne */
 .briciole{display:flex;gap:.55rem;align-items:center;font-size:var(--t1);color:var(--ardesia);padding-top:.6rem}
-.briciole a{display:inline-flex;align-items:center;min-height:44px}
+.briciole a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
 
 /* ---------------------------------------------------------------- sotto: chi siamo, cosa facciamo */
 .storia{display:grid;gap:2.25rem}
@@ -134,7 +134,10 @@ body.menu-aperto{overflow:hidden}
 [data-cint="blu"] .cin:focus-visible{outline-color:var(--mattone)}
 @media (max-width:359px){ .cin .i{display:none} .cin{font-size:.8125rem} }
 /* quando scorri verso il basso (classe .giu, la mette sito.js) — tre modi da provare, ?scorri=piccola|sparisce|velo|ferma */
-[data-barra="c"] .barra{transition:transform .3s ease}
+[data-barra="c"] .barra{transition:transform .3s ease,visibility 0s .3s}
+/* la barra nascosta non deve prendere il fuoco con il Tab (WCAG 2.4.7): fuori dallo schermo è anche invisibile */
+.barra:not(.su){visibility:hidden}
+[data-barra="c"] .barra.su{visibility:visible;transition:transform .3s ease}
 .bc .cin,.bc .quadrante{transition:opacity .3s ease,transform .3s ease,visibility 0s}
 /* piccola: i cinturini si ritirano dentro il quadrante, il tondo resta (56 px, sempre toccabile) e si fa un po' trasparente */
 .cin[data-lato="imm"]{transform-origin:100% 50%} .cin[data-lato="pro"]{transform-origin:0 50%}
@@ -264,14 +267,18 @@ body.oggi .filtri,body.oggi .apri-filtri,body.oggi .ordina,body.oggi .attivi{dis
    Il foglio da disegno: margine bianco, più largo a sinistra (il margine per archiviare), cornice continua spessa,
    segni di centratura a metà di ogni lato, riferimenti a griglia (numeri sui lati lunghi, lettere sui lati corti,
    senza I e O) e cartiglio in basso a destra, contro la cornice. Regole da ISO 5457 e ISO 7200 (guide isogram, lette il 10 dicembre 2026).
-   Niente velo sulla foto: il testo sta sul bianco pieno del cartiglio (blu notte su bianco 16,6 a 1, qualunque fotogramma ci sia sotto). */
-.tav{--m:8px;--ml:16px;--lw:2px;--tk:rgba(15,30,56,.3);position:relative;box-sizing:border-box;padding:var(--m) var(--m) var(--m) var(--ml);background:#fff}
-.tav-in{position:relative;height:100%;overflow:hidden;background:var(--notte)}
+   Niente velo sulla foto: dietro il testo c'è solo un'ombra nera morbida (alternativa D, più sotto).
+   La tavola è alta quanto lo schermo, ma se il testo non ci sta (telefono basso o in orizzontale, testo ingrandito,
+   spaziatura del testo di WCAG 1.4.12) cresce con il contenuto invece di tagliarlo: per questo griglia e colonna flessibile, niente altezze fisse. */
+.tav{--m:8px;--ml:16px;--lw:2px;--tk:rgba(15,30,56,.3);position:relative;display:grid;box-sizing:border-box;padding:var(--m) var(--m) var(--m) var(--ml);background:#fff}
+.tav-in{position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--notte)}
 .tav-m{position:absolute;inset:0}
 .tav-m picture{display:contents}
 .tav-m img,.tav-m video.film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 100%);display:block}
 .tav-m video.film{transition:opacity .6s ease}
 .tav-m video.film.via{opacity:0}
+/* il filmato si vede solo quando si muove davvero: su una rete lenta resta la foto, senza lampi */
+.tav-m video.film:not(.va){visibility:hidden}
 /* la cornice e il margine (solo disegno) */
 .sq{position:absolute;inset:0;z-index:4;pointer-events:none}
 .lf,.cm{position:absolute;background:var(--notte)}
@@ -301,7 +308,7 @@ body.oggi .filtri,body.oggi .apri-filtri,body.oggi .ordina,body.oggi .attivi{dis
 .zn-t span:nth-child(n+5),.zn-b span:nth-child(n+5){display:none}
 
 /* l'etichetta sull'immagine: una sola, nell'angolo in alto a sinistra, con il tasto per fermare il filmato */
-.didas{position:absolute;z-index:3;left:0;top:0;margin:0;display:flex;align-items:stretch;background:#fff;color:var(--ardesia);font:400 .75rem/1.3 var(--testo);border:solid var(--notte);border-width:0 1px 1px 0}
+.didas{position:absolute;z-index:4;left:0;top:0;margin:0;display:flex;align-items:stretch;background:#fff;color:var(--ardesia);font:400 .75rem/1.3 var(--testo);border:solid var(--notte);border-width:0 1px 1px 0}
 .didas .dt{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem .4rem;padding:.4rem .65rem}
 .ferma{width:44px;min-height:44px;flex:none;display:grid;place-items:center;border:0;border-left:1px solid var(--notte);background:#fff;color:var(--notte);cursor:pointer;padding:0}
 .ferma[hidden]{display:none}
@@ -314,26 +321,35 @@ body.oggi .filtri,body.oggi .apri-filtri,body.oggi .ordina,body.oggi .attivi{dis
    L'ombra è un rettangolo nero al 62%, un po' più grande del testo (anche sotto, dove la coprono le caselle), sfocato (filter: blur):
    i bordi sfumano piano, senza gradini, e il resto della foto resta com'è. Nel punto più chiaro possibile (bianco puro) il fondo dietro il testo resta grigio scuro: bianco su quel
    grigio fa almeno 6 a 1. Le caselle in basso restano bianche: sono il cartiglio vero e proprio. */
-.cart{position:absolute;z-index:3;left:0;right:0;bottom:0;color:#fff}
+.cart{position:relative;z-index:3;color:#fff}
 .cart-t{position:relative;padding:1rem 1.1rem 1.15rem;container-type:inline-size}
 .cart-t::before,.cart-p::before{content:"";position:absolute;z-index:-1;inset:-2.5rem -2rem -2.5rem;background:rgba(0,0,0,.62);filter:blur(24px);pointer-events:none}
 .cart-t,.cart-p{text-shadow:0 1px 2px rgba(0,0,0,.35)}
-.cart .fo{display:flex;align-items:center;gap:.55rem;margin:0;font:600 .75rem/1.3 var(--testo);letter-spacing:.08em;text-transform:uppercase;font-variant-numeric:lining-nums;color:#fff}
-.tetto-m{width:30px;height:11px;flex:none;fill:none;stroke:var(--cotto);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-/* «Prima le carte,» è la riga più lunga: il titolo si adatta alla larghezza del cartiglio e va sempre su due righe */
-.cart .ti{margin:.55rem 0 0;font:500 min(2.75rem,12.4cqi)/1.04 var(--titoli);letter-spacing:-.012em;font-variant-numeric:lining-nums}
-.cart .ti>span{display:block;white-space:nowrap}
+/* il titolo ha due righe di peso diverso: la prima dice chi siete da quando, la seconda cosa c'è di nuovo.
+   Le misure in cqi tengono ogni riga su una sola linea a qualunque larghezza: si va a capo solo dove l'ho deciso io.
+   Niente «nowrap»: se qualcuno allarga lettere e parole (WCAG 1.4.12) la riga va a capo invece di uscire dalla tavola. */
+.cart .ti{margin:0;font:500 min(2.625rem,11.9cqi)/1.04 var(--titoli);letter-spacing:-.012em;font-variant-numeric:lining-nums}
+.cart .ti .r1>span{display:block}
+.cart .ti .r2{display:block;margin-top:.7rem;font-size:min(1.375rem,6.6cqi);line-height:1.15;letter-spacing:0}
+.cart .ti .r2::before{content:"";display:block;width:2.5rem;height:2px;margin-bottom:.6rem;background:var(--cotto)}
 .cart .ti:focus{outline:none}
-.cart .sf{margin:.55rem 0 0;font:400 1rem/1.45 var(--testo);color:#fff;max-width:32em;text-wrap:pretty}
+.cart .sf{margin:.6rem 0 0;font:400 1rem/1.45 var(--testo);color:#fff;max-width:32em;text-wrap:balance}
 .cc{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-top:var(--lw) solid var(--notte);text-shadow:none}
 .cc .c{position:relative;display:flex;flex-direction:column;justify-content:center;gap:.15rem;min-height:56px;padding:.5rem .8rem;color:var(--notte);text-decoration:none;border-bottom:1px solid var(--notte)}
 .cc .c:nth-child(odd){border-right:1px solid var(--notte)}
+@media (max-width:23rem){.cc .c{padding-inline:.6rem}.cc .k{letter-spacing:.04em}}
+/* le due intestazioni («Agenzia immobiliare», «Studio tecnico») alla stessa quota, anche se una casella va su due righe */
+.cc .c:nth-child(-n+2){justify-content:flex-start}
 .cc .c:nth-child(n+3){border-bottom:0;flex-direction:row;align-items:center;justify-content:center;gap:.5rem;font-weight:600}
 .cc .k{font:600 .6875rem/1.25 var(--testo);letter-spacing:.08em;text-transform:uppercase;color:var(--ardesia)}
 .cc .v{display:block;font:600 .9375rem/1.25 var(--testo);text-wrap:balance}
 .cc .v .fr{display:inline-block;width:15px;height:15px;vertical-align:-2px;margin-left:.3rem;transition:transform .2s}
 .cc .i,.cc svg:not(.fr){width:20px;height:20px;flex:none}
 .cc .c.btn{margin:0;border-radius:0;min-height:56px;padding:.5rem .6rem;color:#fff}
+/* «Chiama lo studio» su una riga sola anche a 320 px */
+.cc .c:nth-child(n+3){padding-inline:.4rem;gap:.4rem}
+@media (max-width:23rem){.cc .c:nth-child(n+3){font-size:.9375rem}}
+@media (max-width:22rem){.cc .c:nth-child(n+3) svg{display:none}}
 .cc a:not(.btn):hover{background:var(--crema)}
 .cc a:hover .fr{transform:translateX(4px)}
 .cc a:focus-visible{outline:3px solid var(--mattone);outline-offset:-3px}
@@ -341,7 +357,10 @@ body.oggi .filtri,body.oggi .apri-filtri,body.oggi .ordina,body.oggi .attivi{dis
 
 /* la tavola della home: tutta la prima schermata */
 .primo-c{--ph:9.5rem;background:#fff}
-.primo-c .tav{height:calc(100svh - var(--testata));min-height:34rem;max-height:58rem}
+.primo-c .tav{min-height:min(58rem,calc(100svh - var(--testata)));max-height:58rem}
+/* lo spazio dell'etichetta in alto: il testo, se cresce, non ci finisce sotto */
+.primo-c .tav-in,.eroe .tav-in{padding-top:2.75rem}
+@media (orientation:landscape){.primo-c .tav-m{--op:50% 62%}}
 
 /* i due riquadri sotto: fondo bianco, foto in cornice, niente velo e niente vetro */
 .porte-n{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#fff;border-top:1px solid var(--filo)}
@@ -351,8 +370,9 @@ body.oggi .filtri,body.oggi .apri-filtri,body.oggi .ordina,body.oggi .attivi{dis
 .po .th img,.po .th video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .po .th video{opacity:0;transition:opacity .6s}
 .po .th.con-video video{opacity:1}
-.po .es{position:absolute;left:0;bottom:0;z-index:1;background:#fff;color:var(--ardesia);font:400 .6875rem/1.2 var(--testo);padding:.25rem .4rem;opacity:0;transition:opacity .6s}
-.po .th.con-video .es{opacity:1}
+.po .es{position:absolute;left:0;bottom:0;z-index:1;background:#fff;color:var(--ardesia);font:400 .6875rem/1.2 var(--testo);padding:.25rem .4rem}
+/* con il video la dicitura è più lunga («Scene d'esempio, non sono nostri clienti»): un po' più piccola, così copre poco */
+.po .th.con-video .es{font-size:.625rem;line-height:1.25;padding:.2rem .35rem}
 .po .k{font:600 .6875rem/1.3 var(--testo);letter-spacing:.08em;text-transform:uppercase;color:var(--ardesia)}
 .po .t{font:500 clamp(1.3rem,1rem + 1.6vw,2.1rem)/1.1 var(--titoli);letter-spacing:-.005em}
 .po .d{font:400 .8125rem/1.4 var(--testo);color:var(--ardesia)}
@@ -361,35 +381,49 @@ body.oggi .filtri,body.oggi .apri-filtri,body.oggi .ordina,body.oggi .attivi{dis
 .mini-n{position:absolute;right:0;top:0;z-index:2;margin:0}
 .mini-n[hidden]{display:none}
 .mini-f{width:44px;height:44px;display:grid;place-items:center;border:solid var(--notte);border-width:0 0 1px 1px;background:#fff;color:var(--notte);cursor:pointer;padding:0}
+/* sul telefono le due porte partono dalla cornice e si dividono sul segno di centratura; intestazioni alla stessa quota */
+@media (max-width:55.99rem){
+  .porte-n{padding-inline:16px 8px}
+  .po{padding-inline:0 .75rem}
+  .po+.po{padding-inline:.75rem 0}
+  .po .k{min-height:2.6em}
+}
 
 @media (min-width:56rem){
   .tav{--m:22px;--ml:44px}
   .zn{font-size:.625rem}
   .zn-t span:nth-child(n+5),.zn-b span:nth-child(n+5){display:flex}
   .zn-l span:nth-child(n+5),.zn-r span:nth-child(n+5){display:none}
-  .primo-c .tav{height:calc(100svh - var(--testata) - var(--ph));max-height:none}
+  .primo-c .tav{min-height:max(30rem,calc(100svh - var(--testata) - var(--ph)));max-height:none}
   .primo-c .tav-m{--op:50% 62%}
   .didas{font-size:.8125rem}
-  .cart{left:auto;width:min(40rem,48%)}
+  .cart{margin-left:auto;width:min(40rem,52%)}
   .cc{border-left:var(--lw) solid var(--notte)}
   /* sul computer la sfocatura è più larga: sul muro chiaro l'ombra non deve sembrare un riquadro */
   .cart-t::before,.cart-p::before{inset:-4rem;filter:blur(40px)}
   .cart-t{padding:1.6rem 2rem 1.5rem}
-  .cart .fo{font-size:.8125rem;letter-spacing:.1em}
-  .cart .ti{font-size:min(clamp(3rem,1.2rem + 3.1vw,4.25rem),12.4cqi);line-height:1.02}
+  .cart .ti{font-size:min(clamp(2.75rem,1.1rem + 2.9vw,4rem),11.9cqi,7svh);line-height:1.02}
+  .cart .ti .r2{font-size:min(clamp(1.5rem,.75rem + 1.3vw,2.125rem),6.6cqi,3.8svh);margin-top:.9rem}
+  .cart .ti .r2::before{width:3rem;margin-bottom:.8rem}
   .cart .sf{font-size:1.125rem;margin-top:.7rem}
   .cc .c{min-height:64px;padding:.6rem 1.2rem}
   .cc .k{font-size:.75rem}
   .cc .v{font-size:1.0625rem}
   .cc .btn{min-height:64px}
   .porte-n{min-height:var(--ph);padding-inline:44px 22px}
-  .mini-n{right:22px}
+  .mini-n{right:22px;top:.75rem}
+  .mini-f{border-width:1px}
   .po{display:grid;grid-template-columns:10.5rem 1fr;grid-template-rows:auto auto 1fr;column-gap:1.5rem;row-gap:.2rem;align-content:center;padding:1.1rem 2rem 1.1rem 0}
   .po+.po{padding-left:2rem;padding-right:3.5rem} /* spazio per il tasto che ferma i video piccoli, in alto a destra */
   .po .th{grid-row:1/4;margin:0;align-self:center}
   .po .k{font-size:.75rem;letter-spacing:.1em;align-self:end}
   .po .t{font-size:2.125rem}
   .po .d{font-size:1rem}
+}
+/* tra 56 e 72rem le porte sono strette: miniatura più piccola, così «Progettazione» non passa sotto il tasto dei video */
+@media (min-width:56rem) and (max-width:72rem){
+  .po{grid-template-columns:9rem 1fr;column-gap:1rem}
+  .po .t{font-size:1.75rem}
 }
 
 /* la tavola si disegna: prima la cornice, poi i segni del margine. Il testo e i pulsanti sono già lì dal primo istante.
@@ -411,7 +445,7 @@ body.oggi .filtri,body.oggi .apri-filtri,body.oggi .ordina,body.oggi .attivi{dis
    Prima c'era un velo blu su tutto il video; ora c'è solo un'ombra nera dietro le parole. */
 /* Anche qui l'alternativa D: il testo sul video, con l'ombra nera solo dietro le righe.
    Sul telefono la tavola finisce sopra la barra in basso (5,75rem), così il titolo non ci finisce mai dietro. */
-.eroe{height:calc(100svh - var(--testata) - 2.75rem - 5.75rem);min-height:25rem;max-height:46rem;color:#fff}
+.eroe{min-height:min(46rem,calc(100svh - var(--testata) - 2.75rem - 5.75rem));max-height:46rem;color:#fff}
 .eroe-v{position:absolute;inset:0;background:var(--notte) center/cover no-repeat}
 .eroe[data-lato="imm"] .eroe-v{background-image:url(video/imm-tel.webp)}
 .eroe[data-lato="pro"] .eroe-v{background-image:url(video/pro-tel.webp)}
@@ -428,6 +462,7 @@ body.oggi .filtri,body.oggi .apri-filtri,body.oggi .ordina,body.oggi .attivi{dis
 .parola.cambia [data-parola]{opacity:0}
 .eroe .didas .dc{font-size:.6875rem}
 .eroe .didas{max-width:calc(100% - 1rem)}
+@media (max-width:30rem){.eroe .didas{right:0;max-width:none}.eroe .didas .dt{flex:1}}
 .eroe.senza-video .ferma{display:none}
 .sotto-eroe{padding-top:1.4rem}
 .sotto-eroe .stanze{margin-top:0}
@@ -436,7 +471,7 @@ body.oggi .filtri,body.oggi .apri-filtri,body.oggi .ordina,body.oggi .attivi{dis
   .eroe[data-lato="pro"] .eroe-v{background-image:url(video/pro-pc.webp)}
 }
 @media (min-width:56rem){
-  .eroe{height:clamp(32rem,calc(100svh - var(--testata) - 6rem),44rem)}
-  .cart-p{left:auto;width:min(38rem,50%);padding:1.6rem 2rem 1.75rem}
+  .eroe{min-height:clamp(32rem,calc(100svh - var(--testata) - 6rem),44rem);max-height:none}
+  .cart-p{margin-left:auto;width:min(38rem,50%);padding:1.6rem 2rem 1.75rem}
   .cart-p .intro{font-size:1.125rem}
 }

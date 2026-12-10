@@ -46,7 +46,6 @@ MEGA_IMM = f'''<div class="mega" id="mm-imm" data-lato="imm" hidden><div class="
     <p class="mt">La tua casa</p>
     <ul class="link">
       <li><a href="immobiliare.html#i-vendo">Vendere casa con noi</a></li>
-      <li><a href="immobili.html?contratto=affitto">Affittare la tua casa</a></li>
       <li><a href="immobiliare.html#i-compro">Comprare casa: cosa controlliamo</a></li>
       <li><a href="immobiliare.html#scheda">La scheda di controllo</a></li>
     </ul>
@@ -104,7 +103,7 @@ def testata(qui):
     <li><a href="progettazione.html#p-carte">Carte in regola</a></li>
     <li><a href="progettazione.html#fare">Catasto e pratiche</a></li></ul></details>
   <ul class="sciolti"><li><a href="home.html#chi-siamo">Lo studio</a></li><li><a href="home.html#rete">Partner</a></li><li><a href="#contatti">Contatti</a></li></ul>
-  <div class="azioni"><a class="btn" href="#contatti">{TEL}Chiama</a><a class="btn-l" href="#contatti">{I_CHAT}WhatsApp</a></div>
+  <div class="azioni"><a class="btn" href="#contatti">{TEL}Chiama</a><a class="btn-l" href="#contatti">{I_CHAT}Scrivi su WhatsApp</a></div>
 </div>'''
 
 # ------------------------------------------------------------ barra in basso sul telefono
@@ -194,35 +193,36 @@ def squadra(colonne=8, righe=4):
             f'<span class="cm cm-t"></span><span class="cm cm-r"></span><span class="cm cm-b"></span><span class="cm cm-l"></span>'
             f'<span class="lf lf-t"></span><span class="lf lf-r"></span><span class="lf lf-b"></span><span class="lf lf-l"></span></div>')
 
-TETTO_M = '<svg class="tetto-m" viewBox="0 0 30 11" aria-hidden="true"><path d="M1 10 L15 2 L29 10"/><path d="M21 5.5V1.5h3v5"/></svg>'
 I_WA = ico('<path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6Z"/><path d="M9 10.5c.5 2 2 3.6 4.3 4.2"/>')
 
 # il filmato d'apertura parte dentro la foto: sito.js lo crea solo se serve (non per chi ha chiesto meno movimento o il risparmio dati)
 TESTA_HOME = ''
 
 PORTE = f'''<nav class="porte-n" aria-label="Le due parti dello studio">
-    <a class="po" href="immobiliare.html" data-lato="imm"><span class="th"><img src="img/d3-finestra-q.webp" alt="" width="600" height="600" loading="lazy">{mini('imm')}<span class="es">Scena d'esempio</span></span><span class="k">01 · Agenzia immobiliare</span><span class="t">Immobiliare</span><span class="d">Vendita e affitto, con le carte controllate dallo studio</span></a>
-    <a class="po" href="progettazione.html" data-lato="pro"><span class="th"><img src="img/c-tavolo-q.webp" alt="" width="600" height="600" loading="lazy">{mini('pro')}<span class="es">Scena d'esempio</span></span><span class="k">02 · Studio tecnico</span><span class="t">Progettazione</span><span class="d">Progetti, pratiche in Comune e Catasto</span></a>
+    <a class="po" href="immobiliare.html" data-lato="imm"><span class="th"><img src="img/d3-finestra-q.webp" alt="" width="600" height="600" loading="lazy">{mini('imm')}<span class="es" aria-hidden="true">Immagine illustrativa</span></span><span class="k">01 · Agenzia immobiliare</span><span class="t">Immobiliare</span><span class="d">Vendita e affitto, con le carte controllate dallo studio</span></a>
+    <a class="po" href="progettazione.html" data-lato="pro"><span class="th"><img src="img/c-tavolo-q.webp" alt="" width="600" height="600" loading="lazy">{mini('pro')}<span class="es" aria-hidden="true">Immagine illustrativa</span></span><span class="k">02 · Studio tecnico</span><span class="t">Progettazione</span><span class="d">Progetti, pratiche in Comune e Catasto</span></a>
     <p class="mini-n" hidden><button type="button" class="mini-f" aria-label="Ferma i video dei riquadri"><span class="ic" aria-hidden="true"></span></button></p>
   </nav>'''
 
+# il titolo del 10 dicembre sera: la struttura è del cliente («geometri dal 1985 a Lamporecchio e poi sotto qualcosa inerente
+# all'agenzia e un sottotitolo»); le parole e le alternative sono in proposte/2026-12-10-cartiglio/.
+# Sul telefono girato (orizzontale) si usa la foto orizzontale: quella verticale mostrerebbe solo pavimento e divano.
 HOME = f'''<section class="primo-c" aria-label="Benvenuto">
   <div class="tav">
     <div class="tav-in">
       <div class="tav-m" data-film>
-        <picture><source media="(min-width:56rem)" srcset="film/fine-orizzontale-v7.webp"><img src="film/fine-verticale-v7.webp" alt="" width="1080" height="1920" fetchpriority="high"></picture>
-        <p class="didas"><span class="dt">Immagine illustrativa</span><button type="button" class="ferma" hidden aria-label="Ferma il filmato"><span class="ic" aria-hidden="true"></span></button></p>
+        <picture><source media="(min-width:56rem), (orientation:landscape)" srcset="film/fine-orizzontale-v7.webp"><img src="film/fine-verticale-v7.webp" alt="" width="1080" height="1920" fetchpriority="high"></picture>
+        <p class="didas"><span class="dt">Immagine illustrativa <span class="dc">dicitura da confermare</span></span><button type="button" class="ferma" hidden aria-label="Ferma il filmato"><span class="ic" aria-hidden="true"></span></button></p>
       </div>
       <div class="cart">
         <div class="cart-t">
-          <p class="fo">{TETTO_M}<span>Lamporecchio (PT) · dal 1985</span></p>
-          <h1 class="ti"><span>Prima le carte,</span> <span>poi la casa.</span></h1>
-          <p class="sf">Prima di vendere una casa, i geometri dello studio ne controllano le carte.</p>
+          <h1 class="ti"><span class="r1"><span>Geometri dal 1985</span> <span>a Lamporecchio.</span></span> <span class="r2">E oggi c'è l'agenzia immobiliare.</span></h1>
+          <p class="sf">Prima dell'annuncio, i geometri dello studio controllano le carte. Se trovano qualcosa da sistemare, lo sai all'inizio, non al rogito.</p>
         </div>
         <div class="cc">
           <a class="c" href="immobiliare.html"><span class="k">Agenzia immobiliare</span><span class="v">Vendita e affitto {I_FRECCIA}</span></a>
           <a class="c" href="progettazione.html"><span class="k">Studio tecnico</span><span class="v">Progetti, pratiche, Catasto {I_FRECCIA}</span></a>
-          <a class="c wa" href="#contatti">{I_WA}<span>WhatsApp</span></a>
+          <a class="c wa" href="#contatti">{I_WA}<span>Scrivi su WhatsApp</span></a>
           <a class="c btn" href="#contatti">{TEL}<span data-chiama>Chiama lo studio</span></a>
         </div>
       </div>
@@ -235,11 +235,11 @@ HOME = f'''<section class="primo-c" aria-label="Benvenuto">
 <section class="sez" id="chi-siamo"><div class="dentro storia">
   <div>
     <p class="et">Chi siamo</p>
-    <h2 class="tit6" style="margin-top:.7rem">Geometri a Lamporecchio dal 1985.</h2>
+    <h2 class="tit6" style="margin-top:.7rem">Lo studio, dal 1985 a oggi.</h2>
     <p class="intro" style="margin-top:1rem">Progettiamo case, mettiamo in regola le carte, seguiamo i cantieri. Con l'agenzia dello studio accompagniamo anche chi vende, compra o affitta.</p>
   </div>
   <ol class="anni">
-    <li><span class="a">1985</span><span><b>Nasce lo studio</b>Il fondatore apre lo studio di geometri a Lamporecchio. Da allora segue anche le compravendite di case. <span class="dc">la storia completa</span></span></li>
+    <li><span class="a">1985</span><span><b>Nasce lo studio</b>Il fondatore apre lo studio di geometri a Lamporecchio. Da allora lo studio segue anche la parte tecnica delle compravendite: carte, Catasto, planimetrie. <span class="dc">da confermare con il fondatore: cosa seguiva nelle compravendite</span></span></li>
     <li><span class="a">Oggi</span><span><b>Studio tecnico e agenzia immobiliare</b>Case nuove, ristrutturazioni, carte in regola, cantieri. E vendita e affitto con l'agenzia dello studio, guidata da un'agente immobiliare abilitata. <span class="dc">anno di apertura dell'agenzia</span></span></li>
   </ol>
 </div></section>
@@ -344,7 +344,7 @@ IMMOBILI = f'''{testa_pagina('imm', 'Immobili')}
     <ul class="case altre" data-altre></ul>
     <aside class="avvisami" aria-labelledby="avv-t">
       <p class="mt" id="avv-t">Non c'è la casa che cerchi?</p>
-      <p class="tit4">Te la cerchiamo noi, e ti avvisiamo quando arriva.</p>
+      <p class="tit4">Te la cerchiamo noi, e se arriva ti avvisiamo.</p>
       <p class="msg-t">Il messaggio, già scritto con i tuoi filtri. Lo cambi come vuoi prima di mandarlo:</p>
       <blockquote class="msg" data-msg></blockquote>
       <p class="az"><a class="btn" href="#contatti">{I_CHAT}Mandalo su WhatsApp</a><a class="btn-l" href="#contatti">{TEL}Chiama</a> <span class="dc">numero</span></p>
@@ -388,7 +388,7 @@ def con_video(html, lato):
     return resto
 
 PAGINE = [
-    ('home.html', 'Home', '', HOME, 'home', '', TESTA_HOME),
+    ('home.html', 'Geometri dal 1985 a Lamporecchio e agenzia immobiliare', '', HOME, 'home', '', TESTA_HOME),
     ('immobiliare.html', 'Immobiliare', 'imm', testa_pagina('imm', 'Immobiliare') + con_video(IMM, 'imm'), 'parte'),
     ('progettazione.html', 'Progettazione', 'pro', testa_pagina('pro', 'Progettazione') + con_video(PRO, 'pro'), 'parte'),
     ('immobili.html', 'Immobili in vendita e in affitto', 'imm', IMMOBILI, 'immobili', '<script src="immobili.js"></script>'),

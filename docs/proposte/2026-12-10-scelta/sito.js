@@ -56,12 +56,14 @@
     mt.addEventListener('click',function(e){ if(e.target.closest('a')) chiudiMenu(); });
   }
 
-  /* barra in basso (telefono): nella home compare quando i pulsanti del cartiglio (WhatsApp, Chiama) escono dallo schermo,
+  /* barra in basso (telefono): nella home compare quando «Chiama lo studio» del cartiglio non si vede tutto
+     (sopra, sotto la testata fissa, o sotto lo schermo su un telefono basso o in orizzontale),
      così un modo per chiamare c'è sempre; nelle altre pagine c'è sempre */
-  var barra=document.querySelector('.barra'), porte=document.querySelector('.cart .cc');
+  var barra=document.querySelector('.barra'), porte=document.querySelector('.cart .cc .btn');
   if(barra){
     if(porte && 'IntersectionObserver' in window){
-      new IntersectionObserver(function(es){ var e=es[0]; barra.classList.toggle('su', !e.isIntersecting && e.boundingClientRect.top<0); }).observe(porte);
+      var tt=document.querySelector('.testata'), alto=tt ? Math.round(tt.getBoundingClientRect().height) : 60;
+      new IntersectionObserver(function(es){ barra.classList.toggle('su', es[0].intersectionRatio<1); },{threshold:[0,1],rootMargin:'-'+alto+'px 0px 0px 0px'}).observe(porte);
     } else barra.classList.add('su');
     /* quando scorri verso il basso l'orologio si fa da parte (piccolo, via o trasparente, secondo la prova);
        appena risali di qualche pixel torna com'era. Torna anche in cima, in fondo alla pagina e se ci arrivi con il tasto Tab.
@@ -83,7 +85,8 @@
      La prima schermata è una tavola: il filmato (circa 6 secondi) gira DENTRO la cornice, sotto il cartiglio,
      e finisce sulla foto che resta lì, uguale, così il passaggio non si vede. Il titolo e i pulsanti si leggono dal primo istante:
      per questo niente «Salta», solo il tasto per fermarlo (WCAG 2.2.2). Non parte per chi ha chiesto meno movimento,
-     con il risparmio dati o con «?film=no». Rete lenta: se dopo 7 secondi non è partito, o si ferma ad aspettare, resta la foto.
+     con il risparmio dati o con «?film=no». Rete lenta: il filmato parte solo quando può arrivare in fondo senza fermarsi (canplaythrough);
+     se dopo 3 secondi non è partito, o si ferma ad aspettare, resta la foto. La scritta e il tasto compaiono solo quando si muove.
      Il formato: AV1, più leggero, solo se il dispositivo lo legge senza fatica (sui telefoni deve farlo l'hardware); altrimenti H.264. */
   var box=document.querySelector('[data-film]'), menoMoto=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var pc=function(){ return matchMedia('(min-width:56rem)').matches; };
@@ -110,7 +113,8 @@
       btn.setAttribute('aria-label', fermati ? 'Fai partire i video dei riquadri' : 'Ferma i video dei riquadri');
       btn.classList.toggle('fermi', fermati);
     }
-    minis.forEach(function(v){ v.preload='auto'; v.addEventListener('playing',function(){ v.parentNode.classList.add('con-video'); nota.hidden=false; }); });
+    /* quando gira il video la dicitura dice chi c'è: sono scene d'esempio, con persone che non sono clienti */
+    minis.forEach(function(v){ v.preload='auto'; v.addEventListener('playing',function(){ var th=v.parentNode, es=th.querySelector('.es'); th.classList.add('con-video'); if(es) es.textContent="Scene d'esempio, non sono nostri clienti"; nota.hidden=false; }); });
     btn.addEventListener('click',function(){ fermati=!fermati; aggiorna(); });
     if('IntersectionObserver' in window){
       new IntersectionObserver(function(es){ visibili=es[0].isIntersecting; aggiorna(); },{threshold:.2}).observe(document.querySelector('.porte-n'));
@@ -120,15 +124,16 @@
     var nc0=navigator.connection, salta=menoMoto || (nc0 && nc0.saveData) || /[?&]film=no/.test(location.search);
     if(salta) avviaMini();
     else {
-      var oriz=pc(), serie=oriz?'orizzontale':'verticale', d=box.querySelector('.didas'), dt=d.querySelector('.dt'), b=d.querySelector('.ferma');
+      /* la serie orizzontale anche sul telefono girato; pc() resta solo per i video piccoli, che sul telefono non partono */
+      var oriz=matchMedia('(min-width:56rem), (orientation:landscape)').matches, serie=oriz?'orizzontale':'verticale', d=box.querySelector('.didas'), dt=d.querySelector('.dt'), b=d.querySelector('.ferma');
       var v=document.createElement('video'), finito=false, fermate=0, attesa=null;
       v.className='film'; v.muted=true; v.playsInline=true; v.setAttribute('playsinline',''); v.setAttribute('aria-hidden','true');
-      v.setAttribute('disablepictureinpicture',''); v.tabIndex=-1; v.poster='film/inizio-'+serie+'-v7.webp';
+      v.setAttribute('disablepictureinpicture',''); v.tabIndex=-1;
       box.insertBefore(v,d);
-      d.classList.add('gira'); dt.textContent='Filmato illustrativo'; b.hidden=false;
+      v.addEventListener('playing',function(){ if(finito) return; v.classList.add('va'); d.classList.add('gira'); dt.firstChild.nodeValue='Filmato illustrativo '; b.hidden=false; },{once:true});
       var fine=function(){
         if(finito) return; finito=true; clearTimeout(attesa);
-        v.classList.add('via'); d.classList.remove('gira'); dt.textContent='Immagine illustrativa';
+        v.classList.add('via'); d.classList.remove('gira'); dt.firstChild.nodeValue='Immagine illustrativa ';
         /* se il fuoco era sul tasto (che sparisce), lo portiamo sul titolo: chi usa la tastiera non perde il segno */
         if(document.activeElement===b){ var h=document.querySelector('.cart h1'); h.setAttribute('tabindex','-1'); h.focus(); }
         b.hidden=true;
@@ -145,11 +150,11 @@
         attesa=setTimeout(function(){ if(v.readyState<3 && !v.paused) fine(); },2500); };
       v.addEventListener('waiting',aspetta); v.addEventListener('stalled',aspetta);
       v.addEventListener('playing',function(){ clearTimeout(attesa); });
-      setTimeout(function(){ if(v.currentTime<0.1) fine(); },7000);
+      setTimeout(function(){ if(v.currentTime<0.1) fine(); },3000);
       formato(v, oriz?1920:1080, oriz?1080:1920, function(av1){
         if(finito) return;
-        v.src='film/presentazione-'+serie+'-v7-media-'+(av1?'av1':'h264')+'.mp4'; v.preload='auto';
-        var p=v.play(); if(p && p.catch) p.catch(fine);
+        v.src='film/presentazione-'+serie+'-v7-media-'+(av1?'av1':'h264')+'.mp4'; v.preload='auto'; v.load();
+        v.addEventListener('canplaythrough',function(){ if(finito) return; var p=v.play(); if(p && p.catch) p.catch(fine); },{once:true});
       });
     }
   })();
