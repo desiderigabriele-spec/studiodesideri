@@ -144,7 +144,7 @@ def barra(qui):
 
 def pagina(nome, titolo, qui, corpo, classe='', extra=''):
     return f'''<!DOCTYPE html>
-<html lang="it" data-riquadri="2" data-barra="c" data-cint="blu" data-qui="{qui}">
+<html lang="it" data-riquadri="2" data-barra="c" data-cint="blu" data-scorri="piccola" data-qui="{qui}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

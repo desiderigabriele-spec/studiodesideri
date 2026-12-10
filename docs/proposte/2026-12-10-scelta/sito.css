@@ -207,6 +207,18 @@ body.menu-aperto{overflow:hidden}
 .quadrante:focus-visible,.cin:focus-visible{outline:3px solid var(--notte);outline-offset:4px}
 [data-cint="blu"] .cin:focus-visible{outline-color:var(--mattone)}
 @media (max-width:359px){ .cin .i{display:none} .cin{font-size:.8125rem} }
+/* quando scorri verso il basso (classe .giu, la mette sito.js) — tre modi da provare, ?scorri=piccola|sparisce|velo|ferma */
+[data-barra="c"] .barra{transition:transform .3s ease}
+.bc .cin,.bc .quadrante{transition:opacity .3s ease,transform .3s ease,visibility 0s}
+/* piccola: i cinturini si ritirano dentro il quadrante, il tondo resta (56 px, sempre toccabile) e si fa un po' trasparente */
+.cin[data-lato="imm"]{transform-origin:100% 50%} .cin[data-lato="pro"]{transform-origin:0 50%}
+[data-scorri="piccola"] .barra.giu .cin{opacity:0;transform:scaleX(.3);visibility:hidden;pointer-events:none;transition:opacity .25s ease,transform .3s ease,visibility 0s .3s}
+[data-scorri="piccola"] .barra.giu .quadrante{transform:scale(.78);opacity:.9}
+/* sparisce: tutto l'orologio scende sotto il bordo dello schermo */
+[data-scorri="sparisce"][data-barra="c"] .barra.su.giu{transform:translateY(140%)}
+/* velo: resta dov'è ma quasi trasparente */
+[data-scorri="velo"] .barra.giu .bc{opacity:.35}
+.bc{transition:opacity .3s ease}
 
 /* il foglio «Contatta lo studio» (barre B e C) */
 .foglio{position:fixed;inset:0;z-index:70;background:rgba(15,30,56,.5);display:flex;align-items:flex-end}
