@@ -216,8 +216,8 @@ HOME = f'''<section class="primo-c" aria-label="Benvenuto">
       </div>
       <div class="cart">
         <div class="cart-t">
-          <h1 class="ti"><span class="r1"><span>Geometri dal 1985</span> <span>a Lamporecchio.</span></span> <span class="r2">E oggi c'è l'agenzia immobiliare.</span></h1>
-          <p class="sf">Prima dell'annuncio, i geometri dello studio controllano le carte. Se trovano qualcosa da sistemare, lo sai all'inizio, non al rogito.</p>
+          <h1 class="ti"><span>Il geometra che ti segue,</span> <span>l'agenzia che ti affianca.</span></h1>
+          <p class="sf">Due servizi insieme, dalla tua parte, a Lamporecchio. Se vuoi vendere, ti aiutiamo a preparare prima le carte della casa. Decidi tu cosa ti serve.</p>
         </div>
         <div class="cc">
           <a class="c" href="immobiliare.html"><span class="k">Agenzia immobiliare</span><span class="v">Vendita e affitto {I_FRECCIA}</span></a>
@@ -388,7 +388,7 @@ def con_video(html, lato):
     return resto
 
 PAGINE = [
-    ('home.html', 'Geometri dal 1985 a Lamporecchio e agenzia immobiliare', '', HOME, 'home', '', TESTA_HOME),
+    ('home.html', 'Geometra e agenzia immobiliare a Lamporecchio', '', HOME, 'home', '', TESTA_HOME),
     ('immobiliare.html', 'Immobiliare', 'imm', testa_pagina('imm', 'Immobiliare') + con_video(IMM, 'imm'), 'parte'),
     ('progettazione.html', 'Progettazione', 'pro', testa_pagina('pro', 'Progettazione') + con_video(PRO, 'pro'), 'parte'),
     ('immobili.html', 'Immobili in vendita e in affitto', 'imm', IMMOBILI, 'immobili', '<script src="immobili.js"></script>'),
