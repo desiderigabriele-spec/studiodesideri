@@ -201,9 +201,13 @@ TESTA_HOME = '''
 (function(){try{var c=navigator.connection,n=performance.getEntriesByType('navigation')[0],r=n&&n.type==='reload',q=!!document.referrer&&new URL(document.referrer).origin===location.origin;
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(c&&c.saveData)&&!/[?&]film=no/.test(location.search)&&(r||!q))document.documentElement.classList.add('intro-on');}catch(e){}})();</script>'''
 
-PORTE = f'''<nav class="porte-n" aria-label="Le due parti dello studio">
-    <a class="po" href="immobiliare.html" data-lato="imm"><span class="th"><img src="img/d3-finestra-q.webp" alt="" width="600" height="600" loading="lazy">{mini('imm')}</span><span class="k">01 · Agenzia immobiliare</span><span class="t">Immobiliare</span><span class="d">Vendita e affitto, con lo studio tecnico accanto</span></a>
-    <a class="po" href="progettazione.html" data-lato="pro"><span class="th"><img src="img/c-tavolo-q.webp" alt="" width="600" height="600" loading="lazy">{mini('pro')}</span><span class="k">02 · Studio tecnico</span><span class="t">Progettazione</span><span class="d">Progetti, pratiche in Comune e Catasto</span></a>
+# sopra le porte, il segno per scorrere (richiesta del cliente, 10 dicembre notte): porta a «Chi siamo»
+SCORRI = f'''<a class="scorri" href="#chi-siamo"><span>Scorri</span>{ico('<path d="m6 9 6 6 6-6"/>')}</a>'''
+
+PORTE = f'''{SCORRI}
+  <nav class="porte-n" aria-label="Le due parti dello studio">
+    <a class="po" href="immobiliare.html" data-lato="imm"><span class="th"><img src="img/d3-finestra-q.webp" alt="" width="600" height="600" loading="lazy">{mini('imm')}</span><span class="k">01 · Agenzia immobiliare</span><span class="t">Immobiliare {I_FRECCIA}</span><span class="d">Vendita e affitto, con lo studio tecnico accanto</span></a>
+    <a class="po" href="progettazione.html" data-lato="pro"><span class="th"><img src="img/c-tavolo-q.webp" alt="" width="600" height="600" loading="lazy">{mini('pro')}</span><span class="k">02 · Studio tecnico</span><span class="t">Progettazione {I_FRECCIA}</span><span class="d">Progetti, pratiche in Comune e Catasto</span></a>
     <p class="mini-n" hidden><button type="button" class="mini-f" aria-label="Ferma i video dei riquadri"><span class="ic" aria-hidden="true"></span></button></p>
   </nav>'''
 

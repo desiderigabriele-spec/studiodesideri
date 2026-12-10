@@ -485,7 +485,10 @@ body.oggi .filtri,body.oggi .apri-filtri,body.oggi .ordina,body.oggi .attivi{dis
    3. alla fine la tavola si ristringe, la cornice si disegna (la «display» che torna fa ripartire le animazioni qui sopra),
       salgono titolo, sottotitolo e i due tasti; in alto a destra «Rivedi il video».
    Con «riduci movimento», il risparmio dati o senza JavaScript: niente logo e niente filmato, subito la tavola finita. */
-[data-apertura] .primo-c .tav{min-height:calc(100svh - var(--testata));max-height:none;transition:padding .7s cubic-bezier(.3,.7,.2,1)}
+/* alla fine la tavola si accorcia quanto basta perché sotto si vedano il segno «Scorri» e i due riquadri (richiesta del cliente, 10 dicembre notte).
+   --sotto lo misura sito.js (altezza vera di segno e riquadri); il numero qui è solo la riserva se lo script non c'è */
+[data-apertura] .primo-c .tav{min-height:max(24rem,calc(100svh - var(--testata) - var(--sotto,12rem)));max-height:none;transition:padding .7s cubic-bezier(.3,.7,.2,1),min-height .7s cubic-bezier(.3,.7,.2,1)}
+.primo-c.attesa .tav{min-height:calc(100svh - var(--testata))}
 [data-apertura] .primo-c .cart{transition:opacity .9s ease .35s,transform .9s ease .35s}
 .primo-c.attesa .tav{padding:0}
 .primo-c.attesa .sq,.primo-c.attesa .rivedi{display:none}
@@ -528,7 +531,27 @@ html.intro-on .intro-logo{display:block}
 /* solo opacità: i pezzi del logo hanno già una «transform» loro, che la CSS cancellerebbe */
 @keyframes appare{from{opacity:0}to{opacity:1}}
 
+/* il segno per scorrere, sopra i riquadri */
+.scorri{display:flex;align-items:center;justify-content:center;gap:.35rem;min-height:44px;background:#fff;color:var(--ardesia);font:600 .75rem/1 var(--testo);letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.scorri svg{width:18px;height:18px;color:var(--mattone)}
+.scorri:hover{color:var(--notte)}
+.scorri:focus-visible{outline:3px solid var(--mattone);outline-offset:-3px}
+@media (prefers-reduced-motion: no-preference){ .scorri svg{animation:giu-giu 1.8s ease-in-out infinite} .primo-c.attesa .scorri svg{animation:none} }
+@keyframes giu-giu{0%,60%,100%{transform:none}30%{transform:translateY(4px)}}
+.po .t .fr{display:inline-block;width:.7em;height:.7em;vertical-align:.05em;margin-left:.15em;color:var(--mattone);transition:transform .2s}
+.po:hover .t .fr{transform:translateX(4px)}
+/* sul telefono i due riquadri sono due pulsanti: carta bianca con il bordo, foto bassa, il nome con la freccia */
+@media (max-width:55.99rem){
+  [data-apertura] .porte-n{gap:.6rem;padding:0 8px 12px 16px;border-top:0}
+  [data-apertura] .po,[data-apertura] .po+.po{padding:.45rem .45rem .6rem;border:1px solid var(--notte);border-radius:4px;box-shadow:0 4px 12px rgba(15,30,56,.12)}
+  [data-apertura] .po .th{aspect-ratio:2/1;margin-bottom:.4rem}
+  [data-apertura] .po .k,[data-apertura] .po .d{display:none}
+  [data-apertura] .po .t{font-size:1.3rem}
+}
+
 @media (min-width:56rem){
+  [data-apertura] .primo-c .tav{min-height:max(30rem,calc(100svh - var(--testata) - var(--sotto,12.5rem)))}
+  .primo-c.attesa .tav{min-height:calc(100svh - var(--testata))}
   .tasti{padding:0 2rem 1.8rem;gap:.75rem}
   .tasti a{min-height:56px;font-size:1.0625rem}
   .rivedi{top:1rem;right:1rem}
