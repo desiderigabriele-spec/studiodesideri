@@ -479,17 +479,56 @@ body.oggi .filtri,body.oggi .apri-filtri,body.oggi .ordina,body.oggi .attivi{dis
   .cart-p .intro{font-size:1.125rem}
 }
 
-/* ---------- prove dell'apertura (10 dicembre sera): pagine prova-1/2/3.html, la home vera non cambia ----------
-   tutto schermo: la tavola riempie lo schermo sotto la testata (nella prova 3 lascia il posto alle due porte);
-   mentre gira il filmato le scritte non ci sono, poi salgono piano (0,9 s). Con «riduci movimento» non c'è il filmato, quindi niente attesa. */
-[data-apertura] .primo-c .tav{min-height:calc(100svh - var(--testata));max-height:none}
-[data-apertura="3"] .primo-c .tav{min-height:max(26rem,calc(100svh - var(--testata) - var(--ph3,13.5rem)))}
-[data-apertura="3"] .primo-c{--ph3:calc(16.5rem + var(--barra,5.75rem))}
-[data-apertura] .primo-c .cart{transition:opacity .9s ease,transform .9s ease}
-[data-apertura] .primo-c.attesa .cart{opacity:0;transform:translateY(14px);pointer-events:none}
-.cc.solo .c{flex-direction:row;align-items:center;justify-content:center;gap:.5rem;font-weight:600;border-bottom:0}
-@media (min-width:56rem){
-  [data-apertura] .primo-c .tav{min-height:calc(100svh - var(--testata))}
-  [data-apertura="3"] .primo-c .tav{min-height:max(30rem,calc(100svh - var(--testata) - var(--ph)))}
-}
+/* ---------- l'apertura della home (scelta dal cliente il 10 dicembre sera: prova 2 con le correzioni) ----------
+   1. il logo si disegna al centro, su bianco, poi va nella testata (.intro-logo, lo muove sito.js);
+   2. il filmato a tutto schermo: niente margine, niente cornice, niente scritte (.attesa);
+   3. alla fine la tavola si ristringe, la cornice si disegna (la «display» che torna fa ripartire le animazioni qui sopra),
+      salgono titolo, sottotitolo e i due tasti; in alto a destra «Rivedi il video».
+   Con «riduci movimento», il risparmio dati o senza JavaScript: niente logo e niente filmato, subito la tavola finita. */
+[data-apertura] .primo-c .tav{min-height:calc(100svh - var(--testata));max-height:none;transition:padding .7s cubic-bezier(.3,.7,.2,1)}
+[data-apertura] .primo-c .cart{transition:opacity .9s ease .35s,transform .9s ease .35s}
+.primo-c.attesa .tav{padding:0}
+.primo-c.attesa .sq,.primo-c.attesa .rivedi{display:none}
+.primo-c.attesa .cart{opacity:0;transform:translateY(14px);pointer-events:none;transition:none}
 
+/* i due tasti sopra la foto: staccati dai bordi, con l'ombra, perché si capisca che si toccano */
+.tasti{position:relative;display:flex;flex-wrap:wrap;gap:.6rem;padding:0 1.1rem 1.1rem;text-shadow:none}
+.tasti a{flex:1 1 12rem;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:52px;margin:0;padding:.7rem 1rem;border-radius:4px;font:600 1rem/1.2 var(--testo);text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.tasti .wa{background:#fff;color:var(--notte)}
+.tasti .wa:hover{background:var(--crema)}
+.tasti svg{width:20px;height:20px;flex:none}
+.tasti a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* «Rivedi il video»: in alto a destra, dentro la cornice */
+.rivedi{position:absolute;z-index:5;top:.6rem;right:.6rem;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.45rem .85rem;border:0;border-radius:4px;background:rgba(255,255,255,.94);color:var(--notte);font:600 .875rem/1.2 var(--testo);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.rivedi:hover{background:#fff}
+.rivedi svg{width:18px;height:18px;flex:none}
+.rivedi:focus-visible{outline:3px solid var(--mattone);outline-offset:2px}
+@media (prefers-reduced-motion: no-preference){ .rivedi:not([hidden]){animation:compare .6s 1s ease both} }
+
+/* il logo al centro, su bianco: prima le linee (terra, tetto, comignolo), poi le parole */
+.intro-logo{position:fixed;inset:0;z-index:80;background:#fff;transition:background-color .6s ease}
+.intro-logo .il{position:absolute;left:0;top:0;transform-origin:0 0}
+.intro-logo svg{display:block;width:100%;height:auto;overflow:visible}
+.intro-logo polyline{stroke-dasharray:1;stroke-dashoffset:1;animation:penna .8s cubic-bezier(.4,0,.2,1) forwards}
+.intro-logo .l-terra{animation-delay:.15s}
+.intro-logo .l-tetto{animation-delay:.45s}
+.intro-logo .l-comignolo{animation-duration:.35s;animation-delay:1.1s}
+.intro-logo path{animation:appare .6s ease forwards}
+.intro-logo .l-nome{animation-delay:.6s}
+.intro-logo .l-studio{animation-delay:.95s}
+.intro-logo .l-data{animation-delay:1.25s}
+.intro-logo .l-riga{animation-delay:1.35s}
+.intro-logo.vola{background-color:rgba(255,255,255,0)}
+.intro-logo.vola .il{transition:transform .7s cubic-bezier(.6,0,.2,1)}
+html.intro-on .marchio img{visibility:hidden}
+html.intro-on .intro-logo{display:block}
+@keyframes penna{to{stroke-dashoffset:0}}
+/* solo opacità: i pezzi del logo hanno già una «transform» loro, che la CSS cancellerebbe */
+@keyframes appare{from{opacity:0}to{opacity:1}}
+
+@media (min-width:56rem){
+  .tasti{padding:0 2rem 1.8rem;gap:.75rem}
+  .tasti a{min-height:56px;font-size:1.0625rem}
+  .rivedi{top:1rem;right:1rem}
+}

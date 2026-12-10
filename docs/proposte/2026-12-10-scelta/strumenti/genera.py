@@ -143,7 +143,7 @@ def barra(qui):
 
 def pagina(nome, titolo, qui, corpo, classe='', extra='', testa=''):
     return f'''<!DOCTYPE html>
-<html lang="it" data-riquadri="2" data-barra="c" data-cint="bianco" data-scorri="piccola" data-qui="{qui}">
+<html lang="it"{' data-apertura="2"' if nome == 'home.html' else ''} data-riquadri="2" data-barra="c" data-cint="bianco" data-scorri="piccola" data-qui="{qui}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -196,7 +196,10 @@ def squadra(colonne=8, righe=4):
 I_WA = ico('<path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6Z"/><path d="M9 10.5c.5 2 2 3.6 4.3 4.2"/>')
 
 # il filmato d'apertura parte dentro la foto: sito.js lo crea solo se serve (non per chi ha chiesto meno movimento o il risparmio dati)
-TESTA_HOME = ''
+TESTA_HOME = '''
+<script>/* decide subito se parte il logo, così la pagina finita non si vede per un attimo prima del bianco. Stesse regole di sito.js */
+(function(){try{var c=navigator.connection,n=performance.getEntriesByType('navigation')[0],r=n&&n.type==='reload',q=!!document.referrer&&new URL(document.referrer).origin===location.origin;
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(c&&c.saveData)&&!/[?&]film=no/.test(location.search)&&(r||!q))document.documentElement.classList.add('intro-on');}catch(e){}})();</script>'''
 
 PORTE = f'''<nav class="porte-n" aria-label="Le due parti dello studio">
     <a class="po" href="immobiliare.html" data-lato="imm"><span class="th"><img src="img/d3-finestra-q.webp" alt="" width="600" height="600" loading="lazy">{mini('imm')}</span><span class="k">01 · Agenzia immobiliare</span><span class="t">Immobiliare</span><span class="d">Vendita e affitto, con lo studio tecnico accanto</span></a>
@@ -204,26 +207,43 @@ PORTE = f'''<nav class="porte-n" aria-label="Le due parti dello studio">
     <p class="mini-n" hidden><button type="button" class="mini-f" aria-label="Ferma i video dei riquadri"><span class="ic" aria-hidden="true"></span></button></p>
   </nav>'''
 
+# Apertura scelta dal cliente il 10 dicembre 2026, sera (prova 2 «Titolo e contatti», con le sue correzioni):
+# 1. il logo dello studio si disegna al centro su fondo bianco, poi va al suo posto nella testata;
+# 2. il filmato a tutto schermo, senza cornice;
+# 3. alla fine la tavola si disegna (cornice e segni), compaiono titolo, sottotitolo e i due tasti sopra la foto,
+#    staccati dai bordi; in alto a destra «Rivedi il video».
+# Il logo è lo stesso file della testata (logo/logo-per-fondi-chiari.svg): qui ogni pezzo ha un nome, per animarlo.
+def logo_intro():
+    import re as _re
+    svg = (QUI / 'logo' / 'logo-per-fondi-chiari.svg').read_text(encoding='utf-8')
+    nomi = iter(['studio', 'nome', 'tetto', 'terra', 'comignolo', 'data', 'riga'])
+    svg = _re.sub(r'<(path|polyline) ', lambda m: f'<{m.group(1)} class="l-{next(nomi)}" ' + ('pathLength="1" ' if m.group(1) == 'polyline' else ''), svg)
+    svg = svg.replace(' role="img" aria-label="Studio Desideri"', ' aria-hidden="true" focusable="false"', 1)
+    return svg.strip()
+
+INTRO = f'<div class="intro-logo" id="intro" hidden><div class="il">{logo_intro()}</div></div>'
+I_RIVEDI = ico('<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v4.2h4.2"/>')
+
 # il titolo del 10 dicembre sera: la struttura è del cliente («geometri dal 1985 a Lamporecchio e poi sotto qualcosa inerente
 # all'agenzia e un sottotitolo»); le parole e le alternative sono in proposte/2026-12-10-cartiglio/.
 # Sul telefono girato (orizzontale) si usa la foto orizzontale: quella verticale mostrerebbe solo pavimento e divano.
-HOME = f'''<section class="primo-c" aria-label="Benvenuto">
+HOME = f'''{INTRO}
+<section class="primo-c" aria-label="Benvenuto">
   <div class="tav">
     <div class="tav-in">
       <div class="tav-m" data-film>
         <picture><source media="(min-width:56rem), (orientation:landscape)" srcset="film/fine-orizzontale-v7.webp"><img src="film/fine-verticale-v7.webp" alt="" width="1080" height="1920" fetchpriority="high"></picture>
         <p class="didas"><button type="button" class="ferma" hidden aria-label="Ferma il filmato"><span class="ic" aria-hidden="true"></span></button></p>
       </div>
+      <button type="button" class="rivedi" hidden>{I_RIVEDI}<span>Rivedi il video</span></button>
       <div class="cart">
         <div class="cart-t">
           <h1 class="ti"><span>Il geometra che ti segue</span> <span>e l'agenzia che ti affianca.</span></h1>
           <p class="sf">Due servizi insieme, dalla tua parte, a Lamporecchio. Se vuoi vendere, ti aiutiamo a preparare prima le carte della casa. Decidi tu cosa ti serve.</p>
         </div>
-        <div class="cc">
-          <a class="c" href="immobiliare.html"><span class="k">Agenzia immobiliare</span><span class="v">Vendita e affitto {I_FRECCIA}</span></a>
-          <a class="c" href="progettazione.html"><span class="k">Studio tecnico</span><span class="v">Progetti, pratiche, Catasto {I_FRECCIA}</span></a>
-          <a class="c wa" href="#contatti">{I_WA}<span>Scrivi su WhatsApp</span></a>
-          <a class="c btn" href="#contatti">{TEL}<span data-chiama>Chiama lo studio</span></a>
+        <div class="tasti">
+          <a class="wa" href="#contatti">{I_WA}<span>Scrivi su WhatsApp</span></a>
+          <a class="btn" href="#contatti">{TEL}<span data-chiama>Chiama lo studio</span></a>
         </div>
       </div>
     </div>
@@ -397,20 +417,11 @@ for f, t, q, corpo, cl, *x in PAGINE:
     (QUI / f).write_text(pagina(f, t, q, corpo, cl, *x), encoding='utf-8')
     print('scritto', f)
 
-# ------------------------------------------------------------ prove dell'apertura (10 dicembre sera, richiesta del cliente)
-# La home a tutto schermo con il filmato; le scritte compaiono quando il filmato finisce; via le quattro caselle bianche,
-# che ripetevano le due porte. Tre prove, la home vera non cambia finché il cliente non sceglie.
-#   1 «Solo il titolo»     titolo e sottotitolo, nient'altro (per chiamare: barra in basso sul telefono, «Chiama» in testata)
-#   2 «Titolo e contatti»  sotto il titolo restano solo WhatsApp e «Chiama lo studio»
-#   3 «Porte nel quadro»   solo il titolo, e la tavola si accorcia quanto basta perché le due porte si vedano già nella prima schermata
-html_home = (QUI / 'home.html').read_text(encoding='utf-8')
-cc = re.search(r'\n        <div class="cc">.*?\n        </div>', html_home, re.S)
-assert cc
-contatti = ('\n        <div class="cc solo">\n          <a class="c wa" href="#contatti">' + I_WA + '<span>Scrivi su WhatsApp</span></a>'
-            '\n          <a class="c btn" href="#contatti">' + TEL + '<span data-chiama>Chiama lo studio</span></a>\n        </div>')
-for n, nome, blocco in (('1', 'solo il titolo', ''), ('2', 'titolo e contatti', contatti), ('3', 'porte nel quadro', '')):
-    h = html_home[:cc.start()] + blocco + html_home[cc.end():]
-    h = h.replace('<html lang="it"', f'<html lang="it" data-apertura="{n}"', 1)
-    h = h.replace('<title>', f'<title>Prova {n}, {nome} · ', 1)
-    (QUI / f'prova-{n}.html').write_text(h, encoding='utf-8')
-    print('scritto', f'prova-{n}.html')
+# ------------------------------------------------------------ prove dell'apertura (10 dicembre sera)
+# Il cliente ha scelto la prova 2, con correzioni: ora è la home. Le tre pagine di prova restano solo come rimando,
+# perché la proposta 2026-12-10-apertura-prove ci punta.
+for n in '123':
+    (QUI / f'prova-{n}.html').write_text('<!DOCTYPE html>\n<html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+        '<meta http-equiv="refresh" content="0; url=home.html"><title>Studio Desideri</title></head>'
+        '<body><p><a href="home.html">La prova scelta ora è la home</a></p></body></html>\n', encoding='utf-8')
+    print('scritto', f'prova-{n}.html (rimando)')
