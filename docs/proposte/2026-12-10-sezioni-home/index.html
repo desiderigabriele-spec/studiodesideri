@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Studio Desideri · le sezioni della home</title>
+<!-- Proposta del 10 dicembre 2026, notte. Pagina scritta da zero, niente librerie. Caratteri Playfair Display e Raleway (SIL OFL 1.1). -->
+<style>
+@font-face{font-family:'Playfair Display';font-weight:500;font-display:swap;src:url(fonts/playfair-display-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Raleway';font-weight:400;font-display:swap;src:url(fonts/raleway-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Raleway';font-weight:600;font-display:swap;src:url(fonts/raleway-latin-600-normal.woff2) format('woff2')}
+:root{color-scheme:light;--notte:#0F1E38;--mattone:#B8432F;--cotto:#E3866C;--crema:#F3EEE4;--ardesia:#4A5568;--filo:#D5D9E0;--giallo:#F2C230}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font:400 17px/1.6 'Raleway',system-ui,sans-serif;color:var(--notte);background:#fff;-webkit-text-size-adjust:100%;overflow-x:clip}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(2rem,1.4rem + 2.6vw,3.2rem);margin-top:.6rem}
+h2{font-size:clamp(1.6rem,1.3rem + 1.4vw,2.2rem);margin-top:3.5rem;padding-top:1.4rem;border-top:2px solid var(--notte)}
+h3{font-size:1.35rem}
+p{margin:.8rem 0 0;max-width:42rem}
+a{color:var(--notte)}
+a:focus-visible{outline:3px solid var(--mattone);outline-offset:3px}
+.col{max-width:72rem;margin:0 auto;padding:2rem clamp(1rem,4vw,3rem) 4rem}
+.k{font:600 .75rem/1.3 'Raleway',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ardesia)}
+ul.p{padding-left:1.1rem;max-width:44rem}
+ul.p li{margin-top:.5rem}
+.prova{margin-top:1.4rem;border:2px solid var(--notte);padding:clamp(1rem,3vw,1.6rem)}
+.prova.cons{border-color:var(--mattone);box-shadow:6px 6px 0 var(--cotto)}
+.badge{display:inline-block;background:var(--mattone);color:#fff;font-weight:600;font-size:.8rem;padding:.15rem .55rem;margin-left:.4rem;vertical-align:middle}
+.scatti{display:grid;gap:.8rem;margin-top:1.1rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.scatti.pc{grid-template-columns:1fr}
+@media (min-width:52rem){.scatti{grid-template-columns:repeat(4,minmax(0,1fr))}.scatti.pc{grid-template-columns:1fr 1fr}}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--filo)}
+figcaption{font-size:.85rem;color:var(--ardesia);margin-top:.3rem}
+.apri{display:inline-flex;align-items:center;min-height:48px;padding:0 1.1rem;margin-top:1rem;background:var(--mattone);color:#fff;font-weight:600;text-decoration:none}
+.apri:hover{background:#a03a28}
+table{border-collapse:collapse;width:100%;margin-top:1rem;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:.55rem .6rem;border-bottom:1px solid var(--filo)}
+th{font-weight:600;border-bottom:2px solid var(--notte)}
+.tab{overflow-x:auto}
+.dom{background:var(--crema);padding:1.2rem 1.4rem;margin-top:1.2rem}
+.dom ol{margin:.4rem 0 0;padding-left:1.2rem}
+.dom li{margin-top:.5rem}
+</style>
+<style>
+.mappa{display:grid;gap:.5rem;margin-top:1.2rem;max-width:30rem}
+.bl{display:grid;grid-template-columns:2.2rem 1fr auto;align-items:center;gap:.7rem;border:2px solid var(--notte);padding:.6rem .8rem;background:#fff}
+.bl .n{font:500 1.4rem/1 'Playfair Display',serif;color:var(--mattone)}
+.bl b{display:block;font-weight:600}
+.bl small{display:block;color:var(--ardesia);font-size:.85rem;line-height:1.35}
+.st{font:600 .7rem/1.2 'Raleway',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:.25rem .45rem;white-space:nowrap}
+.st.ok{background:#E3F1E6;color:#1E5631}
+.st.ma{background:var(--giallo);color:var(--notte)}
+.bl.primo{background:var(--notte);color:#fff;border-color:var(--notte)}
+.bl.primo .n{color:var(--cotto)}.bl.primo small{color:#D3DBE8}
+.sez{margin-top:1.6rem;border-top:1px solid var(--filo);padding-top:1.2rem}
+.sez h3{display:flex;gap:.6rem;align-items:baseline}
+.sez h3 .n{color:var(--mattone)}
+.sez dl{margin:.6rem 0 0;display:grid;grid-template-columns:minmax(7rem,10rem) 1fr;gap:.35rem 1rem;max-width:52rem}
+.sez dt{font-weight:600;color:var(--ardesia);font-size:.9rem}
+.sez dd{margin:0}
+@media (max-width:36rem){.sez dl{grid-template-columns:1fr}.sez dt{margin-top:.4rem}}
+.fonti li{margin-top:.45rem;font-size:.95rem}
+</style>
+</head>
+<body>
+<main class="col">
+<p class="k">Proposta · 10 dicembre 2026, notte</p>
+<h1>Cosa mettere nella home, dopo la prima schermata.</h1>
+<p>Mi hai chiesto sezioni sensate, non a caso. Ho riletto la nostra strategia (i dubbi di chi vende e di chi compra) e le ricerche già fatte, e ho letto studi esterni su come si guardano le home e su come si sceglie un'agenzia. Ogni sezione qui sotto risponde a un dubbio preciso, e ha la sua fonte.</p>
+<p><b>La regola che decide l'ordine.</b> Dopo la prima schermata l'attenzione cala molto: in uno studio di NN/g il 57% del tempo va alla prima schermata e il 17% alla seconda, il resto si sparpaglia più in basso (<a href="https://www.nngroup.com/articles/scrolling-and-attention/">NN/g, «Scrolling and Attention» (2018)</a>). Quindi subito dopo va la cosa che vi distingue, poi gli esempi concreti, poi le prove di fiducia, in fondo le cose pratiche. Per chiamare c'è sempre la barra in basso.</p>
+
+<h2>La mappa</h2>
+<p>In giallo le sezioni che hanno bisogno di materiale vostro. Finché non arriva, non le metto finte: o restano nascoste, o restano con la scritta «esempio».</p>
+<div class="mappa"><div class="bl primo"><span class="n">0</span><span><b>Prima schermata</b><small>Logo, video, titolo, tasti, Scorri, Immobiliare e Progettazione</small></span><span class="st ok">fatta</span></div><div class="bl"><span class="n">1</span><span><b>Le carte della casa, se le vuoi</b><small>È l'attuale «La differenza», portata subito dopo la prima schermata.</small></span><span class="st ma">serve materiale</span></div><div class="bl"><span class="n">2</span><span><b>Case in vendita e in affitto</b><small>Nuova in home (oggi c'è solo la pagina Immobili).</small></span><span class="st ma">serve materiale</span></div><div class="bl"><span class="n">3</span><span><b>Lavori dello studio, e dove</b><small>Nuova.</small></span><span class="st ma">serve materiale</span></div><div class="bl"><span class="n">4</span><span><b>Chi c'è</b><small>Prende il posto dell'attuale «Chi siamo».</small></span><span class="st ma">serve materiale</span></div><div class="bl"><span class="n">5</span><span><b>Cosa dicono i clienti</b><small>Nuova.</small></span><span class="st ma">serve materiale</span></div><div class="bl"><span class="n">6</span><span><b>Per quello che non facciamo noi</b><small>È l'attuale «La rete», più corta.</small></span><span class="st ma">serve materiale</span></div><div class="bl"><span class="n">7</span><span><b>Quanto tempo, quanto costa</b><small>Nuova: 3 o 4 domande frequenti.</small></span><span class="st ma">serve materiale</span></div><div class="bl"><span class="n">8</span><span><b>Contatti</b><small>Come adesso.</small></span><span class="st ok">c'è già</span></div></div>
+
+<h2>Cosa tolgo o sposto</h2>
+<ul class="p">
+<li><b>Tolgo «Cosa facciamo» (Due parti, un solo studio).</b> Ripete i due pulsanti Immobiliare e Progettazione che ora stanno già nella prima schermata, e il menu. NN/g cita proprio le «categorie generiche» in home come esempio da evitare (<a href="https://www.nngroup.com/articles/homepage-design-principles/">NN/g, «Homepage Design: 5 Fundamental Principles» (2024)</a>).</li>
+<li><b>Sposto la storia 1985 → oggi nella pagina «Lo studio».</b> In home, «1985» vicino a «Oggi … agenzia» rischia di far sembrare l'agenzia attiva dal 1985, e la legge chiede di non farlo (nostra ricerca 01, regole).</li>
+<li><b>Porto «Le carte» subito dopo la prima schermata,</b> con le tre righe che la rendono un aiuto e non un obbligo.</li>
+<li><b>Accorcio «La rete».</b> Sette mestieri senza nomi non dicono niente: restano solo quelli con un nome vero.</li>
+</ul>
+
+<h2>Le sezioni, una per una</h2>
+<section class="sez"><h3><span class="n">1.</span> Le carte della casa, se le vuoi</h3><dl>
+<dt>A cosa serve</dt><dd>Toglie il dubbio «e se al rogito esce un problema?». È la cosa che vi distingue: gli altri dicono di controllare, nessuno lo fa vedere casa per casa.</dd><dt>Cosa c'è dentro</dt><dd>La scheda d'esempio (controllato, da sistemare, non controllato), detta come un aiuto che scegli tu, e il tasto «Fai controllare la tua casa». Tre righe chiare: la scheda è tua; il controllo ha un prezzo suo, staccato dalla vendita; non devi decidere subito.</dd><dt>Cosa mi serve</dt><dd>Le voci vere della scheda; una scheda vera con il permesso del proprietario; il parere del Collegio dei geometri. Finché mancano resta la scritta «esempio».</dd><dt>Perché</dt><dd><a href="https://www.tecnoborsa.com/wp-content/uploads/2024/09/Tecnoborsa_famiglie_italiane_mercato_immobiliare_2024_interm_valut_CS.pdf">Tecnoborsa, indagine 2024 sulle famiglie italiane e il mercato immobiliare</a>: il 44,9% di chi ha comprato con un'agenzia avrebbe voluto una attestazione della regolarità delle carte; tra i venditori poco soddisfatti, il 42,9% avrebbe voluto aiuto per sistemare le irregolarità prima di vendere. <a href="https://fimaa.it/agenti-immobiliari-il-42-degli-operatori-ritiene-fondamentale-una-laurea-ad-hoc/">Fimaa-Nomisma (2019)</a> e la nostra ricerca 03: la cosa più riconosciuta a un agente è semplificare le pratiche.</dd></dl></section><section class="sez"><h3><span class="n">2.</span> Case in vendita e in affitto</h3><dl>
+<dt>A cosa serve</dt><dd>Mostra esempi veri invece di categorie generiche: chi cerca casa vede subito cosa avete.</dd><dt>Cosa c'è dentro</dt><dd>Da 3 a 6 case in una griglia ferma (non un carosello che gira): foto vera, comune, prezzo, classe energetica, il bollino se ha la scheda. Sotto: «Vedi tutte le case» e «Te la cerchiamo noi».</dd><dt>Cosa mi serve</dt><dd>Annunci veri con foto e certificato energetico. Le case d'esempio vanno tolte. Se non c'è nessun annuncio, la sezione non si vede.</dd><dt>Perché</dt><dd><a href="https://www.nngroup.com/articles/homepage-design-principles/">NN/g, «Homepage Design: 5 Fundamental Principles» (2024)</a>: esempi concreti scelti valgono più di link generici. <a href="https://www.rirealtors.org/clientuploads/documents/NAR/Homebuyers_and_sellers_trend_2025.pdf">NAR, «2025 Profile of Home Buyers and Sellers» (dati USA)</a>: per chi compra le cose più utili sono le foto (81%) e le informazioni dettagliate (77%). <a href="https://www.nngroup.com/articles/designing-effective-carousels/">NN/g, «Carousel Usability» (rivisto 2026)</a>: i caroselli spesso vengono saltati.</dd></dl></section><section class="sez"><h3><span class="n">3.</span> Lavori dello studio, e dove</h3><dl>
+<dt>A cosa serve</dt><dd>Toglie i dubbi «siete bravi davvero?» e «lavorate anche fuori Lamporecchio?». Dà alla Progettazione lo stesso peso dell'agenzia.</dd><dt>Cosa c'è dentro</dt><dd>Tre lavori veri: cosa, in che comune, prima e dopo, anche foto di cantiere. Sotto, l'elenco dei comuni dove lo studio ha lavorato.</dd><dt>Cosa mi serve</dt><dd>Tre lavori con il permesso scritto dei clienti, le foto, l'elenco dei comuni.</dd><dt>Perché</dt><dd><a href="https://www.nngroup.com/articles/trustworthy-design/">NN/g, «Trustworthiness in Web Design: 4 Credibility Factors» (2016)</a>: chi offre servizi deve mostrare foto di tutte le fasi, non solo il risultato finale. <a href="https://www.tecnoborsa.com/wp-content/uploads/2024/09/Tecnoborsa_famiglie_italiane_mercato_immobiliare_2024_interm_valut_CS.pdf">Tecnoborsa, indagine 2024 sulle famiglie italiane e il mercato immobiliare</a>: il 26,3% dei venditori ha scelto un'agenzia della propria zona.</dd></dl></section><section class="sez"><h3><span class="n">4.</span> Chi c'è</h3><dl>
+<dt>A cosa serve</dt><dd>Toglie il dubbio «lo studio c'è ancora?». Fa vedere persone vere.</dd><dt>Cosa c'è dentro</dt><dd>Foto vere della sede e delle persone. Il geometra iscritto all'Albo, con nome e numero. L'agente immobiliare, con la sua iscrizione. Il fondatore come storia, senza nome. Due date separate: lo studio dal 1985, l'agenzia dal suo anno, così l'agenzia non sembra attiva dal 1985 (regola di legge, ricerca 01).</dd><dt>Cosa mi serve</dt><dd>Foto vere, non generate; nomi, numero d'Albo, iscrizione dell'agenzia, anno di apertura.</dd><dt>Perché</dt><dd><a href="https://www.rirealtors.org/clientuploads/documents/NAR/Homebuyers_and_sellers_trend_2025.pdf">NAR, «2025 Profile of Home Buyers and Sellers» (dati USA)</a>: chi vende sceglie l'agente prima di tutto per la reputazione (35%) e perché è onesto e affidabile (22%). Linee guida di Stanford sulla credibilità (nostra ricerca 06, psicologia): mostrare che dietro c'è un'organizzazione vera con persone vere.</dd></dl></section><section class="sez"><h3><span class="n">5.</span> Cosa dicono i clienti</h3><dl>
+<dt>A cosa serve</dt><dd>La prova più forte, se è vera e recente.</dd><dt>Cosa c'è dentro</dt><dd>Recensioni Google vere, con nome, paese e cosa è stato fatto, e il link al profilo. Si dice se parlano dello studio o dell'agenzia; si mostrano anche quelle da 4 stelle.</dd><dt>Cosa mi serve</dt><dd>Il profilo Google dello studio con le recensioni dei clienti. Senza recensioni la sezione non si vede.</dd><dt>Perché</dt><dd><a href="https://www.brightlocal.com/research/local-consumer-review-survey/">BrightLocal, «Local Consumer Review Survey 2026»</a>: il 97% legge le recensioni, il 74% guarda quelle degli ultimi tre mesi (dati USA). <a href="https://www.nngroup.com/articles/trustworthy-design/">NN/g, «Trustworthiness in Web Design: 4 Credibility Factors» (2016)</a>: ci si fida più delle recensioni su siti esterni, quindi il link a Google conta. <a href="https://support.google.com/business/answer/7091">Google, «Tips to improve your local ranking»</a>: le recensioni aiutano a comparire nelle ricerche in zona.</dd></dl></section><section class="sez"><h3><span class="n">6.</span> Per quello che non facciamo noi</h3><dl>
+<dt>A cosa serve</dt><dd>Chi vende o compra ha bisogno anche di notaio, impresa, tecnici: gli dici che non resta da solo.</dd><dt>Cosa c'è dentro</dt><dd>Solo le figure per cui c'è un nome vero. Niente compensi tra voi e loro nascosti.</dd><dt>Cosa mi serve</dt><dd>I nomi dei partner che hanno accettato.</dd><dt>Perché</dt><dd><a href="https://www.tecnoborsa.com/wp-content/uploads/2024/09/Tecnoborsa_famiglie_italiane_mercato_immobiliare_2024_interm_valut_CS.pdf">Tecnoborsa, indagine 2024 sulle famiglie italiane e il mercato immobiliare</a>: il 44,5% avrebbe voluto essere messo in contatto con tecnici e professionisti, il 38,4% con imprese edili.</dd></dl></section><section class="sez"><h3><span class="n">7.</span> Quanto tempo, quanto costa</h3><dl>
+<dt>A cosa serve</dt><dd>Toglie i dubbi su tempi, costi e provvigione, i primi che vengono in mente.</dd><dt>Cosa c'è dentro</dt><dd>Risposte corte. Se non volete pubblicare cifre, si spiega come si forma il prezzo e cosa dipende dagli uffici.</dd><dt>Cosa mi serve</dt><dd>Tempi tipici delle pratiche, fasce di prezzo o come si calcolano, la provvigione dell'agenzia.</dd><dt>Perché</dt><dd><a href="https://www.nngroup.com/articles/trustworthy-design/">NN/g, «Trustworthiness in Web Design: 4 Credibility Factors» (2016)</a>: i siti che nascondono i prezzi venivano scartati quasi subito.</dd></dl></section><section class="sez"><h3><span class="n">8.</span> Contatti</h3><dl>
+<dt>A cosa serve</dt><dd>Chiudere la pagina con la cosa da fare.</dd><dt>Cosa c'è dentro</dt><dd>Chiama e WhatsApp, e cosa succede dopo la prima telefonata.</dd><dt>Cosa mi serve</dt><dd>Numeri, orari, entro quanto rispondete.</dd><dt>Perché</dt><dd>Nostra ricerca 06 (psicologia, regola 10): dire cosa succede dopo il contatto toglie l'ultima paura.</dd></dl></section>
+
+<h2>Un altro ordine possibile</h2>
+<ul class="p">
+<li><b>Prima le case, poi le carte.</b> Va bene quando avrete molti annunci veri con foto. Oggi no: al lancio gli annunci saranno pochi, e chi compra spesso arriva dai portali direttamente sull'annuncio. Chi vende invece sceglie l'agenzia per reputazione, consiglio di amici e zona (<a href="https://www.tecnoborsa.com/wp-content/uploads/2024/09/Tecnoborsa_famiglie_italiane_mercato_immobiliare_2024_interm_valut_CS.pdf">Tecnoborsa, indagine 2024 sulle famiglie italiane e il mercato immobiliare</a>, <a href="https://www.rirealtors.org/clientuploads/documents/NAR/Homebuyers_and_sellers_trend_2025.pdf">NAR, «2025 Profile of Home Buyers and Sellers» (dati USA)</a>).</li>
+<li><b>Prima le persone e le recensioni.</b> Va bene quando avrete recensioni recenti e foto vere. Oggi mancano tutte e due.</li>
+</ul>
+<p><b>Consiglio l'ordine della mappa:</b> prima le carte, poi le case. È l'unica cosa che vi distingue davvero e regge anche con pochi annunci. Quando arriveranno tanti annunci e recensioni, si può cambiare.</p>
+
+<h2>Fonti</h2>
+<p>Lette per intero, cercando in modo generico (mai con il nome dello studio). NAR e BrightLocal sono dati degli Stati Uniti; Fimaa, Nomisma e NAR sono indagini fatte per associazioni di agenti. Le ricerche nostre sono in <code>docs/ricerca/</code> e <code>docs/STRATEGIA.md</code>.</p>
+<ul class="p fonti"><li><a href="https://www.nngroup.com/articles/scrolling-and-attention/">NN/g, «Scrolling and Attention» (2018)</a></li><li><a href="https://www.nngroup.com/articles/homepage-design-principles/">NN/g, «Homepage Design: 5 Fundamental Principles» (2024)</a></li><li><a href="https://www.nngroup.com/articles/trustworthy-design/">NN/g, «Trustworthiness in Web Design: 4 Credibility Factors» (2016)</a></li><li><a href="https://www.nngroup.com/articles/designing-effective-carousels/">NN/g, «Carousel Usability» (rivisto 2026)</a></li><li><a href="https://www.brightlocal.com/research/local-consumer-review-survey/">BrightLocal, «Local Consumer Review Survey 2026»</a></li><li><a href="https://www.rirealtors.org/clientuploads/documents/NAR/Homebuyers_and_sellers_trend_2025.pdf">NAR, «2025 Profile of Home Buyers and Sellers» (dati USA)</a></li><li><a href="https://www.tecnoborsa.com/wp-content/uploads/2024/09/Tecnoborsa_famiglie_italiane_mercato_immobiliare_2024_interm_valut_CS.pdf">Tecnoborsa, indagine 2024 sulle famiglie italiane e il mercato immobiliare</a></li><li><a href="https://fimaa.it/agenti-immobiliari-il-42-degli-operatori-ritiene-fondamentale-una-laurea-ad-hoc/">Fimaa-Nomisma (2019)</a></li><li><a href="https://support.google.com/business/answer/7091">Google, «Tips to improve your local ranking»</a></li></ul>
+
+<div class="dom">
+<h2 style="margin-top:0;border-top:0;padding-top:0">Cosa mi serve da te</h2>
+<ol>
+<li>Va bene l'ordine della mappa (prima le carte, poi le case)?</li>
+<li>Tolgo «Cosa facciamo» e sposto la storia 1985 → oggi nella pagina «Lo studio»?</li>
+<li>Quali di questi materiali puoi darmi, anche più avanti: foto vere dello studio e delle persone; tre lavori con il permesso dei clienti; l'elenco dei comuni; il profilo Google con le recensioni; gli annunci veri?</li>
+<li>Tempi e costi: volete pubblicare delle fasce di prezzo, o solo spiegare come si forma il prezzo?</li>
+</ol>
+</div>
+</main>
+</body>
+</html>
