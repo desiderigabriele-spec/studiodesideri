@@ -15,7 +15,7 @@ Le fa il cliente con Adobe Firefly; io le metto nel sito. Questo elenco sostitui
 
 ## Quelle che servono subito
 
-### 1 · D · Le chiavi sulla soglia → porta Immobiliare (`D-chiavi.jpg`)
+### 1 · D · Le chiavi sulla soglia → porta Immobiliare (`D-chiavi.jpg`) · **FATTA il 10 dicembre** (`img/d-chiavi-*.webp`)
 **Modello: Gemini 3 (Nano Banana Pro).** Se non ti convince: Flux 1.1 Ultra.
 ```
 Close-up of an old iron house key and a modern key on a brick-red leather key ring, resting on a worn stone threshold in front of a half-open arched wooden door of a Tuscan farmhouse. Warm golden light spills out from inside onto terracotta floor tiles. Shallow depth of field, keys in the upper center of the frame, the lower third calm and slightly darker. Palette of warm cream, brick red and deep navy shadows. Editorial, quiet, inviting, 50mm photography. No people, no hands, no text, no logos, no watermark.

@@ -241,3 +241,61 @@ body.menu-aperto{overflow:hidden}
 [data-riquadri="4"] .porta2 .foto-p .dc{font-size:.6875rem}
 /* sul telefono il cartellino giallo sta sopra l'etichetta: le faccio spazio */
 @media (max-width:47.99rem){[data-riquadri="4"] .porta2{padding-top:2.1rem}}
+
+/* foto D (le chiavi): porta Immobiliare nei riquadri 4, e anteprima dietro le porte nei riquadri 2 sul computer */
+[data-riquadri="4"] .porta2[data-lato="imm"]{--f-imm:url(img/d-chiavi-900.webp)}
+[data-riquadri="4"] .porta2[data-lato="imm"] .foto-p{background-position:62% 70%}
+.primo .antep{position:absolute;inset:0;opacity:0;transition:opacity .45s ease;background:center/cover no-repeat;pointer-events:none}
+@media (min-width:56rem) and (hover:hover){ [data-riquadri="2"] .primo .antep[data-lato="imm"]{background-image:url(img/d-chiavi-1600.webp);background-position:60% 65%} }
+[data-riquadri="2"] .primo.vede-imm .antep[data-lato="imm"]{opacity:1}
+@media (prefers-reduced-motion:reduce){ .primo .antep{transition:none} }
+
+/* pagina Immobiliare: la foto in testa */
+.testa-foto{margin:0;position:relative;height:clamp(13rem,42vw,26rem);overflow:hidden;background:var(--notte)}
+.testa-foto img{width:100%;height:100%;object-fit:cover;object-position:62% 68%;display:block}
+
+/* immobili: case d'esempio, contatore, filtri come sui portali */
+.esempi{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem 1rem;justify-content:space-between;background:var(--crema);border-left:3px solid var(--mattone);padding:.6rem 1rem;margin-bottom:.75rem;font-size:var(--t1)}
+.filtri-barra{flex-wrap:wrap}
+.filtri-barra .ordina select{min-height:44px;border:1px solid var(--notte);background:#fff;padding:0 .5rem;font:inherit;font-weight:600}
+.filtri-barra .conta{margin-left:auto}
+.n-filtri{font-weight:600}
+.pill small{font-size:.75rem;font-weight:400;color:var(--ardesia);margin-left:.15rem}
+.pill input:checked+span small{color:var(--crema)}
+.pill label.zero span{border-color:var(--filo);color:#7A8494}
+.pill label[hidden]{display:none}
+.altri{border-top:1px solid var(--filo);border-bottom:1px solid var(--filo)}
+.altri summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;font-weight:600;cursor:pointer;list-style:none}
+.altri summary::-webkit-details-marker{display:none}
+.altri summary::after{content:"+";font:500 1.4rem/1 var(--titoli);color:var(--mattone)}
+.altri[open] summary::after{content:"−"}
+.altri-in{display:grid;gap:1.05rem;padding-bottom:1rem}
+.spunta.forte span{font-weight:600}
+.filtri-piede{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+@media (max-width:55.99rem){ .filtri-piede{position:sticky;bottom:calc(-1.15rem - env(safe-area-inset-bottom,0px));background:#fff;margin:0 -1.15rem calc(-1.15rem - env(safe-area-inset-bottom,0px));padding:.75rem 1.15rem calc(.75rem + env(safe-area-inset-bottom,0px));border-top:1px solid var(--filo)} }
+@media (min-width:56rem){ .filtri [data-mostra]{display:none} .filtri{max-height:calc(100vh - var(--testata) - 5.5rem);overflow:auto} }
+.attivi{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-bottom:.9rem}
+.attivi:empty{display:none}
+.chip{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .8rem;border:1px solid var(--notte);background:var(--sup);font-weight:600;font-size:var(--t1)}
+.chip span[aria-hidden]{font-size:1.15rem;line-height:1;color:var(--mattone)}
+.vuoto-az{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center}
+.vuoto-az:empty{display:none}
+.altre-t{margin:1.5rem 0 .6rem}
+.casa .foto{position:relative}
+.casa .es{position:absolute;top:.5rem;left:.5rem;background:var(--notte);color:var(--crema);font-size:.6875rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.25rem .5rem}
+.casa .pr{font:500 var(--t4)/1.15 var(--titoli)}
+.casa .mqp{display:block;margin-top:.2rem;font:400 var(--t1)/1.2 var(--testo);color:var(--ardesia)}
+.casa .tp{font-weight:600}
+.casa .nn{font-size:var(--t1);color:var(--ardesia)}
+.casa .bollino.in-corso .segno{background:#fff;border:1.5px solid var(--notte)}
+.casa .bollino.in-corso .segno::after{display:none}
+@media (min-width:56rem){ .immobili .case{grid-template-columns:repeat(2,1fr)} }
+.avvisami{margin-top:2rem;padding:1.25rem;background:var(--notte);color:var(--crema);--et:var(--cotto)}
+.avvisami .mt{color:var(--cotto)}
+.avvisami .tit4{margin-top:.35rem}
+.avvisami .msg-t{margin-top:.9rem;font-size:var(--t1);color:#D3DBE8}
+.avvisami .msg{margin:.45rem 0 0;padding:.8rem 1rem;background:#fff;color:var(--notte);border-left:3px solid var(--mattone);font-size:var(--t1)}
+.avvisami .az{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.avvisami .btn-l{color:var(--crema);border-color:var(--crema)}
+body.oggi .filtri,body.oggi .apri-filtri,body.oggi .ordina,body.oggi .attivi{display:none!important}
+@media (min-width:56rem){ body.oggi .griglia-imm{grid-template-columns:1fr} }

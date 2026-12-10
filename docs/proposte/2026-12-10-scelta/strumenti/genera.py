@@ -23,6 +23,10 @@ I_FRECCIA = ico('<path d="M5 12h14M13 6l6 6-6 6"/>', 'fr')
 I_FILTRI = ico('<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>')
 I_X = ico('<path d="M6 6l12 12M18 6 6 18"/>')
 
+# tipi di immobile: dalle tipologie degli annunci di Lamporecchio su idealista.it (letti il 10 dicembre 2026)
+TIPI = [('app','Appartamento'),('terra','Terratetto o villetta a schiera'),('indip','Casa indipendente o villa'),('casale','Casale o rustico'),('terreno','Terreno'),('garage','Garage o magazzino'),('negozio','Negozio o ufficio')]
+OPZ_TIPI = '<option value="">Tutti</option>' + ''.join(f'<option value="{k}">{n}</option>' for k, n in TIPI)
+
 # ------------------------------------------------------------ testata: menu con le tendine (computer) e pulsante Menu (telefono)
 MEGA_IMM = f'''<div class="mega" id="mm-imm" data-lato="imm" hidden><div class="dentro mega-g">
   <form class="cerca" action="immobili.html" role="search" aria-label="Cerca un immobile">
@@ -31,10 +35,10 @@ MEGA_IMM = f'''<div class="mega" id="mm-imm" data-lato="imm" hidden><div class="
       <label><input type="radio" name="contratto" value="vendita" checked><span>In vendita</span></label>
       <label><input type="radio" name="contratto" value="affitto"><span>In affitto</span></label></fieldset>
     <div class="campi">
-      <label>Comune<select name="comune"><option>Tutti i comuni</option><option>Lamporecchio</option><option>Altri comuni: da confermare</option></select></label>
-      <label>Tipo<select name="tipo"><option>Tutti</option><option>Appartamento</option><option>Casa indipendente</option><option>Rustico o casale</option><option>Villa</option><option>Terreno</option><option>Negozio o ufficio</option></select></label>
-      <label>Prezzo fino a<select name="prezzo"><option>Qualsiasi</option><option>150.000 €</option><option>250.000 €</option><option>400.000 €</option></select></label>
-      <label>Locali<select name="locali"><option>Tutti</option><option>1</option><option>2</option><option>3</option><option>4 e più</option></select></label>
+      <label>Comune<select name="comune"><option value="">Tutti i comuni</option><option>Lamporecchio</option></select></label>
+      <label>Tipo<select name="tipo">{OPZ_TIPI}</select></label>
+      <label>Prezzo fino a<select name="a"><option value="">Qualsiasi</option><option value="150000">150.000 €</option><option value="200000">200.000 €</option><option value="300000">300.000 €</option><option value="400000">400.000 €</option></select></label>
+      <label>Locali almeno<select name="locmin"><option value="">Tutti</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5 e più</option></select></label>
     </div>
     <button class="btn" type="submit">Vedi gli immobili {I_FRECCIA}</button>
   </form>
@@ -131,9 +135,9 @@ def barra(qui):
   </div>
 </div>'''
 
-def pagina(nome, titolo, qui, corpo, classe=''):
+def pagina(nome, titolo, qui, corpo, classe='', extra=''):
     return f'''<!DOCTYPE html>
-<html lang="it" data-riquadri="1" data-barra="a" data-qui="{qui}">
+<html lang="it" data-riquadri="2" data-barra="a" data-qui="{qui}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -152,7 +156,7 @@ def pagina(nome, titolo, qui, corpo, classe=''):
 {C.CHIUSURA}
 </main>
 {barra(qui)}
-<script src="sito.js"></script>
+<script src="sito.js"></script>{extra}
 </body>
 </html>
 '''
@@ -161,7 +165,7 @@ def pagina(nome, titolo, qui, corpo, classe=''):
 PORTE = f'''<nav class="porte2" aria-label="Le due parti dello studio">
     <a class="porta2" href="immobiliare.html" data-lato="imm">
       <svg class="tetto" viewBox="0 0 120 44" aria-hidden="true"><path d="M3 34 L60 12 L117 34"/><path d="M84 21V8h9v10"/></svg>
-      <span class="foto-p" aria-hidden="true"><span class="dc">qui la foto D</span></span>
+      <span class="foto-p" aria-hidden="true"></span>
       <span class="k">01 · L'agenzia</span>
       <span class="t">Immobiliare</span>
       <span class="d">Vendita e affitto, con le carte controllate</span>
@@ -183,6 +187,7 @@ PORTE = f'''<nav class="porte2" aria-label="Le due parti dello studio">
 HOME = f'''<section class="primo" aria-label="Benvenuto">
   <div class="foto">
     <picture><source media="(min-width:56rem)" srcset="img/apertura-orizzontale.webp"><img src="img/apertura-verticale.webp" alt="" width="720" height="1280"></picture>
+    <span class="antep" data-lato="imm" aria-hidden="true"></span>
     <span class="film">Qui finisce il filmato</span>
     <div class="testo"><div class="dentro">
       <p class="et">Dal 1985 · Lamporecchio, Toscana</p>
@@ -201,9 +206,9 @@ HOME = f'''<section class="primo" aria-label="Benvenuto">
     <p class="intro" style="margin-top:1rem">Progettiamo case, mettiamo in regola le carte, seguiamo i cantieri. Con l'agenzia dello studio accompagniamo anche chi vende, compra o affitta.</p>
   </div>
   <ol class="anni">
-    <li><span class="a">1985</span><span><b>Nasce lo studio</b>Il fondatore apre lo studio di geometri a Lamporecchio. <span class="dc">da confermare</span></span></li>
+    <li><span class="a">1985</span><span><b>Nasce lo studio</b>Il fondatore apre lo studio di geometri a Lamporecchio. Da allora segue anche le compravendite di case. <span class="dc">la storia completa</span></span></li>
     <li><span class="a">Oggi</span><span><b>Progetti, pratiche, Catasto</b>Case nuove, ristrutturazioni, carte in regola, cantieri.</span></li>
-    <li><span class="a">Presto</span><span><b>Apre l'agenzia dello studio</b>Vendita e affitto, con le carte già controllate dai geometri. <span class="dc">data di apertura</span></span></li>
+    <li><span class="a">Presto</span><span><b>Apre l'agenzia dello studio</b>Con un'agente immobiliare abilitata: vendita e affitto, con le carte già controllate dai geometri. <span class="dc">data di apertura</span></span></li>
   </ol>
 </div></section>
 
@@ -258,6 +263,11 @@ IMM = IMM.replace('<p class="nota-p" style="margin-top:1rem"><span class="dc">qu
 PRO = parte(C.PRO, 'pro').replace('<section class="sez"><div class="dentro">\n  <p class="et">Quello che facciamo</p>', '<section class="sez" id="fare"><div class="dentro">\n  <p class="et">Quello che facciamo</p>', 1)
 
 # ------------------------------------------------------------ immobili in vendita e in affitto, con i filtri
+FOTO_IMM = """<figure class="testa-foto" data-lato="imm"><picture><source media="(min-width:56rem)" srcset="img/d-chiavi-1600.webp"><img src="img/d-chiavi-900.webp" alt="" width="900" height="502"></picture></figure>"""
+
+def pill(nome, voci, tipo='checkbox'):
+    return '<div class="pill">' + ''.join(f'<label><input type="{tipo}" name="{nome}" value="{v}"><span>{t}<small data-n></small></span></label>' for v, t in voci) + '</div>'
+
 IMMOBILI = f'''{testa_pagina('imm', 'Immobili')}
 <section class="sez testa-imm" data-lato="imm" style="padding-top:1.25rem"><div class="dentro">
   <p class="et">Immobiliare</p>
@@ -268,37 +278,54 @@ IMMOBILI = f'''{testa_pagina('imm', 'Immobili')}
     <label><input type="radio" name="c" value="affitto"><span>In affitto</span></label>
   </div>
 </div></section>
-<div class="filtri-barra dentro"><button type="button" class="btn-l apri-filtri" aria-expanded="false" aria-controls="filtri">{I_FILTRI}Filtri</button><span class="conta">0 immobili</span></div>
+<div class="esempi dentro" role="note"><p><b>Prova:</b> queste case sono d'esempio, finte, per vedere come funzionano i filtri. Oggi gli annunci non ci sono ancora.</p><button type="button" class="btn-t" data-oggi>Vedi com'è oggi, senza case</button></div>
+<div class="filtri-barra dentro"><button type="button" class="btn-l apri-filtri" aria-expanded="false" aria-controls="filtri">{I_FILTRI}Filtri<span class="n-filtri" data-attivi></span></button>
+  <label class="ordina"><span class="sr">Ordina</span><select id="ordina"><option value="nuovi">Più recenti</option><option value="pu">Prezzo più basso</option><option value="pg">Prezzo più alto</option><option value="mq">Più grandi</option></select></label>
+  <span class="conta" aria-live="polite" data-conta></span></div>
 <section class="sez elenco-imm" style="padding-top:1rem"><div class="dentro griglia-imm">
   <form class="filtri" id="filtri" aria-label="Filtri">
     <div class="filtri-capo"><p class="mt">Filtri</p><button type="button" class="chiudi-filtri btn-t">{I_X}Chiudi</button></div>
-    <label>Comune<select><option>Tutti i comuni</option><option>Lamporecchio</option><option>Altri comuni: da confermare</option></select></label>
-    <label>Tipo<select><option>Tutti</option><option>Appartamento</option><option>Casa indipendente</option><option>Rustico o casale</option><option>Villa</option><option>Terreno</option><option>Negozio o ufficio</option></select></label>
+    <label>Comune<select name="comune"><option value="">Tutti i comuni</option><option>Lamporecchio</option></select></label>
+    <fieldset><legend>Tipo</legend>{pill('tipo', TIPI)}</fieldset>
     <fieldset><legend><span data-prezzo>Prezzo</span></legend><div class="due-campi">
-      <label>da<select data-p="da"></select></label><label>a<select data-p="a"></select></label></div></fieldset>
-    <label>Superficie almeno<select><option>Qualsiasi</option><option>50 m²</option><option>80 m²</option><option>120 m²</option><option>200 m²</option></select></label>
-    <fieldset><legend>Locali</legend><div class="pill"><label><input type="checkbox"><span>1</span></label><label><input type="checkbox"><span>2</span></label><label><input type="checkbox"><span>3</span></label><label><input type="checkbox"><span>4+</span></label></div></fieldset>
-    <fieldset><legend>Altro</legend><div class="pill"><label><input type="checkbox"><span>Giardino</span></label><label><input type="checkbox"><span>Garage</span></label><label><input type="checkbox"><span>Terrazzo</span></label></div></fieldset>
-    <label>Classe energetica almeno<select><option>Qualsiasi</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></label>
-    <label class="spunta"><input type="checkbox"><span>Solo con la scheda di controllo completa</span></label>
-    <button class="btn" type="submit">Mostra gli immobili</button>
+      <label>da<select name="da" data-p="da"></select></label><label>a<select name="a" data-p="a"></select></label></div></fieldset>
+    <fieldset><legend>Locali</legend>{pill('locali', [('1','1'),('2','2'),('3','3'),('4','4'),('5','5+')])}</fieldset>
+    <details class="altri"><summary>Altri filtri <span data-altri></span></summary><div class="altri-in">
+      <fieldset><legend>Superficie</legend><div class="due-campi">
+        <label>da<select name="mqda"><option value="">Qualsiasi</option><option value="50">50 m²</option><option value="80">80 m²</option><option value="100">100 m²</option><option value="150">150 m²</option><option value="200">200 m²</option></select></label>
+        <label>a<select name="mqa"><option value="">Qualsiasi</option><option value="80">80 m²</option><option value="100">100 m²</option><option value="150">150 m²</option><option value="200">200 m²</option><option value="300">300 m²</option></select></label></div></fieldset>
+      <fieldset><legend>Bagni</legend>{pill('bagni', [('1','1'),('2','2'),('3','3+')])}</fieldset>
+      <fieldset><legend>Stato</legend>{pill('stato', [('nuovo','Nuovo'),('buono','Buono'),('ristr','Da ristrutturare')])}</fieldset>
+      <fieldset><legend>Piano</legend>{pill('piano', [('terra','Piano terra'),('mezzo','Intermedio'),('ultimo','Ultimo')])}</fieldset>
+      <fieldset><legend>Caratteristiche</legend>{pill('car', [('giardino','Giardino'),('garage','Garage o posto auto'),('terrazzo','Terrazzo o balcone'),('ascensore','Ascensore'),('cantina','Cantina'),('piscina','Piscina'),('arredato','Arredato')])}</fieldset>
+      <fieldset><legend>Classe energetica</legend>{pill('classe', [('AB','A–B'),('CD','C–D'),('EG','E–G')])}</fieldset>
+      <label class="spunta"><input type="checkbox" name="pianta"><span>Con la planimetria</span></label>
+    </div></details>
+    <label class="spunta forte"><input type="checkbox" name="scheda"><span>Solo con la scheda di controllo completa</span></label>
+    <div class="filtri-piede"><button type="button" class="btn-t" data-togli>Togli i filtri</button><button class="btn" type="submit" data-mostra>Mostra le case</button></div>
   </form>
-  <div>
-    <div class="vuoto"><p class="tit4">Gli annunci arrivano quando apre l'agenzia.</p><p>Nel frattempo, se cerchi casa o vuoi vendere la tua, chiamaci: ti diciamo come possiamo aiutarti. <span class="dc">data di apertura</span></p></div>
-    <ul class="case">
-      <li class="casa"><div class="foto">Qui la foto vera della casa</div><div class="dati"><span class="tit4"><span class="dc">Comune</span></span><span><span class="dc">m²</span> · <span class="dc">prezzo</span></span><span class="bollino"><span class="segno"></span>Scheda di controllo allegata</span></div></li>
-      <li class="casa"><div class="foto">Qui la foto vera della casa</div><div class="dati"><span class="tit4"><span class="dc">Comune</span></span><span><span class="dc">m²</span> · <span class="dc">prezzo</span></span><span class="bollino"><span class="segno"></span>Scheda di controllo allegata</span></div></li>
-      <li class="casa"><div class="foto">Qui la foto vera della casa</div><div class="dati"><span class="tit4"><span class="dc">Comune</span></span><span><span class="dc">m²</span> · <span class="dc">prezzo</span></span><span class="bollino"><span class="segno"></span>Scheda di controllo allegata</span></div></li>
-    </ul>
+  <div class="risultati">
+    <div class="attivi" data-chip></div>
+    <div class="vuoto" data-vuoto hidden><p class="tit4" data-vuoto-t>Gli annunci arrivano quando apre l'agenzia.</p><p data-vuoto-d>Nel frattempo, se cerchi casa o vuoi vendere la tua, chiamaci: ti diciamo come possiamo aiutarti. <span class="dc">data di apertura</span></p><p class="vuoto-az" data-vuoto-az></p></div>
+    <ul class="case" data-case></ul>
+    <p class="altre-t mt" data-altre-t hidden>Le altre case</p>
+    <ul class="case altre" data-altre></ul>
+    <aside class="avvisami" aria-labelledby="avv-t">
+      <p class="mt" id="avv-t">Non c'è la casa che cerchi?</p>
+      <p class="tit4">Te la cerchiamo noi, e ti avvisiamo quando arriva.</p>
+      <p class="msg-t">Il messaggio, già scritto con i tuoi filtri. Lo cambi come vuoi prima di mandarlo:</p>
+      <blockquote class="msg" data-msg></blockquote>
+      <p class="az"><a class="btn" href="#contatti">{I_CHAT}Mandalo su WhatsApp</a><a class="btn-l" href="#contatti">{TEL}Chiama</a> <span class="dc">numero</span></p>
+    </aside>
   </div>
 </div></section>'''
 
 PAGINE = [
     ('home.html', 'Home', '', HOME, 'home'),
-    ('immobiliare.html', 'Immobiliare', 'imm', testa_pagina('imm', 'Immobiliare') + IMM, 'parte'),
+    ('immobiliare.html', 'Immobiliare', 'imm', testa_pagina('imm', 'Immobiliare') + FOTO_IMM + IMM, 'parte'),
     ('progettazione.html', 'Progettazione', 'pro', testa_pagina('pro', 'Progettazione') + PRO, 'parte'),
-    ('immobili.html', 'Immobili in vendita e in affitto', 'imm', IMMOBILI, 'immobili'),
+    ('immobili.html', 'Immobili in vendita e in affitto', 'imm', IMMOBILI, 'immobili', '<script src="immobili.js"></script>'),
 ]
-for f, t, q, corpo, cl in PAGINE:
-    (QUI / f).write_text(pagina(f, t, q, corpo, cl), encoding='utf-8')
+for f, t, q, corpo, cl, *x in PAGINE:
+    (QUI / f).write_text(pagina(f, t, q, corpo, cl, *x), encoding='utf-8')
     print('scritto', f)
