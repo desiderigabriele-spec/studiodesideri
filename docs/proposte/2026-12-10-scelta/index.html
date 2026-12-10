@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Desideri · la home con le due porte</title>
+<meta name="claude:search" content="Prototipo della home di Studio Desideri: dopo il filmato, l'ultima immagine con Scorri giù e due riquadri Immobiliare e Progettazione; sotto la storia dello studio; sul computer menu in alto con tendine e filtri degli immobili in vendita e in affitto; sul telefono barra in basso con contatti. Quattro aspetti dei riquadri, due barre, guida con fonti, consiglio e cosa serve dal cliente.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F1E38">
+<link rel="stylesheet" href="base.css">
+<style>
+body{padding-bottom:0;background:var(--sup)}
+html{scroll-padding-top:64px}
+.capo{position:sticky;top:0;z-index:60;background:var(--notte);color:var(--crema);border-bottom:1px solid var(--riga)}
+.capo .riga{display:flex;align-items:stretch;gap:0;max-width:72rem;margin-inline:auto;overflow-x:auto;scrollbar-width:none}
+.capo .riga::-webkit-scrollbar{display:none}
+.lg{flex:1 1 auto;min-width:0;min-height:52px;padding:.5rem .55rem;display:flex;flex-direction:column;justify-content:center;gap:.15rem;border-right:1px solid var(--riga);color:var(--grigio);white-space:nowrap}
+.lg small{font:600 .625rem/1 var(--testo);letter-spacing:.1em;text-transform:uppercase}
+.lg b{font:500 .9375rem/1.1 var(--titoli);color:var(--crema)}
+@media (min-width:30rem){ .lg{padding:.5rem .9rem} .lg small{font-size:.6875rem;letter-spacing:.14em} .lg b{font-size:var(--t2)} }
+.lg[aria-selected="true"]{background:var(--crema);color:var(--mattone)}
+.lg[aria-selected="true"] b{color:var(--notte)}
+.vista{display:none}
+.vista.su{display:block}
+
+/* la prova: le pagine vere dentro un riquadro, con i comandi sopra */
+.comandi{display:flex;flex-wrap:wrap;gap:.35rem .9rem;align-items:center;justify-content:center;padding:.45rem .6rem;background:#fff;border-bottom:1px solid var(--notte);font-size:var(--t1)}
+.comandi .gr{display:flex;align-items:center;gap:.25rem}
+.comandi .gr>span{font:600 .6875rem/1 var(--testo);letter-spacing:.12em;text-transform:uppercase;color:var(--ardesia);margin-right:.2rem}
+.comandi button{min-width:44px;min-height:44px;padding:0 .7rem;border:1px solid var(--notte);font-weight:600;background:#fff}
+.comandi button[aria-pressed="true"]{background:var(--notte);color:var(--crema)}
+.comandi select{min-height:44px;border:1px solid var(--notte);padding:0 .5rem;background:#fff;font:inherit;font-weight:600}
+.comandi .schermo{display:none}
+@media (max-width:29.99rem){ .comandi .pg>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)} .comandi select{max-width:10.5rem} }
+@media (min-width:56rem){ .comandi .schermo{display:flex} }
+.prova{height:calc(100dvh - 53px);flex-direction:column;background:#DDE0E6}
+.vista.prova.su{display:flex}
+.prova .xstrum{display:none;gap:.5rem;align-items:center;justify-content:center;padding:.6rem;font-size:var(--t1)}
+.prova .xstrum button{min-height:44px;padding:.3rem .9rem;border:1px solid var(--notte);font-weight:600;background:#fff}
+.prova .xstrum button[aria-pressed="true"]{background:var(--notte);color:var(--crema)}
+.prova iframe{flex:1;width:100%;border:0;background:#fff;min-height:0}
+@media (min-width:56rem){ .prova .xstrum{display:flex} .prova.tel iframe{flex:1;width:390px;margin:0 auto 1rem;border:1px solid var(--notte);box-shadow:0 12px 40px rgba(15,30,56,.25)} }
+
+/* la guida */
+.guida{background:#fff}
+.guida .col{max-width:46rem;margin-inline:auto;padding:2.5rem var(--bordo) 4rem}
+.guida h1{font:500 var(--t6)/1.08 var(--titoli);text-wrap:balance}
+.guida h2{font:500 var(--t5)/1.15 var(--titoli);margin-top:3.25rem;padding-top:1.5rem;border-top:1px solid var(--notte);text-wrap:balance}
+.guida h3{font:500 var(--t4)/1.2 var(--titoli);margin-top:1.75rem}
+.guida p,.guida li{max-width:40em}
+.guida p{margin-top:.9rem}
+.guida ul.p,.guida ol.p{margin-top:.9rem;padding-left:1.2rem;list-style:disc}
+.guida ol.p{list-style:decimal}
+.guida ul.p li,.guida ol.p li{margin-top:.45rem;padding-left:.2rem}
+.guida a{color:var(--mattone);text-underline-offset:.2em}
+.guida .fonte{font-size:var(--t1);color:var(--ardesia)}
+.sommario{margin-top:1.5rem;display:grid;gap:.6rem}
+.carta{display:block;width:100%;text-align:left;border:1px solid var(--notte);padding:1.1rem 1.1rem 1.2rem;background:#fff}
+.carta .n{font:600 var(--t1)/1 var(--testo);letter-spacing:.14em;text-transform:uppercase;color:var(--mattone)}
+.carta .t{font:500 var(--t5)/1.1 var(--titoli);display:block;margin:.45rem 0 .4rem}
+.carta .apri{display:block;margin-top:.7rem;font-weight:600;text-decoration:underline;text-underline-offset:.25em}
+.carta.cons{background:var(--crema)}
+.reg{margin-top:1.25rem;border-top:1px solid var(--filo)}
+.reg li{padding:1rem 0;border-bottom:1px solid var(--filo);display:grid;grid-template-columns:2.2rem 1fr;gap:.2rem .6rem;max-width:none}
+.reg .k{font:500 var(--t4)/1.1 var(--titoli);color:var(--mattone)}
+.reg b{display:block}
+.reg .fonte{grid-column:2;display:block;margin-top:.3rem}
+.no li{padding:.8rem 0 .8rem 1.6rem;border-bottom:1px solid var(--filo);position:relative;max-width:none}
+.no li::before{content:"";position:absolute;left:.1rem;top:1.45rem;width:.9rem;height:2px;background:var(--mattone)}
+.scal{counter-reset:s;margin-top:.8rem}
+.scal li{counter-increment:s;position:relative;padding:.45rem 0 .45rem 2.2rem;border-bottom:1px solid var(--filo)}
+.scal li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:.5rem;font:600 var(--t1)/1.6 var(--testo);letter-spacing:.08em;color:var(--mattone)}
+.scal small{display:block;color:var(--ardesia);font-size:var(--t1)}
+.pc{display:grid;gap:.8rem;margin-top:1rem}
+.pc>div{padding:.9rem 1rem;background:var(--sup)}
+.pc h4{font:600 var(--t1)/1.2 var(--testo);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem}
+.pc .contro h4{color:var(--mattone)}
+.pc li{padding:.2rem 0;max-width:none}
+@media (min-width:44rem){ .pc{grid-template-columns:1fr 1fr} }
+.tab{width:100%;border-collapse:collapse;margin-top:1.25rem;font-size:var(--t1)}
+.tab th,.tab td{padding:.6rem .4rem;border-bottom:1px solid var(--filo);text-align:center;vertical-align:middle}
+.tab th:first-child,.tab td:first-child{text-align:left;font-weight:600}
+.tab thead th{font:600 .75rem/1.2 var(--testo);letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--notte)}
+.liv{display:inline-flex;gap:3px}
+.liv i{width:10px;height:10px;border:1px solid var(--notte)}
+.liv i.su{background:var(--notte)}
+.serve li{padding:.9rem 0 .9rem 2.4rem;border-bottom:1px solid var(--filo);position:relative;max-width:none}
+.serve li::before{content:"";position:absolute;left:.2rem;top:1.05rem;width:1.2rem;height:1.2rem;border:1.5px solid var(--notte)}
+.apri-d{margin-top:1rem;border:1px solid var(--notte)}
+.apri-d summary{min-height:52px;padding:.8rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-weight:600;cursor:pointer;list-style:none}
+.apri-d summary::-webkit-details-marker{display:none}
+.apri-d summary::after{content:"+";font:500 1.5rem/1 var(--titoli);color:var(--mattone)}
+.apri-d[open] summary::after{content:"−"}
+.apri-d[open] summary{border-bottom:1px solid var(--notte)}
+.apri-d>div{padding:0 1rem 1rem}
+.apri-d .reg{margin-top:0;border-top:0}
+.scatola{margin-top:1.25rem;padding:1rem 1.1rem;border-left:3px solid var(--mattone);background:var(--crema)}
+.scatola p:first-child{margin-top:0}
+
+.div2{display:grid;gap:.8rem;margin-top:1rem}
+.div2>div{padding:.9rem 1rem;border-top:4px solid var(--mattone);background:var(--sup)}
+.div2>div.pro{border-top-color:#24385B}
+.div2 h4{font:600 var(--t1)/1.2 var(--testo);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem}
+.div2 li{padding:.25rem 0;max-width:none;border-bottom:1px solid var(--filo)}
+.div2 li:last-child{border-bottom:0}
+@media (min-width:44rem){ .div2{grid-template-columns:1fr 1fr} }
+.dove{margin-top:.8rem;font-size:var(--t1);color:var(--ardesia)}
+.dove b{color:var(--notte)}
+</style>
+</head>
+<body>
+<div class="capo"><div class="riga" role="tablist" aria-label="Guida e prova">
+  <button class="lg" role="tab" aria-selected="true" data-v="guida"><small>Parti da qui</small><b>Guida</b></button>
+  <button class="lg" role="tab" aria-selected="false" data-v="prova"><small>Le pagine vere</small><b>Prova</b></button>
+</div></div>
+<div class="vista guida su" id="v-guida"><div class="col">
+  <p class="et">Studio Desideri · 10 dicembre 2026</p>
+  <h1 style="margin-top:.7rem">La home con le due porte.</h1>
+  <p class="intro">È la tua idea, costruita. Finito il filmato: in alto l'ultima immagine della casa con «Scorri giù», in basso due riquadri, Immobiliare e Progettazione. Sotto, la storia dello studio. Sul computer il menu sempre in alto, con le tendine. Sul telefono una barra in basso.</p>
+  <div class="scatola">
+    <p><strong>Come provarla.</strong> Tocca «Prova» in alto. Sopra la pagina ci sono i comandi: <b>Riquadri 1–4</b> cambia l'aspetto delle due porte, <b>Barra A–B</b> cambia la barra in basso del telefono, <b>Pagina</b> ti porta a Immobiliare, Progettazione o all'elenco degli immobili con i filtri. Dentro la prova i link funzionano: puoi girare il sito come un cliente.</p>
+    <p>Al posto del filmato c'è la sua ultima immagine. I riquadri <span class="dc">gialli</span> sono dati che mancano. I testi sono provvisori.</p>
+    <p>Il menu con le tendine si vede solo sul computer, o con «Computer» sopra la prova se apri la pagina da un computer.</p>
+  </div>
+  <div class="sommario">
+    <button class="carta cons" data-v="prova"><span class="n">Prova</span><span class="t">Apri la home</span>Con i riquadri 1 e la barra A, quelli che consiglio.<span class="apri">Apri la prova</span></button>
+  </div>
+
+  <h2 id="fatta">Com'è fatta</h2>
+  <ol class="reg">
+    <li><span class="k">1</span><span><b>La prima schermata.</b> Prende tutto lo schermo, tolta la testata. In alto l'ultimo fotogramma del filmato, con il titolo e «Scorri giù per sapere chi siamo». In basso le due porte, una accanto all'altra anche sul telefono. Le porte sono grandi e con il nome scritto: si toccano facilmente.</span><span class="fonte">Fonte: <a href="https://www.nngroup.com/articles/fitts-law/">Raluca Budiu, «Fitts's Law and Its Applications in UX», Nielsen Norman Group, 2022</a>: più il bersaglio è grande, più si prende in fretta; icona e testo insieme fanno un bersaglio solo, più grande.</span></li>
+    <li><span class="k">2</span><span><b>Scorrendo, la storia.</b> Chi siamo (dal 1985, oggi, presto l'agenzia), cosa facciamo con le due parti, la differenza (la scheda di controllo), la rete dei partner, e in fondo i contatti. Ogni blocco ha il suo link verso la pagina Immobiliare o Progettazione.</span></li>
+    <li><span class="k">3</span><span><b>Sul computer, il menu in alto, sempre.</b> «Immobiliare» apre una tendina grande: in vendita o in affitto, comune, tipo, prezzo, locali, e il pulsante «Vedi gli immobili». Accanto, i link per chi vende casa. «Progettazione» apre i servizi divisi in due gruppi. La tendina si apre al clic, oppure passando sopra con il mouse per mezzo secondo; si chiude dopo mezzo secondo che il mouse è uscito, o con Esc.</span><span class="fonte">Fonte: <a href="https://www.nngroup.com/articles/mega-menus-work-well/">Jakob Nielsen e Angie Li, «Mega Menus Work Well for Site Navigation», Nielsen Norman Group, 2017</a>: aspettare 0,5 secondi prima di aprire, mostrare tutto insieme, raggruppare le voci. Le tendine grandi funzionano bene sui siti con tante pagine.</span></li>
+    <li><span class="k">4</span><span><b>L'elenco degli immobili con i filtri.</b> In vendita / in affitto in cima; i prezzi cambiano da sola (prezzo o canone). Filtri: comune, tipo, prezzo da–a, superficie, locali, giardino / garage / terrazzo, classe energetica, «solo con la scheda di controllo completa». Sul telefono i filtri salgono dal basso; sul computer stanno fissi a sinistra. Oggi l'elenco è vuoto, e lo dice: «Gli annunci arrivano quando apre l'agenzia».</span></li>
+    <li><span class="k">5</span><span><b>Sul telefono, la barra in basso.</b> Compare quando le due porte escono dallo schermo (prima non serve: le porte sono lì). Nelle altre pagine c'è sempre. Il menu completo resta nel pulsante «Menu» in alto.</span><span class="fonte">Fonti: <a href="https://www.nngroup.com/articles/find-navigation-mobile-even-hamburger/">Kara Pernice e Raluca Budiu, «Beyond the Hamburger: What Makes Navigation Discoverable on Mobile», Nielsen Norman Group, 2016</a> (179 persone): è andata meglio la combinazione di voci in vista e menu nascosto; un sito dello studio ripeteva i collegamenti anche in fondo alla pagina. <a href="https://www.uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php">Steven Hoober, UXmatters, 2013</a>: il 49% usa il telefono con una mano sola. Limite: è del 2013, con telefoni più piccoli.</span></li>
+    <li><span class="k">6</span><span><b>Ogni icona ha il suo nome scritto sotto.</b> Una casetta o una squadra da sole non bastano: quasi nessuna icona si capisce da sola.</span><span class="fonte">Fonte: <a href="https://www.nngroup.com/articles/icon-usability/">Aurora Harley, «Icon Usability», Nielsen Norman Group, 2014</a>.</span></li>
+    <li><span class="k">7</span><span><b>Le animazioni sono piccole</b> (le porte che entrano, la freccia di «Scorri giù») e si spengono se il telefono chiede meno movimento.</span><span class="fonte">Fonte: <a href="https://www.w3.org/WAI/WCAG21/Understanding/animation-from-interactions.html">W3C, WCAG 2.1, criterio 2.3.3</a>.</span></li>
+    <li><span class="k">8</span><span><b>La foto grande piace, ma non deve rallentare.</b> Una bella pagina fa perdonare i piccoli difetti, non quelli grandi. Una foto a schermo intero è bellissima la prima volta, fastidiosa la seconda se bisogna scavalcarla. Per questo le due porte stanno già nella prima schermata, senza scorrere.</span><span class="fonte">Fonte: <a href="https://www.nngroup.com/articles/aesthetic-usability-effect/">Kate Moran, «The Aesthetic-Usability Effect», Nielsen Norman Group, 2024</a>.</span></li>
+  </ol>
+
+  <h2 id="riquadri">I quattro aspetti delle due porte</h2>
+  <p>Le porte hanno sopra la linea del tetto del logo, con il comignolo. Nella Progettazione il tetto è tratteggiato, come un disegno; nell'Immobiliare è pieno, come una casa costruita.</p>
+  <h3>1 · Carta e progetto</h3>
+  <p>Immobiliare su crema, con la riga color mattone in alto. Progettazione su blu, con la quadrettatura leggera delle tavole. Sono i due colori del marchio.</p>
+  <h3>2 · Sopra il filmato</h3>
+  <p>La foto prende tutto lo schermo e le porte sono due lastre di vetro appoggiate sopra. È la più d'effetto. Ma sopra una foto le scritte si leggono un po' peggio, e sui telefoni vecchi il vetro sfocato può rallentare.</p>
+  <h3>3 · La riga del logo</h3>
+  <p>Fondo bianco, le due parole in maiuscolo distanziato come nel logo, il punto mattone in mezzo. La più pulita e la più leggera.</p>
+  <h3>4 · Con le foto</h3>
+  <p>Come la 1, ma dietro ogni porta una foto: le chiavi sulla soglia per l'Immobiliare, il tavolo da disegno per la Progettazione. Oggi al loro posto c'è un colore pieno con un cartellino giallo. Le foto le generi tu (prompt D e C, sotto).</p>
+
+  <h2 id="barra">Le due barre del telefono</h2>
+  <div class="pc">
+    <div><h4>A · Quattro tasti</h4><ul><li>Immobiliare, Progettazione, Chiama, WhatsApp.</li><li>Ognuno con icona e nome.</li><li>Tutto a un tocco; la pagina dove sei è segnata.</li></ul></div>
+    <div><h4>B · Due nomi e «Contatti»</h4><ul><li>Immobiliare e Progettazione uno accanto all'altro, e «Contatti».</li><li>«Contatti» apre un foglio: chiama, WhatsApp, email, come arrivare.</li><li>Più pulita, ma per chiamare servono due tocchi.</li></ul></div>
+  </div>
+
+  <h2 id="consiglio">Il mio consiglio</h2>
+  <div class="carta cons" style="margin-top:1.25rem">
+    <span class="n">Consiglio</span><span class="t">Riquadri 1 adesso, 4 quando ci sono le foto. Barra A.</span>
+    La 1 usa i due colori del marchio e si legge benissimo. Quando arrivano le foto C e D, la 4 è la stessa cosa con più calore. La barra A mette «Chiama» a un tocco, ed è la cosa che conta di più per uno studio che lavora al telefono.
+  </div>
+  <p><strong>Perché non la 2:</strong> è bella, ma le scritte sopra la foto si leggono peggio e su alcuni telefoni pesa. <strong>Perché non la 3:</strong> è elegante ma fredda; dopo una foto così calda servono colori. <strong>Perché non la barra B:</strong> per chiamare servono due tocchi.</p>
+
+  <h2 id="legge">Una cosa di legge: l'Immobiliare prima dell'agenzia</h2>
+  <p>Finché l'agenzia non è aperta e in regola, non si possono proporre case in vendita né raccogliere incarichi (punti 34 e 78 della lista). Per questo nella prova l'elenco è vuoto e dice «arrivano quando apre l'agenzia», e nel menu «in vendita» e «in affitto» hanno il cartellino «presto». La porta Immobiliare oggi porta al controllo delle carte, che fa già lo studio dei geometri. Va sentito il commercialista.</p>
+
+  <h2 id="foto">Le foto da fare</h2>
+  <p>Ti ho scritto i prompt, uno per uno, con il modello da usare e la misura 2K, nel file <code>PROMPT.md</code> e nel messaggio in chat. Sono foto d'atmosfera: non sono le case dello studio, e non vanno mai negli annunci. Niente persone, niente scritte.</p>
+
+  <h2 id="serve">Cosa mi serve da te</h2>
+  <ul class="serve">
+    <li><strong>I riquadri:</strong> 1, 2, 3 o 4 (o «1 adesso e 4 con le foto»).</li>
+    <li><strong>La barra del telefono:</strong> A (quattro tasti) o B (due nomi e «Contatti»).</li>
+    <li><strong>Le foto C e D</strong> generate con i prompt: le metto io nei riquadri e nelle testate.</li>
+    <li><strong>I comuni e le zone</strong> per il filtro «Comune» (oggi solo Lamporecchio) e se l'agenzia farà anche gli affitti.</li>
+    <li><strong>Gli anni della storia:</strong> il 1985 è giusto, e quando si pensa di aprire l'agenzia?</li>
+  </ul>
+</div></div>
+<div class="vista prova tel" id="v-prova">
+  <div class="comandi">
+    <div class="gr" role="group" aria-label="Riquadri"><span>Riquadri</span><button type="button" data-o="riquadri" data-x="1" aria-pressed="true">1</button><button type="button" data-o="riquadri" data-x="2" aria-pressed="false">2</button><button type="button" data-o="riquadri" data-x="3" aria-pressed="false">3</button><button type="button" data-o="riquadri" data-x="4" aria-pressed="false">4</button></div>
+    <div class="gr" role="group" aria-label="Barra del telefono"><span>Barra</span><button type="button" data-o="barra" data-x="a" aria-pressed="true">A</button><button type="button" data-o="barra" data-x="b" aria-pressed="false">B</button></div>
+    <label class="gr pg"><span>Pagina</span><select id="pag"><option value="home.html">Home</option><option value="immobiliare.html">Immobiliare</option><option value="progettazione.html">Progettazione</option><option value="immobili.html">Immobili con i filtri</option></select></label>
+    <div class="gr schermo" role="group" aria-label="Schermo"><button type="button" data-l="tel" aria-pressed="true">Telefono</button><button type="button" data-l="pc" aria-pressed="false">Computer</button></div>
+  </div>
+  <iframe title="La home con le due porte" id="fin"></iframe>
+</div>
+<script>
+(function(){
+  var V=['guida','prova'], O={riquadri:'1',barra:'a',pag:'home.html'}, f=document.getElementById('fin');
+  function carica(){ f.src=O.pag+'?riquadri='+O.riquadri+'&barra='+O.barra; }
+  function apri(v,salta){
+    if(V.indexOf(v)<0) v='guida';
+    V.forEach(function(x){ document.getElementById('v-'+x).classList.toggle('su',x===v); });
+    document.querySelectorAll('.lg').forEach(function(b){ b.setAttribute('aria-selected',b.dataset.v===v?'true':'false'); });
+    if(v==='prova' && !f.src) carica();
+    if(!salta){ try{ history.replaceState(null,'','#'+v); }catch(e){ location.hash=v; } }
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll('[data-v]').forEach(function(b){ b.addEventListener('click',function(){ apri(b.dataset.v); }); });
+  window.addEventListener('hashchange',function(){ apri(location.hash.slice(1),true); });
+  apri(location.hash.slice(1)||'guida',true);
+  document.querySelectorAll('[data-o]').forEach(function(b){ b.addEventListener('click',function(){
+    O[b.dataset.o]=b.dataset.x;
+    document.querySelectorAll('[data-o="'+b.dataset.o+'"]').forEach(function(x){ x.setAttribute('aria-pressed',x===b?'true':'false'); });
+    carica();
+  }); });
+  document.getElementById('pag').addEventListener('change',function(e){ O.pag=e.target.value; carica(); });
+  document.querySelectorAll('[data-l]').forEach(function(b){ b.addEventListener('click',function(){
+    var p=b.closest('.prova'); p.classList.toggle('tel',b.dataset.l==='tel');
+    p.querySelectorAll('[data-l]').forEach(function(x){ x.setAttribute('aria-pressed',x===b?'true':'false'); });
+  }); });
+})();
+</script>
+</body>
+</html>

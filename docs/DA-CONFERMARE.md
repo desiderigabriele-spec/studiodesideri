@@ -108,6 +108,13 @@ I riferimenti di legge sono in [ricerca/01-regole.md](ricerca/01-regole.md).
 | 77 | Un numero di telefono o due (agenzia e studio)? Da qui dipende se il pulsante dice «Chiama l'agenzia» / «Chiama lo studio» o solo «Chiama» | Manca |
 | 78 | La parte Immobiliare prima che apra l'agenzia: nascosta, «L'agenzia apre presto» con il solo controllo delle carte, o tutto il sito aspetta l'agenzia (vedi punto 34) | Da decidere, sentito il commercialista. Mio consiglio: «apre presto» con il solo controllo delle carte |
 | 79 | Nel sito vero Immobiliare e Progettazione diventano due pagine con il loro indirizzo (`/immobiliare/`, `/progettazione/`), per Google e per poterle mandare con un link | Da confermare. Nella prova la pagina cambia sul posto |
+| 80 | Home con le due porte: aspetto dei riquadri (1 Carta e progetto, 2 Sopra il filmato, 3 La riga del logo, 4 Con le foto). Proposta in `proposte/2026-12-10-scelta/` | Da scegliere. Consiglio: 1 adesso, 4 quando ci sono le foto C e D |
+| 81 | Barra in basso sul telefono: A (Immobiliare, Progettazione, Chiama, WhatsApp) o B (i due nomi e «Contatti», che apre un foglio) | Da scegliere. Consiglio: A, «Chiama» a un tocco |
+| 82 | Comuni e zone per il filtro «Comune» degli immobili (oggi solo Lamporecchio) | Manca. Vedi anche il punto 70 |
+| 83 | L'agenzia farà anche gli affitti? Da qui dipende se nel menu e nei filtri resta «In affitto» | Da chiedere alla cugina |
+| 84 | Filtri degli immobili: comune, tipo, prezzo da–a (canone per gli affitti), superficie, locali, giardino / garage / terrazzo, classe energetica, «solo con la scheda di controllo completa». Le fasce di prezzo e di superficie sono mie | Da confermare con la cugina |
+| 85 | La linea del tempo nella home: «1985 nasce lo studio», «Presto apre l'agenzia». Quando si pensa di aprire l'agenzia? | Manca la data (vedi anche il punto 68) |
+| 86 | Foto d'atmosfera C, D, A, B (ed E) da generare con i prompt di `proposte/2026-12-10-scelta/PROMPT.md`. Non sono case dello studio: non vanno mai negli annunci | Da fare (le genera il cliente) |
 
 ---
 

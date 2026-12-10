@@ -6,9 +6,10 @@
 # /home/        proposta del 9 dicembre: fondo bianco e blu marina, logo che si disegna con la linea di caricamento, riquadri e partner (filmato v7 con il trasferimento dal foglio al terreno, solo a 1080)
 # /struttura/   proposta del 9 dicembre: tre strutture della pagina iniziale (Tre tavole, Il sopralluogo, Il metro), con guida e note
 # /strade/      proposta del 9 dicembre: dopo il filmato si sceglie Immobiliare o Progettazione, e si cambia con un pulsante fisso (tre varianti)
+# /scelta/      proposta del 10 dicembre: la home con le due porte, menu con le tendine sul computer, barra in basso sul telefono, elenco immobili con i filtri
 set -e
 P=docs/proposte
-mkdir -p _anteprima/scorrimento _anteprima/dieci _anteprima/home _anteprima/struttura _anteprima/strade
+mkdir -p _anteprima/scorrimento _anteprima/dieci _anteprima/home _anteprima/struttura _anteprima/strade _anteprima/scelta
 cp -r "$P/2026-12-08-presentazione/." _anteprima/
 cp -r "$P/2026-12-08-esperienza/." _anteprima/scorrimento/
 cp -r "$P/2026-12-08-dieci-soluzioni/." _anteprima/dieci/
@@ -18,3 +19,5 @@ rm -rf _anteprima/home/strumenti
 cp -r "$P/2026-12-09-struttura/." _anteprima/struttura/
 cp -r "$P/2026-12-09-due-strade/." _anteprima/strade/
 rm -rf _anteprima/strade/strumenti
+cp -r "$P/2026-12-10-scelta/." _anteprima/scelta/
+rm -rf _anteprima/scelta/strumenti
