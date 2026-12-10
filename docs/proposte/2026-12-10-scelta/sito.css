@@ -329,9 +329,9 @@ body.oggi .filtri,body.oggi .apri-filtri,body.oggi .ordina,body.oggi .attivi{dis
    Le misure in cqi tengono ogni riga su una sola linea a qualunque larghezza: si va a capo solo dove l'ho deciso io.
    Niente «nowrap»: se qualcuno allarga lettere e parole (WCAG 1.4.12) la riga va a capo invece di uscire dalla tavola. */
 .cart .ti{margin:0;font:500 min(2.625rem,11.9cqi)/1.04 var(--titoli);letter-spacing:-.012em;font-variant-numeric:lining-nums}
-.cart .ti .r1>span{display:block}
-.cart .ti .r2{display:block;margin-top:.7rem;font-size:min(1.375rem,6.6cqi);line-height:1.15;letter-spacing:0}
-.cart .ti .r2::before{content:"";display:block;width:2.5rem;height:2px;margin-bottom:.6rem;background:var(--cotto)}
+/* Le due righe del titolo hanno la stessa grandezza: studio tecnico e agenzia alla pari (richiesta del cliente, 10 dicembre sera). */
+.cart .ti>span{display:block}
+.cart .sf::before{content:"";display:block;width:2.5rem;height:2px;margin-bottom:.7rem;background:var(--cotto)}
 .cart .ti:focus{outline:none}
 .cart .sf{margin:.6rem 0 0;font:400 1rem/1.45 var(--testo);color:#fff;max-width:32em;text-wrap:balance}
 .cc{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-top:var(--lw) solid var(--notte);text-shadow:none}
@@ -403,8 +403,7 @@ body.oggi .filtri,body.oggi .apri-filtri,body.oggi .ordina,body.oggi .attivi{dis
   .cart-t::before,.cart-p::before{inset:-4rem;filter:blur(40px)}
   .cart-t{padding:1.6rem 2rem 1.5rem}
   .cart .ti{font-size:min(clamp(2.75rem,1.1rem + 2.9vw,4rem),11.9cqi,7svh);line-height:1.02}
-  .cart .ti .r2{font-size:min(clamp(1.5rem,.75rem + 1.3vw,2.125rem),6.6cqi,3.8svh);margin-top:.9rem}
-  .cart .ti .r2::before{width:3rem;margin-bottom:.8rem}
+  .cart .sf::before{width:3rem;margin-bottom:.9rem}
   .cart .sf{font-size:1.125rem;margin-top:.7rem}
   .cc .c{min-height:64px;padding:.6rem 1.2rem}
   .cc .k{font-size:.75rem}
