@@ -1,25 +1,26 @@
 /* Studio Desideri · prova: elenco degli immobili con i filtri (10 dicembre 2026). Nessun codice di terzi.
-   I filtri seguono quelli di Immobiliare.it e idealista.it (fonti nella guida). Le case qui sotto sono d'ESEMPIO, finte:
-   servono solo a provare i filtri. Sul sito vero arrivano dagli annunci dell'agenzia. */
+   I filtri seguono quelli di Immobiliare.it e idealista.it (fonti nella guida). Le case sono in case-esempio.js: d'ESEMPIO, finte. */
 (function(){
   var Q=new URLSearchParams(location.search);
   var TIPI={app:'Appartamento',terra:'Terratetto o villetta a schiera',indip:'Casa indipendente o villa',casale:'Casale o rustico',terreno:'Terreno',garage:'Garage o magazzino',negozio:'Negozio o ufficio'};
-  /* ESEMPI FINTI: valori scelti io, dentro i prezzi degli annunci di Lamporecchio su idealista.it (10 dicembre 2026) */
-  var CASE=[
-    {id:1,c:'vendita',tipo:'terra',comune:'Lamporecchio',prezzo:189000,mq:130,locali:4,bagni:2,stato:'buono',piano:'',car:['garage'],classe:'EG',pianta:1,scheda:1,giorni:3},
-    {id:2,c:'vendita',tipo:'app',comune:'Lamporecchio',prezzo:155000,mq:95,locali:4,bagni:1,stato:'buono',piano:'mezzo',car:['ascensore','terrazzo','cantina'],classe:'CD',pianta:1,scheda:1,giorni:9},
-    {id:3,c:'vendita',tipo:'casale',comune:'Lamporecchio',prezzo:340000,mq:220,locali:7,bagni:2,stato:'ristr',piano:'',car:['giardino'],classe:'EG',pianta:0,scheda:0,giorni:14},
-    {id:4,c:'vendita',tipo:'indip',comune:'Lamporecchio',prezzo:295000,mq:160,locali:6,bagni:2,stato:'buono',piano:'',car:['giardino','garage','piscina'],classe:'CD',pianta:1,scheda:1,giorni:20},
-    {id:5,c:'vendita',tipo:'app',comune:'Lamporecchio',prezzo:118000,mq:70,locali:3,bagni:1,stato:'buono',piano:'terra',car:['giardino'],classe:'EG',pianta:1,scheda:1,giorni:31},
-    {id:6,c:'affitto',tipo:'app',comune:'Lamporecchio',prezzo:650,mq:80,locali:3,bagni:1,stato:'buono',piano:'ultimo',car:['arredato','terrazzo'],classe:'CD',pianta:1,scheda:1,giorni:5},
-    {id:7,c:'affitto',tipo:'terra',comune:'Lamporecchio',prezzo:850,mq:110,locali:4,bagni:2,stato:'nuovo',piano:'',car:['garage','giardino'],classe:'AB',pianta:1,scheda:1,giorni:12}
-  ];
+  var CASE=window.CASE||[];
   var PREZZI={vendita:[50000,100000,150000,200000,250000,300000,400000,600000],affitto:[400,500,600,800,1000,1500]};
   var f=document.getElementById('filtri'); if(!f) return;
   var $=function(s){ return document.querySelector(s); }, $$=function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var eur=function(n){ return n.toLocaleString('it-IT')+' €'; };
   var contr=Q.get('contratto')==='affitto'?'affitto':'vendita', oggi=Q.get('oggi')==='1';
 
+  /* zone: solo quelle dove ci sono case (con quante), le altre non compaiono. Così si vede subito dove abbiamo case */
+  function zone(scelte){
+    var Z=window.ZONE(contr), box=$('[data-zone]');
+    box.innerHTML=Z.map(function(z){ return '<label><input type="checkbox" name="zona" value="'+z.zona+'"'+(scelte.indexOf(z.zona)>=0?' checked':'')+'><span>'+z.nome+'<small data-n></small></span></label>'; }).join('');
+    box.closest('fieldset').hidden = Z.length<2;
+  }
+  function zoneSu(F){
+    var Z=window.ZONE(contr), su=$('[data-zone-su]');
+    su.innerHTML = Z.length? '<p class="mt">Dove abbiamo case '+(contr==='affitto'?'in affitto':'in vendita')+'</p><div>'+Z.map(function(z){ var on=F.zona.indexOf(z.zona)>=0;
+      return '<button type="button" class="zona'+(on?' on':'')+'" aria-pressed="'+on+'" data-zona="'+z.zona+'" title="'+z.nome+'">'+z.zona+' <b>'+z.n+'</b></button>'; }).join('')+'</div>' : '';
+  }
   function prezzi(){
     var l=$('[data-prezzo]'); l.textContent= contr==='affitto'?'Canone al mese':'Prezzo';
     ['da','a'].forEach(function(k){ var sel=f.elements[k], v=sel.value;
@@ -29,13 +30,13 @@
     var arr=f.querySelector('input[value="arredato"]'); if(arr) arr.closest('label').hidden = contr!=='affitto';
   }
   function letti(){
-    var F={}; ['comune','da','a','mqda','mqa'].forEach(function(k){ F[k]=f.elements[k].value; });
-    ['tipo','locali','bagni','stato','piano','car','classe'].forEach(function(k){ F[k]=$$('#filtri input[name="'+k+'"]:checked').map(function(i){ return i.value; }); });
+    var F={}; ['da','a','mqda','mqa'].forEach(function(k){ F[k]=f.elements[k].value; });
+    ['zona','tipo','locali','bagni','stato','piano','car','classe'].forEach(function(k){ F[k]=$$('#filtri input[name="'+k+'"]:checked').map(function(i){ return i.value; }); });
     F.pianta=f.elements.pianta.checked; F.scheda=f.elements.scheda.checked; return F;
   }
   function va(h,F,salta){
     if(h.c!==contr) return false;
-    if(salta!=='comune' && F.comune && h.comune!==F.comune) return false;
+    if(salta!=='zona' && F.zona.length && F.zona.indexOf(h.zona)<0) return false;
     if(salta!=='tipo' && F.tipo.length && F.tipo.indexOf(h.tipo)<0) return false;
     if(F.da && h.prezzo<+F.da) return false; if(F.a && h.prezzo>+F.a) return false;
     if(F.mqda && h.mq<+F.mqda) return false; if(F.mqa && h.mq>+F.mqa) return false;
@@ -51,7 +52,7 @@
   /* quante case per ogni scelta: con poche case aiuta a non finire a zero */
   function conti(F){
     var val=function(h,k){ return k==='locali'?String(Math.min(h.locali,5)):k==='bagni'?String(Math.min(h.bagni,3)):h[k]; };
-    ['tipo','locali','bagni','stato','piano','classe'].forEach(function(k){
+    ['zona','tipo','locali','bagni','stato','piano','classe'].forEach(function(k){
       $$('#filtri input[name="'+k+'"]').forEach(function(i){
         var n=CASE.filter(function(h){ return va(h,F,k) && val(h,k)===i.value; }).length;
         i.nextElementSibling.querySelector('[data-n]').textContent=' ('+n+')'; i.closest('label').classList.toggle('zero',n===0 && !i.checked);
@@ -68,7 +69,7 @@
     var mq= h.c==='vendita'? '<span class="mqp">'+Math.round(h.prezzo/h.mq).toLocaleString('it-IT')+' €/m²</span>' : '';
     var cl={AB:'A–B',CD:'C–D',EG:'E–G'}[h.classe];
     return '<li class="casa"><div class="foto"><span class="es">Esempio · non in vendita</span>Qui la foto vera della casa</div><div class="dati">'+
-      '<span class="pr">'+pr+' '+mq+'</span><span class="tp">'+TIPI[h.tipo]+' · '+h.comune+'</span>'+
+      '<span class="pr">'+pr+' '+mq+'</span><span class="tp">'+TIPI[h.tipo]+' · '+(h.zona===h.comune?h.comune:h.zona+', '+h.comune)+'</span>'+
       '<span class="nn">'+h.mq+' m² · '+h.locali+' locali · '+h.bagni+(h.bagni>1?' bagni':' bagno')+' · classe '+cl+'</span>'+
       (h.scheda?'<span class="bollino"><span class="segno"></span>Scheda di controllo completa</span>':'<span class="bollino in-corso"><span class="segno"></span>Scheda di controllo in preparazione</span>')+
       '</div></li>';
@@ -76,7 +77,7 @@
   var ORD={nuovi:function(a,b){return a.giorni-b.giorni;},pu:function(a,b){return a.prezzo-b.prezzo;},pg:function(a,b){return b.prezzo-a.prezzo;},mq:function(a,b){return b.mq-a.mq;}};
   function etichette(F){
     var c=[];
-    if(F.comune) c.push(['comune','',F.comune]);
+    F.zona.forEach(function(v){ c.push(['zona',v,v]); });
     F.tipo.forEach(function(v){ c.push(['tipo',v,TIPI[v]]); });
     if(F.da) c.push(['da','','da '+eur(+F.da)]); if(F.a) c.push(['a','','fino a '+eur(+F.a)]);
     F.locali.forEach(function(v){ c.push(['locali',v,(v==='5'?'5 o più':v)+' locali']); });
@@ -89,11 +90,11 @@
   }
   function messaggio(F,c){
     var cosa = F.tipo.length? F.tipo.map(function(v){ return TIPI[v].toLowerCase(); }).join(' o ') : 'una casa';
-    var resto=c.filter(function(x){ return x[0]!=='tipo' && x[0]!=='comune'; }).map(function(x){ return x[2]; });
-    return 'Buongiorno, cerco '+cosa+(contr==='affitto'?' in affitto':' da comprare')+(F.comune?' a '+F.comune:' in zona')+(resto.length?': '+resto.join(', '):'')+'. Mi avvisate quando ne arriva una così? Grazie.';
+    var resto=c.filter(function(x){ return x[0]!=='tipo' && x[0]!=='zona'; }).map(function(x){ return x[2]; });
+    return 'Buongiorno, cerco '+cosa+(contr==='affitto'?' in affitto':' da comprare')+(F.zona.length?' a '+F.zona.join(' o a '):' in zona')+(resto.length?': '+resto.join(', '):'')+'. Mi avvisate quando ne arriva una così? Grazie.';
   }
   function togli(k,v){
-    if(['comune','da','a','mqda','mqa'].indexOf(k)>=0) f.elements[k].value='';
+    if(['da','a','mqda','mqa'].indexOf(k)>=0) f.elements[k].value='';
     else if(k==='pianta'||k==='scheda') f.elements[k].checked=false;
     else { var i=f.querySelector('input[name="'+k+'"][value="'+v+'"]'); if(i) i.checked=false; }
     tutto();
@@ -101,7 +102,7 @@
   function tutto(){
     var F=letti(), c=etichette(F), lista=CASE.filter(function(h){ return va(h,F); }).sort(ORD[$('#ordina').value]);
     var tutte=CASE.filter(function(h){ return h.c===contr; });
-    conti(F);
+    conti(F); zoneSu(F);
     var n=lista.length;
     $('[data-conta]').textContent= oggi? '0 case' : n+(n===1?' casa':' case');
     $('[data-attivi]').textContent= c.length? ' · '+c.length : '';
@@ -124,14 +125,15 @@
     $('[data-msg]').textContent=messaggio(F,c);
   }
   /* dalla tendina del menu: contratto, comune, tipo, prezzo massimo, locali minimi */
-  if(Q.get('comune')) f.elements.comune.value=Q.get('comune');
+  zone(Q.get('zona')?[Q.get('zona')]:[]);
   if(Q.get('tipo')){ var t=f.querySelector('input[name="tipo"][value="'+Q.get('tipo')+'"]'); if(t) t.checked=true; }
   if(Q.get('locmin')) $$('#filtri input[name="locali"]').forEach(function(i){ i.checked = +i.value >= +Q.get('locmin'); });
-  $$('input[name="c"]').forEach(function(r){ r.checked=r.value===contr; r.addEventListener('change',function(){ contr=r.value; prezzi(); tutto(); }); });
+  $$('input[name="c"]').forEach(function(r){ r.checked=r.value===contr; r.addEventListener('change',function(){ contr=r.value; prezzi(); zone(letti().zona); tutto(); }); });
   prezzi();
   if(Q.get('a')) f.elements.a.value=Q.get('a');
   f.addEventListener('change',tutto); $('#ordina').addEventListener('change',tutto);
   document.addEventListener('click',function(e){
+    var z=e.target.closest('[data-zona]'); if(z){ var i=f.querySelector('input[name="zona"][value="'+z.dataset.zona+'"]'); if(i){ i.checked=!i.checked; tutto(); } return; }
     var b=e.target.closest('[data-k]'); if(b){ togli(b.dataset.k,b.dataset.v); return; }
     if(e.target.closest('[data-togli]')){ f.reset(); prezzi(); tutto(); return; }
     var o=e.target.closest('[data-oggi]'); if(o){ oggi=!oggi; document.body.classList.toggle('oggi',oggi); o.textContent= oggi? 'Torna alle case d’esempio' : 'Vedi com’è oggi, senza case'; tutto(); }

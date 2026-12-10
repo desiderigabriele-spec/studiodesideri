@@ -40,13 +40,12 @@
   });
   document.addEventListener('click',function(e){ if(aperta && !e.target.closest('.mega,.voce')) chiudi(); });
 
-  /* riquadri 2, sul computer: tenendo il mouse su una porta, dietro compare la sua foto (oggi c'è solo la D, le chiavi) */
-  var primo=document.querySelector('.primo');
-  if(primo && mouse){
-    document.querySelectorAll('.porta2').forEach(function(a){
-      var su=function(){ primo.classList.add('vede-'+a.dataset.lato); }, giu=function(){ primo.classList.remove('vede-'+a.dataset.lato); };
-      a.addEventListener('mouseenter',su); a.addEventListener('mouseleave',giu); a.addEventListener('focus',su); a.addEventListener('blur',giu);
-    });
+  /* tendina Immobiliare: nella scelta della zona solo le zone dove ci sono case (dalle case d'esempio della prova) */
+  var zm=document.querySelector('[data-zone-menu]');
+  if(zm && window.ZONE){
+    var riempi=function(c){ zm.innerHTML='<option value="">Tutte le zone</option>'+window.ZONE(c).map(function(z){ return '<option value="'+z.zona+'">'+z.nome+' · '+z.n+(z.n===1?' casa':' case')+'</option>'; }).join(''); };
+    riempi('vendita');
+    document.querySelectorAll('#mm-imm input[name="contratto"]').forEach(function(r){ r.addEventListener('change',function(){ riempi(r.value); }); });
   }
 
   /* menu del telefono */

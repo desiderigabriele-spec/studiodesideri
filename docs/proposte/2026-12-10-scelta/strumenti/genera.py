@@ -35,7 +35,7 @@ MEGA_IMM = f'''<div class="mega" id="mm-imm" data-lato="imm" hidden><div class="
       <label><input type="radio" name="contratto" value="vendita" checked><span>In vendita</span></label>
       <label><input type="radio" name="contratto" value="affitto"><span>In affitto</span></label></fieldset>
     <div class="campi">
-      <label>Comune<select name="comune"><option value="">Tutti i comuni</option><option>Lamporecchio</option></select></label>
+      <label>Zona<select name="zona" data-zone-menu><option value="">Tutte le zone</option></select></label>
       <label>Tipo<select name="tipo">{OPZ_TIPI}</select></label>
       <label>Prezzo fino a<select name="a"><option value="">Qualsiasi</option><option value="150000">150.000 €</option><option value="200000">200.000 €</option><option value="300000">300.000 €</option><option value="400000">400.000 €</option></select></label>
       <label>Locali almeno<select name="locmin"><option value="">Tutti</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5 e più</option></select></label>
@@ -156,6 +156,7 @@ def pagina(nome, titolo, qui, corpo, classe='', extra=''):
 {C.CHIUSURA}
 </main>
 {barra(qui)}
+<script src="case-esempio.js"></script>
 <script src="sito.js"></script>{extra}
 </body>
 </html>
@@ -187,7 +188,6 @@ PORTE = f'''<nav class="porte2" aria-label="Le due parti dello studio">
 HOME = f'''<section class="primo" aria-label="Benvenuto">
   <div class="foto">
     <picture><source media="(min-width:56rem)" srcset="img/apertura-orizzontale.webp"><img src="img/apertura-verticale.webp" alt="" width="720" height="1280"></picture>
-    <span class="antep" data-lato="imm" aria-hidden="true"></span>
     <span class="film">Qui finisce il filmato</span>
     <div class="testo"><div class="dentro">
       <p class="et">Dal 1985 · Lamporecchio, Toscana</p>
@@ -285,7 +285,7 @@ IMMOBILI = f'''{testa_pagina('imm', 'Immobili')}
 <section class="sez elenco-imm" style="padding-top:1rem"><div class="dentro griglia-imm">
   <form class="filtri" id="filtri" aria-label="Filtri">
     <div class="filtri-capo"><p class="mt">Filtri</p><button type="button" class="chiudi-filtri btn-t">{I_X}Chiudi</button></div>
-    <label>Comune<select name="comune"><option value="">Tutti i comuni</option><option>Lamporecchio</option></select></label>
+    <fieldset><legend>Zona <small class="leg">solo dove ci sono case</small></legend><div class="pill" data-zone></div></fieldset>
     <fieldset><legend>Tipo</legend>{pill('tipo', TIPI)}</fieldset>
     <fieldset><legend><span data-prezzo>Prezzo</span></legend><div class="due-campi">
       <label>da<select name="da" data-p="da"></select></label><label>a<select name="a" data-p="a"></select></label></div></fieldset>
@@ -305,6 +305,7 @@ IMMOBILI = f'''{testa_pagina('imm', 'Immobili')}
     <div class="filtri-piede"><button type="button" class="btn-t" data-togli>Togli i filtri</button><button class="btn" type="submit" data-mostra>Mostra le case</button></div>
   </form>
   <div class="risultati">
+    <div class="zone-su" data-zone-su></div>
     <div class="attivi" data-chip></div>
     <div class="vuoto" data-vuoto hidden><p class="tit4" data-vuoto-t>Gli annunci arrivano quando apre l'agenzia.</p><p data-vuoto-d>Nel frattempo, se cerchi casa o vuoi vendere la tua, chiamaci: ti diciamo come possiamo aiutarti. <span class="dc">data di apertura</span></p><p class="vuoto-az" data-vuoto-az></p></div>
     <ul class="case" data-case></ul>
