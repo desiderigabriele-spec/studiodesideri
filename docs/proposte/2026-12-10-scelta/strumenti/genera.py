@@ -107,7 +107,11 @@ def testata(qui):
   <div class="azioni"><a class="btn" href="#contatti">{TEL}Chiama</a><a class="btn-l" href="#contatti">{I_CHAT}WhatsApp</a></div>
 </div>'''
 
-# ------------------------------------------------------------ barra in basso sul telefono: due modi da provare
+# ------------------------------------------------------------ barra in basso sul telefono
+# A: quattro tasti · B: due nomi e «Contatti» · C: l'orologio (scelta del cliente, 10 dicembre 2026):
+# al centro il tondo per contattare, che esce sopra e sotto; ai lati, a metà altezza, le capsule come i due cinturini.
+I_MAIL = ico('<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>')
+I_AVANTI = ico('<path d="m9 6 6 6-6 6"/>', 'av')
 def barra(qui):
     cur = lambda x: ' aria-current="page"' if x == qui else ''
     return f'''<div class="barra" role="region" aria-label="Scorciatoie">
@@ -121,23 +125,26 @@ def barra(qui):
     <nav class="seg2" aria-label="Le due parti dello studio">
       <a href="immobiliare.html" data-lato="imm"{cur('imm')}>Immobiliare</a><a href="progettazione.html" data-lato="pro"{cur('pro')}>Progettazione</a>
     </nav>
-    <button type="button" class="btn apri-foglio" aria-expanded="false" aria-controls="foglio">{I_TEL}<span>Contatti</span></button>
+    <button type="button" class="btn apri-foglio" aria-haspopup="dialog" aria-expanded="false" aria-controls="foglio">{I_TEL}<span>Contatti</span></button>
   </div>
+  <nav class="bc" aria-label="Scorciatoie">
+    <a class="cin" href="immobiliare.html" data-lato="imm"{cur('imm')}>{I_CASA}<span>Immobiliare</span></a>
+    <button type="button" class="quadrante apri-foglio" aria-haspopup="dialog" aria-expanded="false" aria-controls="foglio" aria-label="Contatta lo studio">{I_TEL}</button>
+    <a class="cin" href="progettazione.html" data-lato="pro"{cur('pro')}>{I_SQUADRA}<span>Progettazione</span></a>
+  </nav>
 </div>
-<div class="foglio" id="foglio" role="dialog" aria-label="Contatti" hidden>
-  <div class="foglio-in">
-    <p class="mt">Come preferisci?</p>
-    <a class="btn" href="#contatti">{TEL}Chiama lo studio</a>
-    <a class="btn-l" href="#contatti">{I_CHAT}Scrivi su WhatsApp</a>
-    <a class="btn-l" href="#contatti">Email <span class="dc">indirizzo</span></a>
-    <a class="btn-l" href="#contatti">Come arrivare <span class="dc">indirizzo</span></a>
-    <button type="button" class="chiudi-foglio btn-t">{I_X}Chiudi</button>
+<div class="foglio" id="foglio" hidden>
+  <div class="foglio-in" role="dialog" aria-modal="true" aria-labelledby="foglio-t">
+    <div class="foglio-testa"><h2 id="foglio-t">Contatta lo studio</h2><button type="button" class="chiudi-foglio">{I_X}Chiudi</button></div>
+    <a class="voce prima" href="#contatti"><span class="ic">{I_TEL}</span><span><b>Chiama</b><small>Il numero dello studio <span class="dc">da confermare</span></small></span>{I_AVANTI}</a>
+    <a class="voce" href="#contatti"><span class="ic">{I_CHAT}</span><span><b>WhatsApp</b><small>Scrivi un messaggio <span class="dc">numero da confermare</span></small></span>{I_AVANTI}</a>
+    <a class="voce" href="#contatti"><span class="ic">{I_MAIL}</span><span><b>Email</b><small>Scrivi allo studio <span class="dc">indirizzo da confermare</span></small></span>{I_AVANTI}</a>
   </div>
 </div>'''
 
 def pagina(nome, titolo, qui, corpo, classe='', extra=''):
     return f'''<!DOCTYPE html>
-<html lang="it" data-riquadri="2" data-barra="a" data-qui="{qui}">
+<html lang="it" data-riquadri="2" data-barra="c" data-cint="blu" data-qui="{qui}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

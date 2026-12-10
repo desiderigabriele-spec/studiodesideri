@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="it" data-cint="blu" data-qui="imm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prova della barra a orologio</title>
+<!-- Proposta del 10 dicembre 2026: la barra a orologio disegnata dal cliente. Il tondo è il quadrante, le capsule i cinturini.
+     Codice scritto da zero, niente librerie. Caratteri Playfair Display e Raleway (SIL OFL 1.1), gli stessi del sito.
+     Sotto la barra c'è una foto delle pagine vere della prova (2026-12-10-scelta), senza la barra di adesso. -->
+<style>
+@font-face{font-family:'Playfair Display';font-weight:500;font-display:swap;src:url(fonts/playfair-display-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Raleway';font-weight:400;font-display:swap;src:url(fonts/raleway-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Raleway';font-weight:600;font-display:swap;src:url(fonts/raleway-latin-600-normal.woff2) format('woff2')}
+:root{--notte:#0F1E38;--mattone:#B8432F;--crema:#F3EEE4;--ardesia:#4A5568;--filo:#D8D1C4;--giallo:#F2C230;--testo:'Raleway',system-ui,sans-serif;--titoli:'Playfair Display',Georgia,serif;--sotto:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:400 16px/1.5 var(--testo);color:var(--notte);background:#fff;-webkit-text-size-adjust:100%}
+body.fermo{overflow:hidden}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dc{background:var(--giallo);color:var(--notte);border:1px dashed var(--notte);padding:0 .3em;font-weight:600;font-size:.8125em;white-space:nowrap}
+
+/* comandi della prova (solo a tutto schermo) */
+.comandi{position:sticky;top:0;z-index:30;background:var(--crema);border-bottom:1px solid var(--filo);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 10px;font-size:13px}
+.comandi a,.comandi button{font:600 13px/1 var(--testo);color:var(--notte);min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 10px;border:1px solid var(--filo);background:#fff;border-radius:2px;text-decoration:none;cursor:pointer}
+.comandi [aria-pressed="true"]{background:var(--notte);color:var(--crema);border-color:var(--notte)}
+.comandi .gr{display:flex;align-items:center;gap:4px}
+.solo .comandi{display:none}
+
+/* la pagina sotto */
+.sfondo{position:relative}
+.sfondo img{display:block;width:100%;height:auto}
+.sfondo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(rgba(255,255,255,0),#fff)}
+.fine{text-align:center;color:var(--ardesia);font-size:14px;margin:0;padding:8px 16px 150px}
+
+/* ---------------------------------------------------------- la barra a orologio
+   Il tondo (72 px) è più alto delle capsule (52 px): esce di 10 px sopra e 10 px sotto.
+   Le capsule passano sotto il tondo (26 px ciascuna), così si leggono come i due cinturini. */
+.bt{position:fixed;z-index:20;left:10px;right:10px;bottom:calc(16px + var(--sotto));display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);align-items:center;transition:transform .25s ease,opacity .25s;--cin:var(--notte);--cin-t:var(--crema);--cin-bordo:rgba(243,238,228,.35);--ghiera:#fff}
+.bt.via{transform:translateY(150%);opacity:0;pointer-events:none}
+[data-cint="bianco"] .bt{--cin:#fff;--cin-t:var(--notte);--cin-bordo:var(--filo);--ghiera:#fff}
+[data-cint="crema"] .bt{--cin:var(--crema);--cin-t:var(--notte);--cin-bordo:#D8D1C4;--ghiera:var(--crema)}
+.cap{display:flex;align-items:center;justify-content:center;gap:6px;height:52px;background:var(--cin);color:var(--cin-t);border:1px solid var(--cin-bordo);font:600 14px/1 var(--testo);letter-spacing:.01em;text-decoration:none;white-space:nowrap;box-shadow:0 8px 20px rgba(15,30,56,.22)}
+.cap[data-qui="imm"]{border-radius:999px 0 0 999px;border-right:0;margin-right:-26px;padding:0 30px 0 10px}
+.cap[data-qui="pro"]{border-radius:0 999px 999px 0;border-left:0;margin-left:-26px;padding:0 10px 0 30px}
+.cap svg{width:19px;height:19px;flex:none}
+.cap[aria-current="page"] span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+@media (max-width:359px){.cap svg{display:none}.cap{font-size:13px}}
+.tondo{position:relative;z-index:1;width:72px;height:72px;border-radius:50%;border:0;padding:0;margin:0;display:grid;place-items:center;background:var(--mattone);color:#fff;cursor:pointer;box-shadow:0 0 0 4px var(--ghiera),0 10px 22px rgba(15,30,56,.32);-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.tondo svg{width:30px;height:30px}
+.tondo:active{transform:scale(.95)}
+.cap:focus-visible,.tondo:focus-visible,.voce:focus-visible,.chiudi:focus-visible{outline:3px solid var(--notte);outline-offset:4px}
+[data-cint="blu"] .cap:focus-visible{outline-color:var(--mattone)}
+
+/* ---------------------------------------------------------- il foglio «Contatta lo studio» */
+.velo{position:fixed;inset:0;z-index:40;background:rgba(15,30,56,.5)}
+.velo[hidden],.foglio[hidden]{display:none}
+.foglio{position:fixed;z-index:41;left:0;right:0;bottom:0;background:#fff;border-radius:16px 16px 0 0;padding:10px 16px calc(18px + var(--sotto));box-shadow:0 -10px 30px rgba(15,30,56,.2);animation:sale .22s ease-out}
+@keyframes sale{from{transform:translateY(100%)}}
+.maniglia{width:40px;height:4px;border-radius:2px;background:var(--filo);margin:0 auto 8px}
+.foglio .testa{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.foglio h2{font:500 24px/1.15 var(--titoli);margin:0}
+.chiudi{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--filo);background:#fff;border-radius:999px;font:600 14px/1 var(--testo);color:var(--notte);cursor:pointer}
+.chiudi svg{width:18px;height:18px}
+.voci{display:grid;gap:8px;margin-top:6px}
+.voce{display:flex;align-items:center;gap:14px;min-height:68px;padding:10px 12px;border:1px solid var(--filo);border-radius:14px;text-decoration:none;color:var(--notte)}
+.voce .ic{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--crema);color:var(--notte)}
+.voce .ic svg{width:23px;height:23px}
+.voce.prima .ic{background:var(--mattone);color:#fff}
+.voce b{display:block;font:600 17px/1.2 var(--testo)}
+.voce small{display:block;font-size:14px;color:var(--ardesia);margin-top:3px}
+.voce .fr{margin-left:auto;width:20px;height:20px;color:var(--ardesia);flex:none}
+.avviso{font-size:13px;color:var(--ardesia);margin:10px 2px 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="comandi" role="group" aria-label="Comandi della prova">
+  <a href="index.html" data-guida>‹ Guida</a>
+  <div class="gr" role="group" aria-label="Colore dei cinturini"><span>Cinturini</span><button type="button" data-o="cint" data-x="blu">Blu</button><button type="button" data-o="cint" data-x="bianco">Bianchi</button><button type="button" data-o="cint" data-x="crema">Crema</button></div>
+  <div class="gr" role="group" aria-label="Pagina"><span>Pagina</span><button type="button" data-o="qui" data-x="home">Home</button><button type="button" data-o="qui" data-x="imm">Imm.</button><button type="button" data-o="qui" data-x="pro">Prog.</button></div>
+
+</div>
+
+<div class="sfondo"><img id="sfondo" src="img/immobiliare.webp" alt="La pagina Immobiliare della prova, sotto la barra" width="780" height="4000"></div>
+<p class="fine">La pagina continua: qui la prova si ferma.</p>
+
+<nav class="bt" aria-label="Scorciatoie">
+  <a class="cap" data-qui="imm" href="#imm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 5.5l9 6"/><path d="M15.5 7.8V5h2v4.1"/><path d="M5.5 10.2V19h13v-8.8"/><path d="M10 19v-5h4v5"/></svg><span>Immobiliare</span></a>
+  <button type="button" class="tondo" aria-haspopup="dialog" aria-expanded="false" aria-controls="contatta" aria-label="Contatta lo studio"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></button>
+  <a class="cap" data-qui="pro" href="#pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5v-15l15 15Z"/><path d="M8.5 15.5V12l3.5 3.5Z"/><path d="M4.5 8h2M4.5 11h1.5M4.5 14h2"/></svg><span>Progettazione</span></a>
+</nav>
+
+<div class="velo" hidden data-velo></div>
+<section class="foglio" id="contatta" role="dialog" aria-modal="true" aria-labelledby="ft" hidden>
+  <div class="maniglia" aria-hidden="true"></div>
+  <div class="testa"><h2 id="ft">Contatta lo studio</h2><button type="button" class="chiudi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Chiudi</button></div>
+  <div class="voci">
+    <a class="voce prima" href="#" data-finto><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><span><b>Chiama</b><small>Il numero dello studio <span class="dc">da confermare</span></small></span><svg class="fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+    <a class="voce" href="#" data-finto><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6Z"/><path d="M9 10.5c.5 2 2 3.6 4.3 4.2"/></svg></span><span><b>WhatsApp</b><small>Scrivi un messaggio <span class="dc">numero da confermare</span></small></span><svg class="fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+    <a class="voce" href="#" data-finto><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><span><b>Email</b><small>Scrivi allo studio <span class="dc">indirizzo da confermare</span></small></span><svg class="fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+  </div>
+  <p class="avviso" data-avviso hidden>Nella prova numeri e indirizzo non ci sono ancora.</p>
+</section>
+
+<script>
+(function(){
+  var H=document.documentElement, Q=new URLSearchParams(location.search), O={cint:'blu',qui:'imm'};
+  ['cint','qui'].forEach(function(k){ if(Q.get(k)) O[k]=Q.get(k); });
+  if(Q.get('solo')) H.classList.add('solo');
+  var img=document.getElementById('sfondo'), bar=document.querySelector('.bt');
+  var NOMI={home:'Home',imm:'Immobiliare',pro:'Progettazione'}, FILE={home:'home',imm:'immobiliare',pro:'progettazione'};
+  function metti(){
+    H.dataset.cint=O.cint; H.dataset.qui=O.qui;
+    document.querySelectorAll('[data-o]').forEach(function(b){ b.setAttribute('aria-pressed', O[b.dataset.o]===b.dataset.x?'true':'false'); });
+    document.querySelectorAll('.cap').forEach(function(c){ if(c.dataset.qui===O.qui) c.setAttribute('aria-current','page'); else c.removeAttribute('aria-current'); });
+    img.src='img/'+FILE[O.qui]+'.webp'; img.alt='La pagina '+NOMI[O.qui]+' della prova, sotto la barra';
+        var u='?cint='+O.cint+'&qui='+O.qui+(Q.get('solo')?'&solo=1':'');
+    try{ history.replaceState(history.state,'',u); }catch(e){}
+    guarda();
+  }
+  /* nella home la barra compare quando le due porte escono dallo schermo, come nella prova di adesso */
+  function guarda(){ bar.classList.toggle('via', O.qui==='home' && scrollY<560); }
+  addEventListener('scroll',guarda,{passive:true});
+  document.querySelectorAll('[data-o]').forEach(function(b){ b.addEventListener('click',function(){ O[b.dataset.o]=b.dataset.x; if(b.dataset.o==='qui') scrollTo(0,0); metti(); }); });
+  document.querySelectorAll('.cap').forEach(function(c){ c.addEventListener('click',function(e){ e.preventDefault(); O.qui=c.dataset.qui; scrollTo(0,0); metti(); }); });
+
+  /* il foglio: si apre dal tondo; si chiude con «Chiudi», toccando fuori, con Esc o con il tasto Indietro del telefono */
+  var tondo=document.querySelector('.tondo'), f=document.getElementById('contatta'), velo=document.querySelector('[data-velo]'), aperto=false;
+  function apri(){ if(aperto) return; aperto=true; f.hidden=false; velo.hidden=false; tondo.setAttribute('aria-expanded','true'); document.body.classList.add('fermo');
+    try{ history.pushState({foglio:1},''); }catch(e){} f.querySelector('.voce').focus(); }
+  function chiudi(daIndietro){ if(!aperto) return; aperto=false; f.hidden=true; velo.hidden=true; tondo.setAttribute('aria-expanded','false'); document.body.classList.remove('fermo');
+    document.querySelector('[data-avviso]').hidden=true; tondo.focus();
+    if(!daIndietro && history.state && history.state.foglio) history.back(); }
+  tondo.addEventListener('click',apri);
+  f.querySelector('.chiudi').addEventListener('click',function(){ chiudi(); });
+  velo.addEventListener('click',function(){ chiudi(); });
+  addEventListener('popstate',function(){ chiudi(true); });
+  document.addEventListener('keydown',function(e){
+    if(!aperto) return;
+    if(e.key==='Escape'){ chiudi(); return; }
+    if(e.key==='Tab'){ var el=f.querySelectorAll('a,button'), a=el[0], z=el[el.length-1];
+      if(e.shiftKey && document.activeElement===a){ e.preventDefault(); z.focus(); } else if(!e.shiftKey && document.activeElement===z){ e.preventDefault(); a.focus(); } }
+  });
+  f.querySelectorAll('[data-finto]').forEach(function(a){ a.addEventListener('click',function(e){ e.preventDefault(); document.querySelector('[data-avviso]').hidden=false; }); });
+  metti();
+})();
+</script>
+</body>
+</html>

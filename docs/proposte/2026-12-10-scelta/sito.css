@@ -170,8 +170,9 @@ body.menu-aperto{overflow:hidden}
 
 /* ---------------------------------------------------------------- barra in basso, solo sul telefono */
 .barra{padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px));gap:6px}
-[data-barra="a"] .barra .b2{display:none}
-[data-barra="b"] .barra .b4{display:none}
+[data-barra="a"] .barra .b2,[data-barra="a"] .barra .bc{display:none}
+[data-barra="b"] .barra .b4,[data-barra="b"] .barra .bc{display:none}
+[data-barra="c"] .barra .b4,[data-barra="c"] .barra .b2{display:none}
 .b4{display:grid;grid-template-columns:repeat(4,1fr);width:100%;gap:4px}
 .b4 a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:56px;font:600 .6875rem/1.1 var(--testo);letter-spacing:.01em;text-decoration:none;color:var(--notte);border-radius:3px;position:relative}
 .b4 a[data-lato="imm"] .i{color:var(--mattone)}
@@ -187,15 +188,44 @@ body.menu-aperto{overflow:hidden}
 .b2 .btn svg{width:20px;height:20px}
 @media (min-width:56rem){ .barra,.foglio{display:none!important} body{padding-bottom:0} }
 
-/* il foglio «Contatti» (modo B della barra) */
+/* barra C · l'orologio (scelta del cliente, 10 dicembre 2026): il tondo è il quadrante, le capsule i cinturini.
+   Il tondo (72 px) esce 10 px sopra e 10 px sotto le capsule (52 px); le capsule passano sotto il tondo.
+   Senza scritta sotto il tondo, come chiesto: il nome «Contatta lo studio» lo legge chi usa un lettore di schermo. */
+[data-barra="c"]{--barra:92px}
+[data-barra="c"] .barra{background:none;border-top:0;padding:0 max(10px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));pointer-events:none}
+.bc{pointer-events:auto;width:100%;display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);align-items:center;--cin:var(--notte);--cin-t:var(--crema);--cin-bordo:rgba(243,238,228,.35);--ghiera:#fff}
+[data-cint="bianco"] .bc{--cin:#fff;--cin-t:var(--notte);--cin-bordo:var(--filo);--ghiera:#fff}
+[data-cint="crema"] .bc{--cin:var(--crema);--cin-t:var(--notte);--cin-bordo:#D8D1C4;--ghiera:var(--crema)}
+.cin{display:flex;align-items:center;justify-content:center;gap:6px;height:52px;background:var(--cin);color:var(--cin-t);border:1px solid var(--cin-bordo);font:600 .875rem/1 var(--testo);letter-spacing:.01em;text-decoration:none;white-space:nowrap;box-shadow:0 8px 20px rgba(15,30,56,.22)}
+.cin[data-lato="imm"]{border-radius:999px 0 0 999px;border-right:0;margin-right:-26px;padding:0 30px 0 10px}
+.cin[data-lato="pro"]{border-radius:0 999px 999px 0;border-left:0;margin-left:-26px;padding:0 10px 0 30px}
+.cin .i{width:19px;height:19px;flex:none}
+.cin[aria-current] span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.quadrante{position:relative;z-index:1;width:72px;height:72px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:var(--mattone);color:#fff;cursor:pointer;box-shadow:0 0 0 4px var(--ghiera),0 10px 22px rgba(15,30,56,.32);-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.quadrante .i{width:30px;height:30px}
+.quadrante:active{transform:scale(.95)}
+.quadrante:focus-visible,.cin:focus-visible{outline:3px solid var(--notte);outline-offset:4px}
+[data-cint="blu"] .cin:focus-visible{outline-color:var(--mattone)}
+@media (max-width:359px){ .cin .i{display:none} .cin{font-size:.8125rem} }
+
+/* il foglio «Contatta lo studio» (barre B e C) */
 .foglio{position:fixed;inset:0;z-index:70;background:rgba(15,30,56,.5);display:flex;align-items:flex-end}
 .foglio[hidden]{display:none}
-.foglio-in{background:#fff;width:100%;padding:1.35rem var(--bordo) calc(1.1rem + env(safe-area-inset-bottom,0px));display:grid;gap:.6rem;border-top:4px solid var(--mattone);animation:sale .2s ease-out}
-@keyframes sale{from{transform:translateY(40%);opacity:0}}
-.foglio-in .btn,.foglio-in .btn-l{justify-content:flex-start;flex-wrap:wrap}
-.foglio-in .mt{margin-bottom:.3rem}
-.chiudi-foglio{justify-self:center}
-.btn-t .i,.btn-l .i{width:20px;height:20px}
+body.foglio-aperto{overflow:hidden}
+.foglio-in{background:#fff;width:100%;border-radius:16px 16px 0 0;padding:1rem var(--bordo) calc(1.2rem + env(safe-area-inset-bottom,0px));display:grid;gap:.5rem;animation:sale .22s ease-out}
+@keyframes sale{from{transform:translateY(100%)}}
+.foglio-testa{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.2rem}
+.foglio-testa h2{font:500 1.5rem/1.15 var(--titoli);margin:0}
+.chiudi-foglio{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:0 .8rem;border:1px solid var(--filo);background:#fff;border-radius:999px;font:600 .875rem/1 var(--testo);color:var(--notte);cursor:pointer}
+.chiudi-foglio .i{width:18px;height:18px}
+.voce{display:flex;align-items:center;gap:.85rem;min-height:68px;padding:.6rem .75rem;border:1px solid var(--filo);border-radius:14px;text-decoration:none;color:var(--notte)}
+.voce .ic{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--crema)}
+.voce .ic .i{width:23px;height:23px}
+.voce.prima .ic{background:var(--mattone);color:#fff}
+.voce b{display:block;font:600 1.0625rem/1.2 var(--testo)}
+.voce small{display:block;font-size:.875rem;color:var(--ardesia);margin-top:.2rem}
+.voce .av{margin-left:auto;width:20px;height:20px;flex:none;color:var(--ardesia)}
+.voce:focus-visible,.chiudi-foglio:focus-visible{outline:3px solid var(--notte);outline-offset:2px}
 
 /* ---------------------------------------------------------------- immobili: elenco con i filtri */
 .testa-imm .seg{margin:1.4rem 0 0}
