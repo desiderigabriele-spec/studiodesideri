@@ -199,8 +199,8 @@ I_WA = ico('<path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6Z"/><path d="M9 10.5c.5 
 TESTA_HOME = ''
 
 PORTE = f'''<nav class="porte-n" aria-label="Le due parti dello studio">
-    <a class="po" href="immobiliare.html" data-lato="imm"><span class="th"><img src="img/d3-finestra-q.webp" alt="" width="600" height="600" loading="lazy">{mini('imm')}<span class="es" aria-hidden="true">Immagine illustrativa</span></span><span class="k">01 · Agenzia immobiliare</span><span class="t">Immobiliare</span><span class="d">Vendita e affitto, con lo studio tecnico accanto</span></a>
-    <a class="po" href="progettazione.html" data-lato="pro"><span class="th"><img src="img/c-tavolo-q.webp" alt="" width="600" height="600" loading="lazy">{mini('pro')}<span class="es" aria-hidden="true">Immagine illustrativa</span></span><span class="k">02 · Studio tecnico</span><span class="t">Progettazione</span><span class="d">Progetti, pratiche in Comune e Catasto</span></a>
+    <a class="po" href="immobiliare.html" data-lato="imm"><span class="th"><img src="img/d3-finestra-q.webp" alt="" width="600" height="600" loading="lazy">{mini('imm')}</span><span class="k">01 · Agenzia immobiliare</span><span class="t">Immobiliare</span><span class="d">Vendita e affitto, con lo studio tecnico accanto</span></a>
+    <a class="po" href="progettazione.html" data-lato="pro"><span class="th"><img src="img/c-tavolo-q.webp" alt="" width="600" height="600" loading="lazy">{mini('pro')}</span><span class="k">02 · Studio tecnico</span><span class="t">Progettazione</span><span class="d">Progetti, pratiche in Comune e Catasto</span></a>
     <p class="mini-n" hidden><button type="button" class="mini-f" aria-label="Ferma i video dei riquadri"><span class="ic" aria-hidden="true"></span></button></p>
   </nav>'''
 
@@ -212,7 +212,7 @@ HOME = f'''<section class="primo-c" aria-label="Benvenuto">
     <div class="tav-in">
       <div class="tav-m" data-film>
         <picture><source media="(min-width:56rem), (orientation:landscape)" srcset="film/fine-orizzontale-v7.webp"><img src="film/fine-verticale-v7.webp" alt="" width="1080" height="1920" fetchpriority="high"></picture>
-        <p class="didas"><span class="dt">Immagine illustrativa <span class="dc">dicitura da confermare</span></span><button type="button" class="ferma" hidden aria-label="Ferma il filmato"><span class="ic" aria-hidden="true"></span></button></p>
+        <p class="didas"><button type="button" class="ferma" hidden aria-label="Ferma il filmato"><span class="ic" aria-hidden="true"></span></button></p>
       </div>
       <div class="cart">
         <div class="cart-t">
@@ -371,7 +371,7 @@ def eroe(lato, testo):
       <source src="video/{lato}-pc.mp4" type="video/mp4" media="(min-width:48rem)">
       <source src="video/{lato}-tel.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'>
       <source src="video/{lato}-tel.mp4" type="video/mp4"></video></div>
-    <p class="didas vid-nota"><span class="dt">Scene d'esempio, non sono nostri clienti <span class="dc">dicitura da confermare</span></span><button type="button" class="ferma vid-btn" data-vid-btn><span class="ic" aria-hidden="true"></span><span class="t sr">Ferma il video</span></button></p>
+    <p class="didas vid-nota"><button type="button" class="ferma vid-btn" data-vid-btn><span class="ic" aria-hidden="true"></span><span class="t sr">Ferma il video</span></button></p>
     <div class="cart cart-p">
       <p class="parola" aria-hidden="true"><span class="n" data-n>01</span><span data-parola>{SCENE_PAROLE[lato][0]}</span></p>
 {testo}

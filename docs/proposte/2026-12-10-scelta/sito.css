@@ -310,6 +310,9 @@ body.oggi .filtri,body.oggi .apri-filtri,body.oggi .ordina,body.oggi .attivi{dis
 /* l'etichetta sull'immagine: una sola, nell'angolo in alto a sinistra, con il tasto per fermare il filmato */
 .didas{position:absolute;z-index:4;left:0;top:0;margin:0;display:flex;align-items:stretch;background:#fff;color:var(--ardesia);font:400 .75rem/1.3 var(--testo);border:solid var(--notte);border-width:0 1px 1px 0}
 .didas .dt{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem .4rem;padding:.4rem .65rem}
+/* le diciture sulle immagini sono state tolte su richiesta del cliente (10 dicembre sera, DA-CONFERMARE 89): nell'angolo resta solo il tasto per fermare il filmato, e solo quando gira */
+.didas:not(:has(.ferma:not([hidden]))){display:none}
+.didas .ferma{border-left:0}
 .ferma{width:44px;min-height:44px;flex:none;display:grid;place-items:center;border:0;border-left:1px solid var(--notte);background:#fff;color:var(--notte);cursor:pointer;padding:0}
 .ferma[hidden]{display:none}
 .ferma .ic,.mini-f .ic{width:.7rem;height:.8rem;border-left:3px solid currentColor;border-right:3px solid currentColor;box-sizing:border-box}
@@ -462,7 +465,7 @@ body.oggi .filtri,body.oggi .apri-filtri,body.oggi .ordina,body.oggi .attivi{dis
 .parola.cambia [data-parola]{opacity:0}
 .eroe .didas .dc{font-size:.6875rem}
 .eroe .didas{max-width:calc(100% - 1rem)}
-@media (max-width:30rem){.eroe .didas{right:0;max-width:none}.eroe .didas .dt{flex:1}}
+
 .eroe.senza-video .ferma{display:none}
 .sotto-eroe{padding-top:1.4rem}
 .sotto-eroe .stanze{margin-top:0}
