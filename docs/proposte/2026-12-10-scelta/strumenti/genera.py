@@ -175,14 +175,13 @@ def pagina(nome, titolo, qui, corpo, classe='', extra='', testa=''):
 # ------------------------------------------------------------ HOME
 def mini(lato):
     """Video piccolo dentro il riquadro: gli stessi video delle pagine Immobiliare e Progettazione.
+    Solo sul computer (scelta del cliente, 10 dicembre 2026): sul telefono restano le foto ferme.
     Non si scarica niente finché sito.js non lo fa partire (dopo il filmato d'apertura e solo se il riquadro si vede)."""
     return (f'<video class="mini" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1">'
-            f'<source src="video/{lato}-pc.av1.mp4" type=\'video/mp4; codecs="av01.0.05M.08"\' media="(min-width:48rem)">'
-            f'<source src="video/{lato}-pc.mp4" type="video/mp4" media="(min-width:48rem)">'
-            f'<source src="video/{lato}-tel.av1.mp4" type=\'video/mp4; codecs="av01.0.05M.08"\'>'
-            f'<source src="video/{lato}-tel.mp4" type="video/mp4"></video>')
+            f'<source src="video/{lato}-pc.av1.mp4" type=\'video/mp4; codecs="av01.0.05M.08"\'>'
+            f'<source src="video/{lato}-pc.mp4" type="video/mp4"></video>')
 
-# Il filmato d'apertura parte solo la prima volta che si apre la home in questa visita (si rivede con ?film=si),
+# Il filmato d'apertura parte ogni volta che si apre la home (punto 49 della lista),
 # e mai per chi ha chiesto meno movimento o il risparmio dati: per loro c'è subito l'ultima immagine.
 # Va deciso qui, nella testa, così il titolo e le porte non compaiono per un attimo prima del filmato.
 TESTA_HOME = """

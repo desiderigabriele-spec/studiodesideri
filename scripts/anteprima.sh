@@ -11,9 +11,10 @@
 # /barra/       proposta del 10 dicembre: la barra in basso del telefono con il tondo «Contatta» al centro (quattro varianti)
 # /orologio/    proposta del 10 dicembre: la barra a orologio disegnata dal cliente (tre colori dei cinturini)
 # /scorre/      proposta del 10 dicembre: cosa fa la barra a orologio quando si scorre (piccola, sparisce, trasparente)
+# /prima/       proposta del 10 dicembre: la prima schermata della home, cinque impaginazioni con testi nuovi e le alternative al velo blu
 set -e
 P=docs/proposte
-mkdir -p _anteprima/apertura _anteprima/scorrimento _anteprima/dieci _anteprima/home _anteprima/struttura _anteprima/strade _anteprima/scelta _anteprima/barra _anteprima/orologio _anteprima/scorre
+mkdir -p _anteprima/apertura _anteprima/scorrimento _anteprima/dieci _anteprima/home _anteprima/struttura _anteprima/strade _anteprima/scelta _anteprima/barra _anteprima/orologio _anteprima/scorre _anteprima/prima
 cp -r "$P/2026-12-08-presentazione/." _anteprima/apertura/
 cp -r "$P/2026-12-08-esperienza/." _anteprima/scorrimento/
 cp -r "$P/2026-12-08-dieci-soluzioni/." _anteprima/dieci/
@@ -28,6 +29,8 @@ rm -rf _anteprima/scelta/strumenti
 cp -r "$P/2026-12-10-barra-tonda/." _anteprima/barra/
 cp -r "$P/2026-12-10-orologio/." _anteprima/orologio/
 cp -r "$P/2026-12-10-barra-scorre/." _anteprima/scorre/
+cp -r "$P/2026-12-10-prima-schermata/." _anteprima/prima/
+rm -rf _anteprima/prima/strumenti
 # indirizzo principale: icona del sito e una pagina che porta alla prova più recente (il rinvio vero è in vercel.json)
 cp "$P/2026-12-10-scelta/favicon.svg" "$P/2026-12-10-scelta/favicon-32.png" "$P/2026-12-10-scelta/apple-touch-icon.png" "$P/2026-12-10-scelta/favicon.ico" _anteprima/
 cat > _anteprima/index.html <<'FINE'
