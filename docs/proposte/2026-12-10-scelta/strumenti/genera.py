@@ -217,7 +217,14 @@ def logo_intro():
     import re as _re
     svg = (QUI / 'logo' / 'logo-per-fondi-chiari.svg').read_text(encoding='utf-8')
     nomi = iter(['studio', 'nome', 'tetto', 'terra', 'comignolo', 'data', 'riga'])
-    svg = _re.sub(r'<(path|polyline) ', lambda m: f'<{m.group(1)} class="l-{next(nomi)}" ' + ('pathLength="1" ' if m.group(1) == 'polyline' else ''), svg)
+    svg = _re.sub(r'<(path|polyline) ', lambda m: f'<{m.group(1)} class="l-{next(nomi)}" ', svg)
+    # le linee si disegnano a penna: la lunghezza vera di ogni linea (in unità del disegno) va nella CSS.
+    # Niente pathLength: alcuni browser del telefono non lo leggono sulle polyline e la linea esce a trattini che lampeggiano.
+    def lunga(m):
+        pt = [tuple(map(float, x.split(','))) for x in m.group(2).split()]
+        l = sum(((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** .5 for a, b in zip(pt, pt[1:]))
+        return f'{m.group(1)}style="--l:{l + 2:.1f}" points="{m.group(2)}"'
+    svg = _re.sub(r'(<polyline class="l-[a-z]+" )points="([^"]+)"', lunga, svg)
     svg = svg.replace(' role="img" aria-label="Studio Desideri"', ' aria-hidden="true" focusable="false"', 1)
     return svg.strip()
 

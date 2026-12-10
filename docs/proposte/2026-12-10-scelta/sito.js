@@ -173,7 +173,7 @@
       if(conLogo) logo(dopoLogo); else dopoLogo();
       formato(v, oriz?1920:1080, oriz?1080:1920, function(av1){
         if(finito) return;
-        v.src='film/presentazione-'+serie+'-v7-media-'+(av1?'av1':'h264')+'.mp4'; v.preload='auto'; v.load();
+        v.src='film/presentazione-'+serie+'-v7-'+(av1?'av1':'h264')+'.mp4'; v.preload='auto'; v.load();
         v.addEventListener('canplaythrough',function(){ puoi=true; vai(); },{once:true});
       });
     }
@@ -181,12 +181,11 @@
     function logo(poi){
       var meta=document.querySelector('.marchio img');
       if(!intro || !meta){ poi(); return; }
-      var il=intro.querySelector('.il'), W=innerWidth, H=innerHeight, w=Math.min(W*.78,560);
-      il.style.width=w+'px'; il.style.transform='translate('+((W-w)/2)+'px,'+((H-w*364/820.3)/2-H*.04)+'px)';
+      var il=intro.querySelector('.il');
       document.documentElement.classList.add('intro-on'); intro.hidden=false;
       setTimeout(function(){
-        var r=meta.getBoundingClientRect(), s=r.width/w;
-        intro.classList.add('vola'); il.style.transform='translate('+r.left+'px,'+r.top+'px) scale('+s+')';
+        var r=meta.getBoundingClientRect(), q=il.getBoundingClientRect(), s=r.width/q.width;
+        intro.classList.add('vola'); il.style.transform='translate('+(r.left-q.left)+'px,'+(r.top-q.top)+'px) scale('+s+')';
         setTimeout(poi,250);
         setTimeout(function(){ document.documentElement.classList.remove('intro-on'); intro.hidden=true; intro.classList.remove('vola'); },720);
       },1900);
