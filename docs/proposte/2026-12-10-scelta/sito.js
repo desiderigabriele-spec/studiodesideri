@@ -134,6 +134,10 @@
     function pronto(){ if(rv) rv.hidden=false; if(!miniPartiti){ miniPartiti=true; avviaMini(); } }
     var nav=performance.getEntriesByType && performance.getEntriesByType('navigation')[0], ricarica=nav && nav.type==='reload';
     var daQui=false; try{ daQui=document.referrer && new URL(document.referrer).origin===location.origin; }catch(e){}
+    /* quanto spazio lasciare sotto la tavola: il segno «Scorri» e i due riquadri, misurati davvero */
+    var sc=pc0 && pc0.querySelector('.scorri'), pn=pc0 && pc0.querySelector('.porte-n');
+    function misura(){ if(sc && pn) pc0.style.setProperty('--sotto', Math.ceil(sc.offsetHeight+pn.offsetHeight)+'px'); }
+    misura(); addEventListener('resize',misura);
     if(salta || (apre && daQui && !ricarica)){ document.documentElement.classList.remove('intro-on'); pronto(); return; }
     var b0=null;
     function filmato(conLogo){
