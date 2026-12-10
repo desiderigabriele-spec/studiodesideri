@@ -3,10 +3,10 @@
   var H=document.documentElement, Q=new URLSearchParams(location.search);
 
   /* modi da provare (riquadri 1-4, barra a-b): arrivano dalla guida e restano uguali passando da una pagina all'altra */
-  var opz={riquadri:'2',barra:'c',cint:'blu',scorri:'piccola'};
-  try{ var s=JSON.parse(sessionStorage.getItem('sd-opz')||'{}'); for(var k in s) opz[k]=s[k]; }catch(e){}
+  var opz={riquadri:'2',barra:'c',cint:'bianco',scorri:'piccola'};
+  try{ var s=JSON.parse(sessionStorage.getItem('sd-opz2')||'{}'); for(var k in s) opz[k]=s[k]; }catch(e){}
   ['riquadri','barra','cint','scorri'].forEach(function(k){ if(Q.get(k)) opz[k]=Q.get(k); });
-  try{ sessionStorage.setItem('sd-opz',JSON.stringify(opz)); }catch(e){}
+  try{ sessionStorage.setItem('sd-opz2',JSON.stringify(opz)); }catch(e){}
   H.dataset.riquadri=opz.riquadri; H.dataset.barra=opz.barra; H.dataset.cint=opz.cint; H.dataset.scorri=opz.scorri;
   var suff='riquadri='+opz.riquadri+'&barra='+opz.barra+'&cint='+opz.cint+'&scorri='+opz.scorri;
   document.querySelectorAll('a[href]').forEach(function(a){
