@@ -80,7 +80,7 @@ def testata(qui):
   <nav class="menu-pc" aria-label="Menu principale"><ul>
     <li><button type="button" class="voce" data-lato="imm" aria-expanded="false" aria-controls="mm-imm"{cur('imm')}>Immobiliare {I_GIU}</button></li>
     <li><button type="button" class="voce" data-lato="pro" aria-expanded="false" aria-controls="mm-pro"{cur('pro')}>Progettazione {I_GIU}</button></li>
-    <li><a href="home.html#chi-siamo">Lo studio</a></li>
+    <li><a href="studio.html">Lo studio</a></li>
     <li><a href="home.html#rete">Partner</a></li>
     <li><a href="#contatti">Contatti</a></li>
   </ul></nav>
@@ -102,7 +102,7 @@ def testata(qui):
     <li><a href="progettazione.html#p-costruisco">Costruire e ristrutturare</a></li>
     <li><a href="progettazione.html#p-carte">Carte in regola</a></li>
     <li><a href="progettazione.html#fare">Catasto e pratiche</a></li></ul></details>
-  <ul class="sciolti"><li><a href="home.html#chi-siamo">Lo studio</a></li><li><a href="home.html#rete">Partner</a></li><li><a href="#contatti">Contatti</a></li></ul>
+  <ul class="sciolti"><li><a href="studio.html">Lo studio</a></li><li><a href="home.html#rete">Partner</a></li><li><a href="#contatti">Contatti</a></li></ul>
   <div class="azioni"><a class="btn" href="#contatti">{TEL}Chiama</a><a class="btn-l" href="#contatti">{I_CHAT}Scrivi su WhatsApp</a></div>
 </div>'''
 
@@ -202,7 +202,7 @@ TESTA_HOME = '''
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(c&&c.saveData)&&!/[?&]film=no/.test(location.search)&&(r||!q))document.documentElement.classList.add('intro-on');}catch(e){}})();</script>'''
 
 # sopra le porte, il segno per scorrere (richiesta del cliente, 10 dicembre notte): porta a «Chi siamo»
-SCORRI = f'''<a class="scorri" href="#chi-siamo"><span>Scorri</span>{ico('<path d="m6 9 6 6 6-6"/>')}</a>'''
+SCORRI = f'''<a class="scorri" href="#carte"><span>Scorri</span>{ico('<path d="m6 9 6 6 6-6"/>')}</a>'''
 
 PORTE = f'''{SCORRI}
   <nav class="porte-n" aria-label="Le due parti dello studio">
@@ -235,6 +235,38 @@ def logo_intro():
 INTRO = f'<div class="intro-logo" id="intro" hidden><div class="il">{logo_intro()}</div></div>'
 I_RIVEDI = ico('<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v4.2h4.2"/>')
 
+# ------------------------------------------------------------ sezioni della home (10 dicembre sera, proposta 2026-12-10-sezioni-home)
+# Le tre case vengono da case-esempio.js (finte, con l'etichetta «Esempio»). Lavori, persone e recensioni sono posti vuoti
+# in giallo: li riempie il cliente con materiale vero.
+TIPI_H = {'app': 'Appartamento', 'terra': 'Terratetto o villetta a schiera', 'indip': 'Casa indipendente o villa', 'casale': 'Casale o rustico'}
+def _eur(n): return f'{n:,}'.replace(',', '.') + ' €'
+def vetrina(ids=(1, 2, 6)):
+    js = (QUI / 'case-esempio.js').read_text(encoding='utf-8')
+    out = []
+    for m in re.finditer(r"\{id:(\d+),c:'(\w+)',tipo:'(\w+)',zona:'([^']+)',comune:'([^']+)',prezzo:(\d+),mq:(\d+),locali:(\d+),bagni:(\d+).*?scheda:(\d)", js):
+        i, c, tipo, zona, comune, prezzo, mq, loc, bag, sch = m.groups()
+        if int(i) not in ids: continue
+        prezzo, mq, bag = int(prezzo), int(mq), int(bag)
+        pr = _eur(prezzo) + (' al mese' if c == 'affitto' else '')
+        mqp = f' <span class="mqp">{round(prezzo / mq):,} €/m²</span>'.replace(',', '.') if c == 'vendita' else ''
+        dove = comune if zona == comune else f'{zona}, {comune}'
+        out.append(f'<li class="casa"><div class="foto"><span class="es">Esempio · non in vendita</span>Qui la foto vera della casa</div><div class="dati">'
+                   f'<span class="pr">{pr}{mqp}</span><span class="tp">{TIPI_H[tipo]} · {dove}</span>'
+                   f'<span class="nn">{mq} m² · {loc} locali · {bag} {"bagni" if bag > 1 else "bagno"}</span>'
+                   f'<span class="nn"><span class="dc">classe energetica e indici APE</span></span>'
+                   + ('<span class="bollino"><span class="segno"></span>Con la scheda di controllo</span>' if sch == '1' else '') + '</div></li>')
+    return ''.join(out)
+VETRINA = vetrina()
+LAVORI = ''.join(f'<li class="casa lavoro"><div class="foto">foto vera del lavoro, con il permesso del proprietario</div><div class="dati">'
+                 f'<span class="tp"><span class="dc">cosa: {k}</span></span><span class="nn"><span class="dc">comune e anno</span></span>'
+                 f'<span class="nn"><span class="dc">prima e dopo, se ci sono le foto</span></span></div></li>'
+                 for k in ('es. casa nuova', 'es. ristrutturazione', 'es. carte sistemate prima della vendita'))
+CHI = '''<ul class="chi">
+    <li><span class="foto">foto vera, con consenso</span><span><span class="ruolo">Geometra</span><span class="nome"><span class="dc">nome</span></span>Firma i progetti, le pratiche e la scheda di controllo. <span class="dc">numero d'Albo</span></span></li>
+    <li><span class="foto">foto vera, con consenso</span><span><span class="ruolo">Agente immobiliare</span><span class="nome"><span class="dc">nome</span></span>Ti segue se vendi, compri o affitti. <span class="dc">iscrizione</span></span></li>
+    <li><span class="foto">foto vera, con consenso</span><span><span class="ruolo">Il fondatore</span>Ha aperto lo studio nel 1985.</span></li>
+  </ul>'''
+
 # il titolo del 10 dicembre sera: la struttura è del cliente («geometri dal 1985 a Lamporecchio e poi sotto qualcosa inerente
 # all'agenzia e un sottotitolo»); le parole e le alternative sono in proposte/2026-12-10-cartiglio/.
 # Sul telefono girato (orizzontale) si usa la foto orizzontale: quella verticale mostrerebbe solo pavimento e divano.
@@ -263,45 +295,51 @@ HOME = f'''{INTRO}
   {PORTE}
 </section>
 
-<section class="sez" id="chi-siamo"><div class="dentro storia">
+<section class="sez" id="carte"><div class="dentro due-col">
   <div>
-    <p class="et">Chi siamo</p>
-    <h2 class="tit6" style="margin-top:.7rem">Lo studio, dal 1985 a oggi.</h2>
-    <p class="intro" style="margin-top:1rem">Progettiamo case, mettiamo in regola le carte, seguiamo i cantieri. Con l'agenzia dello studio accompagniamo anche chi vende, compra o affitta.</p>
-  </div>
-  <ol class="anni">
-    <li><span class="a">1985</span><span><b>Nasce lo studio</b>Il fondatore apre lo studio di geometri a Lamporecchio. Da allora lo studio segue anche la parte tecnica delle compravendite: carte, Catasto, planimetrie. <span class="dc">da confermare con il fondatore: cosa seguiva nelle compravendite</span></span></li>
-    <li><span class="a">Oggi</span><span><b>Studio tecnico e agenzia immobiliare</b>Case nuove, ristrutturazioni, carte in regola, cantieri. E vendita e affitto con l'agenzia dello studio, guidata da un'agente immobiliare abilitata. <span class="dc">anno di apertura dell'agenzia</span></span></li>
-  </ol>
-</div></section>
-
-<section class="sez chiaro" id="cosa"><div class="dentro">
-  <p class="et">Cosa facciamo</p>
-  <h2 class="tit5" style="margin-top:.6rem">Due parti, un solo studio.</h2>
-  <div class="cosa">
-    <article data-lato="pro">
-      <p class="k">Progettazione</p>
-      <h3 class="tit4">Disegniamo la casa nuova e mettiamo in regola quella che c'è.</h3>
-      <ul><li>Case nuove e ristrutturazioni</li><li>Pratiche in Comune</li><li>Catasto: planimetrie, accatastamenti, volture</li><li>Carte in regola prima di vendere o comprare</li></ul>
-      <a class="btn-l" href="progettazione.html">Vai alla Progettazione {I_FRECCIA}</a>
-    </article>
-    <article data-lato="imm">
-      <p class="k">Immobiliare</p>
-      <h3 class="tit4">Vendere, comprare e affittare casa, con lo studio tecnico accanto.</h3>
-      <ul><li>Immobili in vendita</li><li>Immobili in affitto</li><li>Vendi o affitta la tua casa con noi</li><li>La scheda di controllo, se la vuoi</li></ul>
-      <a class="btn-l" href="immobiliare.html">Vai all'Immobiliare {I_FRECCIA}</a>
-    </article>
-  </div>
-</div></section>
-
-<section class="sez" id="differenza"><div class="dentro due-col">
-  <div>
-    <p class="et">La differenza</p>
-    <h2 class="tit5" style="margin-top:.6rem">Le carte in ordine, se le vuoi.</h2>
-    <p class="intro" style="margin-top:1rem">Le due parti lavorano insieme. Se vendi, i geometri dello studio possono preparare le carte della casa prima dell'annuncio, e scrivere cosa hanno controllato e cosa no. Lo decidi tu.</p>
-    <p style="margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem"><a class="btn-t" href="progettazione.html#p-carte">Come prepariamo le carte</a><a class="btn-t" href="immobiliare.html#scheda">La scheda di controllo</a></p>
+    <p class="et">Le carte della casa</p>
+    <h2 class="tit5" style="margin-top:.6rem">Le carte della casa, se le vuoi.</h2>
+    <p class="intro" style="margin-top:1rem">Se vendi, i geometri dello studio possono controllare le carte della casa prima dell'annuncio, e scrivere cosa hanno controllato e cosa no. Lo decidi tu.</p>
+    {C.REGOLE}
+    <p style="margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center"><a class="btn" href="#contatti">Chiedi il controllo della tua casa</a><a class="btn-t" href="immobiliare.html#scheda">Come funziona la scheda</a></p>
   </div>
   {C.SCHEDA.replace('style="margin-top:1.5rem"', '')}
+</div></section>
+
+<section class="sez chiaro" id="case"><div class="dentro">
+  <p class="et">Case dell'agenzia</p>
+  <h2 class="tit5" style="margin-top:.6rem">Case in vendita e in affitto.</h2>
+  <p class="nota-p" style="margin-top:.8rem"><span class="dc">primi annunci veri, con foto e classe energetica</span></p>
+  <ul class="case">{VETRINA}</ul>
+  <p style="margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center"><a class="btn-l" href="immobili.html">Vedi tutte le case {I_FRECCIA}</a><a class="btn-t" href="#contatti">Non la trovi? Te la cerchiamo noi</a></p>
+</div></section>
+
+<section class="sez" id="lavori"><div class="dentro">
+  <p class="et">Lavori dello studio</p>
+  <h2 class="tit5" style="margin-top:.6rem">Cosa abbiamo fatto, e dove.</h2>
+  <p class="intro" style="margin-top:1rem">Case nuove, ristrutturazioni, carte sistemate. Ogni lavoro con il suo comune.</p>
+  <ul class="case">{LAVORI}</ul>
+  <p style="margin-top:1.25rem">Lavoriamo a Lamporecchio e dintorni. <span class="dc">elenco dei comuni dove lavora lo studio</span></p>
+  <p style="margin-top:1rem"><a class="btn-l" href="progettazione.html">Vai alla Progettazione {I_FRECCIA}</a></p>
+</div></section>
+
+<section class="sez chiaro" id="chi"><div class="dentro">
+  <p class="et">Chi c'è</p>
+  <h2 class="tit5" style="margin-top:.6rem">Le persone che ti seguono.</h2>
+  {CHI}
+  <p style="margin-top:1.25rem">Lo studio di geometri c'è dal 1985. L'agenzia immobiliare dello studio è nata dopo. <span class="dc">anno di apertura dell'agenzia</span></p>
+  <p style="margin-top:.6rem"><a class="btn-t" href="studio.html">La storia dello studio</a></p>
+</div></section>
+
+<section class="sez" id="clienti"><div class="dentro">
+  <p class="et">Cosa dicono i clienti</p>
+  <h2 class="tit5" style="margin-top:.6rem">Le recensioni, da Google.</h2>
+  <ul class="voci">
+    <li><span class="dc">recensione vera da Google: testo, nome come appare, data</span></li>
+    <li><span class="dc">recensione vera da Google: testo, nome come appare, data</span></li>
+    <li><span class="dc">recensione vera da Google: testo, nome come appare, data</span></li>
+  </ul>
+  <p class="nota-p" style="margin-top:1rem"><span class="dc">link alla scheda Google dello studio</span> <span class="dc">quali mostrare: consiglio le più recenti, non solo le migliori</span></p>
 </div></section>
 
 <section class="sez scuro" id="rete"><div class="dentro">
@@ -309,6 +347,17 @@ HOME = f'''{INTRO}
   <h2 class="tit5" style="margin-top:.6rem">Per quello che non facciamo noi, ti presentiamo chi lo fa.</h2>
   <ul class="partner" style="margin-top:1.5rem"><li>Notaio</li><li>Mediatore creditizio</li><li>Perito</li><li>Impresa edile</li><li>Ingegnere</li><li>Impiantista</li><li>Architetto</li></ul>
   <p class="nota-p" style="margin-top:.8rem"><span class="dc">nomi dei partner</span></p>
+</div></section>
+
+<section class="sez chiaro" id="domande"><div class="dentro">
+  <p class="et">Domande</p>
+  <h2 class="tit5" style="margin-top:.6rem">Quanto tempo, quanto costa.</h2>
+  <div class="domande">
+    <details><summary>Quanto costa il controllo delle carte?</summary><p>Ha il suo prezzo, staccato dalla vendita. Dipende dalla casa: te lo diciamo prima di cominciare. <span class="dc">prezzo, o come si calcola</span></p></details>
+    <details><summary>Quanto tempo serve per mettere in regola una casa?</summary><p>Dipende da cosa manca. Dopo il controllo ti scriviamo cosa serve, quanto tempo ci vuole e quanto costa. <span class="dc">tempi di solito: pratica in Comune, aggiornamento al Catasto</span></p></details>
+    <details><summary>Quanto prende l'agenzia se vendo?</summary><p>Te lo diciamo al primo incontro, e lo trovi scritto nell'incarico, prima di cominciare. <span class="dc">provvigione: percentuale o come si calcola</span></p></details>
+    <details><summary>Per il controllo devo vendere con voi?</summary><p>No. La scheda è tua: la puoi portare a un'altra agenzia o al tuo notaio. <span class="dc">da confermare con le regole dello studio</span></p></details>
+  </div>
 </div></section>'''
 
 # ------------------------------------------------------------ pagine delle due parti, dai contenuti di «Due strade»
@@ -418,10 +467,30 @@ def con_video(html, lato):
     resto = html[:m.start()] + eroe(lato, testo) + '\n<section class="sez testa sotto-eroe"><div class="dentro">\n' + m.group(2) + html[m.end():]
     return resto
 
+STUDIO = testa_pagina('', 'Lo studio') + f'''
+<section class="sez" id="storia"><div class="dentro storia">
+  <div>
+    <p class="et">Lo studio</p>
+    <h1 class="tit6" style="margin-top:.7rem">Lo studio, dal 1985 a oggi.</h1>
+    <p class="intro" style="margin-top:1rem">Progettiamo case, mettiamo in regola le carte, seguiamo i cantieri. Con l'agenzia dello studio accompagniamo anche chi vende, compra o affitta.</p>
+  </div>
+  <ol class="anni">
+    <li><span class="a">1985</span><span><b>Nasce lo studio</b>Il fondatore apre lo studio di geometri a Lamporecchio. Da allora lo studio segue anche la parte tecnica delle compravendite: carte, Catasto, planimetrie. <span class="dc">da confermare con il fondatore: cosa seguiva nelle compravendite</span></span></li>
+    <li><span class="a">Oggi</span><span><b>Studio tecnico e agenzia immobiliare</b>Case nuove, ristrutturazioni, carte in regola, cantieri. E vendita e affitto con l'agenzia dello studio. <span class="dc">anno di apertura dell'agenzia</span></span></li>
+  </ol>
+</div></section>
+<section class="sez chiaro"><div class="dentro">
+  <p class="et">Chi c'è</p>
+  <h2 class="tit5" style="margin-top:.6rem">Le persone che ti seguono.</h2>
+  {CHI}
+  <p style="margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center"><a class="btn-l" href="progettazione.html">Progettazione {I_FRECCIA}</a><a class="btn-l" href="immobiliare.html">Immobiliare {I_FRECCIA}</a><a class="btn-t" href="home.html#rete">I partner dello studio</a></p>
+</div></section>'''
+
 PAGINE = [
     ('home.html', 'Geometra e agenzia immobiliare a Lamporecchio', '', HOME, 'home', '', TESTA_HOME),
     ('immobiliare.html', 'Immobiliare', 'imm', testa_pagina('imm', 'Immobiliare') + con_video(IMM, 'imm'), 'parte'),
     ('progettazione.html', 'Progettazione', 'pro', testa_pagina('pro', 'Progettazione') + con_video(PRO, 'pro'), 'parte'),
+    ('studio.html', 'Lo studio', '', STUDIO, 'studio'),
     ('immobili.html', 'Immobili in vendita e in affitto', 'imm', IMMOBILI, 'immobili', '<script src="immobili.js"></script>'),
 ]
 for f, t, q, corpo, cl, *x in PAGINE:
