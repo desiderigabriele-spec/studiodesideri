@@ -3,18 +3,18 @@
   var H=document.documentElement, Q=new URLSearchParams(location.search);
 
   /* modi da provare (riquadri 1-4, barra a-b): arrivano dalla guida e restano uguali passando da una pagina all'altra */
-  var opz={riquadri:'2',barra:'c',cint:'blu'};
+  var opz={riquadri:'2',barra:'c',cint:'blu',scorri:'piccola'};
   try{ var s=JSON.parse(sessionStorage.getItem('sd-opz')||'{}'); for(var k in s) opz[k]=s[k]; }catch(e){}
-  ['riquadri','barra','cint'].forEach(function(k){ if(Q.get(k)) opz[k]=Q.get(k); });
+  ['riquadri','barra','cint','scorri'].forEach(function(k){ if(Q.get(k)) opz[k]=Q.get(k); });
   try{ sessionStorage.setItem('sd-opz',JSON.stringify(opz)); }catch(e){}
-  H.dataset.riquadri=opz.riquadri; H.dataset.barra=opz.barra; H.dataset.cint=opz.cint;
-  var suff='riquadri='+opz.riquadri+'&barra='+opz.barra+'&cint='+opz.cint;
+  H.dataset.riquadri=opz.riquadri; H.dataset.barra=opz.barra; H.dataset.cint=opz.cint; H.dataset.scorri=opz.scorri;
+  var suff='riquadri='+opz.riquadri+'&barra='+opz.barra+'&cint='+opz.cint+'&scorri='+opz.scorri;
   document.querySelectorAll('a[href]').forEach(function(a){
     var m=a.getAttribute('href').match(/^([a-z-]+\.html)(\?[^#]*)?(#.*)?$/); if(!m) return;
     a.setAttribute('href', m[1]+(m[2]?m[2]+'&':'?')+suff+(m[3]||''));
   });
   document.querySelectorAll('form[action]').forEach(function(f){
-    ['riquadri','barra','cint'].forEach(function(k){ var i=document.createElement('input'); i.type='hidden'; i.name=k; i.value=opz[k]; f.appendChild(i); });
+    ['riquadri','barra','cint','scorri'].forEach(function(k){ var i=document.createElement('input'); i.type='hidden'; i.name=k; i.value=opz[k]; f.appendChild(i); });
   });
 
   /* «Chiama»: nell'Immobiliare chiami l'agenzia, nella Progettazione lo studio */
@@ -62,6 +62,20 @@
     if(porte && 'IntersectionObserver' in window){
       new IntersectionObserver(function(es){ var e=es[0]; barra.classList.toggle('su', !e.isIntersecting && e.boundingClientRect.top<0); }).observe(porte);
     } else barra.classList.add('su');
+    /* quando scorri verso il basso l'orologio si fa da parte (piccolo, via o trasparente, secondo la prova);
+       appena risali di qualche pixel torna com'era. Torna anche in cima, in fondo alla pagina e se ci arrivi con il tasto Tab.
+       Soglia di 12 px, come consiglia NN/g («Sticky Headers», 2021), così un dito che trema non la fa muovere. */
+    if(opz.barra==='c' && opz.scorri!=='ferma'){
+      var ultimo=Math.max(0,scrollY), somma=0, attesa=false;
+      var metti=function(v){ barra.classList.toggle('giu',v); };
+      addEventListener('scroll',function(){ if(attesa) return; attesa=true; requestAnimationFrame(function(){ attesa=false;
+        var y=Math.max(0,scrollY), d=y-ultimo; ultimo=y;
+        if(y<120 || y+innerHeight>=document.documentElement.scrollHeight-80){ somma=0; metti(false); return; }
+        if((d>0&&somma<0)||(d<0&&somma>0)) somma=0;
+        somma+=d; if(somma>12) metti(true); else if(somma<-12) metti(false);
+      }); },{passive:true});
+      barra.addEventListener('focusin',function(){ metti(false); });
+    }
   }
 
   /* foglio «Contatta lo studio»: si apre dal tondo (barra C) o da «Contatti» (barra B).

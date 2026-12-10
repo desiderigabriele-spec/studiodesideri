@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Desideri · la barra quando scorri</title>
+<!-- Proposta del 10 dicembre 2026: cosa fa la barra a orologio quando si scorre. Codice scritto da zero, niente librerie. Caratteri Playfair Display e Raleway (SIL OFL 1.1). -->
+<style>
+@font-face{font-family:'Playfair Display';font-weight:500;font-display:swap;src:url(fonts/playfair-display-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Raleway';font-weight:400;font-display:swap;src:url(fonts/raleway-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Raleway';font-weight:600;font-display:swap;src:url(fonts/raleway-latin-600-normal.woff2) format('woff2')}
+:root{--notte:#0F1E38;--mattone:#B8432F;--crema:#F3EEE4;--ardesia:#4A5568;--filo:#D8D1C4;--giallo:#F2C230;--testo:'Raleway',system-ui,sans-serif;--titoli:'Playfair Display',Georgia,serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:400 17px/1.6 var(--testo);color:var(--notte);background:#fff;-webkit-text-size-adjust:100%}
+.col{max-width:62rem;margin:0 auto;padding:2rem 1.25rem 4rem}
+.et{font:600 .75rem/1.3 var(--testo);letter-spacing:.14em;text-transform:uppercase;color:var(--mattone);margin:0}
+h1,h2,h3{font-family:var(--titoli);font-weight:500;line-height:1.12;margin:0}
+h1{font-size:clamp(2.1rem,1.5rem + 3vw,3.4rem);margin-top:.6rem}
+h2{font-size:clamp(1.6rem,1.3rem + 1.4vw,2.2rem);margin-top:3rem}
+h3{font-size:1.35rem;margin-top:.4rem}
+p{margin:.8rem 0 0;max-width:40rem}
+.intro{font-size:1.2rem;color:var(--ardesia)}
+a{color:var(--notte)}
+.scatola{background:var(--crema);border-left:4px solid var(--mattone);padding:1rem 1.2rem;margin-top:1.5rem}
+.scatola p{margin:.4rem 0 0}
+.scatola p:first-child{margin-top:0}
+.dc{background:var(--giallo);color:var(--notte);border:1px dashed var(--notte);padding:0 .3em;font-weight:600;font-size:.85em}
+.varianti{display:grid;gap:2.5rem 2rem;margin-top:1.5rem}
+@media (min-width:52rem){.varianti{grid-template-columns:repeat(3,1fr)}}
+.var{scroll-margin-top:1rem}
+.var .n{font:600 .75rem/1 var(--testo);letter-spacing:.14em;text-transform:uppercase;color:var(--mattone)}
+.var.cons .n::after{content:" · il mio consiglio";color:var(--notte)}
+.tel{display:block;width:100%;max-width:390px;height:680px;border:10px solid var(--notte);border-radius:34px;margin-top:1rem;background:#fff}
+@media (max-width:30rem){.tel{height:600px;border-width:6px;border-radius:24px}}
+.var ul{margin:.8rem 0 0;padding-left:1.1rem}
+.var li{margin-top:.3rem}
+.apri{display:inline-flex;align-items:center;min-height:48px;margin-top:.8rem;padding:0 1.1rem;background:var(--notte);color:var(--crema);font-weight:600;text-decoration:none;border-radius:2px}
+.apri:focus-visible,a:focus-visible{outline:3px solid var(--mattone);outline-offset:3px}
+ul.p{padding-left:1.1rem;max-width:40rem}
+ul.p li{margin-top:.45rem}
+.fonte{font-size:.875rem;color:var(--ardesia)}
+.carta{border:2px solid var(--notte);padding:1.1rem 1.25rem;margin-top:1.5rem;max-width:40rem}
+.carta .t{display:block;font:500 1.6rem/1.15 var(--titoli);margin-top:.3rem}
+ol.serve{padding-left:1.3rem;max-width:40rem}
+ol.serve li{margin-top:.6rem}
+</style>
+</head>
+<body>
+<main class="col">
+  <p class="et">Studio Desideri · 10 dicembre 2026 · proposta nuova</p>
+  <h1>La barra quando scorri.</h1>
+  <p class="intro">Cinturini blu, come hai scelto. Ora la domanda è cosa fa l'orologio mentre leggi: quando scorri verso il basso si fa da parte; appena risali un poco torna intero. Tre modi, quelli che mi hai detto tu.</p>
+  <div class="scatola">
+    <p><strong>Come provarla.</strong> Nei tre telefoni qui sotto scorri verso il basso, poi risali un poco. «Apri a tutto schermo» la mostra a grandezza vera sul tuo telefono.</p>
+    <p>L'orologio torna intero anche in cima alla pagina, in fondo alla pagina e se ci arrivi con il tasto Tab. Si muove solo dopo 12 px di scorrimento nello stesso verso, così un dito che trema non lo fa ballare.</p>
+    <p>Il modo «Piccola» l'ho già messo nella prova del sito su Vercel: <a href="https://studiodesideri.vercel.app/scelta/immobiliare.html">studiodesideri.vercel.app/scelta/</a>. Lì puoi provare anche gli altri due, con i pulsanti «Quando scorri» della guida.</p>
+  </div>
+
+  <h2>Tre modi</h2>
+  <div class="varianti">
+    <section class="var cons" id="piccola">
+      <span class="n">Piccola</span>
+      <h3>Piccola</h3>
+      <iframe class="tel" src="prova.html?scorri=piccola&qui=imm&solo=1" title="Prova della barra quando scorri: piccola" loading="lazy"></iframe>
+      <p>I cinturini si ritirano dentro il tondo. Resta solo il tondo per contattare, più piccolo (56 px invece di 72) e un po' trasparente. Risalendo, i cinturini escono di nuovo.</p><p><b>Pro:</b> il pulsante per contattare c'è sempre, come vuole la tua regola «il pulsante principale è sempre visibile e raggiungibile». Copre poco testo.</p>
+      <a class="apri" href="prova.html?scorri=piccola&qui=imm">Apri a tutto schermo</a>
+    </section>
+    <section class="var" id="sparisce">
+      <span class="n">Sparisce</span>
+      <h3>Sparisce</h3>
+      <iframe class="tel" src="prova.html?scorri=sparisce&qui=imm&solo=1" title="Prova della barra quando scorri: sparisce" loading="lazy"></iframe>
+      <p>Tutto l'orologio scende sotto il bordo dello schermo e torna su quando risali.</p><p><b>Pro:</b> lascia tutto lo schermo al testo. <b>Contro:</b> per contattare devi prima risalire: va contro la regola del pulsante sempre visibile.</p>
+      <a class="apri" href="prova.html?scorri=sparisce&qui=imm">Apri a tutto schermo</a>
+    </section>
+    <section class="var" id="velo">
+      <span class="n">Trasparente</span>
+      <h3>Trasparente</h3>
+      <iframe class="tel" src="prova.html?scorri=velo&qui=imm&solo=1" title="Prova della barra quando scorri: trasparente" loading="lazy"></iframe>
+      <p>L'orologio resta dov'è, ma diventa quasi trasparente.</p><p><b>Contro:</b> le scritte si mescolano al testo sotto e non si leggono bene; e resta lì da toccare anche quando quasi non si vede. Lo sconsiglio.</p>
+      <a class="apri" href="prova.html?scorri=velo&qui=imm">Apri a tutto schermo</a>
+    </section>
+
+  </div>
+
+  <h2>Perché consiglio «Piccola»</h2>
+  <ul class="p">
+    <li><strong>Il tondo resta sempre</strong>: chi sta leggendo e decide di chiamare lo trova subito, senza dover risalire. 56 px sono ancora più della misura minima per toccare bene (Material chiede almeno 48 dp).</li>
+    <li><strong>È un modo previsto da Material Design</strong>: una barra che galleggia sulla pagina, mentre scorri, può restare, uscire dallo schermo oppure «chiudersi in una sola azione importante». Qui l'azione importante è contattare lo studio. Material dice anche di non fare le due cose insieme (rimpicciolire e uscire): per questo il tondo resta al suo posto. <span class="fonte">Fonte: Material Design 3, «Toolbars», sezione Behavior › Scrolling, m3.material.io/components/bottom-app-bar/guidelines (letta il 10 dicembre 2026).</span></li>
+    <li><strong>La trasparenza piena la sconsigliano</strong>: le barre trasparenti hanno poco contrasto e il testo sotto diventa difficile da leggere. Per questo nel modo «Piccola» la trasparenza è leggera (90%) e tocca solo il tondo, che ha un'icona e non una scritta. <span class="fonte">Fonte: Laubheimer, «Sticky Headers: 5 Ways to Make Them Better», Nielsen Norman Group, 2021, punto 2.</span></li>
+    <li><strong>Il movimento dura 0,3 secondi</strong> e parte dopo qualche pixel, come suggerisce lo stesso articolo per le barre che compaiono quando risali (300–400 ms, «non troppo sensibile»). <span class="fonte">Fonte: NN/g 2021, punto 4.</span></li>
+    <li><strong>A chi ha chiesto al telefono meno movimento</strong> l'orologio cambia lo stesso, ma senza animazione.</li>
+  </ul>
+
+  <h2>Cosa mi serve da te</h2>
+  <ol class="serve">
+    <li><strong>Quale modo:</strong> piccola, sparisce o trasparente. Io consiglio <strong>piccola</strong>.</li>
+    <li><strong>L'ordine nel foglio dei contatti:</strong> adesso è Chiama, WhatsApp, Email. Tu le avevi dette così: email, WhatsApp, chiamata. Quale vuoi in cima?</li>
+    <li><strong>Numero di telefono, numero WhatsApp ed email</strong> dello studio, al posto dei cartellini <span class="dc">gialli</span>.</li>
+  </ol>
+</main>
+</body>
+</html>

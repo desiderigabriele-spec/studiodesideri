@@ -9,9 +9,10 @@
 # /scelta/      proposta del 10 dicembre: la home con le due porte, menu con le tendine sul computer, barra in basso sul telefono, elenco immobili con i filtri
 # /barra/       proposta del 10 dicembre: la barra in basso del telefono con il tondo «Contatta» al centro (quattro varianti)
 # /orologio/    proposta del 10 dicembre: la barra a orologio disegnata dal cliente (tre colori dei cinturini)
+# /scorre/      proposta del 10 dicembre: cosa fa la barra a orologio quando si scorre (piccola, sparisce, trasparente)
 set -e
 P=docs/proposte
-mkdir -p _anteprima/scorrimento _anteprima/dieci _anteprima/home _anteprima/struttura _anteprima/strade _anteprima/scelta _anteprima/barra _anteprima/orologio
+mkdir -p _anteprima/scorrimento _anteprima/dieci _anteprima/home _anteprima/struttura _anteprima/strade _anteprima/scelta _anteprima/barra _anteprima/orologio _anteprima/scorre
 cp -r "$P/2026-12-08-presentazione/." _anteprima/
 cp -r "$P/2026-12-08-esperienza/." _anteprima/scorrimento/
 cp -r "$P/2026-12-08-dieci-soluzioni/." _anteprima/dieci/
@@ -25,3 +26,4 @@ cp -r "$P/2026-12-10-scelta/." _anteprima/scelta/
 rm -rf _anteprima/scelta/strumenti
 cp -r "$P/2026-12-10-barra-tonda/." _anteprima/barra/
 cp -r "$P/2026-12-10-orologio/." _anteprima/orologio/
+cp -r "$P/2026-12-10-barra-scorre/." _anteprima/scorre/

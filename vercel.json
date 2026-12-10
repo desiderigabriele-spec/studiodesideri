@@ -36,7 +36,7 @@
       ]
     },
     {
-      "source": "/(scorrimento|dieci|home|struttura|strade|scelta|barra|orologio)/(film|fonts|img|logo)/(.*)",
+      "source": "/(scorrimento|dieci|home|struttura|strade|scelta|barra|orologio|scorre)/(film|fonts|img|logo)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
