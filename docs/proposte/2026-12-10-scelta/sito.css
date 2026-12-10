@@ -478,3 +478,18 @@ body.oggi .filtri,body.oggi .apri-filtri,body.oggi .ordina,body.oggi .attivi{dis
   .cart-p{margin-left:auto;width:min(38rem,50%);padding:1.6rem 2rem 1.75rem}
   .cart-p .intro{font-size:1.125rem}
 }
+
+/* ---------- prove dell'apertura (10 dicembre sera): pagine prova-1/2/3.html, la home vera non cambia ----------
+   tutto schermo: la tavola riempie lo schermo sotto la testata (nella prova 3 lascia il posto alle due porte);
+   mentre gira il filmato le scritte non ci sono, poi salgono piano (0,9 s). Con «riduci movimento» non c'è il filmato, quindi niente attesa. */
+[data-apertura] .primo-c .tav{min-height:calc(100svh - var(--testata));max-height:none}
+[data-apertura="3"] .primo-c .tav{min-height:max(26rem,calc(100svh - var(--testata) - var(--ph3,13.5rem)))}
+[data-apertura="3"] .primo-c{--ph3:calc(16.5rem + var(--barra,5.75rem))}
+[data-apertura] .primo-c .cart{transition:opacity .9s ease,transform .9s ease}
+[data-apertura] .primo-c.attesa .cart{opacity:0;transform:translateY(14px);pointer-events:none}
+.cc.solo .c{flex-direction:row;align-items:center;justify-content:center;gap:.5rem;font-weight:600;border-bottom:0}
+@media (min-width:56rem){
+  [data-apertura] .primo-c .tav{min-height:calc(100svh - var(--testata))}
+  [data-apertura="3"] .primo-c .tav{min-height:max(30rem,calc(100svh - var(--testata) - var(--ph)))}
+}
+

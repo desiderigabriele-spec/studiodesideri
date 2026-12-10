@@ -396,3 +396,21 @@ PAGINE = [
 for f, t, q, corpo, cl, *x in PAGINE:
     (QUI / f).write_text(pagina(f, t, q, corpo, cl, *x), encoding='utf-8')
     print('scritto', f)
+
+# ------------------------------------------------------------ prove dell'apertura (10 dicembre sera, richiesta del cliente)
+# La home a tutto schermo con il filmato; le scritte compaiono quando il filmato finisce; via le quattro caselle bianche,
+# che ripetevano le due porte. Tre prove, la home vera non cambia finché il cliente non sceglie.
+#   1 «Solo il titolo»     titolo e sottotitolo, nient'altro (per chiamare: barra in basso sul telefono, «Chiama» in testata)
+#   2 «Titolo e contatti»  sotto il titolo restano solo WhatsApp e «Chiama lo studio»
+#   3 «Porte nel quadro»   solo il titolo, e la tavola si accorcia quanto basta perché le due porte si vedano già nella prima schermata
+html_home = (QUI / 'home.html').read_text(encoding='utf-8')
+cc = re.search(r'\n        <div class="cc">.*?\n        </div>', html_home, re.S)
+assert cc
+contatti = ('\n        <div class="cc solo">\n          <a class="c wa" href="#contatti">' + I_WA + '<span>Scrivi su WhatsApp</span></a>'
+            '\n          <a class="c btn" href="#contatti">' + TEL + '<span data-chiama>Chiama lo studio</span></a>\n        </div>')
+for n, nome, blocco in (('1', 'solo il titolo', ''), ('2', 'titolo e contatti', contatti), ('3', 'porte nel quadro', '')):
+    h = html_home[:cc.start()] + blocco + html_home[cc.end():]
+    h = h.replace('<html lang="it"', f'<html lang="it" data-apertura="{n}"', 1)
+    h = h.replace('<title>', f'<title>Prova {n}, {nome} · ', 1)
+    (QUI / f'prova-{n}.html').write_text(h, encoding='utf-8')
+    print('scritto', f'prova-{n}.html')
