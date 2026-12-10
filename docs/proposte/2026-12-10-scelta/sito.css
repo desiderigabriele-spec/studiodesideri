@@ -4,7 +4,7 @@
 :root{--barra:70px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .i{width:22px;height:22px;flex:none}
-.giu{width:16px;height:16px;flex:none;transition:transform .2s}
+svg.giu{width:16px;height:16px;flex:none;transition:transform .2s}
 .fr{width:18px;height:18px;flex:none;transition:transform .2s}
 fieldset{border:0;padding:0;margin:0;min-width:0}
 legend{padding:0;font-size:var(--t1);font-weight:600;margin-bottom:.35rem}
@@ -233,18 +233,19 @@ body.menu-aperto{overflow:hidden}
 /* riquadri · modo 4 «Con le foto»: come il modo 1, con dietro le foto che fai con Firefly (C e D). Finché non ci sono, un segnaposto */
 .porta2 .foto-p{display:none}
 [data-riquadri="4"] .porta2 .foto-p{display:flex;position:absolute;inset:0;z-index:-2;align-items:flex-start;justify-content:flex-end;padding:.6rem;background-size:cover;background-position:center}
-[data-riquadri="4"] .porta2[data-lato="imm"]{color:var(--crema);--et:var(--cotto);--sec:var(--crema)}
-[data-riquadri="4"] .porta2[data-lato="imm"] .foto-p{background-color:#6E4A35;background-image:linear-gradient(180deg,rgba(15,30,56,.1),rgba(15,30,56,.78)),var(--f-imm,none)}
-[data-riquadri="4"] .porta2[data-lato="pro"]{color:var(--crema);--et:var(--cotto);--sec:#D3DBE8}
-[data-riquadri="4"] .porta2[data-lato="pro"] .foto-p{background-color:var(--blu);background-image:linear-gradient(180deg,rgba(15,30,56,.1),rgba(15,30,56,.8)),var(--f-pro,none)}
+[data-riquadri="4"] .porta2[data-lato="imm"]{color:var(--crema);--et:#F5CFC2;--sec:var(--crema)}
+[data-riquadri="4"] .porta2[data-lato="imm"] .foto-p{background-color:#6E4A35;background-image:linear-gradient(180deg,rgba(15,30,56,.72),rgba(15,30,56,.86)),var(--f-imm,none)}
+[data-riquadri="4"] .porta2[data-lato="pro"]{color:var(--crema);--et:#F5CFC2;--sec:#D3DBE8}
+[data-riquadri="4"] .porta2[data-lato="pro"] .foto-p{background-color:var(--blu);background-image:linear-gradient(180deg,rgba(15,30,56,.72),rgba(15,30,56,.86)),var(--f-pro,none)}
 [data-riquadri="4"] .porta2 .tetto{display:none}
 [data-riquadri="4"] .porta2 .foto-p .dc{font-size:.6875rem}
 /* sul telefono il cartellino giallo sta sopra l'etichetta: le faccio spazio */
 @media (max-width:47.99rem){[data-riquadri="4"] .porta2{padding-top:2.1rem}}
 
 /* foto D (le chiavi): porta Immobiliare nei riquadri 4 e 2 */
-[data-riquadri="4"] .porta2[data-lato="imm"]{--f-imm:url(img/d-chiavi-900.webp)}
-[data-riquadri="4"] .porta2[data-lato="imm"] .foto-p{background-position:62% 70%}
+[data-riquadri="4"] .porta2[data-lato="imm"]{--f-imm:url(img/d3-finestra-q.webp);--f-imm:image-set(url(img/d3-finestra-q.avif) type("image/avif"),url(img/d3-finestra-q.webp) type("image/webp"))}
+[data-riquadri="4"] .porta2[data-lato="pro"]{--f-pro:url(img/c-tavolo-q.webp);--f-pro:image-set(url(img/c-tavolo-q.avif) type("image/avif"),url(img/c-tavolo-q.webp) type("image/webp"))}
+[data-riquadri="4"] .porta2 .foto-p{background-position:60% 40%}
 /* pagina Immobiliare: la foto in testa */
 .testa-foto{margin:0;position:relative;height:clamp(13rem,42vw,26rem);overflow:hidden;background:var(--notte)}
 .testa-foto img{width:100%;height:100%;object-fit:cover;object-position:62% 68%;display:block}
@@ -295,14 +296,20 @@ body.menu-aperto{overflow:hidden}
 body.oggi .filtri,body.oggi .apri-filtri,body.oggi .ordina,body.oggi .attivi{display:none!important}
 @media (min-width:56rem){ body.oggi .griglia-imm{grid-template-columns:1fr} }
 
-/* riquadri 2 con le foto (scelta del cliente, 10 dicembre): il riquadro di vetro della 2, con dentro la foto come nella 4.
-   Il velo blu tiene il testo leggibile; sul computer è più scuro a sinistra, dove c'è il testo */
+/* riquadri 2 con la foto dentro (10 dicembre): Immobiliare = la finestra sulla campagna (D3), Progettazione = il tavolo con la pianta (C).
+   Velo blu notte sopra la foto: il testo color crema resta leggibile (AA) qualunque sia la foto sotto.
+   Sul telefono i riquadri sono stretti: uso il ritaglio ingrandito (-q), così si vedono la finestra e la pianta.
+   L'etichetta («01 · L'agenzia») è piccola: il cotto pieno sulla foto arrivava a 2:1, quindi qui uso un cotto chiaro (#F5CFC2),
+   che sul velo resta sopra 4,5:1 (misurato pixel per pixel con strumenti/contrasto, vedi guida). */
 [data-riquadri="2"] .porta2 .foto-p{display:flex;position:absolute;inset:0;z-index:-2;align-items:flex-start;justify-content:flex-end;padding:.6rem;background-size:cover;background-position:center}
-[data-riquadri="2"] .porta2[data-lato="imm"]{background:var(--notte);color:var(--crema);--et:var(--cotto);--sec:#E6DFD2;-webkit-backdrop-filter:none;backdrop-filter:none}
-[data-riquadri="2"] .porta2[data-lato="imm"] .foto-p{background-image:linear-gradient(180deg,rgba(15,30,56,.62),rgba(15,30,56,.9)),url(img/d-chiavi-900.webp);background-position:70% 70%}
-[data-riquadri="2"] .porta2[data-lato="imm"] .tetto{display:none}
-@media (min-width:56rem){ [data-riquadri="2"] .porta2[data-lato="imm"] .foto-p{background-image:linear-gradient(90deg,rgba(15,30,56,.9) 0%,rgba(15,30,56,.7) 45%,rgba(15,30,56,.25) 100%),url(img/d-chiavi-1600.webp);background-position:60% 70%} }
-@media (max-width:47.99rem){ [data-riquadri="2"] .porta2[data-lato="pro"]{padding-top:2.1rem} }
+[data-riquadri="2"] .porta2[data-lato]{background:var(--notte);color:var(--crema);--et:#F5CFC2;--sec:#E6DFD2;-webkit-backdrop-filter:none;backdrop-filter:none}
+[data-riquadri="2"] .porta2 .tetto{display:none}
+[data-riquadri="2"] .porta2[data-lato="imm"] .foto-p{background-image:linear-gradient(180deg,rgba(15,30,56,.72),rgba(15,30,56,.88)),url(img/d3-finestra-q.webp);background-image:linear-gradient(180deg,rgba(15,30,56,.72),rgba(15,30,56,.88)),image-set(url(img/d3-finestra-q.avif) type("image/avif"),url(img/d3-finestra-q.webp) type("image/webp"));background-position:60% 35%}
+[data-riquadri="2"] .porta2[data-lato="pro"] .foto-p{background-image:linear-gradient(180deg,rgba(15,30,56,.72),rgba(15,30,56,.88)),url(img/c-tavolo-q.webp);background-image:linear-gradient(180deg,rgba(15,30,56,.72),rgba(15,30,56,.88)),image-set(url(img/c-tavolo-q.avif) type("image/avif"),url(img/c-tavolo-q.webp) type("image/webp"));background-position:40% 35%}
+@media (min-width:56rem){
+  [data-riquadri="2"] .porta2[data-lato="imm"] .foto-p{background-image:linear-gradient(90deg,rgba(15,30,56,.9) 0%,rgba(15,30,56,.72) 45%,rgba(15,30,56,.2) 100%),url(img/d3-finestra-1600.webp);background-image:linear-gradient(90deg,rgba(15,30,56,.9) 0%,rgba(15,30,56,.72) 45%,rgba(15,30,56,.2) 100%),image-set(url(img/d3-finestra-1600.avif) type("image/avif"),url(img/d3-finestra-1600.webp) type("image/webp"));background-position:70% 45%}
+  [data-riquadri="2"] .porta2[data-lato="pro"] .foto-p{background-image:linear-gradient(90deg,rgba(15,30,56,.9) 0%,rgba(15,30,56,.72) 45%,rgba(15,30,56,.2) 100%),url(img/c-tavolo-1600.webp);background-image:linear-gradient(90deg,rgba(15,30,56,.9) 0%,rgba(15,30,56,.72) 45%,rgba(15,30,56,.2) 100%),image-set(url(img/c-tavolo-1600.avif) type("image/avif"),url(img/c-tavolo-1600.webp) type("image/webp"));background-position:62% 45%}
+}
 [data-riquadri="2"] .porta2 .foto-p .dc{font-size:.6875rem}
 
 /* zone dove ci sono case: in cima all'elenco e nei filtri */
@@ -315,3 +322,43 @@ body.oggi .filtri,body.oggi .apri-filtri,body.oggi .ordina,body.oggi .attivi{dis
 .zona.on{background:var(--notte);color:var(--crema)}
 .filtri legend .leg{font-weight:400;font-size:.75rem;color:var(--ardesia);margin-left:.3rem}
 .filtri fieldset[hidden]{display:none}
+
+/* ---------- video in alto, dietro al titolo (Immobiliare e Progettazione, 10 dicembre)
+   Velo blu notte più scuro in basso, dove sta il testo: il crema resta leggibile (AA) qualunque sia il fotogramma sotto. */
+.eroe{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:min(80svh,40rem);color:var(--crema);background:var(--notte);overflow:hidden;--et:#F5CFC2}
+/* sul video uso il cotto chiaro (#F5CFC2) per le scritte piccole: il cotto pieno sui fotogrammi chiari scendeva sotto 3:1 */
+.eroe-v{position:absolute;inset:0;z-index:-2;background:var(--notte) center/cover no-repeat}
+.eroe[data-lato="imm"] .eroe-v{background-image:url(video/imm-tel.webp)}
+.eroe[data-lato="pro"] .eroe-v{background-image:url(video/pro-tel.webp)}
+.eroe-v video{width:100%;height:100%;object-fit:cover;display:block}
+.eroe::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,30,56,.3) 0%,rgba(15,30,56,.15) 20%,rgba(15,30,56,.62) 38%,rgba(15,30,56,.88) 52%,rgba(15,30,56,.94) 100%)}
+.eroe-t{padding-top:7rem;padding-bottom:2.2rem}
+.eroe .et{color:var(--et)}
+.eroe-h{color:var(--crema);margin-top:.7rem;text-shadow:0 1px 18px rgba(15,30,56,.5)}
+.eroe .intro{color:#E6DFD2}
+.parola{display:flex;align-items:center;gap:.6rem;margin-bottom:1.1rem;font:600 .8125rem/1 var(--testo);letter-spacing:.12em;text-transform:uppercase;color:#fff;min-height:1rem}
+.parola .n{color:var(--et);font-variant-numeric:tabular-nums}
+.parola .n::after{content:"";display:inline-block;width:1.6rem;height:1px;background:currentColor;vertical-align:middle;margin-left:.6rem}
+.parola [data-parola]{transition:opacity .35s}
+.parola.cambia [data-parola]{opacity:0}
+.vid-nota{position:absolute;left:var(--bordo,1.25rem);top:.75rem;margin:0;font:400 .75rem/1.3 var(--testo);color:#fff;max-width:calc(100% - 13rem);background:rgba(15,30,56,.82);padding:.3rem .5rem;border-radius:2px}
+.vid-nota .dc{font-size:.6875rem;margin-top:.25rem}
+.vid-btn{position:absolute;right:.6rem;top:.6rem;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .85rem;border:1px solid rgba(243,238,228,.45);border-radius:2px;background:rgba(15,30,56,.82);color:#fff;font:600 var(--t1)/1 var(--testo);cursor:pointer}
+.vid-btn .ic{width:.8rem;height:.8rem;display:inline-block;border-left:3px solid currentColor;border-right:3px solid currentColor;box-sizing:border-box}
+.fermo .vid-btn .ic{border:0;width:0;height:0;border-left:.75rem solid currentColor;border-top:.45rem solid transparent;border-bottom:.45rem solid transparent}
+.vid-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.eroe.senza-video .vid-btn{display:none}
+.sotto-eroe{padding-top:1.4rem}
+.sotto-eroe .stanze{margin-top:0}
+@media (min-width:48rem){
+  .eroe[data-lato="imm"] .eroe-v{background-image:url(video/imm-pc.webp)}
+  .eroe[data-lato="pro"] .eroe-v{background-image:url(video/pro-pc.webp)}
+}
+@media (min-width:56rem){
+  .eroe{min-height:clamp(32rem,74vh,46rem)}
+  .eroe::after{background:linear-gradient(90deg,rgba(15,30,56,.85) 0%,rgba(15,30,56,.7) 50%,rgba(15,30,56,.1) 85%),linear-gradient(180deg,rgba(15,30,56,.3) 0%,rgba(15,30,56,0) 28%,rgba(15,30,56,.72) 62%,rgba(15,30,56,.88) 100%)}
+  .eroe-t{padding-bottom:3.2rem}
+  .eroe-t>*{max-width:38rem}
+  .vid-nota{left:auto;right:12rem;top:1rem;text-align:right}
+  .vid-btn{right:var(--bordo,1.5rem);top:.75rem}
+}

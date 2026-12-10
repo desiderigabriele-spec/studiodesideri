@@ -176,7 +176,7 @@ PORTE = f'''<nav class="porte2" aria-label="Le due parti dello studio">
     <span class="punto" aria-hidden="true">·</span>
     <a class="porta2" href="progettazione.html" data-lato="pro">
       <svg class="tetto" viewBox="0 0 120 44" aria-hidden="true"><path d="M3 34 L60 12 L117 34"/><path d="M84 21V8h9v10"/><path class="q" d="M3 42H117M3 38v8M117 38v8"/></svg>
-      <span class="foto-p" aria-hidden="true"><span class="dc">qui la foto C</span></span>
+      <span class="foto-p" aria-hidden="true"></span>
       <span class="k">02 · Lo studio tecnico</span>
       <span class="t">Progettazione</span>
       <span class="d">Progetti, pratiche e Catasto</span>
@@ -263,7 +263,6 @@ IMM = IMM.replace('<p class="nota-p" style="margin-top:1rem"><span class="dc">qu
 PRO = parte(C.PRO, 'pro').replace('<section class="sez"><div class="dentro">\n  <p class="et">Quello che facciamo</p>', '<section class="sez" id="fare"><div class="dentro">\n  <p class="et">Quello che facciamo</p>', 1)
 
 # ------------------------------------------------------------ immobili in vendita e in affitto, con i filtri
-FOTO_IMM = """<figure class="testa-foto" data-lato="imm"><picture><source media="(min-width:56rem)" srcset="img/d-chiavi-1600.webp"><img src="img/d-chiavi-900.webp" alt="" width="900" height="502"></picture></figure>"""
 
 def pill(nome, voci, tipo='checkbox'):
     return '<div class="pill">' + ''.join(f'<label><input type="{tipo}" name="{nome}" value="{v}"><span>{t}<small data-n></small></span></label>' for v, t in voci) + '</div>'
@@ -321,10 +320,41 @@ IMMOBILI = f'''{testa_pagina('imm', 'Immobili')}
   </div>
 </div></section>'''
 
+# ------------------------------------------------------------ video in alto, sotto il titolo (10 dicembre)
+# Il video gira in loop dietro al titolo, senza audio. Scene di 3 s con una parola che dice cosa si vede.
+# Sul telefono parte la versione verticale ritagliata sul soggetto. Pulsante per fermarlo (WCAG 2.2.2).
+# Con «riduci movimento» il video non si carica nemmeno: resta l'immagine ferma.
+SCENE_PAROLE = {
+    'imm': ['La vista', 'La porta di casa', 'La visita', 'Le carte, controllate', 'Le chiavi'],
+    'pro': ['Il progetto', 'Il disegno', 'Il sopralluogo', 'Il rilievo', 'La casa finita'],
+}
+def eroe(lato, testo):
+    parole = '|'.join(SCENE_PAROLE[lato])
+    return f"""<section class="eroe" data-lato="{lato}" data-vid-box data-parole="{parole}">
+  <div class="eroe-v" aria-hidden="true"><video muted loop playsinline preload="none" disablepictureinpicture>
+    <source src="video/{lato}-pc.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"' media="(min-width:48rem)">
+    <source src="video/{lato}-pc.mp4" type="video/mp4" media="(min-width:48rem)">
+    <source src="video/{lato}-tel.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'>
+    <source src="video/{lato}-tel.mp4" type="video/mp4"></video></div>
+  <p class="vid-nota">Scene d'esempio, non sono nostri clienti. <span class="dc">dicitura da confermare</span></p>
+  <button type="button" class="vid-btn" data-vid-btn><span class="ic" aria-hidden="true"></span><span class="t">Ferma il video</span></button>
+  <div class="dentro eroe-t">
+    <p class="parola" aria-hidden="true"><span class="n" data-n>01</span><span data-parola>{SCENE_PAROLE[lato][0]}</span></p>
+{testo}
+  </div>
+</section>"""
+
+def con_video(html, lato):
+    """Sposta occhiello, titolo e introduzione sopra il video; i due pulsanti A/B restano sotto."""
+    m = re.search(r'<section class="sez testa"><div class="dentro">\n(.*?)(  <nav class="stanze")', html, re.S)
+    testo = m.group(1).replace('<h2 class="tit6" style="margin-top:.7rem">', '<h1 class="tit6 eroe-h">').replace('</h2>', '</h1>', 1)
+    resto = html[:m.start()] + eroe(lato, testo) + '\n<section class="sez testa sotto-eroe"><div class="dentro">\n' + m.group(2) + html[m.end():]
+    return resto
+
 PAGINE = [
     ('home.html', 'Home', '', HOME, 'home'),
-    ('immobiliare.html', 'Immobiliare', 'imm', testa_pagina('imm', 'Immobiliare') + FOTO_IMM + IMM, 'parte'),
-    ('progettazione.html', 'Progettazione', 'pro', testa_pagina('pro', 'Progettazione') + PRO, 'parte'),
+    ('immobiliare.html', 'Immobiliare', 'imm', testa_pagina('imm', 'Immobiliare') + con_video(IMM, 'imm'), 'parte'),
+    ('progettazione.html', 'Progettazione', 'pro', testa_pagina('pro', 'Progettazione') + con_video(PRO, 'pro'), 'parte'),
     ('immobili.html', 'Immobili in vendita e in affitto', 'imm', IMMOBILI, 'immobili', '<script src="immobili.js"></script>'),
 ]
 for f, t, q, corpo, cl, *x in PAGINE:

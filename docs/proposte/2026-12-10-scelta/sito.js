@@ -77,4 +77,24 @@
   /* le carte sopra la casa (pagina Progettazione) */
   var v=document.getElementById('v'), so=document.getElementById('sovra');
   if(v&&so){ var agg=function(){ so.style.setProperty('--v', v.value/100); }; v.addEventListener('input',agg); agg(); }
+  /* video in alto, dietro al titolo (Immobiliare e Progettazione).
+     Si carica e parte solo se la persona non ha chiesto meno movimento; il pulsante lo ferma e lo fa ripartire
+     (WCAG 2.2.2 «Pausa, stop, nascondi»). Ogni 2,5 s cambia la parola che dice la scena. */
+  var poco = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-vid-box]').forEach(function(box){
+    var v=box.querySelector('video'), b=box.querySelector('[data-vid-btn]'), t=b.querySelector('.t');
+    var parole=(box.dataset.parole||'').split('|'), pp=box.querySelector('.parola'), pw=box.querySelector('[data-parola]'), pn=box.querySelector('[data-n]'), ora=0;
+    function stato(){ var fermo=v.paused; t.textContent = fermo ? 'Fai partire il video' : 'Ferma il video'; box.classList.toggle('fermo', fermo); }
+    function parola(){
+      var k=Math.min(parole.length-1, Math.floor(v.currentTime/2.5)); if(k===ora) return; ora=k;
+      pp.classList.add('cambia'); setTimeout(function(){ pw.textContent=parole[k]; pn.textContent=('0'+(k+1)).slice(-2); pp.classList.remove('cambia'); }, 350);
+    }
+    b.addEventListener('click', function(){ if(v.paused){ v.play(); } else { v.pause(); } });
+    v.addEventListener('play', stato); v.addEventListener('pause', stato); v.addEventListener('timeupdate', parola);
+    var ultima=v.querySelectorAll('source'); ultima=ultima[ultima.length-1];
+    ultima.addEventListener('error', function(){ box.classList.add('senza-video'); }); /* tutte le versioni del video hanno fallito: resta l'immagine ferma */
+    if(poco){ box.classList.add('senza-video'); }
+    else { v.preload='auto'; v.load(); var p=v.play(); if(p && p.catch) p.catch(function(){ stato(); }); }
+    stato();
+  });
 })();
