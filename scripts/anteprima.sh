@@ -1,6 +1,7 @@
 #!/bin/sh
 # Prepara la cartella che Vercel pubblica come anteprima, partendo dalle proposte.
-# /             apertura scelta: il filmato che parte da solo e le tre scelte
+# /             porta alla prova del sito più recente (/scelta/home.html): così l'indirizzo principale mostra sempre l'ultima versione
+# /apertura/    l'apertura dell'8 dicembre (filmato e tre scelte), tenuta per confronto
 # /scorrimento/ la versione di prima, con il film che avanza scorrendo (per confronto)
 # /dieci/       le dieci soluzioni per la schermata di scelta
 # /home/        proposta del 9 dicembre: fondo bianco e blu marina, logo che si disegna con la linea di caricamento, riquadri e partner (filmato v7 con il trasferimento dal foglio al terreno, solo a 1080)
@@ -12,8 +13,8 @@
 # /scorre/      proposta del 10 dicembre: cosa fa la barra a orologio quando si scorre (piccola, sparisce, trasparente)
 set -e
 P=docs/proposte
-mkdir -p _anteprima/scorrimento _anteprima/dieci _anteprima/home _anteprima/struttura _anteprima/strade _anteprima/scelta _anteprima/barra _anteprima/orologio _anteprima/scorre
-cp -r "$P/2026-12-08-presentazione/." _anteprima/
+mkdir -p _anteprima/apertura _anteprima/scorrimento _anteprima/dieci _anteprima/home _anteprima/struttura _anteprima/strade _anteprima/scelta _anteprima/barra _anteprima/orologio _anteprima/scorre
+cp -r "$P/2026-12-08-presentazione/." _anteprima/apertura/
 cp -r "$P/2026-12-08-esperienza/." _anteprima/scorrimento/
 cp -r "$P/2026-12-08-dieci-soluzioni/." _anteprima/dieci/
 # -L: nella cartella «home» il filmato è un collegamento a quello della presentazione, qui serve la copia vera
@@ -27,3 +28,12 @@ rm -rf _anteprima/scelta/strumenti
 cp -r "$P/2026-12-10-barra-tonda/." _anteprima/barra/
 cp -r "$P/2026-12-10-orologio/." _anteprima/orologio/
 cp -r "$P/2026-12-10-barra-scorre/." _anteprima/scorre/
+# indirizzo principale: icona del sito e una pagina che porta alla prova più recente (il rinvio vero è in vercel.json)
+cp "$P/2026-12-10-scelta/favicon.svg" "$P/2026-12-10-scelta/favicon-32.png" "$P/2026-12-10-scelta/apple-touch-icon.png" "$P/2026-12-10-scelta/favicon.ico" _anteprima/
+cat > _anteprima/index.html <<'FINE'
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Studio Desideri</title><meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta http-equiv="refresh" content="0; url=/scelta/home.html"></head>
+<body><p><a href="/scelta/home.html">Vai al sito</a></p></body></html>
+FINE
