@@ -73,7 +73,7 @@
       /* l'annuncio deve dire la classe energetica esatta e i due indici, globale e dell'involucro (D.Lgs. 192/2005, art. 6, c. 8;
          testo in docs/ricerca/01-regole.md). Le case qui sono d'esempio: la fascia (A–B, C–D, E–G) serve solo al filtro, i dati veri vengono dall'APE */
       '<span class="nn"><span class="dc">classe energetica e indici APE</span></span>'+
-      (h.scheda?'<span class="bollino"><span class="segno"></span>Scheda di controllo completa</span>':'<span class="bollino in-corso"><span class="segno"></span>Scheda di controllo in preparazione</span>')+
+      (h.scheda?'<span class="bollino"><span class="segno"></span>Con la scheda di controllo</span>':'')+
       '</div></li>';
   }
   var ORD={nuovi:function(a,b){return a.giorni-b.giorni;},pu:function(a,b){return a.prezzo-b.prezzo;},pg:function(a,b){return b.prezzo-a.prezzo;},mq:function(a,b){return b.mq-a.mq;}};
@@ -87,7 +87,7 @@
     F.bagni.forEach(function(v){ c.push(['bagni',v,(v==='3'?'3 o più':v)+(v==='1'?' bagno':' bagni')]); });
     var T={nuovo:'nuovo',buono:'in buono stato',ristr:'da ristrutturare',terra:'piano terra',mezzo:'piano intermedio',ultimo:'ultimo piano',giardino:'con giardino',garage:'con garage o posto auto',terrazzo:'con terrazzo o balcone',ascensore:'con ascensore',cantina:'con cantina',piscina:'con piscina',arredato:'arredato',AB:'classe A–B',CD:'classe C–D',EG:'classe E–G'};
     ['stato','piano','car','classe'].forEach(function(k){ F[k].forEach(function(v){ c.push([k,v,T[v]]); }); });
-    if(F.pianta) c.push(['pianta','','con la planimetria']); if(F.scheda) c.push(['scheda','','con la scheda completa']);
+    if(F.pianta) c.push(['pianta','','con la planimetria']); if(F.scheda) c.push(['scheda','','con la scheda di controllo']);
     return c;
   }
   function messaggio(F,c){

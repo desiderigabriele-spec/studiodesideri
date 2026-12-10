@@ -50,7 +50,7 @@ MEGA_IMM = f'''<div class="mega" id="mm-imm" data-lato="imm" hidden><div class="
       <li><a href="immobiliare.html#scheda">La scheda di controllo</a></li>
     </ul>
   </div>
-  <a class="col carta" href="progettazione.html#p-carte"><span class="mt">La differenza</span><span class="tt">Le carte di ogni casa le controllano i geometri dello studio.</span><span class="vai">Vai alla Progettazione {I_FRECCIA}</span></a>
+  <a class="col carta" href="progettazione.html#p-carte"><span class="mt">La differenza</span><span class="tt">Se vuoi, le carte della casa te le prepara lo studio tecnico.</span><span class="vai">Vai alla Progettazione {I_FRECCIA}</span></a>
 </div></div>'''
 
 MEGA_PRO = f'''<div class="mega" id="mm-pro" data-lato="pro" hidden><div class="dentro mega-g">
@@ -199,7 +199,7 @@ I_WA = ico('<path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6Z"/><path d="M9 10.5c.5 
 TESTA_HOME = ''
 
 PORTE = f'''<nav class="porte-n" aria-label="Le due parti dello studio">
-    <a class="po" href="immobiliare.html" data-lato="imm"><span class="th"><img src="img/d3-finestra-q.webp" alt="" width="600" height="600" loading="lazy">{mini('imm')}<span class="es" aria-hidden="true">Immagine illustrativa</span></span><span class="k">01 · Agenzia immobiliare</span><span class="t">Immobiliare</span><span class="d">Vendita e affitto, con le carte controllate dallo studio</span></a>
+    <a class="po" href="immobiliare.html" data-lato="imm"><span class="th"><img src="img/d3-finestra-q.webp" alt="" width="600" height="600" loading="lazy">{mini('imm')}<span class="es" aria-hidden="true">Immagine illustrativa</span></span><span class="k">01 · Agenzia immobiliare</span><span class="t">Immobiliare</span><span class="d">Vendita e affitto, con lo studio tecnico accanto</span></a>
     <a class="po" href="progettazione.html" data-lato="pro"><span class="th"><img src="img/c-tavolo-q.webp" alt="" width="600" height="600" loading="lazy">{mini('pro')}<span class="es" aria-hidden="true">Immagine illustrativa</span></span><span class="k">02 · Studio tecnico</span><span class="t">Progettazione</span><span class="d">Progetti, pratiche in Comune e Catasto</span></a>
     <p class="mini-n" hidden><button type="button" class="mini-f" aria-label="Ferma i video dei riquadri"><span class="ic" aria-hidden="true"></span></button></p>
   </nav>'''
@@ -256,8 +256,8 @@ HOME = f'''<section class="primo-c" aria-label="Benvenuto">
     </article>
     <article data-lato="imm">
       <p class="k">Immobiliare</p>
-      <h3 class="tit4">Vendere, comprare e affittare casa, con le carte già controllate.</h3>
-      <ul><li>Immobili in vendita</li><li>Immobili in affitto</li><li>Vendi o affitta la tua casa con noi</li><li>Ogni casa con la sua scheda di controllo</li></ul>
+      <h3 class="tit4">Vendere, comprare e affittare casa, con lo studio tecnico accanto.</h3>
+      <ul><li>Immobili in vendita</li><li>Immobili in affitto</li><li>Vendi o affitta la tua casa con noi</li><li>La scheda di controllo, se la vuoi</li></ul>
       <a class="btn-l" href="immobiliare.html">Vai all'Immobiliare {I_FRECCIA}</a>
     </article>
   </div>
@@ -266,9 +266,9 @@ HOME = f'''<section class="primo-c" aria-label="Benvenuto">
 <section class="sez" id="differenza"><div class="dentro due-col">
   <div>
     <p class="et">La differenza</p>
-    <h2 class="tit5" style="margin-top:.6rem">Prima le carte, poi la casa.</h2>
-    <p class="intro" style="margin-top:1rem">Le due parti lavorano insieme. Prima di ogni vendita i geometri dello studio controllano le carte, e scrivono cosa hanno controllato e cosa no.</p>
-    <p style="margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem"><a class="btn-t" href="progettazione.html#p-carte">Come controlliamo le carte</a><a class="btn-t" href="immobiliare.html#scheda">La scheda nelle case in vendita</a></p>
+    <h2 class="tit5" style="margin-top:.6rem">Le carte in ordine, se le vuoi.</h2>
+    <p class="intro" style="margin-top:1rem">Le due parti lavorano insieme. Se vendi, i geometri dello studio possono preparare le carte della casa prima dell'annuncio, e scrivere cosa hanno controllato e cosa no. Lo decidi tu.</p>
+    <p style="margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem"><a class="btn-t" href="progettazione.html#p-carte">Come prepariamo le carte</a><a class="btn-t" href="immobiliare.html#scheda">La scheda di controllo</a></p>
   </div>
   {C.SCHEDA.replace('style="margin-top:1.5rem"', '')}
 </div></section>
@@ -303,7 +303,7 @@ IMMOBILI = f'''{testa_pagina('imm', 'Immobili')}
 <section class="sez testa-imm" data-lato="imm" style="padding-top:1.25rem"><div class="dentro">
   <p class="et">Immobiliare</p>
   <h1 class="tit6" style="margin-top:.6rem">Immobili <span data-contr>in vendita</span></h1>
-  <p class="intro" style="margin-top:.8rem">Ogni annuncio ha la sua scheda di controllo: cosa hanno controllato i geometri dello studio, e cosa no.</p>
+  <p class="intro" style="margin-top:.8rem">Le case con la scheda di controllo hanno il bollino: dentro c'è cosa hanno controllato i geometri dello studio, e cosa no.</p>
   <div class="contr seg" role="radiogroup" aria-label="Contratto">
     <label><input type="radio" name="c" value="vendita" checked><span>In vendita</span></label>
     <label><input type="radio" name="c" value="affitto"><span>In affitto</span></label>
@@ -332,7 +332,7 @@ IMMOBILI = f'''{testa_pagina('imm', 'Immobili')}
       <fieldset><legend>Classe energetica</legend>{pill('classe', [('AB','A–B'),('CD','C–D'),('EG','E–G')])}</fieldset>
       <label class="spunta"><input type="checkbox" name="pianta"><span>Con la planimetria</span></label>
     </div></details>
-    <label class="spunta forte"><input type="checkbox" name="scheda"><span>Solo con la scheda di controllo completa</span></label>
+    <label class="spunta forte"><input type="checkbox" name="scheda"><span>Solo con la scheda di controllo</span></label>
     <div class="filtri-piede"><button type="button" class="btn-t" data-togli>Togli i filtri</button><button class="btn" type="submit" data-mostra>Mostra le case</button></div>
   </form>
   <div class="risultati">
