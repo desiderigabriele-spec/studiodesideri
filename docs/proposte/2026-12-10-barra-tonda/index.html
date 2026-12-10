@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Desideri · la barra in basso con il tondo</title>
+<!-- Proposta del 10 dicembre 2026. Codice scritto da zero, niente librerie. Caratteri Playfair Display e Raleway (SIL OFL 1.1). -->
+<style>
+@font-face{font-family:'Playfair Display';font-weight:500;font-display:swap;src:url(fonts/playfair-display-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Raleway';font-weight:400;font-display:swap;src:url(fonts/raleway-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Raleway';font-weight:600;font-display:swap;src:url(fonts/raleway-latin-600-normal.woff2) format('woff2')}
+:root{--notte:#0F1E38;--mattone:#B8432F;--crema:#F3EEE4;--ardesia:#4A5568;--filo:#D8D1C4;--giallo:#F2C230;--testo:'Raleway',system-ui,sans-serif;--titoli:'Playfair Display',Georgia,serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:400 17px/1.6 var(--testo);color:var(--notte);background:#fff;-webkit-text-size-adjust:100%}
+.col{max-width:62rem;margin:0 auto;padding:2rem 1.25rem 4rem}
+.et{font:600 .75rem/1.3 var(--testo);letter-spacing:.14em;text-transform:uppercase;color:var(--mattone);margin:0}
+h1,h2,h3{font-family:var(--titoli);font-weight:500;line-height:1.12;margin:0}
+h1{font-size:clamp(2.1rem,1.5rem + 3vw,3.4rem);margin-top:.6rem}
+h2{font-size:clamp(1.6rem,1.3rem + 1.4vw,2.2rem);margin-top:3rem}
+h3{font-size:1.35rem;margin-top:.4rem}
+p{margin:.8rem 0 0;max-width:40rem}
+.intro{font-size:1.2rem;color:var(--ardesia)}
+a{color:var(--notte)}
+.scatola{background:var(--crema);border-left:4px solid var(--mattone);padding:1rem 1.2rem;margin-top:1.5rem}
+.scatola p{margin:.4rem 0 0}
+.scatola p:first-child{margin-top:0}
+.dc{background:var(--giallo);color:var(--notte);border:1px dashed var(--notte);padding:0 .3em;font-weight:600;font-size:.85em}
+.varianti{display:grid;gap:2.5rem 2rem;margin-top:1.5rem}
+@media (min-width:52rem){.varianti{grid-template-columns:1fr 1fr}}
+.var{scroll-margin-top:1rem}
+.var .n{font:600 .75rem/1 var(--testo);letter-spacing:.14em;text-transform:uppercase;color:var(--mattone)}
+.var.cons .n::after{content:" · il mio consiglio";color:var(--notte)}
+.tel{display:block;width:100%;max-width:390px;height:680px;border:10px solid var(--notte);border-radius:34px;margin-top:1rem;background:#fff}
+@media (max-width:30rem){.tel{height:600px;border-width:6px;border-radius:24px}}
+.var ul{margin:.8rem 0 0;padding-left:1.1rem}
+.var li{margin-top:.3rem}
+.apri{display:inline-flex;align-items:center;min-height:48px;margin-top:.8rem;padding:0 1.1rem;background:var(--notte);color:var(--crema);font-weight:600;text-decoration:none;border-radius:2px}
+.apri:focus-visible,a:focus-visible{outline:3px solid var(--mattone);outline-offset:3px}
+ul.p{padding-left:1.1rem;max-width:40rem}
+ul.p li{margin-top:.45rem}
+.fonte{font-size:.875rem;color:var(--ardesia)}
+.carta{border:2px solid var(--notte);padding:1.1rem 1.25rem;margin-top:1.5rem;max-width:40rem}
+.carta .t{display:block;font:500 1.6rem/1.15 var(--titoli);margin-top:.3rem}
+ol.serve{padding-left:1.3rem;max-width:40rem}
+ol.serve li{margin-top:.6rem}
+</style>
+</head>
+<body>
+<main class="col">
+  <p class="et">Studio Desideri · 10 dicembre 2026 · proposta nuova</p>
+  <h1>La barra in basso, con il tondo.</h1>
+  <p class="intro">La tua idea: sul telefono, in basso, un tondo al centro per contattare lo studio e due capsule ai lati, Immobiliare e Progettazione. Tocchi il tondo e sale un foglio con tre strade: chiama, WhatsApp, email.</p>
+  <div class="scatola">
+    <p><strong>Come provarla.</strong> I quattro telefoni qui sotto funzionano: scorri dentro, tocca il tondo, tocca le capsule (la pagina sotto cambia). Per provarla a grandezza vera sul tuo telefono usa «Apri a tutto schermo»: in alto puoi cambiare variante, pagina, e togliere la scritta sotto il tondo.</p>
+    <p>Sotto la barra c'è una foto delle pagine della prova di oggi, senza la barra vecchia. I numeri e l'email mancano: sono nei cartellini <span class="dc">gialli</span>. Sul computer non cambia niente: resta il menu in alto.</p>
+  </div>
+
+  <div class="varianti">
+    <section class="var cons" id="v1">
+      <span class="n">Variante 1</span>
+      <h3>Isola</h3>
+      <iframe class="tel" title="Variante 1, Isola" src="prova.html?v=1&amp;solo=1" loading="lazy"></iframe>
+      <ul>
+        <li>Una pillola bianca staccata dai bordi, con l'ombra: si vede sia sopra il video scuro sia sopra il testo chiaro.</li>
+        <li>Il tondo mattone esce sopra la pillola: è la cosa che si nota per prima.</li>
+        <li>La capsula della pagina dove sei diventa blu piena.</li>
+      </ul>
+      <a class="apri" href="prova.html?v=1">Apri a tutto schermo</a>
+    </section>
+    <section class="var" id="v2">
+      <span class="n">Variante 2</span>
+      <h3>Con l'incavo</h3>
+      <iframe class="tel" title="Variante 2, con l'incavo" src="prova.html?v=2&amp;solo=1" loading="lazy"></iframe>
+      <ul>
+        <li>Barra bianca a filo del bordo, con una nicchia dove si appoggia il tondo blu. È il modo di Android.</li>
+        <li>Le capsule sono contornate; quella della pagina dove sei è piena.</li>
+        <li>Più «app», meno elegante; dalla nicchia si vede un filo della pagina sotto.</li>
+      </ul>
+      <a class="apri" href="prova.html?v=2">Apri a tutto schermo</a>
+    </section>
+    <section class="var" id="v3">
+      <span class="n">Variante 3</span>
+      <h3>Tre pezzi</h3>
+      <iframe class="tel" title="Variante 3, tre pezzi" src="prova.html?v=3&amp;solo=1" loading="lazy"></iframe>
+      <ul>
+        <li>Niente barra: due capsule blu e il tondo mattone, appoggiati sulla pagina.</li>
+        <li>La più leggera: fra i pezzi si vede la pagina.</li>
+        <li>Sul testo sembra un po' confusa, e la pagina dove sei si capisce meno (la capsula diventa bianca).</li>
+      </ul>
+      <a class="apri" href="prova.html?v=3">Apri a tutto schermo</a>
+    </section>
+    <section class="var" id="v4">
+      <span class="n">Variante 4</span>
+      <h3>Blu notte</h3>
+      <iframe class="tel" title="Variante 4, blu notte" src="prova.html?v=4&amp;solo=1" loading="lazy"></iframe>
+      <ul>
+        <li>Come l'isola, ma la pillola è blu notte, come la testata con il video.</li>
+        <li>Molto «marchio» e la più decisa.</li>
+        <li>Sopra il video scuro si confonde un po' con la testata: si stacca solo per l'ombra.</li>
+      </ul>
+      <a class="apri" href="prova.html?v=4">Apri a tutto schermo</a>
+    </section>
+  </div>
+
+  <h2 id="consiglio">Il mio consiglio</h2>
+  <div class="carta">
+    <span class="et">Consiglio</span><span class="t">La 1, Isola, con la scritta «Contatta» sotto il tondo.</span>
+    <p>È l'unica che si legge bene sia sopra il video scuro sia sopra il testo chiaro. Il tondo mattone è il solo colore caldo della barra, quindi l'occhio va lì: contattare lo studio è la cosa più importante. La 4 è più decisa, ma sopra la testata blu si perde.</p>
+  </div>
+
+  <h2 id="tutte">Cosa c'è in tutte e quattro</h2>
+  <ul class="p">
+    <li><b>Il tondo al centro, sempre visibile</b>, alto 62 pixel; le capsule alte 48. Tutto si prende bene con un dito.</li>
+    <li><b>Sotto il tondo c'è scritto «Contatta».</b> La cornetta da sola si capisce, ma potrebbe voler dire solo «chiama», mentre dentro ci sono anche WhatsApp ed email. Le linee guida di Google dicono di usare la scritta quando serve a capire. Con «Scritta: No» (a tutto schermo) la vedi senza.</li>
+    <li><b>Il foglio «Contatta lo studio»</b> sale dal basso con tre voci grandi: Chiama (la prima, color mattone), WhatsApp, Email. Si chiude con «Chiudi», toccando fuori, con Esc, o con il tasto Indietro del telefono. Chi usa un lettore di schermo entra subito su «Chiama» e non esce dal foglio per sbaglio.</li>
+    <li><b>Nella home</b> la barra compare quando le due porte escono dallo schermo, come adesso: prima non serve, le porte sono lì. Nelle altre pagine c'è sempre. Per vederlo apri a tutto schermo, scegli «Home» in alto e scorri.</li>
+    <li><b>Chi ha chiesto meno movimento</b> vede il foglio comparire senza scorrere.</li>
+    <li>Sui telefoni molto stretti (sotto i 360 pixel) le icone delle capsule spariscono e resta la scritta, così non va a capo.</li>
+  </ul>
+
+  <h2 id="fonti">Da dove vengono le scelte</h2>
+  <ul class="p">
+    <li><b>Il tondo al centro della barra</b> è un modo previsto da Google per le app Android: il pulsante più importante al centro, appoggiato sulla barra o dentro un incavo (la variante 2). Google mette al massimo due altre azioni, sullo stesso lato; noi ne mettiamo una per lato, perché Immobiliare e Progettazione valgono uguale. <span class="fonte">Fonte: <a href="https://m2.material.io/components/app-bars-bottom">Material Design, «App bars: bottom»</a>.</span></li>
+    <li><b>Un solo tondo per pagina</b>, per l'azione più importante, con un'icona chiara; la scritta quando serve. <span class="fonte">Fonte: <a href="https://m3.material.io/components/floating-action-button/guidelines">Material Design 3, «Floating action buttons»</a>.</span></li>
+    <li><b>Il foglio che sale dal basso</b> deve avere un «Chiudi» ben visibile e chiudersi anche con Indietro; non si mette un foglio sopra l'altro. <span class="fonte">Fonte: <a href="https://www.nngroup.com/articles/bottom-sheet/">Page Laubheimer, «Bottom Sheets: Definition and UX Guidelines», Nielsen Norman Group, 2023</a>.</span></li>
+    <li><b>Una cosa onesta:</b> lo stesso articolo dice che il fondo dello schermo non è sempre il punto più comodo; il più comodo è il centro, perché il telefono si tiene in tanti modi. La barra in basso resta utile perché è sempre nello stesso posto, in ogni pagina.</li>
+  </ul>
+
+  <h2 id="serve">Cosa mi serve da te</h2>
+  <ol class="serve">
+    <li><strong>Quale variante:</strong> 1, 2, 3 o 4 (io consiglio la 1).</li>
+    <li><strong>La scritta «Contatta» sotto il tondo:</strong> sì o no (io consiglio sì).</li>
+    <li><strong>L'ordine nel foglio:</strong> va bene Chiama, WhatsApp, Email? Tu le hai dette in quest'ordine: email, WhatsApp, chiamata. Io metterei prima la chiamata perché è la più diretta, ma è una mia opinione: decidi tu.</li>
+    <li><strong>Numero di telefono, numero WhatsApp ed email dello studio</strong>, quando li hai.</li>
+  </ol>
+  <p class="fonte">Finché non scegli, il sito di prova resta com'è (barra A).</p>
+</main>
+</body>
+</html>
