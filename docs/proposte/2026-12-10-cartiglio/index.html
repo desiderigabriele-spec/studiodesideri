@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Studio Desideri · la prima schermata con il cartiglio</title>
+<meta name="claude:search" content="Resoconto della prima schermata scelta per il sito di Studio Desideri: la proposta 2, una tavola da disegno con margine, cornice, segni di centratura, griglia di riferimento e cartiglio con titolo e contatti, senza velo sulle foto. Confronto prima e dopo su telefono e computer con un tasto, misure del pulsante principale e dei contrasti, fonti sulle norme delle tavole, e cosa serve dal cliente.">
+<!-- Resoconto del 10 dicembre 2026, sera. Pagina scritta da zero, niente librerie.
+     Caratteri Playfair Display e Raleway (SIL OFL 1.1), copiati dalla prova del sito.
+     Le schermate sono prese dal sito di prova (cartella 2026-12-10-scelta) con Chromium (Playwright, usato solo per fotografare).
+     Foto e video nelle schermate, e la foto in testata (ultima immagine del filmato v7), sono immagini illustrative, non immobili dello studio. -->
+<style>
+/* VOICE: un resoconto di studio tecnico, calmo e preciso: prima la decisione, poi le prove.
+   IDEA: la pagina stessa è una tavola, con il margine numerato e il cartiglio che riassume la scelta.
+   PICTURE: le schermate del sito, prima e dopo nello stesso riquadro, con un tasto per passare dall'una all'altra.
+   COLOUR and TYPE: i colori del marchio (blu notte, mattone, bianco), Playfair Display 500 e Raleway 400/600.
+   LAYOUT: una colonna; i confronti telefono e computer affiancati sopra i 900 px. */
+@font-face{font-family:'Playfair Display';font-weight:500;font-display:swap;src:url(fonts/playfair-display-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Raleway';font-weight:400;font-display:swap;src:url(fonts/raleway-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Raleway';font-weight:600;font-display:swap;src:url(fonts/raleway-latin-600-normal.woff2) format('woff2')}
+:root{color-scheme:light;--notte:#0F1E38;--mattone:#B8432F;--crema:#F3EEE4;--ardesia:#4A5568;--filo:#D5D9E0;--giallo:#F2C230;--testo:'Raleway',system-ui,sans-serif;--titoli:'Playfair Display',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font:400 17px/1.6 var(--testo);color:var(--notte);background:#fff;-webkit-text-size-adjust:100%;font-variant-numeric:lining-nums;overflow-x:clip}
+h1,h2,h3{font-family:var(--titoli);font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.6rem,1.3rem + 1.4vw,2.2rem);margin-top:3.5rem;padding-top:1.4rem;border-top:2px solid var(--notte)}
+h3{font-size:1.3rem;margin-top:1.8rem}
+p{margin:.8rem 0 0;max-width:42rem}
+a{color:var(--notte)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--mattone);outline-offset:3px}
+.col{max-width:72rem;margin:0 auto;padding:0 clamp(1rem,4vw,3rem) 4rem}
+.k{font:600 .75rem/1.3 var(--testo);letter-spacing:.08em;text-transform:uppercase;color:var(--ardesia)}
+.dc{background:var(--giallo);color:var(--notte);border:1px dashed var(--notte);padding:0 .3em;font-weight:600;font-size:.85em}
+ul.p{padding-left:1.1rem;max-width:44rem}
+ul.p li{margin-top:.5rem}
+
+/* la testata è una tavola: margine con le zone, cornice, e il cartiglio in basso a destra */
+.tav{position:relative;margin:clamp(.5rem,2vw,1.4rem) clamp(.5rem,2vw,1.4rem) 0;padding:14px 8px 8px 22px}
+.tav-in{position:relative;border:2px solid var(--notte);display:grid;min-height:clamp(26rem,62vh,36rem);background:var(--notte) center/cover no-repeat url(img/fine-orizzontale-v7.webp)}
+.zone{position:absolute;left:22px;right:8px;top:0;height:12px;display:flex;font:600 .625rem/12px var(--testo);color:var(--ardesia)}
+.zone span{flex:1;text-align:center;box-shadow:inset 1px 0 0 rgba(15,30,56,.3)}
+.zone span:first-child{box-shadow:none}
+.didas{position:absolute;left:0;top:0;margin:0;background:#fff;color:var(--ardesia);font-size:.75rem;line-height:1.3;padding:.4rem .65rem;border:solid var(--notte);border-width:0 1px 1px 0}
+.cart{align-self:end;justify-self:end;width:min(36rem,100%);background:#fff;border-top:2px solid var(--notte);border-left:2px solid var(--notte)}
+.cart-t{padding:1.2rem 1.4rem 1.3rem}
+.cart h1{font-size:clamp(2.2rem,1.4rem + 3vw,3.6rem);margin-top:.5rem}
+.cart .sf{color:var(--ardesia);margin-top:.6rem}
+.cc{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--notte)}
+.cc div{padding:.55rem .9rem;border-bottom:1px solid var(--notte)}
+.cc div:nth-child(odd){border-right:1px solid var(--notte)}
+.cc div:nth-last-child(-n+2){border-bottom:0}
+.cc b{display:block;font-weight:600;font-size:.95rem;line-height:1.3}
+.apri{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:56px;background:var(--mattone);color:#fff;font-weight:600;text-decoration:none}
+.apri:hover{background:#a03a28}
+
+/* prima e dopo nello stesso riquadro */
+.coppie{display:grid;gap:1.5rem;margin-top:1.4rem}
+@media (min-width:900px){.coppie{grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);align-items:start}}
+figure{margin:0}
+.pd{border:2px solid var(--notte);background:#fff}
+.pd .bar{display:flex;align-items:stretch;border-bottom:1px solid var(--notte)}
+.pd .bar .k{flex:1;display:flex;align-items:center;padding:0 .8rem;color:var(--notte)}
+.pd button{min-height:44px;min-width:4.6rem;border:0;border-left:1px solid var(--notte);background:#fff;color:var(--notte);font:600 .875rem var(--testo);cursor:pointer;padding:0 .8rem}
+.pd button[aria-pressed="true"]{background:var(--notte);color:#fff}
+.pd .im{display:grid}
+.pd .im img{grid-area:1/1;width:100%;height:auto;display:block}
+.pd .im img[hidden]{display:block;visibility:hidden}
+figcaption{font-size:.875rem;color:var(--ardesia);margin-top:.5rem;max-width:44rem}
+
+/* perché: una legenda come quella di una tavola */
+.leg{display:grid;gap:0;margin-top:1.2rem;border-top:1px solid var(--notte)}
+.leg>div{display:grid;gap:.2rem .8rem;padding:.9rem 0;border-bottom:1px solid var(--filo)}
+@media (min-width:700px){.leg>div{grid-template-columns:3rem 13rem minmax(0,1fr)}}
+.leg .n{font:600 .875rem/1.6 var(--testo);color:var(--mattone)}
+.leg .t{font-weight:600}
+.leg p{margin:0}
+
+table{border-collapse:collapse;margin-top:1rem;font-size:.95rem;width:100%;max-width:44rem}
+th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--filo);vertical-align:top}
+th{font-weight:600;border-bottom:2px solid var(--notte)}
+td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums lining-nums}
+.scroll{overflow-x:auto}
+@media (max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:.6rem;border-bottom:1px solid var(--filo)}.stack td{display:flow-root;border:0;padding:.15rem 0;padding-inline-start:9.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:9em;margin-inline-start:-9.5em;color:var(--ardesia);font-size:.875rem}.stack td:first-child{padding-inline-start:0;font-weight:600}.stack td:first-child::before{content:none}}
+.scatola{background:var(--crema);border-left:4px solid var(--mattone);padding:1rem 1.2rem;margin-top:1.4rem;max-width:46rem}
+.scatola p:first-child{margin-top:0}
+ol.serve{padding-left:1.3rem;max-width:44rem}
+ol.serve li{margin-top:.7rem}
+.fonte{font-size:.875rem;color:var(--ardesia)}
+.fonte a{color:var(--ardesia);overflow-wrap:anywhere}
+@media (max-width:600px){.tav{padding:12px 6px 6px 12px}.zone{left:12px;right:6px}.zone span:nth-child(n+5){display:none}.tav-in{background-image:url(img/fine-verticale-v7.webp);background-position:50% 100%;min-height:44rem}}
+@media (prefers-reduced-motion:no-preference){.tav-in{animation:compare .6s ease both}}
+@keyframes compare{from{opacity:0}}
+</style>
+</head>
+<body>
+<header class="tav" aria-label="Riassunto">
+  <div class="zone" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+  <div class="tav-in">
+    <p class="didas">Immagine illustrativa</p>
+    <div class="cart">
+      <div class="cart-t">
+        <p class="k" style="margin:0">Studio Desideri · 10 dicembre 2026, sera</p>
+        <h1>La prima schermata è una tavola.</h1>
+        <p class="sf">Hai scelto la proposta 2, «Il cartiglio», e mi hai chiesto di farla più bella e di mostrare l'agenzia già aperta. È fatta, nel sito di prova: home, Immobiliare e Progettazione.</p>
+      </div>
+      <div class="cc">
+        <div><span class="k">Scelta</span><b>Proposta 2 · Il cartiglio</b></div>
+        <div><span class="k">Velo blu</span><b>Tolto ovunque</b></div>
+        <div><span class="k">Agenzia</span><b>Già aperta (giorno del lancio)</b></div>
+        <a class="apri" href="https://studiodesideri.vercel.app/">Apri il sito di prova</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="col">
+  <h2 id="fatto">Cosa ho fatto</h2>
+  <ul class="p">
+    <li><b>La tavola.</b> Intorno alla foto c'è il margine bianco di un foglio da disegno: più largo a sinistra, come il margine per archiviare. La cornice è spessa e continua, ci sono i segni di centratura a metà dei lati e, nel margine, i numeri e le lettere delle zone. Sono le regole delle tavole tecniche (ISO 5457), le stesse che i geometri usano ogni giorno.</li>
+    <li><b>Il cartiglio.</b> Il riquadro bianco in basso a destra, contro la cornice, come il cartiglio di una tavola (ISO 7200). Dentro: «Lamporecchio (PT) · dal 1985», il titolo «Prima le carte, poi la casa.», la frase sul controllo e quattro caselle: Agenzia immobiliare, Studio tecnico, WhatsApp e «Chiama lo studio».</li>
+    <li><b>Niente velo blu</b>, né sulla home né su Immobiliare e Progettazione. Foto e video si vedono puliti; il testo sta sul bianco pieno.</li>
+    <li><b>L'agenzia è già aperta.</b> Tolti «presto», «quando apre l'agenzia» e i cartellini sul menu; l'elenco delle case vuoto ora dice «In questo momento non ci sono case in elenco».</li>
+    <li><b>Il filmato</b> gira dentro la cornice, con il titolo già leggibile dal primo istante. Il tasto per fermarlo sta nell'etichetta «Filmato illustrativo», in alto a sinistra.</li>
+    <li><b>Le due porte</b> stanno sotto la tavola, su fondo bianco, con la foto in cornice. Sul computer la riga che le divide cade proprio sul segno di centratura.</li>
+  </ul>
+
+  <h2 id="confronto">Prima e dopo</h2>
+  <p>Tocca «Prima» e «Dopo» per vedere la stessa schermata nelle due versioni. Le schermate sono prese con il filmato saltato, così si vede la foto finale.</p>
+  <h3>La home</h3>
+  <div class="coppie">
+    <figure class="pd" data-pd><div class="bar"><span class="k">Telefono · 390 px</span><button type="button" aria-pressed="false" data-v="p">Prima</button><button type="button" aria-pressed="true" data-v="d">Dopo</button></div>
+      <div class="im"><img src="img/prima-home-tel.webp" alt="Prima: la home sul telefono con il velo blu sulla foto e il titolo sopra" width="390" height="844" loading="lazy" hidden><img src="img/dopo-home-tel.webp" alt="Dopo: la home sul telefono come tavola, con il cartiglio bianco in basso e il pulsante Chiama lo studio" width="390" height="844" loading="lazy"></div></figure>
+    <figure class="pd" data-pd><div class="bar"><span class="k">Computer · 1440 px</span><button type="button" aria-pressed="false" data-v="p">Prima</button><button type="button" aria-pressed="true" data-v="d">Dopo</button></div>
+      <div class="im"><img src="img/prima-home-pc.webp" alt="Prima: la home sul computer con il velo blu e i due riquadri sopra la foto" width="1440" height="900" loading="lazy" hidden><img src="img/dopo-home-pc.webp" alt="Dopo: la home sul computer con il margine numerato, la cornice e il cartiglio a destra" width="1440" height="900" loading="lazy"></div></figure>
+  </div>
+  <figure style="margin-top:1.5rem"><img src="img/dopo-film-pc.webp" alt="Il filmato che gira dentro la cornice, con il cartiglio già leggibile" width="1440" height="900" loading="lazy" style="width:100%;height:auto;border:2px solid var(--notte)"><figcaption>Dopo, mentre gira il filmato: la casa in costruzione si vede intera, il titolo è già lì. In alto a sinistra «Filmato illustrativo» e il tasto per fermarlo.</figcaption></figure>
+  <h3>La pagina Immobiliare</h3>
+  <div class="coppie">
+    <figure class="pd" data-pd><div class="bar"><span class="k">Telefono · 390 px</span><button type="button" aria-pressed="false" data-v="p">Prima</button><button type="button" aria-pressed="true" data-v="d">Dopo</button></div>
+      <div class="im"><img src="img/prima-imm-tel.webp" alt="Prima: la pagina Immobiliare sul telefono con il video sotto il velo blu" width="390" height="844" loading="lazy" hidden><img src="img/dopo-imm-tel.webp" alt="Dopo: la pagina Immobiliare sul telefono con il video pulito e il cartiglio sotto" width="390" height="844" loading="lazy"></div></figure>
+    <figure class="pd" data-pd><div class="bar"><span class="k">Computer · 1440 px</span><button type="button" aria-pressed="false" data-v="p">Prima</button><button type="button" aria-pressed="true" data-v="d">Dopo</button></div>
+      <div class="im"><img src="img/prima-imm-pc.webp" alt="Prima: la pagina Immobiliare sul computer con il velo blu e il titolo bianco" width="1440" height="900" loading="lazy" hidden><img src="img/dopo-imm-pc.webp" alt="Dopo: la pagina Immobiliare sul computer nella tavola, con il cartiglio a destra" width="1440" height="900" loading="lazy"></div></figure>
+  </div>
+  <p>La pagina Progettazione è fatta allo stesso modo, con il suo video.</p>
+
+  <h2 id="perche">Perché è fatta così</h2>
+  <div class="leg">
+    <div><span class="n">01</span><span class="t">Il margine più largo a sinistra</span><p>Sulle tavole è 20 mm a sinistra e 10 mm sugli altri lati: è il margine per archiviare. Sul computer l'ho fatto 44 e 22 px, sul telefono 16 e 8 px: stesso rapporto, due a uno.</p></div>
+    <div><span class="n">02</span><span class="t">La cornice spessa</span><p>Sulla tavola è la linea più spessa del foglio (0,7 mm). Qui 2 px blu notte. All'apertura si disegna in meno di un secondo, lato per lato; titolo e pulsanti sono già lì. Chi ha chiesto al telefono meno movimento la vede ferma.</p></div>
+    <div><span class="n">03</span><span class="t">I segni di centratura</span><p>Quattro trattini a metà dei lati, che escono dalla cornice: sulle tavole servono a mettere in squadra il foglio. Qui dicono a chi conosce il mestiere: questo è un disegno fatto bene.</p></div>
+    <div><span class="n">04</span><span class="t">Numeri e lettere nel margine</span><p>Le zone della tavola: numeri sul lato lungo, lettere sul lato corto, senza I e O (si confondono con 1 e 0). Sul computer 8 colonne, come un A3; 4 righe perché lo schermo è più basso del foglio. Sul telefono il foglio sta in piedi: 4 per 6, come un A4, e solo le tacche, senza scritte, per non affollare.</p></div>
+    <div><span class="n">05</span><span class="t">Il cartiglio in basso a destra</span><p>Sulle tavole il cartiglio sta lì, contro la cornice. Qui contiene quello che chi arriva deve sapere subito: dove, da quando, cosa fate, e come chiamarvi.</p></div>
+    <div><span class="n">06</span><span class="t">Il testo sul bianco pieno</span><p>Niente velo: il blu notte sul bianco ha contrasto 16,6 a 1, qualunque fotogramma ci sia sotto. Con il velo la foto si sciupava e il contrasto cambiava a ogni scena.</p></div>
+    <div><span class="n">07</span><span class="t">«Chiama lo studio» sempre nella prima schermata</span><p>Sul telefono il pulsante sta dentro lo schermo anche sui telefoni piccoli (misure sotto). Mentre si vede il cartiglio la barra in basso si fa da parte, così non ci sono due pulsanti uguali uno sopra l'altro.</p></div>
+    <div><span class="n">08</span><span class="t">Il titolo sempre su due righe</span><p>«Prima le carte,» e «poi la casa.» stanno ognuno su una riga: il titolo si adatta alla larghezza del cartiglio (da 32 px su un telefono da 320 a 68 px su uno schermo grande).</p></div>
+    <div><span class="n">09</span><span class="t">Le pagine interne</span><p>Sul computer il cartiglio sta a destra sopra il video, come in home. Sul telefono sta sotto il video: così il titolo non finisce mai dietro la barra in basso, qualunque sia la sua lunghezza.</p></div>
+  </div>
+
+  <h2 id="misure">Le misure</h2>
+  <p>Dove sta il pulsante «Chiama lo studio» nella home, senza scorrere. Misurato con Chromium sul sito di prova.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Schermo</th><th class="r">Pulsante, dall'alto</th><th class="r">Fine dello schermo</th><th class="r">Titolo</th></tr></thead>
+    <tbody>
+      <tr><td>Telefono piccolo 320 × 640</td><td class="r">576–632 px</td><td class="r">640 px</td><td class="r">32 px</td></tr>
+      <tr><td>Telefono 360 × 740</td><td class="r">676–732 px</td><td class="r">740 px</td><td class="r">37 px</td></tr>
+      <tr><td>Telefono basso 390 × 664</td><td class="r">600–656 px</td><td class="r">664 px</td><td class="r">41 px</td></tr>
+      <tr><td>Telefono 390 × 844</td><td class="r">780–836 px</td><td class="r">844 px</td><td class="r">41 px</td></tr>
+      <tr><td>Telefono grande 430 × 932</td><td class="r">868–924 px</td><td class="r">932 px</td><td class="r">44 px</td></tr>
+      <tr><td>Tablet 768 × 1024</td><td class="r">924–980 px</td><td class="r">1024 px</td><td class="r">44 px</td></tr>
+      <tr><td>Computer 1024 × 768</td><td class="r">530–594 px</td><td class="r">768 px</td><td class="r">49 px</td></tr>
+      <tr><td>Computer 1440 × 900</td><td class="r">662–726 px</td><td class="r">900 px</td><td class="r">64 px</td></tr>
+      <tr><td>Computer 1920 × 1080</td><td class="r">842–906 px</td><td class="r">1080 px</td><td class="r">68 px</td></tr>
+    </tbody></table></div>
+  <p>Contrasti (minimo richiesto 4,5 a 1): titolo blu notte sul bianco <b>16,6</b>; testi grigi sul bianco <b>7,5</b>; scritta bianca sul pulsante mattone <b>5,4</b> (6,7 quando ci passi sopra con il mouse). Su nessuna misura la pagina scorre di lato, e non ci sono errori nella console.</p>
+
+  <h2 id="agenzia">L'agenzia già aperta</h2>
+  <p>Come chiesto, il sito di prova mostra il giorno del lancio: l'agenzia c'è, vende e affitta. È coerente con la strategia: il sito esce quando arriva il patentino, con tutte e due le attività.</p>
+  <div class="scatola">
+    <p><b>Una cosa importante.</b> Prima dell'iscrizione dell'agenzia non si possono proporre case né raccogliere incarichi: la sanzione va da 7.500 a 15.000 euro (L. 39/1989, art. 8). Il sito di prova è già nascosto ai motori di ricerca, ma il link si apre per chiunque lo riceve: fino all'iscrizione non mandarlo a clienti e non metterlo sui social.</p>
+  </div>
+  <p>Restano due cartellini gialli legati all'agenzia: l'anno di apertura (nella riga «Oggi» di «Chi siamo») e i primi annunci veri, con la loro scheda.</p>
+
+  <!--REVISIONE-->
+
+  <h2 id="fonti">Fonti</h2>
+  <ul class="p fonte">
+    <li>Margini, cornice, segni di centratura, zone e posto del cartiglio: isogram, «ISO 5457 A3 border size», <a href="https://isogram.design/guides/iso-5457-sheet-borders/">isogram.design/guides/iso-5457-sheet-borders</a>.</li>
+    <li>Spessori (cornice 0,7 mm, zone 0,35 mm), numero di zone per formato (A3 8 × 6, A4 4 × 6), con il testo della norma visto tramite IS 10711:2001: MechPilot, <a href="https://mechpilot.agentflowbind.com/standards/iso-5457-sheet-sizes/">mechpilot.agentflowbind.com/standards/iso-5457-sheet-sizes</a>.</li>
+    <li>Lettere senza I e O, lettere dall'alto in basso e numeri da sinistra a destra: Paul Munford, «Grid Reference Frame», 2010, <a href="https://cadsetterout.com/drawing-standards/grid-reference-frame/">cadsetterout.com/drawing-standards/grid-reference-frame</a>.</li>
+    <li>Il cartiglio (ISO 7200): isogram, <a href="https://isogram.design/guides/iso-7200-title-block/">isogram.design/guides/iso-7200-title-block</a>.</li>
+    <li>La sanzione per la mediazione senza iscrizione: L. 39/1989, art. 8, testo riportato in <code>docs/ricerca/01-regole.md</code>.</li>
+  </ul>
+
+  <h2 id="serve">Cosa mi serve da te</h2>
+  <ol class="serve">
+    <li><strong>Ti piace la tavola?</strong> In particolare i numeri e le lettere nel margine: li teniamo, o lasciamo solo le tacche come sul telefono?</li>
+    <li><strong>I numeri veri</strong> di telefono e WhatsApp: oggi i pulsanti portano ai contatti in fondo alla pagina (punto 3 della lista).</li>
+    <li><strong>La frase sul controllo</strong> «Prima di vendere una casa, i geometri dello studio ne controllano le carte»: va bene al fondatore così? (punto 99)</li>
+    <li><strong>L'anno di apertura dell'agenzia</strong> e i <strong>primi annunci veri</strong>, quando ci sono (punti 101 e 102).</li>
+    <li><strong>Il link del sito di prova</strong>: confermi che fino all'iscrizione lo usiamo solo noi? Se serve farlo vedere a qualcuno, si può chiudere con una password (punto 103).</li>
+  </ol>
+</main>
+<script>
+{
+  for (const c of document.querySelectorAll('.stack td')) { let i = 0, x = c; while (x = x.previousElementSibling) i++; c.dataset.l = c.closest('table').rows[0].cells[i].textContent; }
+  for (const f of document.querySelectorAll('[data-pd]')) {
+    const bs = f.querySelectorAll('button'), im = f.querySelectorAll('.im img');
+    bs.forEach((b, i) => b.addEventListener('click', () => {
+      bs.forEach((x, j) => x.setAttribute('aria-pressed', String(i === j)));
+      im.forEach((x, j) => { x.hidden = i !== j; });
+    }));
+  }
+}
+</script>
+</body>
+</html>

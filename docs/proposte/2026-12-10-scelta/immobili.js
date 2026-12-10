@@ -112,7 +112,7 @@
     $('[data-chip]').innerHTML= c.length? c.map(function(x){ return '<button type="button" class="chip" data-k="'+x[0]+'" data-v="'+x[1]+'">'+x[2]+'<span aria-hidden="true">×</span><span class="sr">, togli</span></button>'; }).join('')+'<button type="button" class="btn-t" data-togli>Togli tutti</button>' : '';
     var vu=$('[data-vuoto]');
     if(oggi){
-      vu.hidden=false; $('[data-vuoto-t]').textContent="Gli annunci arrivano quando apre l'agenzia."; $('[data-vuoto-d]').hidden=false; $('[data-vuoto-az]').innerHTML='';
+      vu.hidden=false; $('[data-vuoto-t]').textContent='In questo momento non ci sono case in elenco.'; $('[data-vuoto-d]').hidden=false; $('[data-vuoto-az]').innerHTML='';
       $('[data-case]').innerHTML=''; $('[data-altre]').innerHTML=''; $('[data-altre-t]').hidden=true;
     } else if(n===0){
       vu.hidden=false; $('[data-vuoto-t]').textContent='Nessuna casa con tutti questi filtri.'; $('[data-vuoto-d]').hidden=true;
@@ -136,7 +136,7 @@
     var z=e.target.closest('[data-zona]'); if(z){ var i=f.querySelector('input[name="zona"][value="'+z.dataset.zona+'"]'); if(i){ i.checked=!i.checked; tutto(); } return; }
     var b=e.target.closest('[data-k]'); if(b){ togli(b.dataset.k,b.dataset.v); return; }
     if(e.target.closest('[data-togli]')){ f.reset(); prezzi(); tutto(); return; }
-    var o=e.target.closest('[data-oggi]'); if(o){ oggi=!oggi; document.body.classList.toggle('oggi',oggi); o.textContent= oggi? 'Torna alle case d’esempio' : 'Vedi com’è oggi, senza case'; tutto(); }
+    var o=e.target.closest('[data-oggi]'); if(o){ oggi=!oggi; document.body.classList.toggle('oggi',oggi); o.textContent= oggi? 'Torna alle case d’esempio' : 'Vedi com’è senza case'; tutto(); }
   });
   document.body.classList.toggle('oggi',oggi);
   /* sul telefono i filtri salgono dal basso */

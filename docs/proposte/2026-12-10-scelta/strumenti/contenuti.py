@@ -60,7 +60,7 @@ IMM = f'''<div class="lato" data-lato="imm" id="immobiliare" hidden>
 <section class="sez testa"><div class="dentro">
   <p class="et">Immobiliare</p>
   <h2 class="tit6" style="margin-top:.7rem">Vendere o comprare casa, con le carte già controllate.</h2>
-  <p class="intro" style="margin-top:.9rem">L'agenzia dello studio. Prima di ogni vendita, i geometri guardano le carte della casa. <span class="dc">quando apre l'agenzia</span></p>
+  <p class="intro" style="margin-top:.9rem">L'agenzia dello studio. Prima di ogni vendita, i geometri guardano le carte della casa.</p>
   <nav class="stanze" aria-label="Le due situazioni">
     <a href="#i-vendo"><span class="l">A</span><span class="nome">Vendo una casa</span><span class="giu">Come funziona</span></a>
     <a href="#i-compro"><span class="l">B</span><span class="nome">Compro una casa</span><span class="giu">Cosa controlliamo</span></a>
@@ -83,7 +83,7 @@ IMM = f'''<div class="lato" data-lato="imm" id="immobiliare" hidden>
     <li class="casa"><div class="foto">Qui la foto vera della casa</div><div class="dati"><span class="tit4"><span class="dc">Comune</span></span><span><span class="dc">m²</span> · <span class="dc">prezzo</span></span><span class="bollino"><span class="segno"></span>Scheda di controllo allegata</span></div></li>
     <li class="casa"><div class="foto">Qui la foto vera della casa</div><div class="dati"><span class="tit4"><span class="dc">Comune</span></span><span><span class="dc">m²</span> · <span class="dc">prezzo</span></span><span class="bollino"><span class="segno"></span>Scheda di controllo allegata</span></div></li>
   </ul>
-  <p class="nota-p" style="margin-top:1rem"><span class="dc">quando apre l'agenzia</span> Fino ad allora qui non ci sono annunci.</p>
+  <p class="nota-p" style="margin-top:1rem"><span class="dc">primi annunci veri, con la loro scheda</span></p>
 </div></section>
 
 <section class="sez chiaro"><div class="dentro due-col">
@@ -209,5 +209,5 @@ CHIUSURA = f'''<section class="sez scuro chiusura" id="contatti"><div class="den
     <li>Ti dice cosa serve per cominciare, e cosa no.</li>
     <li>Se vuoi, fissate il sopralluogo. Niente impegni prima.</li></ul></div>
 </div></section>
-<footer class="pie"><div class="dentro"><span>Studio Desideri · Lamporecchio (PT) <span class="dc">indirizzo, partita IVA, Albo</span></span><span>Privacy · Cookie</span></div></footer>'''
+<footer class="pie"><div class="dentro"><span>Studio Desideri · Lamporecchio (PT) <span class="dc">indirizzo, partita IVA, Albo, iscrizione REA dell'agenzia</span></span><span>Privacy · Cookie</span></div></footer>'''
 

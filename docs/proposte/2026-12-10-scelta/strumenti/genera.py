@@ -30,7 +30,7 @@ OPZ_TIPI = '<option value="">Tutti</option>' + ''.join(f'<option value="{k}">{n}
 # ------------------------------------------------------------ testata: menu con le tendine (computer) e pulsante Menu (telefono)
 MEGA_IMM = f'''<div class="mega" id="mm-imm" data-lato="imm" hidden><div class="dentro mega-g">
   <form class="cerca" action="immobili.html" role="search" aria-label="Cerca un immobile">
-    <p class="mt">Cerca casa <span class="dc">quando apre l'agenzia</span></p>
+    <p class="mt">Cerca casa</p>
     <fieldset class="seg"><legend class="sr">Contratto</legend>
       <label><input type="radio" name="contratto" value="vendita" checked><span>In vendita</span></label>
       <label><input type="radio" name="contratto" value="affitto"><span>In affitto</span></label></fieldset>
@@ -94,8 +94,8 @@ def testata(qui):
 <div class="menu-tel" id="menu-tel" hidden>
   <details open><summary>Immobiliare</summary><ul>
     <li><a href="immobiliare.html">La pagina dell'Immobiliare</a></li>
-    <li><a href="immobili.html">Immobili in vendita <span class="dc">presto</span></a></li>
-    <li><a href="immobili.html?contratto=affitto">Immobili in affitto <span class="dc">presto</span></a></li>
+    <li><a href="immobili.html">Immobili in vendita</a></li>
+    <li><a href="immobili.html?contratto=affitto">Immobili in affitto</a></li>
     <li><a href="immobiliare.html#i-vendo">Vendere casa con noi</a></li>
     <li><a href="immobiliare.html#i-compro">Comprare casa</a></li></ul></details>
   <details><summary>Progettazione</summary><ul>
@@ -177,60 +177,57 @@ def mini(lato):
     """Video piccolo dentro il riquadro: gli stessi video delle pagine Immobiliare e Progettazione.
     Solo sul computer (scelta del cliente, 10 dicembre 2026): sul telefono restano le foto ferme.
     Non si scarica niente finché sito.js non lo fa partire (dopo il filmato d'apertura e solo se il riquadro si vede)."""
-    return (f'<video class="mini" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1">'
+    return (f'<video class="mini" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true">'
             f'<source src="video/{lato}-pc.av1.mp4" type=\'video/mp4; codecs="av01.0.05M.08"\'>'
             f'<source src="video/{lato}-pc.mp4" type="video/mp4"></video>')
 
-# Il filmato d'apertura parte ogni volta che si apre la home (punto 49 della lista),
-# e mai per chi ha chiesto meno movimento o il risparmio dati: per loro c'è subito l'ultima immagine.
-# Va deciso qui, nella testa, così il titolo e le porte non compaiono per un attimo prima del filmato.
-TESTA_HOME = """
-<script>
-/* il filmato parte ogni volta che si apre la home (deciso dal cliente il 9 dicembre 2026, punto 49 della lista);
-   non parte per chi ha chiesto meno movimento o il risparmio dati. «?film=no» lo salta (la guida lo usa quando cambi un comando) */
-(function(){ var d=document.documentElement, m=window.matchMedia, n=navigator.connection, q=location.search;
-  var fermo=m && m('(prefers-reduced-motion: reduce)').matches, risparmio=n && n.saveData;
-  if(!fermo && !risparmio && !/[?&]film=no/.test(q)) d.classList.add('in-film');
-})();
-</script>"""
+# La prima schermata è una tavola di progetto (proposta 2 «Il cartiglio», scelta dal cliente il 10 dicembre 2026,
+# «falla più figa»): margine bianco, cornice con i segni di centratura e i riferimenti a griglia come nei fogli
+# da disegno (ISO 5457), la foto o il filmato dentro la cornice e il cartiglio in basso a destra, contro la cornice (ISO 7200).
+# Niente velo sulla foto: le parole stanno sul bianco pieno. Il titolo si legge dal primo istante, anche mentre gira il filmato.
+def squadra(colonne=8, righe=4):
+    """La cornice del foglio. Solo disegno (aria-hidden). Numeri sui lati lunghi, lettere sui lati corti, senza I e O."""
+    num = ''.join(f'<span>{i}</span>' for i in range(1, colonne + 1))
+    let = ''.join(f'<span>{c}</span>' for c in 'ABCDEFGHJKLM'[:righe])
+    return (f'<div class="sq" aria-hidden="true">'
+            f'<span class="zn zn-t">{num}</span><span class="zn zn-b">{num}</span><span class="zn zn-l">{let}</span><span class="zn zn-r">{let}</span>'
+            f'<span class="cm cm-t"></span><span class="cm cm-r"></span><span class="cm cm-b"></span><span class="cm cm-l"></span>'
+            f'<span class="lf lf-t"></span><span class="lf lf-r"></span><span class="lf lf-b"></span><span class="lf lf-l"></span></div>')
 
-PORTE = f'''<nav class="porte2" aria-label="Le due parti dello studio">
-    <a class="porta2" href="immobiliare.html" data-lato="imm">
-      <svg class="tetto" viewBox="0 0 120 44" aria-hidden="true"><path d="M3 34 L60 12 L117 34"/><path d="M84 21V8h9v10"/></svg>
-      <span class="foto-p" aria-hidden="true">{mini('imm')}</span>
-      <span class="k">01 · L'agenzia</span>
-      <span class="t">Immobiliare</span>
-      <span class="d">Vendita e affitto, con le carte controllate</span>
-      <span class="sotto"><span>Immobili in vendita</span><span>In affitto</span><span>Vendi con noi</span></span>
-      <span class="vai">Entra {I_FRECCIA}</span>
-    </a>
-    <span class="punto" aria-hidden="true">·</span>
-    <a class="porta2" href="progettazione.html" data-lato="pro">
-      <svg class="tetto" viewBox="0 0 120 44" aria-hidden="true"><path d="M3 34 L60 12 L117 34"/><path d="M84 21V8h9v10"/><path class="q" d="M3 42H117M3 38v8M117 38v8"/></svg>
-      <span class="foto-p" aria-hidden="true">{mini('pro')}</span>
-      <span class="k">02 · Lo studio tecnico</span>
-      <span class="t">Progettazione</span>
-      <span class="d">Progetti, pratiche e Catasto</span>
-      <span class="sotto"><span>Costruire e ristrutturare</span><span>Carte in regola</span><span>Catasto</span></span>
-      <span class="vai">Entra {I_FRECCIA}</span>
-    </a>
-    <p class="mini-nota" hidden>Scene d'esempio, non sono nostri clienti</p>
-    <button type="button" class="mini-btn" hidden aria-label="Ferma i video dei riquadri"><span class="ic" aria-hidden="true"></span></button>
+TETTO_M = '<svg class="tetto-m" viewBox="0 0 30 11" aria-hidden="true"><path d="M1 10 L15 2 L29 10"/><path d="M21 5.5V1.5h3v5"/></svg>'
+I_WA = ico('<path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6Z"/><path d="M9 10.5c.5 2 2 3.6 4.3 4.2"/>')
+
+# il filmato d'apertura parte dentro la foto: sito.js lo crea solo se serve (non per chi ha chiesto meno movimento o il risparmio dati)
+TESTA_HOME = ''
+
+PORTE = f'''<nav class="porte-n" aria-label="Le due parti dello studio">
+    <a class="po" href="immobiliare.html" data-lato="imm"><span class="th"><img src="img/d3-finestra-q.webp" alt="" width="600" height="600" loading="lazy">{mini('imm')}<span class="es">Scena d'esempio</span></span><span class="k">01 · Agenzia immobiliare</span><span class="t">Immobiliare</span><span class="d">Vendita e affitto, con le carte controllate dallo studio</span></a>
+    <a class="po" href="progettazione.html" data-lato="pro"><span class="th"><img src="img/c-tavolo-q.webp" alt="" width="600" height="600" loading="lazy">{mini('pro')}<span class="es">Scena d'esempio</span></span><span class="k">02 · Studio tecnico</span><span class="t">Progettazione</span><span class="d">Progetti, pratiche in Comune e Catasto</span></a>
+    <p class="mini-n" hidden><button type="button" class="mini-f" aria-label="Ferma i video dei riquadri"><span class="ic" aria-hidden="true"></span></button></p>
   </nav>'''
 
-HOME = f'''<section class="primo" aria-label="Benvenuto">
-  <div class="foto">
-    <picture><source media="(min-width:56rem)" srcset="film/fine-orizzontale-v7.webp"><img src="film/fine-verticale-v7.webp" alt="" width="1080" height="1920"></picture>
-    <video class="apre" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
-    <div class="film-barra" aria-hidden="true"><span></span></div>
-    <p class="film-nota">Filmato illustrativo</p>
-    <button type="button" class="salta">Salta</button>
-    <div class="testo"><div class="dentro">
-      <p class="et">Dal 1985 · Lamporecchio, Toscana</p>
-      <h1 class="tit7">Dal progetto alla casa.</h1>
-      <p class="sub">Immobiliare e progettazione, con una rete di partner di fiducia.</p>
-    </div></div>
-    <a class="scorri" href="#chi-siamo"><span>Scorri giù per sapere chi siamo</span>{I_GIU}</a>
+HOME = f'''<section class="primo-c" aria-label="Benvenuto">
+  <div class="tav">
+    <div class="tav-in">
+      <div class="tav-m" data-film>
+        <picture><source media="(min-width:56rem)" srcset="film/fine-orizzontale-v7.webp"><img src="film/fine-verticale-v7.webp" alt="" width="1080" height="1920" fetchpriority="high"></picture>
+        <p class="didas"><span class="dt">Immagine illustrativa</span><button type="button" class="ferma" hidden aria-label="Ferma il filmato"><span class="ic" aria-hidden="true"></span></button></p>
+      </div>
+      <div class="cart">
+        <div class="cart-t">
+          <p class="fo">{TETTO_M}<span>Lamporecchio (PT) · dal 1985</span></p>
+          <h1 class="ti"><span>Prima le carte,</span> <span>poi la casa.</span></h1>
+          <p class="sf">Prima di vendere una casa, i geometri dello studio ne controllano le carte.</p>
+        </div>
+        <div class="cc">
+          <a class="c" href="immobiliare.html"><span class="k">Agenzia immobiliare</span><span class="v">Vendita e affitto {I_FRECCIA}</span></a>
+          <a class="c" href="progettazione.html"><span class="k">Studio tecnico</span><span class="v">Progetti, pratiche, Catasto {I_FRECCIA}</span></a>
+          <a class="c wa" href="#contatti">{I_WA}<span>WhatsApp</span></a>
+          <a class="c btn" href="#contatti">{TEL}<span data-chiama>Chiama lo studio</span></a>
+        </div>
+      </div>
+    </div>
+    {squadra(8, 6)}
   </div>
   {PORTE}
 </section>
@@ -243,8 +240,7 @@ HOME = f'''<section class="primo" aria-label="Benvenuto">
   </div>
   <ol class="anni">
     <li><span class="a">1985</span><span><b>Nasce lo studio</b>Il fondatore apre lo studio di geometri a Lamporecchio. Da allora segue anche le compravendite di case. <span class="dc">la storia completa</span></span></li>
-    <li><span class="a">Oggi</span><span><b>Progetti, pratiche, Catasto</b>Case nuove, ristrutturazioni, carte in regola, cantieri.</span></li>
-    <li><span class="a">Presto</span><span><b>Apre l'agenzia dello studio</b>Con un'agente immobiliare abilitata: vendita e affitto, con le carte già controllate dai geometri. <span class="dc">data di apertura</span></span></li>
+    <li><span class="a">Oggi</span><span><b>Studio tecnico e agenzia immobiliare</b>Case nuove, ristrutturazioni, carte in regola, cantieri. E vendita e affitto con l'agenzia dello studio, guidata da un'agente immobiliare abilitata. <span class="dc">anno di apertura dell'agenzia</span></span></li>
   </ol>
 </div></section>
 
@@ -259,7 +255,7 @@ HOME = f'''<section class="primo" aria-label="Benvenuto">
       <a class="btn-l" href="progettazione.html">Vai alla Progettazione {I_FRECCIA}</a>
     </article>
     <article data-lato="imm">
-      <p class="k">Immobiliare <span class="dc">quando apre l'agenzia</span></p>
+      <p class="k">Immobiliare</p>
       <h3 class="tit4">Vendere, comprare e affittare casa, con le carte già controllate.</h3>
       <ul><li>Immobili in vendita</li><li>Immobili in affitto</li><li>Vendi o affitta la tua casa con noi</li><li>Ogni casa con la sua scheda di controllo</li></ul>
       <a class="btn-l" href="immobiliare.html">Vai all'Immobiliare {I_FRECCIA}</a>
@@ -294,8 +290,8 @@ def testa_pagina(lato, nome):
     return f'<nav class="briciole dentro" aria-label="Sei qui"><a href="home.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">{nome}</span></nav>'
 
 IMM = parte(C.IMM, 'imm').replace('<section class="sez chiaro"><div class="dentro">\n  <p class="et">La differenza</p>', '<section class="sez chiaro" id="scheda"><div class="dentro">\n  <p class="et">La differenza</p>', 1)
-IMM = IMM.replace('<p class="nota-p" style="margin-top:1rem"><span class="dc">quando apre l\'agenzia</span> Fino ad allora qui non ci sono annunci.</p>',
-                  '<p class="nota-p" style="margin-top:1rem"><span class="dc">quando apre l\'agenzia</span> Fino ad allora qui non ci sono annunci.</p>\n  <p style="margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:.75rem"><a class="btn-l" href="immobili.html">Tutti gli immobili in vendita ' + I_FRECCIA + '</a><a class="btn-l" href="immobili.html?contratto=affitto">In affitto ' + I_FRECCIA + '</a></p>', 1)
+IMM = IMM.replace('<p class="nota-p" style="margin-top:1rem"><span class="dc">primi annunci veri, con la loro scheda</span></p>',
+                  '<p class="nota-p" style="margin-top:1rem"><span class="dc">primi annunci veri, con la loro scheda</span></p>\n  <p style="margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:.75rem"><a class="btn-l" href="immobili.html">Tutti gli immobili in vendita ' + I_FRECCIA + '</a><a class="btn-l" href="immobili.html?contratto=affitto">In affitto ' + I_FRECCIA + '</a></p>', 1)
 PRO = parte(C.PRO, 'pro').replace('<section class="sez"><div class="dentro">\n  <p class="et">Quello che facciamo</p>', '<section class="sez" id="fare"><div class="dentro">\n  <p class="et">Quello che facciamo</p>', 1)
 
 # ------------------------------------------------------------ immobili in vendita e in affitto, con i filtri
@@ -313,7 +309,7 @@ IMMOBILI = f'''{testa_pagina('imm', 'Immobili')}
     <label><input type="radio" name="c" value="affitto"><span>In affitto</span></label>
   </div>
 </div></section>
-<div class="esempi dentro" role="note"><p><b>Prova:</b> queste case sono d'esempio, finte, per vedere come funzionano i filtri. Oggi gli annunci non ci sono ancora.</p><button type="button" class="btn-t" data-oggi>Vedi com'è oggi, senza case</button></div>
+<div class="esempi dentro" role="note"><p><b>Prova:</b> queste case sono d'esempio, finte, per vedere come funzionano i filtri. Al lancio qui ci sono gli annunci veri.</p><button type="button" class="btn-t" data-oggi>Vedi com'è senza case</button></div>
 <div class="filtri-barra dentro"><button type="button" class="btn-l apri-filtri" aria-expanded="false" aria-controls="filtri">{I_FILTRI}Filtri<span class="n-filtri" data-attivi></span></button>
   <label class="ordina"><span class="sr">Ordina</span><select id="ordina"><option value="nuovi">Più recenti</option><option value="pu">Prezzo più basso</option><option value="pg">Prezzo più alto</option><option value="mq">Più grandi</option></select></label>
   <span class="conta" aria-live="polite" data-conta></span></div>
@@ -342,7 +338,7 @@ IMMOBILI = f'''{testa_pagina('imm', 'Immobili')}
   <div class="risultati">
     <div class="zone-su" data-zone-su></div>
     <div class="attivi" data-chip></div>
-    <div class="vuoto" data-vuoto hidden><p class="tit4" data-vuoto-t>Gli annunci arrivano quando apre l'agenzia.</p><p data-vuoto-d>Nel frattempo, se cerchi casa o vuoi vendere la tua, chiamaci: ti diciamo come possiamo aiutarti. <span class="dc">data di apertura</span></p><p class="vuoto-az" data-vuoto-az></p></div>
+    <div class="vuoto" data-vuoto hidden><p class="tit4" data-vuoto-t>In questo momento non ci sono case in elenco.</p><p data-vuoto-d>Se cerchi casa o vuoi vendere la tua, chiamaci: ti diciamo come possiamo aiutarti.</p><p class="vuoto-az" data-vuoto-az></p></div>
     <ul class="case" data-case></ul>
     <p class="altre-t mt" data-altre-t hidden>Le altre case</p>
     <ul class="case altre" data-altre></ul>
@@ -364,20 +360,24 @@ SCENE_PAROLE = {
     'imm': ['La vista', 'La porta di casa', 'La visita', 'Le carte, controllate', 'Le chiavi'],
     'pro': ['Il progetto', 'Il disegno', 'Il sopralluogo', 'Il rilievo', 'La casa finita'],
 }
+# Dal 10 dicembre (sera) anche qui niente velo blu: il video gira pulito dentro la cornice della tavola,
+# come nella home, e le parole stanno nel cartiglio bianco in basso.
 def eroe(lato, testo):
     parole = '|'.join(SCENE_PAROLE[lato])
-    return f"""<section class="eroe" data-lato="{lato}" data-vid-box data-parole="{parole}">
-  <div class="eroe-v" aria-hidden="true"><video muted loop playsinline preload="none" disablepictureinpicture>
-    <source src="video/{lato}-pc.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"' media="(min-width:48rem)">
-    <source src="video/{lato}-pc.mp4" type="video/mp4" media="(min-width:48rem)">
-    <source src="video/{lato}-tel.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'>
-    <source src="video/{lato}-tel.mp4" type="video/mp4"></video></div>
-  <p class="vid-nota">Scene d'esempio, non sono nostri clienti. <span class="dc">dicitura da confermare</span></p>
-  <button type="button" class="vid-btn" data-vid-btn><span class="ic" aria-hidden="true"></span><span class="t">Ferma il video</span></button>
-  <div class="dentro eroe-t">
-    <p class="parola" aria-hidden="true"><span class="n" data-n>01</span><span data-parola>{SCENE_PAROLE[lato][0]}</span></p>
+    return f"""<section class="eroe tav" data-lato="{lato}" data-vid-box data-parole="{parole}">
+  <div class="tav-in">
+    <div class="eroe-v" aria-hidden="true"><video muted loop playsinline preload="none" disablepictureinpicture>
+      <source src="video/{lato}-pc.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"' media="(min-width:48rem)">
+      <source src="video/{lato}-pc.mp4" type="video/mp4" media="(min-width:48rem)">
+      <source src="video/{lato}-tel.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'>
+      <source src="video/{lato}-tel.mp4" type="video/mp4"></video></div>
+    <p class="didas vid-nota"><span class="dt">Scene d'esempio, non sono nostri clienti <span class="dc">dicitura da confermare</span></span><button type="button" class="ferma vid-btn" data-vid-btn><span class="ic" aria-hidden="true"></span><span class="t sr">Ferma il video</span></button></p>
+    <div class="cart cart-p">
+      <p class="parola" aria-hidden="true"><span class="n" data-n>01</span><span data-parola>{SCENE_PAROLE[lato][0]}</span></p>
 {testo}
+    </div>
   </div>
+  {squadra(8, 6)}
 </section>"""
 
 def con_video(html, lato):
