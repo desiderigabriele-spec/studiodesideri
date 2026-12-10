@@ -60,17 +60,18 @@ IMM = f'''<div class="lato" data-lato="imm" id="immobiliare" hidden>
 <section class="sez testa"><div class="dentro">
   <p class="et">Immobiliare</p>
   <h2 class="tit6" style="margin-top:.7rem">Vendere o comprare casa, con le carte già controllate.</h2>
-  <p class="intro" style="margin-top:.9rem">L'agenzia dello studio. Prima di ogni vendita, i geometri guardano le carte della casa. <span class="dc">quando apre l'agenzia</span></p>
+  <p class="intro" style="margin-top:.9rem">L'agenzia dello studio. Prima di ogni vendita, i geometri guardano le carte della casa.</p>
   <nav class="stanze" aria-label="Le due situazioni">
     <a href="#i-vendo"><span class="l">A</span><span class="nome">Vendo una casa</span><span class="giu">Come funziona</span></a>
     <a href="#i-compro"><span class="l">B</span><span class="nome">Compro una casa</span><span class="giu">Cosa controlliamo</span></a>
   </nav>
+  <p class="nota-p" style="margin-top:.8rem"><span class="dc">affitto per i proprietari: come funziona</span></p>
 </div></section>
 
 <section class="sez chiaro"><div class="dentro">
   <p class="et">La differenza</p>
   <h3 class="tit5" style="margin-top:.6rem;max-width:20em">Ogni casa in vendita ha la sua scheda.</h3>
-  <p style="margin-top:.8rem;max-width:34em;color:var(--sec)">Cosa abbiamo controllato, cosa c'è da sistemare, e cosa no. Prima che tu firmi.</p>
+  <p style="margin-top:.8rem;max-width:34em;color:var(--sec)">Cosa abbiamo controllato, cosa c'è da sistemare e cosa non abbiamo controllato. Prima che tu firmi.</p>
   {SCHEDA}
   <div class="ponte"><p>La scheda la fanno i geometri dello studio, nella Progettazione.</p><a href="#progettazione" data-vai="pro">Vai alla Progettazione</a></div>
 </div></section>
@@ -79,11 +80,11 @@ IMM = f'''<div class="lato" data-lato="imm" id="immobiliare" hidden>
   <p class="et">Case in vendita</p>
   <h3 class="tit5" style="margin-top:.6rem">Ogni annuncio con la sua scheda.</h3>
   <ul class="case">
-    <li class="casa"><div class="foto">Qui la foto vera della casa</div><div class="dati"><span class="tit4"><span class="dc">Comune</span></span><span><span class="dc">m²</span> · <span class="dc">prezzo</span></span><span class="bollino"><span class="segno"></span>Scheda di controllo allegata</span></div></li>
-    <li class="casa"><div class="foto">Qui la foto vera della casa</div><div class="dati"><span class="tit4"><span class="dc">Comune</span></span><span><span class="dc">m²</span> · <span class="dc">prezzo</span></span><span class="bollino"><span class="segno"></span>Scheda di controllo allegata</span></div></li>
-    <li class="casa"><div class="foto">Qui la foto vera della casa</div><div class="dati"><span class="tit4"><span class="dc">Comune</span></span><span><span class="dc">m²</span> · <span class="dc">prezzo</span></span><span class="bollino"><span class="segno"></span>Scheda di controllo allegata</span></div></li>
+    <li class="casa"><div class="foto">Qui la foto vera della casa</div><div class="dati"><span class="tit4"><span class="dc">Comune</span></span><span><span class="dc">m²</span> · <span class="dc">prezzo</span> · <span class="dc">classe energetica e indici APE</span></span><span class="bollino"><span class="segno"></span>Scheda di controllo allegata</span></div></li>
+    <li class="casa"><div class="foto">Qui la foto vera della casa</div><div class="dati"><span class="tit4"><span class="dc">Comune</span></span><span><span class="dc">m²</span> · <span class="dc">prezzo</span> · <span class="dc">classe energetica e indici APE</span></span><span class="bollino"><span class="segno"></span>Scheda di controllo allegata</span></div></li>
+    <li class="casa"><div class="foto">Qui la foto vera della casa</div><div class="dati"><span class="tit4"><span class="dc">Comune</span></span><span><span class="dc">m²</span> · <span class="dc">prezzo</span> · <span class="dc">classe energetica e indici APE</span></span><span class="bollino"><span class="segno"></span>Scheda di controllo allegata</span></div></li>
   </ul>
-  <p class="nota-p" style="margin-top:1rem"><span class="dc">quando apre l'agenzia</span> Fino ad allora qui non ci sono annunci.</p>
+  <p class="nota-p" style="margin-top:1rem"><span class="dc">primi annunci veri, con la loro scheda</span></p>
 </div></section>
 
 <section class="sez chiaro"><div class="dentro due-col">
@@ -93,13 +94,13 @@ IMM = f'''<div class="lato" data-lato="imm" id="immobiliare" hidden>
     <ol class="passi" style="display:block;border-top:0">
       <li><span class="n">01</span><span class="nome">La telefonata</span>Ci dici dov'è la casa e cosa sai delle carte.</li>
       <li><span class="n">02</span><span class="nome">Il controllo</span>Il geometra guarda le carte e la casa. Ti dà la scheda.</li>
-      <li><span class="n">03</span><span class="nome">Il prezzo e l'annuncio</span>Con la scheda allegata, chi compra sa già cosa trova.</li>
+      <li><span class="n">03</span><span class="nome">Il prezzo e l'annuncio</span>Con la scheda allegata, chi compra sa già cosa è stato controllato e cosa no.</li>
       <li><span class="n">04</span><span class="nome">Visite e rogito</span>Ti accompagniamo fino dal notaio.<span class="chi"><span class="dc">passi da confermare</span></span></li>
     </ol>
   </div>
   <div id="i-compro">
     <p class="et">B · Compro</p>
-    <h3 class="tit5" style="margin-top:.6rem">Prima di firmare, sai cosa compri.</h3>
+    <h3 class="tit5" style="margin-top:.6rem">Prima di firmare, sai cosa è stato controllato.</h3>
     <ul class="elenco" style="display:block">
       <li><span class="l">1</span><span class="nome">La scheda della casa</span><span class="d">Per le case che vendiamo noi c'è già.</span></li>
       <li><span class="l">2</span><span class="nome">Una casa trovata altrove</span><span class="d">La possiamo controllare lo stesso, prima della proposta. <span class="dc">da confermare</span></span></li>
@@ -163,7 +164,7 @@ PRO = f'''<div class="lato" data-lato="pro" id="progettazione" hidden>
 
 <section class="sez"><div class="dentro">
   <p class="et">Quello che facciamo</p>
-  <h3 class="tit5" style="margin-top:.6rem">Tutto quello che riguarda le carte e il progetto della casa.</h3>
+  <h3 class="tit5" style="margin-top:.6rem">Le carte e il progetto della casa: ecco cosa facciamo.</h3>
   <ul class="elenco">
     <li><span class="l">1</span><span class="nome">Case nuove</span><span class="d">Dal disegno al permesso.</span></li>
     <li><span class="l">2</span><span class="nome">Ristrutturazioni</span><span class="d">Progetto e pratiche in Comune.</span></li>
@@ -174,7 +175,7 @@ PRO = f'''<div class="lato" data-lato="pro" id="progettazione" hidden>
   </ul>
   <ul class="chi">
     <li><span class="foto">foto vera, con consenso</span><span><span class="ruolo">Geometra</span><span class="nome"><span class="dc">nome</span></span>Firma i progetti e le pratiche. <span class="dc">numero d'Albo</span></span></li>
-    <li><span class="foto">foto vera, con consenso</span><span><span class="ruolo">Il fondatore</span><span class="nome"><span class="dc">nome</span></span>Ha aperto lo studio nel 1985.</span></li>
+    <li><span class="foto">foto vera, con consenso</span><span><span class="ruolo">Il fondatore</span>Ha aperto lo studio nel 1985.</span></li>
   </ul>
   <p class="et" style="margin-top:2.25rem">Partner di questa parte</p>
   <ul class="partner"><li>Impresa edile</li><li>Ingegnere</li><li>Impiantista</li><li>Architetto</li></ul>
@@ -209,5 +210,5 @@ CHIUSURA = f'''<section class="sez scuro chiusura" id="contatti"><div class="den
     <li>Ti dice cosa serve per cominciare, e cosa no.</li>
     <li>Se vuoi, fissate il sopralluogo. Niente impegni prima.</li></ul></div>
 </div></section>
-<footer class="pie"><div class="dentro"><span>Studio Desideri · Lamporecchio (PT) <span class="dc">indirizzo, partita IVA, Albo</span></span><span>Privacy · Cookie</span></div></footer>'''
+<footer class="pie"><div class="dentro"><span>Studio Desideri · Lamporecchio (PT) <span class="dc">indirizzo, partita IVA, Albo, iscrizione REA dell'agenzia</span></span><span>Privacy · Cookie</span></div></footer>'''
 

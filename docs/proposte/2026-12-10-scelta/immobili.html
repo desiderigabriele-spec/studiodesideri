@@ -29,7 +29,7 @@
 </div>
 <div class="mega" id="mm-imm" data-lato="imm" hidden><div class="dentro mega-g">
   <form class="cerca" action="immobili.html" role="search" aria-label="Cerca un immobile">
-    <p class="mt">Cerca casa <span class="dc">quando apre l'agenzia</span></p>
+    <p class="mt">Cerca casa</p>
     <fieldset class="seg"><legend class="sr">Contratto</legend>
       <label><input type="radio" name="contratto" value="vendita" checked><span>In vendita</span></label>
       <label><input type="radio" name="contratto" value="affitto"><span>In affitto</span></label></fieldset>
@@ -45,7 +45,6 @@
     <p class="mt">La tua casa</p>
     <ul class="link">
       <li><a href="immobiliare.html#i-vendo">Vendere casa con noi</a></li>
-      <li><a href="immobili.html?contratto=affitto">Affittare la tua casa</a></li>
       <li><a href="immobiliare.html#i-compro">Comprare casa: cosa controlliamo</a></li>
       <li><a href="immobiliare.html#scheda">La scheda di controllo</a></li>
     </ul>
@@ -75,8 +74,8 @@
 <div class="menu-tel" id="menu-tel" hidden>
   <details open><summary>Immobiliare</summary><ul>
     <li><a href="immobiliare.html">La pagina dell'Immobiliare</a></li>
-    <li><a href="immobili.html">Immobili in vendita <span class="dc">presto</span></a></li>
-    <li><a href="immobili.html?contratto=affitto">Immobili in affitto <span class="dc">presto</span></a></li>
+    <li><a href="immobili.html">Immobili in vendita</a></li>
+    <li><a href="immobili.html?contratto=affitto">Immobili in affitto</a></li>
     <li><a href="immobiliare.html#i-vendo">Vendere casa con noi</a></li>
     <li><a href="immobiliare.html#i-compro">Comprare casa</a></li></ul></details>
   <details><summary>Progettazione</summary><ul>
@@ -85,7 +84,7 @@
     <li><a href="progettazione.html#p-carte">Carte in regola</a></li>
     <li><a href="progettazione.html#fare">Catasto e pratiche</a></li></ul></details>
   <ul class="sciolti"><li><a href="home.html#chi-siamo">Lo studio</a></li><li><a href="home.html#rete">Partner</a></li><li><a href="#contatti">Contatti</a></li></ul>
-  <div class="azioni"><a class="btn" href="#contatti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" stroke-linejoin="round"/></svg>Chiama</a><a class="btn-l" href="#contatti"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6Z"/><path d="M9 10.5c.5 2 2 3.6 4.3 4.2"/></svg>WhatsApp</a></div>
+  <div class="azioni"><a class="btn" href="#contatti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" stroke-linejoin="round"/></svg>Chiama</a><a class="btn-l" href="#contatti"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6Z"/><path d="M9 10.5c.5 2 2 3.6 4.3 4.2"/></svg>Scrivi su WhatsApp</a></div>
 </div>
 <main id="corpo">
 <nav class="briciole dentro" aria-label="Sei qui"><a href="home.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Immobili</span></nav>
@@ -98,7 +97,7 @@
     <label><input type="radio" name="c" value="affitto"><span>In affitto</span></label>
   </div>
 </div></section>
-<div class="esempi dentro" role="note"><p><b>Prova:</b> queste case sono d'esempio, finte, per vedere come funzionano i filtri. Oggi gli annunci non ci sono ancora.</p><button type="button" class="btn-t" data-oggi>Vedi com'è oggi, senza case</button></div>
+<div class="esempi dentro" role="note"><p><b>Prova:</b> queste case sono d'esempio, finte, per vedere come funzionano i filtri. Al lancio qui ci sono gli annunci veri.</p><button type="button" class="btn-t" data-oggi>Vedi com'è senza case</button></div>
 <div class="filtri-barra dentro"><button type="button" class="btn-l apri-filtri" aria-expanded="false" aria-controls="filtri"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Filtri<span class="n-filtri" data-attivi></span></button>
   <label class="ordina"><span class="sr">Ordina</span><select id="ordina"><option value="nuovi">Più recenti</option><option value="pu">Prezzo più basso</option><option value="pg">Prezzo più alto</option><option value="mq">Più grandi</option></select></label>
   <span class="conta" aria-live="polite" data-conta></span></div>
@@ -127,13 +126,13 @@
   <div class="risultati">
     <div class="zone-su" data-zone-su></div>
     <div class="attivi" data-chip></div>
-    <div class="vuoto" data-vuoto hidden><p class="tit4" data-vuoto-t>Gli annunci arrivano quando apre l'agenzia.</p><p data-vuoto-d>Nel frattempo, se cerchi casa o vuoi vendere la tua, chiamaci: ti diciamo come possiamo aiutarti. <span class="dc">data di apertura</span></p><p class="vuoto-az" data-vuoto-az></p></div>
+    <div class="vuoto" data-vuoto hidden><p class="tit4" data-vuoto-t>In questo momento non ci sono case in elenco.</p><p data-vuoto-d>Se cerchi casa o vuoi vendere la tua, chiamaci: ti diciamo come possiamo aiutarti.</p><p class="vuoto-az" data-vuoto-az></p></div>
     <ul class="case" data-case></ul>
     <p class="altre-t mt" data-altre-t hidden>Le altre case</p>
     <ul class="case altre" data-altre></ul>
     <aside class="avvisami" aria-labelledby="avv-t">
       <p class="mt" id="avv-t">Non c'è la casa che cerchi?</p>
-      <p class="tit4">Te la cerchiamo noi, e ti avvisiamo quando arriva.</p>
+      <p class="tit4">Te la cerchiamo noi, e se arriva ti avvisiamo.</p>
       <p class="msg-t">Il messaggio, già scritto con i tuoi filtri. Lo cambi come vuoi prima di mandarlo:</p>
       <blockquote class="msg" data-msg></blockquote>
       <p class="az"><a class="btn" href="#contatti"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6Z"/><path d="M9 10.5c.5 2 2 3.6 4.3 4.2"/></svg>Mandalo su WhatsApp</a><a class="btn-l" href="#contatti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" stroke-linejoin="round"/></svg>Chiama</a> <span class="dc">numero</span></p>
@@ -154,7 +153,7 @@
     <li>Ti dice cosa serve per cominciare, e cosa no.</li>
     <li>Se vuoi, fissate il sopralluogo. Niente impegni prima.</li></ul></div>
 </div></section>
-<footer class="pie"><div class="dentro"><span>Studio Desideri · Lamporecchio (PT) <span class="dc">indirizzo, partita IVA, Albo</span></span><span>Privacy · Cookie</span></div></footer>
+<footer class="pie"><div class="dentro"><span>Studio Desideri · Lamporecchio (PT) <span class="dc">indirizzo, partita IVA, Albo, iscrizione REA dell'agenzia</span></span><span>Privacy · Cookie</span></div></footer>
 </main>
 <div class="barra" role="region" aria-label="Scorciatoie">
   <nav class="b4" aria-label="Scorciatoie">

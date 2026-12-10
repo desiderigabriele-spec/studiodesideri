@@ -29,7 +29,7 @@
 </div>
 <div class="mega" id="mm-imm" data-lato="imm" hidden><div class="dentro mega-g">
   <form class="cerca" action="immobili.html" role="search" aria-label="Cerca un immobile">
-    <p class="mt">Cerca casa <span class="dc">quando apre l'agenzia</span></p>
+    <p class="mt">Cerca casa</p>
     <fieldset class="seg"><legend class="sr">Contratto</legend>
       <label><input type="radio" name="contratto" value="vendita" checked><span>In vendita</span></label>
       <label><input type="radio" name="contratto" value="affitto"><span>In affitto</span></label></fieldset>
@@ -45,7 +45,6 @@
     <p class="mt">La tua casa</p>
     <ul class="link">
       <li><a href="immobiliare.html#i-vendo">Vendere casa con noi</a></li>
-      <li><a href="immobili.html?contratto=affitto">Affittare la tua casa</a></li>
       <li><a href="immobiliare.html#i-compro">Comprare casa: cosa controlliamo</a></li>
       <li><a href="immobiliare.html#scheda">La scheda di controllo</a></li>
     </ul>
@@ -75,8 +74,8 @@
 <div class="menu-tel" id="menu-tel" hidden>
   <details open><summary>Immobiliare</summary><ul>
     <li><a href="immobiliare.html">La pagina dell'Immobiliare</a></li>
-    <li><a href="immobili.html">Immobili in vendita <span class="dc">presto</span></a></li>
-    <li><a href="immobili.html?contratto=affitto">Immobili in affitto <span class="dc">presto</span></a></li>
+    <li><a href="immobili.html">Immobili in vendita</a></li>
+    <li><a href="immobili.html?contratto=affitto">Immobili in affitto</a></li>
     <li><a href="immobiliare.html#i-vendo">Vendere casa con noi</a></li>
     <li><a href="immobiliare.html#i-compro">Comprare casa</a></li></ul></details>
   <details><summary>Progettazione</summary><ul>
@@ -85,37 +84,40 @@
     <li><a href="progettazione.html#p-carte">Carte in regola</a></li>
     <li><a href="progettazione.html#fare">Catasto e pratiche</a></li></ul></details>
   <ul class="sciolti"><li><a href="home.html#chi-siamo">Lo studio</a></li><li><a href="home.html#rete">Partner</a></li><li><a href="#contatti">Contatti</a></li></ul>
-  <div class="azioni"><a class="btn" href="#contatti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" stroke-linejoin="round"/></svg>Chiama</a><a class="btn-l" href="#contatti"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6Z"/><path d="M9 10.5c.5 2 2 3.6 4.3 4.2"/></svg>WhatsApp</a></div>
+  <div class="azioni"><a class="btn" href="#contatti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" stroke-linejoin="round"/></svg>Chiama</a><a class="btn-l" href="#contatti"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6Z"/><path d="M9 10.5c.5 2 2 3.6 4.3 4.2"/></svg>Scrivi su WhatsApp</a></div>
 </div>
 <main id="corpo">
 <nav class="briciole dentro" aria-label="Sei qui"><a href="home.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Immobiliare</span></nav><div class="lato" data-lato="imm" id="immobiliare">
-<section class="eroe" data-lato="imm" data-vid-box data-parole="La vista|La porta di casa|La visita|Le carte, controllate|Le chiavi">
-  <div class="eroe-v" aria-hidden="true"><video muted loop playsinline preload="none" disablepictureinpicture>
-    <source src="video/imm-pc.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"' media="(min-width:48rem)">
-    <source src="video/imm-pc.mp4" type="video/mp4" media="(min-width:48rem)">
-    <source src="video/imm-tel.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'>
-    <source src="video/imm-tel.mp4" type="video/mp4"></video></div>
-  <p class="vid-nota">Scene d'esempio, non sono nostri clienti. <span class="dc">dicitura da confermare</span></p>
-  <button type="button" class="vid-btn" data-vid-btn><span class="ic" aria-hidden="true"></span><span class="t">Ferma il video</span></button>
-  <div class="dentro eroe-t">
-    <p class="parola" aria-hidden="true"><span class="n" data-n>01</span><span data-parola>La vista</span></p>
+<section class="eroe tav" data-lato="imm" data-vid-box data-parole="La vista|La porta di casa|La visita|Le carte, controllate|Le chiavi">
+  <div class="tav-in">
+    <div class="eroe-v" aria-hidden="true"><video muted loop playsinline preload="none" disablepictureinpicture>
+      <source src="video/imm-pc.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"' media="(min-width:48rem)">
+      <source src="video/imm-pc.mp4" type="video/mp4" media="(min-width:48rem)">
+      <source src="video/imm-tel.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'>
+      <source src="video/imm-tel.mp4" type="video/mp4"></video></div>
+    <p class="didas vid-nota"><span class="dt">Scene d'esempio, non sono nostri clienti <span class="dc">dicitura da confermare</span></span><button type="button" class="ferma vid-btn" data-vid-btn><span class="ic" aria-hidden="true"></span><span class="t sr">Ferma il video</span></button></p>
+    <div class="cart cart-p">
+      <p class="parola" aria-hidden="true"><span class="n" data-n>01</span><span data-parola>La vista</span></p>
   <p class="et">Immobiliare</p>
   <h1 class="tit6 eroe-h">Vendere o comprare casa, con le carte già controllate.</h1>
-  <p class="intro" style="margin-top:.9rem">L'agenzia dello studio. Prima di ogni vendita, i geometri guardano le carte della casa. <span class="dc">quando apre l'agenzia</span></p>
+  <p class="intro" style="margin-top:.9rem">L'agenzia dello studio. Prima di ogni vendita, i geometri guardano le carte della casa.</p>
 
+    </div>
   </div>
+  <div class="sq" aria-hidden="true"><span class="zn zn-t"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></span><span class="zn zn-b"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></span><span class="zn zn-l"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></span><span class="zn zn-r"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></span><span class="cm cm-t"></span><span class="cm cm-r"></span><span class="cm cm-b"></span><span class="cm cm-l"></span><span class="lf lf-t"></span><span class="lf lf-r"></span><span class="lf lf-b"></span><span class="lf lf-l"></span></div>
 </section>
 <section class="sez testa sotto-eroe"><div class="dentro">
   <nav class="stanze" aria-label="Le due situazioni">
     <a href="#i-vendo"><span class="l">A</span><span class="nome">Vendo una casa</span><span class="giu">Come funziona</span></a>
     <a href="#i-compro"><span class="l">B</span><span class="nome">Compro una casa</span><span class="giu">Cosa controlliamo</span></a>
   </nav>
+  <p class="nota-p" style="margin-top:.8rem"><span class="dc">affitto per i proprietari: come funziona</span></p>
 </div></section>
 
 <section class="sez chiaro" id="scheda"><div class="dentro">
   <p class="et">La differenza</p>
   <h3 class="tit5" style="margin-top:.6rem;max-width:20em">Ogni casa in vendita ha la sua scheda.</h3>
-  <p style="margin-top:.8rem;max-width:34em;color:var(--sec)">Cosa abbiamo controllato, cosa c'è da sistemare, e cosa no. Prima che tu firmi.</p>
+  <p style="margin-top:.8rem;max-width:34em;color:var(--sec)">Cosa abbiamo controllato, cosa c'è da sistemare e cosa non abbiamo controllato. Prima che tu firmi.</p>
   <article class="scheda" style="margin-top:1.5rem">
       <header><span>Scheda di controllo</span><span class="dc">esempio · voci da confermare</span></header>
       <div class="gr ok"><h4><span class="segno"></span>Controllato</h4><ul>
@@ -135,11 +137,11 @@
   <p class="et">Case in vendita</p>
   <h3 class="tit5" style="margin-top:.6rem">Ogni annuncio con la sua scheda.</h3>
   <ul class="case">
-    <li class="casa"><div class="foto">Qui la foto vera della casa</div><div class="dati"><span class="tit4"><span class="dc">Comune</span></span><span><span class="dc">m²</span> · <span class="dc">prezzo</span></span><span class="bollino"><span class="segno"></span>Scheda di controllo allegata</span></div></li>
-    <li class="casa"><div class="foto">Qui la foto vera della casa</div><div class="dati"><span class="tit4"><span class="dc">Comune</span></span><span><span class="dc">m²</span> · <span class="dc">prezzo</span></span><span class="bollino"><span class="segno"></span>Scheda di controllo allegata</span></div></li>
-    <li class="casa"><div class="foto">Qui la foto vera della casa</div><div class="dati"><span class="tit4"><span class="dc">Comune</span></span><span><span class="dc">m²</span> · <span class="dc">prezzo</span></span><span class="bollino"><span class="segno"></span>Scheda di controllo allegata</span></div></li>
+    <li class="casa"><div class="foto">Qui la foto vera della casa</div><div class="dati"><span class="tit4"><span class="dc">Comune</span></span><span><span class="dc">m²</span> · <span class="dc">prezzo</span> · <span class="dc">classe energetica e indici APE</span></span><span class="bollino"><span class="segno"></span>Scheda di controllo allegata</span></div></li>
+    <li class="casa"><div class="foto">Qui la foto vera della casa</div><div class="dati"><span class="tit4"><span class="dc">Comune</span></span><span><span class="dc">m²</span> · <span class="dc">prezzo</span> · <span class="dc">classe energetica e indici APE</span></span><span class="bollino"><span class="segno"></span>Scheda di controllo allegata</span></div></li>
+    <li class="casa"><div class="foto">Qui la foto vera della casa</div><div class="dati"><span class="tit4"><span class="dc">Comune</span></span><span><span class="dc">m²</span> · <span class="dc">prezzo</span> · <span class="dc">classe energetica e indici APE</span></span><span class="bollino"><span class="segno"></span>Scheda di controllo allegata</span></div></li>
   </ul>
-  <p class="nota-p" style="margin-top:1rem"><span class="dc">quando apre l'agenzia</span> Fino ad allora qui non ci sono annunci.</p>
+  <p class="nota-p" style="margin-top:1rem"><span class="dc">primi annunci veri, con la loro scheda</span></p>
   <p style="margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:.75rem"><a class="btn-l" href="immobili.html">Tutti gli immobili in vendita <svg class="fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn-l" href="immobili.html?contratto=affitto">In affitto <svg class="fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
 </div></section>
 
@@ -150,13 +152,13 @@
     <ol class="passi" style="display:block;border-top:0">
       <li><span class="n">01</span><span class="nome">La telefonata</span>Ci dici dov'è la casa e cosa sai delle carte.</li>
       <li><span class="n">02</span><span class="nome">Il controllo</span>Il geometra guarda le carte e la casa. Ti dà la scheda.</li>
-      <li><span class="n">03</span><span class="nome">Il prezzo e l'annuncio</span>Con la scheda allegata, chi compra sa già cosa trova.</li>
+      <li><span class="n">03</span><span class="nome">Il prezzo e l'annuncio</span>Con la scheda allegata, chi compra sa già cosa è stato controllato e cosa no.</li>
       <li><span class="n">04</span><span class="nome">Visite e rogito</span>Ti accompagniamo fino dal notaio.<span class="chi"><span class="dc">passi da confermare</span></span></li>
     </ol>
   </div>
   <div id="i-compro">
     <p class="et">B · Compro</p>
-    <h3 class="tit5" style="margin-top:.6rem">Prima di firmare, sai cosa compri.</h3>
+    <h3 class="tit5" style="margin-top:.6rem">Prima di firmare, sai cosa è stato controllato.</h3>
     <ul class="elenco" style="display:block">
       <li><span class="l">1</span><span class="nome">La scheda della casa</span><span class="d">Per le case che vendiamo noi c'è già.</span></li>
       <li><span class="l">2</span><span class="nome">Una casa trovata altrove</span><span class="d">La possiamo controllare lo stesso, prima della proposta. <span class="dc">da confermare</span></span></li>
@@ -200,7 +202,7 @@
     <li>Ti dice cosa serve per cominciare, e cosa no.</li>
     <li>Se vuoi, fissate il sopralluogo. Niente impegni prima.</li></ul></div>
 </div></section>
-<footer class="pie"><div class="dentro"><span>Studio Desideri · Lamporecchio (PT) <span class="dc">indirizzo, partita IVA, Albo</span></span><span>Privacy · Cookie</span></div></footer>
+<footer class="pie"><div class="dentro"><span>Studio Desideri · Lamporecchio (PT) <span class="dc">indirizzo, partita IVA, Albo, iscrizione REA dell'agenzia</span></span><span>Privacy · Cookie</span></div></footer>
 </main>
 <div class="barra" role="region" aria-label="Scorciatoie">
   <nav class="b4" aria-label="Scorciatoie">

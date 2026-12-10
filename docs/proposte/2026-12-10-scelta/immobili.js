@@ -67,10 +67,12 @@
   function scheda(h){
     var pr= h.c==='affitto'? eur(h.prezzo)+' al mese' : eur(h.prezzo);
     var mq= h.c==='vendita'? '<span class="mqp">'+Math.round(h.prezzo/h.mq).toLocaleString('it-IT')+' €/m²</span>' : '';
-    var cl={AB:'A–B',CD:'C–D',EG:'E–G'}[h.classe];
     return '<li class="casa"><div class="foto"><span class="es">Esempio · non in vendita</span>Qui la foto vera della casa</div><div class="dati">'+
       '<span class="pr">'+pr+' '+mq+'</span><span class="tp">'+TIPI[h.tipo]+' · '+(h.zona===h.comune?h.comune:h.zona+', '+h.comune)+'</span>'+
-      '<span class="nn">'+h.mq+' m² · '+h.locali+' locali · '+h.bagni+(h.bagni>1?' bagni':' bagno')+' · classe '+cl+'</span>'+
+      '<span class="nn">'+h.mq+' m² · '+h.locali+' locali · '+h.bagni+(h.bagni>1?' bagni':' bagno')+'</span>'+
+      /* l'annuncio deve dire la classe energetica esatta e i due indici, globale e dell'involucro (D.Lgs. 192/2005, art. 6, c. 8;
+         testo in docs/ricerca/01-regole.md). Le case qui sono d'esempio: la fascia (A–B, C–D, E–G) serve solo al filtro, i dati veri vengono dall'APE */
+      '<span class="nn"><span class="dc">classe energetica e indici APE</span></span>'+
       (h.scheda?'<span class="bollino"><span class="segno"></span>Scheda di controllo completa</span>':'<span class="bollino in-corso"><span class="segno"></span>Scheda di controllo in preparazione</span>')+
       '</div></li>';
   }
@@ -112,7 +114,7 @@
     $('[data-chip]').innerHTML= c.length? c.map(function(x){ return '<button type="button" class="chip" data-k="'+x[0]+'" data-v="'+x[1]+'">'+x[2]+'<span aria-hidden="true">×</span><span class="sr">, togli</span></button>'; }).join('')+'<button type="button" class="btn-t" data-togli>Togli tutti</button>' : '';
     var vu=$('[data-vuoto]');
     if(oggi){
-      vu.hidden=false; $('[data-vuoto-t]').textContent="Gli annunci arrivano quando apre l'agenzia."; $('[data-vuoto-d]').hidden=false; $('[data-vuoto-az]').innerHTML='';
+      vu.hidden=false; $('[data-vuoto-t]').textContent='In questo momento non ci sono case in elenco.'; $('[data-vuoto-d]').hidden=false; $('[data-vuoto-az]').innerHTML='';
       $('[data-case]').innerHTML=''; $('[data-altre]').innerHTML=''; $('[data-altre-t]').hidden=true;
     } else if(n===0){
       vu.hidden=false; $('[data-vuoto-t]').textContent='Nessuna casa con tutti questi filtri.'; $('[data-vuoto-d]').hidden=true;
@@ -136,7 +138,7 @@
     var z=e.target.closest('[data-zona]'); if(z){ var i=f.querySelector('input[name="zona"][value="'+z.dataset.zona+'"]'); if(i){ i.checked=!i.checked; tutto(); } return; }
     var b=e.target.closest('[data-k]'); if(b){ togli(b.dataset.k,b.dataset.v); return; }
     if(e.target.closest('[data-togli]')){ f.reset(); prezzi(); tutto(); return; }
-    var o=e.target.closest('[data-oggi]'); if(o){ oggi=!oggi; document.body.classList.toggle('oggi',oggi); o.textContent= oggi? 'Torna alle case d’esempio' : 'Vedi com’è oggi, senza case'; tutto(); }
+    var o=e.target.closest('[data-oggi]'); if(o){ oggi=!oggi; document.body.classList.toggle('oggi',oggi); o.textContent= oggi? 'Torna alle case d’esempio' : 'Vedi com’è senza case'; tutto(); }
   });
   document.body.classList.toggle('oggi',oggi);
   /* sul telefono i filtri salgono dal basso */
