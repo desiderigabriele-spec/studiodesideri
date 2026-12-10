@@ -113,8 +113,7 @@
       btn.setAttribute('aria-label', fermati ? 'Fai partire i video dei riquadri' : 'Ferma i video dei riquadri');
       btn.classList.toggle('fermi', fermati);
     }
-    /* quando gira il video la dicitura dice chi c'è: sono scene d'esempio, con persone che non sono clienti */
-    minis.forEach(function(v){ v.preload='auto'; v.addEventListener('playing',function(){ var th=v.parentNode, es=th.querySelector('.es'); th.classList.add('con-video'); if(es) es.textContent="Scene d'esempio, non sono nostri clienti"; nota.hidden=false; }); });
+    minis.forEach(function(v){ v.preload='auto'; v.addEventListener('playing',function(){ v.parentNode.classList.add('con-video'); nota.hidden=false; }); });
     btn.addEventListener('click',function(){ fermati=!fermati; aggiorna(); });
     if('IntersectionObserver' in window){
       new IntersectionObserver(function(es){ visibili=es[0].isIntersecting; aggiorna(); },{threshold:.2}).observe(document.querySelector('.porte-n'));
@@ -125,15 +124,15 @@
     if(salta) avviaMini();
     else {
       /* la serie orizzontale anche sul telefono girato; pc() resta solo per i video piccoli, che sul telefono non partono */
-      var oriz=matchMedia('(min-width:56rem), (orientation:landscape)').matches, serie=oriz?'orizzontale':'verticale', d=box.querySelector('.didas'), dt=d.querySelector('.dt'), b=d.querySelector('.ferma');
+      var oriz=matchMedia('(min-width:56rem), (orientation:landscape)').matches, serie=oriz?'orizzontale':'verticale', d=box.querySelector('.didas'), b=d.querySelector('.ferma');
       var v=document.createElement('video'), finito=false, fermate=0, attesa=null;
       v.className='film'; v.muted=true; v.playsInline=true; v.setAttribute('playsinline',''); v.setAttribute('aria-hidden','true');
       v.setAttribute('disablepictureinpicture',''); v.tabIndex=-1;
       box.insertBefore(v,d);
-      v.addEventListener('playing',function(){ if(finito) return; v.classList.add('va'); d.classList.add('gira'); dt.firstChild.nodeValue='Filmato illustrativo '; b.hidden=false; },{once:true});
+      v.addEventListener('playing',function(){ if(finito) return; v.classList.add('va'); d.classList.add('gira'); b.hidden=false; },{once:true});
       var fine=function(){
         if(finito) return; finito=true; clearTimeout(attesa);
-        v.classList.add('via'); d.classList.remove('gira'); dt.firstChild.nodeValue='Immagine illustrativa ';
+        v.classList.add('via'); d.classList.remove('gira');
         /* se il fuoco era sul tasto (che sparisce), lo portiamo sul titolo: chi usa la tastiera non perde il segno */
         if(document.activeElement===b){ var h=document.querySelector('.cart h1'); h.setAttribute('tabindex','-1'); h.focus(); }
         b.hidden=true;
