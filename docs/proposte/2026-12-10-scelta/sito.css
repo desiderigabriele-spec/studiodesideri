@@ -310,16 +310,22 @@ body.oggi .filtri,body.oggi .apri-filtri,body.oggi .ordina,body.oggi .attivi{dis
 .ferma:focus-visible,.mini-f:focus-visible{outline:3px solid var(--mattone);outline-offset:-3px}
 
 /* il cartiglio */
-.cart{position:absolute;z-index:3;left:0;right:0;bottom:0;background:#fff;color:var(--notte);border-top:var(--lw) solid var(--notte)}
-.cart-t{padding:1rem 1.1rem 1.05rem;container-type:inline-size}
-.cart .fo{display:flex;align-items:center;gap:.55rem;margin:0;font:600 .75rem/1.3 var(--testo);letter-spacing:.08em;text-transform:uppercase;font-variant-numeric:lining-nums;color:var(--ardesia)}
-.tetto-m{width:30px;height:11px;flex:none;fill:none;stroke:var(--mattone);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* Alternativa D, scelta dal cliente il 10 dicembre sera: il testo sta sulla foto, bianco, con un'ombra nera morbida solo dietro le righe.
+   L'ombra è un rettangolo nero al 62%, un po' più grande del testo, sfocato (filter: blur): i bordi sfumano piano, senza gradini, e il resto
+   della foto resta com'è. Nel punto più chiaro possibile (bianco puro) il fondo dietro il testo resta grigio scuro: bianco su quel
+   grigio fa almeno 6 a 1. Le caselle in basso restano bianche: sono il cartiglio vero e proprio. */
+.cart{position:absolute;z-index:3;left:0;right:0;bottom:0;color:#fff}
+.cart-t{position:relative;padding:1rem 1.1rem 1.15rem;container-type:inline-size}
+.cart-t::before,.cart-p::before{content:"";position:absolute;z-index:-1;inset:-2.5rem -2rem 0;background:rgba(0,0,0,.62);filter:blur(24px);pointer-events:none}
+.cart-t,.cart-p{text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.cart .fo{display:flex;align-items:center;gap:.55rem;margin:0;font:600 .75rem/1.3 var(--testo);letter-spacing:.08em;text-transform:uppercase;font-variant-numeric:lining-nums;color:#fff}
+.tetto-m{width:30px;height:11px;flex:none;fill:none;stroke:var(--cotto);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 /* «Prima le carte,» è la riga più lunga: il titolo si adatta alla larghezza del cartiglio e va sempre su due righe */
 .cart .ti{margin:.55rem 0 0;font:500 min(2.75rem,12.4cqi)/1.04 var(--titoli);letter-spacing:-.012em;font-variant-numeric:lining-nums}
 .cart .ti>span{display:block;white-space:nowrap}
 .cart .ti:focus{outline:none}
-.cart .sf{margin:.55rem 0 0;font:400 1rem/1.45 var(--testo);color:var(--ardesia);max-width:32em;text-wrap:pretty}
-.cc{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--notte)}
+.cart .sf{margin:.55rem 0 0;font:400 1rem/1.45 var(--testo);color:#fff;max-width:32em;text-wrap:pretty}
+.cc{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-top:var(--lw) solid var(--notte);text-shadow:none}
 .cc .c{position:relative;display:flex;flex-direction:column;justify-content:center;gap:.15rem;min-height:56px;padding:.5rem .8rem;color:var(--notte);text-decoration:none;border-bottom:1px solid var(--notte)}
 .cc .c:nth-child(odd){border-right:1px solid var(--notte)}
 .cc .c:nth-child(n+3){border-bottom:0;flex-direction:row;align-items:center;justify-content:center;gap:.5rem;font-weight:600}
@@ -364,7 +370,10 @@ body.oggi .filtri,body.oggi .apri-filtri,body.oggi .ordina,body.oggi .attivi{dis
   .primo-c .tav{height:calc(100svh - var(--testata) - var(--ph));max-height:none}
   .primo-c .tav-m{--op:50% 62%}
   .didas{font-size:.8125rem}
-  .cart{left:auto;width:min(40rem,48%);border-left:var(--lw) solid var(--notte)}
+  .cart{left:auto;width:min(40rem,48%)}
+  .cc{border-left:var(--lw) solid var(--notte)}
+  /* sul computer la sfocatura è più larga: sul muro chiaro l'ombra non deve sembrare un riquadro */
+  .cart-t::before,.cart-p::before{inset:-4rem -4rem 0 -4rem;filter:blur(40px)}
   .cart-t{padding:1.6rem 2rem 1.5rem}
   .cart .fo{font-size:.8125rem;letter-spacing:.1em}
   .cart .ti{font-size:min(clamp(3rem,1.2rem + 3.1vw,4.25rem),12.4cqi);line-height:1.02}
@@ -399,23 +408,22 @@ body.oggi .filtri,body.oggi .apri-filtri,body.oggi .ordina,body.oggi .attivi{dis
 @keyframes compare{from{opacity:0}}
 
 /* ---------- Immobiliare e Progettazione: il video in alto, nella stessa tavola (10 dicembre, sera)
-   Prima c'era un velo blu sopra il video; ora il video gira pulito e le parole stanno nel cartiglio bianco. */
-/* sul telefono il cartiglio sta sotto il video, non sopra: il titolo resta sopra la barra in basso, qualunque sia la sua lunghezza */
-.eroe{color:var(--notte)}
-.eroe .tav-in{display:flex;flex-direction:column}
-.eroe-v{position:relative;height:clamp(12rem,36svh,24rem);flex:none;background:var(--notte) center/cover no-repeat}
-.eroe .cart-p{position:relative;border-top:var(--lw) solid var(--notte)}
+   Prima c'era un velo blu su tutto il video; ora c'è solo un'ombra nera dietro le parole. */
+/* Anche qui l'alternativa D: il testo sul video, con l'ombra nera solo dietro le righe.
+   Sul telefono la tavola finisce sopra la barra in basso (5,75rem), così il titolo non ci finisce mai dietro. */
+.eroe{height:calc(100svh - var(--testata) - 2.75rem - 5.75rem);min-height:30rem;max-height:46rem;color:#fff}
+.eroe-v{position:absolute;inset:0;background:var(--notte) center/cover no-repeat}
 .eroe[data-lato="imm"] .eroe-v{background-image:url(video/imm-tel.webp)}
 .eroe[data-lato="pro"] .eroe-v{background-image:url(video/pro-tel.webp)}
 .eroe-v video{width:100%;height:100%;object-fit:cover;display:block}
 .cart-p{padding:1rem 1.1rem 1.25rem}
-.cart-p .et{--et:var(--mattone);letter-spacing:.08em}
+.cart-p .et{--et:#fff;letter-spacing:.1em}
 .eroe-h{margin-top:.55rem}
-.cart-p .intro{font-size:1rem;color:var(--ardesia);margin-top:.6rem!important}
-/* la parola della scena: una linguetta sopra il cartiglio */
-.parola{position:absolute;left:-1px;bottom:100%;margin:0;display:flex;align-items:center;gap:.6rem;padding:.55rem .75rem;background:#fff;border:solid var(--notte);border-width:1px 1px 0 0;font:600 .75rem/1 var(--testo);letter-spacing:.1em;text-transform:uppercase;color:var(--notte)}
-.parola .n{color:var(--mattone);font-variant-numeric:tabular-nums lining-nums}
-.parola .n::after{content:"";display:inline-block;width:1.2rem;height:1px;background:currentColor;vertical-align:middle;margin-left:.55rem}
+.cart-p .intro{font-size:1rem;color:#fff;margin-top:.6rem!important}
+/* la parola della scena: la prima riga sopra il testo, con il numero e un trattino color cotto */
+.parola{margin:0 0 .7rem;display:flex;align-items:center;gap:.6rem;font:600 .75rem/1 var(--testo);letter-spacing:.1em;text-transform:uppercase;color:#fff}
+.parola .n{color:#fff;font-variant-numeric:tabular-nums lining-nums}
+.parola .n::after{content:"";display:inline-block;width:1.2rem;height:2px;background:var(--cotto);vertical-align:middle;margin-left:.55rem}
 .parola [data-parola]{transition:opacity .35s}
 .parola.cambia [data-parola]{opacity:0}
 .eroe .didas .dc{font-size:.6875rem}
@@ -429,9 +437,6 @@ body.oggi .filtri,body.oggi .apri-filtri,body.oggi .ordina,body.oggi .attivi{dis
 }
 @media (min-width:56rem){
   .eroe{height:clamp(32rem,calc(100svh - var(--testata) - 6rem),44rem)}
-  .eroe .tav-in{display:block}
-  .eroe-v{position:absolute;inset:0;height:auto}
-  .eroe .cart-p{position:absolute}
-  .cart-p{left:auto;width:min(38rem,50%);border-left:var(--lw) solid var(--notte);padding:1.6rem 2rem 1.75rem}
+  .cart-p{left:auto;width:min(38rem,50%);padding:1.6rem 2rem 1.75rem}
   .cart-p .intro{font-size:1.125rem}
 }
