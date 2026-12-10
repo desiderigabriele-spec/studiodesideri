@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="it" data-riquadri="1" data-barra="a" data-qui="pro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F1E38">
+<title>Progettazione — Studio Desideri</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="strade.css">
+<link rel="stylesheet" href="sito.css">
+</head>
+<body class="parte">
+<a class="vai" href="#corpo">Salta al contenuto</a>
+<header class="testata"><div class="dentro">
+  <a class="marchio" href="home.html" aria-label="Studio Desideri, home"><img src="logo/logo-per-fondi-chiari.svg" alt="Studio Desideri" width="180" height="80"></a>
+  <nav class="menu-pc" aria-label="Menu principale"><ul>
+    <li><button type="button" class="voce" data-lato="imm" aria-expanded="false" aria-controls="mm-imm">Immobiliare <svg class="giu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
+    <li><button type="button" class="voce" data-lato="pro" aria-expanded="false" aria-controls="mm-pro" aria-current="page">Progettazione <svg class="giu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
+    <li><a href="home.html#chi-siamo">Lo studio</a></li>
+    <li><a href="home.html#rete">Partner</a></li>
+    <li><a href="#contatti">Contatti</a></li>
+  </ul></nav>
+  <a class="btn chiama" href="#contatti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" stroke-linejoin="round"/></svg><span data-chiama>Chiama</span></a>
+  <button type="button" class="apri-menu" aria-expanded="false" aria-controls="menu-tel"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+</div>
+<div class="mega" id="mm-imm" data-lato="imm" hidden><div class="dentro mega-g">
+  <form class="cerca" action="immobili.html" role="search" aria-label="Cerca un immobile">
+    <p class="mt">Cerca casa <span class="dc">quando apre l'agenzia</span></p>
+    <fieldset class="seg"><legend class="sr">Contratto</legend>
+      <label><input type="radio" name="contratto" value="vendita" checked><span>In vendita</span></label>
+      <label><input type="radio" name="contratto" value="affitto"><span>In affitto</span></label></fieldset>
+    <div class="campi">
+      <label>Comune<select name="comune"><option>Tutti i comuni</option><option>Lamporecchio</option><option>Altri comuni: da confermare</option></select></label>
+      <label>Tipo<select name="tipo"><option>Tutti</option><option>Appartamento</option><option>Casa indipendente</option><option>Rustico o casale</option><option>Villa</option><option>Terreno</option><option>Negozio o ufficio</option></select></label>
+      <label>Prezzo fino a<select name="prezzo"><option>Qualsiasi</option><option>150.000 €</option><option>250.000 €</option><option>400.000 €</option></select></label>
+      <label>Locali<select name="locali"><option>Tutti</option><option>1</option><option>2</option><option>3</option><option>4 e più</option></select></label>
+    </div>
+    <button class="btn" type="submit">Vedi gli immobili <svg class="fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </form>
+  <div class="col">
+    <p class="mt">La tua casa</p>
+    <ul class="link">
+      <li><a href="immobiliare.html#i-vendo">Vendere casa con noi</a></li>
+      <li><a href="immobili.html?contratto=affitto">Affittare la tua casa</a></li>
+      <li><a href="immobiliare.html#i-compro">Comprare casa: cosa controlliamo</a></li>
+      <li><a href="immobiliare.html#scheda">La scheda di controllo</a></li>
+    </ul>
+  </div>
+  <a class="col carta" href="progettazione.html#p-carte"><span class="mt">La differenza</span><span class="tt">Le carte di ogni casa le controllano i geometri dello studio.</span><span class="vai">Vai alla Progettazione <svg class="fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+</div></div>
+<div class="mega" id="mm-pro" data-lato="pro" hidden><div class="dentro mega-g">
+  <div class="col">
+    <p class="mt">Costruire e ristrutturare</p>
+    <ul class="link">
+      <li><a href="progettazione.html#p-costruisco">Case nuove</a></li>
+      <li><a href="progettazione.html#p-costruisco">Ristrutturazioni</a></li>
+      <li><a href="progettazione.html#fare">Cantiere e sicurezza <span class="dc">da confermare</span></a></li>
+    </ul>
+  </div>
+  <div class="col">
+    <p class="mt">Le carte della casa</p>
+    <ul class="link">
+      <li><a href="progettazione.html#p-carte">Carte in regola, prima di vendere o comprare</a></li>
+      <li><a href="progettazione.html#fare">Catasto: planimetrie, accatastamenti, volture</a></li>
+      <li><a href="progettazione.html#fare">Successioni, rilievi, stime <span class="dc">da confermare</span></a></li>
+    </ul>
+  </div>
+  <a class="col carta" href="progettazione.html#p-costruisco"><span class="mt">Come lavoriamo</span><span class="tt">Quattro passi. Il primo è una telefonata.</span><span class="vai">Vedi i passi <svg class="fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+</div></div>
+</header>
+<div class="menu-tel" id="menu-tel" hidden>
+  <details open><summary>Immobiliare</summary><ul>
+    <li><a href="immobiliare.html">La pagina dell'Immobiliare</a></li>
+    <li><a href="immobili.html">Immobili in vendita <span class="dc">presto</span></a></li>
+    <li><a href="immobili.html?contratto=affitto">Immobili in affitto <span class="dc">presto</span></a></li>
+    <li><a href="immobiliare.html#i-vendo">Vendere casa con noi</a></li>
+    <li><a href="immobiliare.html#i-compro">Comprare casa</a></li></ul></details>
+  <details><summary>Progettazione</summary><ul>
+    <li><a href="progettazione.html">La pagina della Progettazione</a></li>
+    <li><a href="progettazione.html#p-costruisco">Costruire e ristrutturare</a></li>
+    <li><a href="progettazione.html#p-carte">Carte in regola</a></li>
+    <li><a href="progettazione.html#fare">Catasto e pratiche</a></li></ul></details>
+  <ul class="sciolti"><li><a href="home.html#chi-siamo">Lo studio</a></li><li><a href="home.html#rete">Partner</a></li><li><a href="#contatti">Contatti</a></li></ul>
+  <div class="azioni"><a class="btn" href="#contatti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" stroke-linejoin="round"/></svg>Chiama</a><a class="btn-l" href="#contatti"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6Z"/><path d="M9 10.5c.5 2 2 3.6 4.3 4.2"/></svg>WhatsApp</a></div>
+</div>
+<main id="corpo">
+<nav class="briciole dentro" aria-label="Sei qui"><a href="home.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Progettazione</span></nav><div class="lato" data-lato="pro" id="progettazione">
+<section class="sez testa"><div class="dentro">
+  <p class="et">Progettazione</p>
+  <h2 class="tit6" style="margin-top:.7rem">Progetti, pratiche e Catasto. Dal 1985, a Lamporecchio.</h2>
+  <p class="intro" style="margin-top:.9rem">Lo studio dei geometri. Disegniamo la casa nuova e mettiamo in regola le carte di quella che c'è.</p>
+  <nav class="stanze" aria-label="Le due situazioni">
+    <a href="#p-carte"><span class="l">C</span><span class="nome">Sistemo le carte</span><span class="giu">Cosa controlliamo</span></a>
+    <a href="#p-costruisco"><span class="l">D</span><span class="nome">Costruisco o ristrutturo</span><span class="giu">Come lavoriamo</span></a>
+  </nav>
+</div></section>
+
+<section class="sez scuro" id="p-carte"><div class="dentro">
+  <p class="et">C · Le carte</p>
+  <h3 class="tit5" style="margin-top:.6rem;max-width:20em">Mettiamo le carte sopra la casa vera.</h3>
+  <p style="margin-top:.8rem;max-width:34em;color:var(--sec)">Catasto e Comune non sono la stessa cosa. Li guardiamo tutti e due, e li confrontiamo con la casa.</p>
+  <div class="sovra" id="sovra">
+      <svg viewBox="0 0 340 250" role="img" aria-label="Disegno di esempio: la pianta sulle carte e la casa vera, una sopra l'altra. Un muro è in un punto diverso e c'è una veranda che sulle carte non c'è.">
+        <g fill="none" stroke="#F3EEE4" stroke-width="1.4" opacity=".75"><rect x="40" y="40" width="220" height="140"/><path d="M150 40v84M40 124h110M150 124h30M210 124h50"/></g>
+        <g class="reale" fill="none" stroke="#F3EEE4" stroke-width="3.2"><rect x="40" y="40" width="220" height="140"/><path d="M40 124h110M210 124h50"/></g>
+        <g class="diff" fill="none" stroke-width="3.2">
+          <path d="M150 40v84M150 124h30" stroke="#F2C230" stroke-dasharray="7 5"/>
+          <path d="M180 40v84M180 124h30" stroke="#E3866C"/>
+          <path d="M260 124h46v56h-46" stroke="#E3866C"/>
+          <path d="M260 124h46v56h-46z" fill="rgba(227,134,108,.16)" stroke="none"/>
+        </g>
+        <g font-family="Raleway,sans-serif" font-size="10" font-weight="600" letter-spacing="1" fill="#A9B1BF">
+          <text x="40" y="28">ESEMPIO · NON È UNA CASA VERA</text>
+          <g class="diff"><text x="266" y="200" fill="#E3866C">VERANDA</text></g>
+        </g>
+      </svg>
+      <div>
+        <div class="cursore">
+          <label for="v">Sovrapponi le carte alla casa</label>
+          <input id="v" type="range" min="0" max="100" value="100" aria-describedby="vcapi">
+          <div class="capi" id="vcapi"><span>Solo le carte</span><span>Carte e casa insieme</span></div>
+        </div>
+        <div class="legenda">
+          <span class="g"><i></i>Giallo tratteggiato: sulle carte c'è, nella casa no.</span>
+          <span><i></i>Rosso: nella casa c'è, sulle carte no.</span>
+        </div>
+      </div>
+    </div>
+</div></section>
+
+<section class="sez"><div class="dentro">
+  <p class="et">Poi te lo scriviamo</p>
+  <h3 class="tit5" style="margin-top:.6rem;max-width:20em">Cosa abbiamo controllato. E anche cosa no.</h3>
+  <article class="scheda" style="margin-top:1.5rem">
+      <header><span>Scheda di controllo</span><span class="dc">esempio · voci da confermare</span></header>
+      <div class="gr ok"><h4><span class="segno"></span>Controllato</h4><ul>
+        <li>La planimetria del Catasto, confrontata con la casa</li>
+        <li>I permessi trovati in Comune</li>
+        <li>Proprietari e dati del Catasto</li></ul></div>
+      <div class="gr da"><h4><span class="segno"></span>Da sistemare</h4><ul>
+        <li>Veranda chiusa senza permesso<small>Cosa serve, quanto tempo, quanto costa: scritto qui.</small></li></ul></div>
+      <div class="gr no"><h4><span class="segno"></span>Non controllato</h4><ul>
+        <li>Impianti<small>Li controlla un impiantista: te lo presentiamo noi.</small></li><li>Strutture e fondazioni<small>Le controlla un ingegnere: te lo presentiamo noi.</small></li></ul></div>
+      <footer>Controllo sui documenti, fatto dal geometra dello studio iscritto all'Albo <span class="dc">nome e numero</span>. Non sostituisce l'atto del notaio.</footer>
+    </article>
+</div></section>
+
+<section class="sez chiaro" id="p-costruisco"><div class="dentro">
+  <p class="et">D · Costruisco o ristrutturo</p>
+  <h3 class="tit5" style="margin-top:.6rem">Quattro passi. Il primo è una telefonata.</h3>
+  <ol class="passi">
+    <li><span class="n">01</span><span class="nome">La telefonata</span>Ci dici cosa vuoi fare. Ti diciamo cosa serve.</li>
+    <li><span class="n">02</span><span class="nome">Il sopralluogo</span>Veniamo a vedere e misuriamo.</li>
+    <li><span class="n">03</span><span class="nome">Il progetto</span>Lo disegniamo con te, poi lo portiamo in Comune.</li>
+    <li><span class="n">04</span><span class="nome">I lavori e il Catasto</span>Seguiamo il cantiere e aggiorniamo le carte.<span class="chi"><span class="dc">passi da confermare</span></span></li>
+  </ol>
+  <div class="due">
+    <div><h4>Dipende da noi</h4><ul><li><span>Sopralluogo</span><span class="dc">giorni</span></li><li><span>Progetto</span><span class="dc">settimane</span></li></ul></div>
+    <div><h4>Dipende dagli uffici</h4><ul><li><span>Risposta del Comune</span><span class="dc">tempi di legge</span></li><li><span>Catasto</span><span class="dc">giorni</span></li></ul></div>
+  </div>
+</div></section>
+
+<section class="sez" id="fare"><div class="dentro">
+  <p class="et">Quello che facciamo</p>
+  <h3 class="tit5" style="margin-top:.6rem">Tutto quello che riguarda le carte e il progetto della casa.</h3>
+  <ul class="elenco">
+    <li><span class="l">1</span><span class="nome">Case nuove</span><span class="d">Dal disegno al permesso.</span></li>
+    <li><span class="l">2</span><span class="nome">Ristrutturazioni</span><span class="d">Progetto e pratiche in Comune.</span></li>
+    <li><span class="l">3</span><span class="nome">Catasto</span><span class="d">Planimetrie, accatastamenti, volture.</span></li>
+    <li><span class="l">4</span><span class="nome">Carte in regola</span><span class="d">Controllo prima di vendere o di comprare.</span></li>
+    <li><span class="l">5</span><span class="nome">Successioni, rilievi, stime</span><span class="d"><span class="dc">da confermare</span></span></li>
+    <li><span class="l">6</span><span class="nome">Cantiere e sicurezza</span><span class="d"><span class="dc">da confermare</span></span></li>
+  </ul>
+  <ul class="chi">
+    <li><span class="foto">foto vera, con consenso</span><span><span class="ruolo">Geometra</span><span class="nome"><span class="dc">nome</span></span>Firma i progetti e le pratiche. <span class="dc">numero d'Albo</span></span></li>
+    <li><span class="foto">foto vera, con consenso</span><span><span class="ruolo">Il fondatore</span><span class="nome"><span class="dc">nome</span></span>Ha aperto lo studio nel 1985.</span></li>
+  </ul>
+  <p class="et" style="margin-top:2.25rem">Partner di questa parte</p>
+  <ul class="partner"><li>Impresa edile</li><li>Ingegnere</li><li>Impiantista</li><li>Architetto</li></ul>
+  <p class="nota-p" style="margin-top:.6rem"><span class="dc">nomi dei partner</span></p>
+  <div class="ponte"><p>Casa in regola, e ora la vuoi vendere?</p><a href="immobiliare.html">Passa all'Immobiliare</a></div>
+</div></section>
+</div>
+<section class="sez scuro chiusura" id="contatti"><div class="dentro">
+  <p class="et">Contatti</p>
+  <h2 class="tit6" style="margin-top:.7rem">Dicci cosa devi fare con la casa.</h2>
+  <p class="intro" style="margin-top:.9rem">Al resto pensiamo dopo, insieme.</p>
+  <div class="azioni">
+    <a class="btn" href="#contatti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" stroke-linejoin="round"/></svg><span data-chiama>Chiama lo studio</span></a>
+    <a class="btn-l" href="#contatti">Scrivi su WhatsApp</a>
+  </div>
+  <p class="sotto-btn" style="color:var(--grigio)"><span class="dc">un numero o due? agenzia e studio</span></p>
+  <div class="dopo"><h3>Cosa succede dopo</h3><ul>
+    <li>Ti risponde una persona. <span class="dc">orari · entro quanto</span></li>
+    <li>Ti dice cosa serve per cominciare, e cosa no.</li>
+    <li>Se vuoi, fissate il sopralluogo. Niente impegni prima.</li></ul></div>
+</div></section>
+<footer class="pie"><div class="dentro"><span>Studio Desideri · Lamporecchio (PT) <span class="dc">indirizzo, partita IVA, Albo</span></span><span>Privacy · Cookie</span></div></footer>
+</main>
+<div class="barra" role="region" aria-label="Scorciatoie">
+  <nav class="b4" aria-label="Scorciatoie">
+    <a href="immobiliare.html" data-lato="imm"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 5.5l9 6"/><path d="M15.5 7.8V5h2v4.1"/><path d="M5.5 10.2V19h13v-8.8"/><path d="M10 19v-5h4v5"/></svg><span>Immobiliare</span></a>
+    <a href="progettazione.html" data-lato="pro" aria-current="page"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5v-15l15 15Z"/><path d="M8.5 15.5V12l3.5 3.5Z"/><path d="M4.5 8h2M4.5 11h1.5M4.5 14h2"/></svg><span>Progettazione</span></a>
+    <a href="#contatti" class="ch"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>Chiama</span></a>
+    <a href="#contatti"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6Z"/><path d="M9 10.5c.5 2 2 3.6 4.3 4.2"/></svg><span>WhatsApp</span></a>
+  </nav>
+  <div class="b2">
+    <nav class="seg2" aria-label="Le due parti dello studio">
+      <a href="immobiliare.html" data-lato="imm">Immobiliare</a><a href="progettazione.html" data-lato="pro" aria-current="page">Progettazione</a>
+    </nav>
+    <button type="button" class="btn apri-foglio" aria-expanded="false" aria-controls="foglio"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>Contatti</span></button>
+  </div>
+</div>
+<div class="foglio" id="foglio" role="dialog" aria-label="Contatti" hidden>
+  <div class="foglio-in">
+    <p class="mt">Come preferisci?</p>
+    <a class="btn" href="#contatti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" stroke-linejoin="round"/></svg>Chiama lo studio</a>
+    <a class="btn-l" href="#contatti"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6Z"/><path d="M9 10.5c.5 2 2 3.6 4.3 4.2"/></svg>Scrivi su WhatsApp</a>
+    <a class="btn-l" href="#contatti">Email <span class="dc">indirizzo</span></a>
+    <a class="btn-l" href="#contatti">Come arrivare <span class="dc">indirizzo</span></a>
+    <button type="button" class="chiudi-foglio btn-t"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Chiudi</button>
+  </div>
+</div>
+<script src="sito.js"></script>
+</body>
+</html>
