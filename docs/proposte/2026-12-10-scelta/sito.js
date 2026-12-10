@@ -3,18 +3,18 @@
   var H=document.documentElement, Q=new URLSearchParams(location.search);
 
   /* modi da provare (riquadri 1-4, barra a-b): arrivano dalla guida e restano uguali passando da una pagina all'altra */
-  var opz={riquadri:'2',barra:'a'};
+  var opz={riquadri:'2',barra:'c',cint:'blu'};
   try{ var s=JSON.parse(sessionStorage.getItem('sd-opz')||'{}'); for(var k in s) opz[k]=s[k]; }catch(e){}
-  ['riquadri','barra'].forEach(function(k){ if(Q.get(k)) opz[k]=Q.get(k); });
+  ['riquadri','barra','cint'].forEach(function(k){ if(Q.get(k)) opz[k]=Q.get(k); });
   try{ sessionStorage.setItem('sd-opz',JSON.stringify(opz)); }catch(e){}
-  H.dataset.riquadri=opz.riquadri; H.dataset.barra=opz.barra;
-  var suff='riquadri='+opz.riquadri+'&barra='+opz.barra;
+  H.dataset.riquadri=opz.riquadri; H.dataset.barra=opz.barra; H.dataset.cint=opz.cint;
+  var suff='riquadri='+opz.riquadri+'&barra='+opz.barra+'&cint='+opz.cint;
   document.querySelectorAll('a[href]').forEach(function(a){
     var m=a.getAttribute('href').match(/^([a-z-]+\.html)(\?[^#]*)?(#.*)?$/); if(!m) return;
     a.setAttribute('href', m[1]+(m[2]?m[2]+'&':'?')+suff+(m[3]||''));
   });
   document.querySelectorAll('form[action]').forEach(function(f){
-    ['riquadri','barra'].forEach(function(k){ var i=document.createElement('input'); i.type='hidden'; i.name=k; i.value=opz[k]; f.appendChild(i); });
+    ['riquadri','barra','cint'].forEach(function(k){ var i=document.createElement('input'); i.type='hidden'; i.name=k; i.value=opz[k]; f.appendChild(i); });
   });
 
   /* «Chiama»: nell'Immobiliare chiami l'agenzia, nella Progettazione lo studio */
@@ -64,12 +64,21 @@
     } else barra.classList.add('su');
   }
 
-  /* foglio «Contatti» (modo B della barra) */
-  var af=document.querySelector('.apri-foglio'), fg=document.getElementById('foglio');
-  function chiudiFoglio(torna){ if(!fg||fg.hidden) return; fg.hidden=true; af.setAttribute('aria-expanded','false'); if(torna) af.focus(); }
-  if(af&&fg){
-    af.addEventListener('click',function(){ fg.hidden=false; af.setAttribute('aria-expanded','true'); fg.querySelector('a').focus(); });
-    fg.addEventListener('click',function(e){ if(e.target===fg||e.target.closest('.chiudi-foglio')) chiudiFoglio(true); else if(e.target.closest('a')) chiudiFoglio(false); });
+  /* foglio «Contatta lo studio»: si apre dal tondo (barra C) o da «Contatti» (barra B).
+     Si chiude con «Chiudi», toccando fuori, con Esc o con il tasto Indietro del telefono; il fuoco resta dentro finché è aperto. */
+  var fg=document.getElementById('foglio'), da=null;
+  function chiudiFoglio(torna,dallIndietro){ if(!fg||fg.hidden) return; fg.hidden=true; document.body.classList.remove('foglio-aperto');
+    document.querySelectorAll('.apri-foglio').forEach(function(b){ b.setAttribute('aria-expanded','false'); });
+    if(torna&&da) da.focus();
+    if(!dallIndietro && history.state && history.state.foglio) history.back(); }
+  if(fg){
+    document.querySelectorAll('.apri-foglio').forEach(function(b){ b.addEventListener('click',function(){
+      da=b; fg.hidden=false; b.setAttribute('aria-expanded','true'); document.body.classList.add('foglio-aperto');
+      try{ history.pushState({foglio:1},''); }catch(e){} fg.querySelector('.voce').focus(); }); });
+    fg.addEventListener('click',function(e){ if(e.target===fg||e.target.closest('.chiudi-foglio')) chiudiFoglio(true); else if(e.target.closest('a')) chiudiFoglio(false,true); });
+    window.addEventListener('popstate',function(){ chiudiFoglio(true,true); });
+    fg.addEventListener('keydown',function(e){ if(e.key!=='Tab') return; var el=fg.querySelectorAll('a,button'), p=el[0], u=el[el.length-1];
+      if(e.shiftKey&&document.activeElement===p){ e.preventDefault(); u.focus(); } else if(!e.shiftKey&&document.activeElement===u){ e.preventDefault(); p.focus(); } });
   }
 
   document.addEventListener('keydown',function(e){ if(e.key!=='Escape') return; if(aperta){ var b=aperta; chiudi(); b.focus(); } chiudiMenu(); chiudiFoglio(true); });

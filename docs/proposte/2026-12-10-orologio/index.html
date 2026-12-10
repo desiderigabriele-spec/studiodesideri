@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Desideri · la barra a orologio</title>
+<!-- Proposta del 10 dicembre 2026: la barra a orologio, forma disegnata dal cliente. Codice scritto da zero, niente librerie. Caratteri Playfair Display e Raleway (SIL OFL 1.1). -->
+<style>
+@font-face{font-family:'Playfair Display';font-weight:500;font-display:swap;src:url(fonts/playfair-display-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Raleway';font-weight:400;font-display:swap;src:url(fonts/raleway-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Raleway';font-weight:600;font-display:swap;src:url(fonts/raleway-latin-600-normal.woff2) format('woff2')}
+:root{--notte:#0F1E38;--mattone:#B8432F;--crema:#F3EEE4;--ardesia:#4A5568;--filo:#D8D1C4;--giallo:#F2C230;--testo:'Raleway',system-ui,sans-serif;--titoli:'Playfair Display',Georgia,serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:400 17px/1.6 var(--testo);color:var(--notte);background:#fff;-webkit-text-size-adjust:100%}
+.col{max-width:62rem;margin:0 auto;padding:2rem 1.25rem 4rem}
+.et{font:600 .75rem/1.3 var(--testo);letter-spacing:.14em;text-transform:uppercase;color:var(--mattone);margin:0}
+h1,h2,h3{font-family:var(--titoli);font-weight:500;line-height:1.12;margin:0}
+h1{font-size:clamp(2.1rem,1.5rem + 3vw,3.4rem);margin-top:.6rem}
+h2{font-size:clamp(1.6rem,1.3rem + 1.4vw,2.2rem);margin-top:3rem}
+h3{font-size:1.35rem;margin-top:.4rem}
+p{margin:.8rem 0 0;max-width:40rem}
+.intro{font-size:1.2rem;color:var(--ardesia)}
+a{color:var(--notte)}
+.scatola{background:var(--crema);border-left:4px solid var(--mattone);padding:1rem 1.2rem;margin-top:1.5rem}
+.scatola p{margin:.4rem 0 0}
+.scatola p:first-child{margin-top:0}
+.dc{background:var(--giallo);color:var(--notte);border:1px dashed var(--notte);padding:0 .3em;font-weight:600;font-size:.85em}
+.varianti{display:grid;gap:2.5rem 2rem;margin-top:1.5rem}
+@media (min-width:52rem){.varianti{grid-template-columns:repeat(3,1fr)}}
+.var{scroll-margin-top:1rem}
+.var .n{font:600 .75rem/1 var(--testo);letter-spacing:.14em;text-transform:uppercase;color:var(--mattone)}
+.var.cons .n::after{content:" · il mio consiglio";color:var(--notte)}
+.tel{display:block;width:100%;max-width:390px;height:680px;border:10px solid var(--notte);border-radius:34px;margin-top:1rem;background:#fff}
+@media (max-width:30rem){.tel{height:600px;border-width:6px;border-radius:24px}}
+.var ul{margin:.8rem 0 0;padding-left:1.1rem}
+.var li{margin-top:.3rem}
+.apri{display:inline-flex;align-items:center;min-height:48px;margin-top:.8rem;padding:0 1.1rem;background:var(--notte);color:var(--crema);font-weight:600;text-decoration:none;border-radius:2px}
+.apri:focus-visible,a:focus-visible{outline:3px solid var(--mattone);outline-offset:3px}
+ul.p{padding-left:1.1rem;max-width:40rem}
+ul.p li{margin-top:.45rem}
+.fonte{font-size:.875rem;color:var(--ardesia)}
+.carta{border:2px solid var(--notte);padding:1.1rem 1.25rem;margin-top:1.5rem;max-width:40rem}
+.carta .t{display:block;font:500 1.6rem/1.15 var(--titoli);margin-top:.3rem}
+ol.serve{padding-left:1.3rem;max-width:40rem}
+ol.serve li{margin-top:.6rem}
+</style>
+<body>
+<main class="col">
+  <p class="et">Studio Desideri · 10 dicembre 2026 · proposta nuova</p>
+  <h1>La barra a orologio.</h1>
+  <p class="intro">La forma è la tua: il tondo al centro è il quadrante, le due capsule ai lati sono i cinturini. Il tondo è più alto delle capsule ed esce un po' sopra e un po' sotto. Sul tondo non c'è scritto niente: solo l'icona del telefono.</p>
+  <div class="scatola">
+    <p><strong>Come provarla.</strong> I tre telefoni qui sotto funzionano: tocca il tondo e sale il foglio «Contatta lo studio» (chiama, WhatsApp, email); tocca le capsule e cambia la pagina sotto. «Apri a tutto schermo» la mostra a grandezza vera sul tuo telefono.</p>
+    <p>L'ho già messa anche nella prova del sito, su Vercel: <a href="https://studiodesideri.vercel.app/scelta/immobiliare.html">studiodesideri.vercel.app/scelta/</a>. I numeri e l'email mancano: sono nei cartellini <span class="dc">gialli</span>.</p>
+  </div>
+
+  <h2>Cambia solo il colore dei cinturini</h2>
+  <div class="varianti">
+    <section class="var cons" id="blu">
+      <span class="n">Cinturini blu</span>
+      <h3>Blu</h3>
+      <iframe class="tel" src="prova.html?cint=blu&qui=imm&solo=1" title="Prova della barra a orologio, cinturini blu" loading="lazy"></iframe>
+      <p>Il blu notte della testata del sito. Il tondo mattone ha un anello bianco che lo stacca. Si vede bene sia sopra il video scuro sia sopra le pagine chiare.</p>
+      <a class="apri" href="prova.html?cint=blu&qui=imm">Apri a tutto schermo</a>
+    </section>
+    <section class="var" id="bianco">
+      <span class="n">Cinturini bianchi</span>
+      <h3>Bianchi</h3>
+      <iframe class="tel" src="prova.html?cint=bianco&qui=imm&solo=1" title="Prova della barra a orologio, cinturini bianchi" loading="lazy"></iframe>
+      <p>Più leggero, sparisce un po' sulle pagine chiare: per questo hanno un bordo grigio chiaro e l'ombra.</p>
+      <a class="apri" href="prova.html?cint=bianco&qui=imm">Apri a tutto schermo</a>
+    </section>
+    <section class="var" id="crema">
+      <span class="n">Cinturini crema</span>
+      <h3>Crema</h3>
+      <iframe class="tel" src="prova.html?cint=crema&qui=imm&solo=1" title="Prova della barra a orologio, cinturini crema" loading="lazy"></iframe>
+      <p>Il colore della carta del sito. Caldo, ma sulle pagine color crema si confonde con lo sfondo.</p>
+      <a class="apri" href="prova.html?cint=crema&qui=imm">Apri a tutto schermo</a>
+    </section>
+
+  </div>
+
+  <h2>Perché è fatta così</h2>
+  <ul class="p">
+    <li><strong>Il tondo misura 72 px</strong>, le capsule 52 px: il tondo esce 10 px sopra e 10 px sotto, come il quadrante di un orologio. Le capsule passano sotto il tondo, così sembrano un pezzo solo.</li>
+    <li><strong>Niente scritta sul tondo</strong>, come hai chiesto. Chi usa il telefono con la voce (per chi vede poco) sente comunque «Contatta lo studio».</li>
+    <li><strong>Tutto si tocca bene</strong>: tondo 72 px, capsule 52 px di altezza, voci del foglio 68 px. La regola è almeno 44 px.</li>
+    <li><strong>La pagina dove sei</strong> ha la parola sottolineata nella capsula.</li>
+    <li><strong>Il foglio si chiude</strong> con «Chiudi», toccando fuori, con Esc o con il tasto Indietro del telefono, come consiglia NN/g. <span class="fonte">Fonte: Laubheimer, «Bottom Sheets: Definition and UX Guidelines», Nielsen Norman Group, 2023 (già letta per la proposta di prima).</span></li>
+    <li><strong>Nella home</strong> la barra compare quando scorri oltre le due porte, come prima. Sul computer non cambia niente: resta il menu in alto.</li>
+  </ul>
+
+  <h2>Cosa mi serve da te</h2>
+  <ol class="serve">
+    <li><strong>Il colore dei cinturini:</strong> blu, bianchi o crema. Io consiglio <strong>blu</strong>: è l'unico che si vede bene su tutte le pagine.</li>
+    <li><strong>L'ordine nel foglio:</strong> adesso è Chiama, WhatsApp, Email. Tu le avevi dette in quest'ordine: email, WhatsApp, chiamata. Quale preferisci in cima?</li>
+    <li><strong>Numero di telefono, numero WhatsApp ed email</strong> dello studio, da mettere al posto dei cartellini gialli.</li>
+  </ol>
+</main>
+</body>
+</html>
