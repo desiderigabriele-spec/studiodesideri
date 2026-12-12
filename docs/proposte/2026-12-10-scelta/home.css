@@ -1,0 +1,235 @@
+/* Studio Desideri · le sezioni della home (12 dicembre 2026, proposta «La home che toglie i dubbi»)
+   Ogni sezione è una tavola numerata, come i fogli di un progetto. Codice scritto per questo sito, nessuna libreria.
+   Idee prese guardando (solo come spunto, niente codice copiato): i modelli Framer «Ashcroft», «Lumera» e «Halde»,
+   l'articolo «Best 10 scroll animations in Framer» (framespark.io), le sezioni di «Plainware Motion Pro»;
+   la tecnica delle linee che si tracciano (stroke-dasharray con pathLength) e le schede che scorrono di lato
+   (scroll-snap) sono descritte su MDN. Elenco completo in docs/CREDITI.md.
+   Il movimento c'è solo con la classe «moto» sull'html: la mette la pagina se la persona non ha chiesto meno movimento. */
+
+:root{--ease:cubic-bezier(.2,.7,.2,1);interpolate-size:allow-keywords}
+
+/* --- l'etichetta della tavola */
+.tv{display:flex;align-items:center;gap:.75rem;font:600 var(--t1)/1.2 var(--testo);letter-spacing:.14em;text-transform:uppercase;color:var(--et)}
+.tv-n{display:inline-flex;align-items:center;gap:.75rem;white-space:nowrap}
+.tv-n::after{content:"";width:2.25rem;height:1px;background:currentColor;transform-origin:left}
+.tv-t{color:var(--sec)}
+.hs-h{margin-top:.9rem;max-width:18em}
+.hs .intro{margin-top:1rem}
+.hs-sotto{margin-top:1.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.5rem}
+.hs .nota-p{margin-top:1rem}
+
+/* --- Tav. 01 · Qual è la tua situazione? Quattro carte, due per riga anche sul telefono */
+.sit-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-top:1.75rem}
+@media (min-width:56rem){ .sit-g{grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:2.5rem} }
+.sit{position:relative;display:flex;flex-direction:column;gap:.35rem;height:100%;min-height:11.5rem;padding:1rem 1rem 3.25rem;border:1px solid var(--notte);background:#fff;text-decoration:none;overflow:hidden;transition:background .35s var(--ease),color .35s var(--ease)}
+.sit::before{content:"";position:absolute;inset:0;background:var(--notte);transform:translateY(101%);transition:transform .5s var(--ease)}
+.sit>*{position:relative}
+.sit .disegno{width:2.75rem;height:2.75rem;color:var(--mattone);margin-bottom:.5rem;transition:color .35s}
+.sit-n{position:absolute;top:.9rem;right:1rem;font:600 var(--t1)/1 var(--testo);letter-spacing:.12em;color:var(--ardesia);transition:color .35s}
+.sit-t{font:500 var(--t4)/1.15 var(--titoli)}
+.sit-d{font-size:var(--t1);color:var(--ardesia);transition:color .35s}
+.sit-f{position:absolute;left:1rem;bottom:1rem;display:inline-flex;width:2.25rem;height:2.25rem;align-items:center;justify-content:center;border:1px solid currentColor;border-radius:50%;transition:transform .45s var(--ease)}
+.sit-f svg{width:1.1rem;height:1.1rem}
+@media (hover:hover){
+  .sit:hover{color:var(--crema)}
+  .sit:hover::before{transform:none}
+  .sit:hover .disegno{color:var(--cotto)}
+  .sit:hover .sit-d,.sit:hover .sit-n{color:var(--grigio)}
+  .sit:hover .sit-f{transform:translateX(.4rem) rotate(-45deg)}
+}
+@media (max-width:23.9rem){ .sit-t{font-size:var(--t3)} }
+
+/* --- Tav. 02 · Le carte e la casa */
+.accendi{margin-top:1rem;max-width:30em}
+.accendi .pa{transition:opacity .25s linear}
+.moto .accendi .pa{opacity:.45}
+.moto .accendi .pa.on{opacity:1}
+#carte .sovra{margin-top:2rem}
+.carte-p{margin-top:2rem;display:grid;gap:1rem;max-width:40rem;border-top:1px solid var(--riga);padding-top:1.5rem}
+.carte-p .fonte{font-size:var(--t1);color:var(--grigio)}
+
+/* --- Tav. 03 · Come lavoriamo: una linea che si riempie mentre scorri */
+.passi-h{position:relative;margin-top:2rem}
+.passi-h ol{display:grid;gap:1.75rem}
+.ph-l{position:absolute;left:1.1rem;top:.6rem;bottom:.6rem;width:1px;background:var(--filo)}
+.ph-l i{position:absolute;inset:0;background:var(--mattone);transform-origin:top;transform:scaleY(var(--p,1))}
+.passi-h li{position:relative;display:grid;grid-template-columns:2.25rem 1fr;column-gap:1rem;row-gap:.2rem;align-items:start}
+.ps-n{grid-row:span 2;display:flex;align-items:center;justify-content:center;width:2.25rem;height:2.25rem;border:1px solid var(--notte);border-radius:50%;background:#fff;font:600 var(--t1)/1 var(--testo);position:relative;z-index:1;transition:background .4s,color .4s,border-color .4s}
+.passi-h li.qui .ps-n{background:var(--mattone);border-color:var(--mattone);color:#fff}
+.ps-t{font:500 var(--t4)/1.2 var(--titoli)}
+.ps-d{color:var(--ardesia)}
+@media (min-width:56rem){
+  .passi-h{margin-top:3rem}
+  .passi-h ol{grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem}
+  .ph-l{left:0;right:0;top:1.1rem;bottom:auto;width:auto;height:1px}
+  .ph-l i{transform-origin:left;transform:scaleX(var(--p,1))}
+  .passi-h li{grid-template-columns:1fr;row-gap:.6rem}
+  .ps-n{grid-row:auto;margin-bottom:.6rem}
+}
+
+/* --- Tav. 04 · Cosa ti promettiamo */
+.patto-g{display:grid;gap:2.5rem}
+@media (min-width:56rem){ .patto-g{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:4rem;align-items:start} .patto-s{position:sticky;top:calc(var(--testata) + 2rem)} }
+.patto-l{margin-top:1.75rem;border-top:1px solid var(--notte)}
+.patto-l li{display:flex;gap:.9rem;align-items:flex-start;padding:.9rem 0;border-bottom:1px solid var(--filo)}
+.patto-l .sp{flex:none;width:1.5rem;height:1.5rem;margin-top:.05rem;stroke-width:2.2}
+.patto-l .si .sp{color:var(--mattone)}
+.patto-l .no .sp{color:var(--ardesia)}
+.patto-l .no{font-weight:600;color:var(--notte)}
+.patto-s .scheda{max-width:none;box-shadow:10px 10px 0 var(--notte)}
+@media (max-width:47.99rem){
+  .patto-l li{padding:.7rem 0}
+  .patto-s .scheda .gr{padding:.8rem 1rem .6rem}
+  .patto-s .scheda li{padding-block:.2rem}
+  .patto-s .scheda li small{display:none}
+}
+
+/* --- Tav. 05 · Lo dicono i fatti */
+.fatti-a{display:grid;gap:1.25rem}
+@media (min-width:56rem){ .fatti-a{grid-template-columns:1fr auto;align-items:end} }
+.voto{display:flex;align-items:baseline;gap:.75rem;flex-wrap:wrap}
+.v-n{font:500 var(--t7)/1 var(--titoli)}
+.v-n .dc{font-size:1rem;vertical-align:middle}
+.v-d{color:var(--ardesia);max-width:14em}
+.caso{position:relative;margin-top:2rem;display:grid;border:1px solid var(--notte);background:#fff}
+@media (min-width:56rem){ .caso{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)} }
+.caso-t{padding:1.25rem;display:grid;gap:.8rem;align-content:start}
+@media (min-width:56rem){ .caso-t{padding:2rem} }
+.caso dl{display:grid;gap:.7rem;margin:0}
+.caso dl div{border-top:1px solid var(--filo);padding-top:.6rem}
+.caso dt{font:600 var(--t1)/1.3 var(--testo);letter-spacing:.08em;text-transform:uppercase;color:var(--ardesia)}
+.caso dd{margin:.25rem 0 0}
+/* prima e dopo: si sposta la linea in mezzo */
+.confronto{position:relative;aspect-ratio:4 / 3;overflow:hidden;--c:50%;touch-action:pan-y;user-select:none}
+.cf{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:1.5rem;text-align:center;font-size:var(--t1)}
+.cf-a{background:var(--sup) repeating-linear-gradient(-45deg,transparent 0 11px,rgba(74,85,104,.14) 11px 12px);color:var(--ardesia)}
+.cf-b{background:var(--crema);color:var(--notte);clip-path:inset(0 0 0 var(--c))}
+.cf-e{position:absolute;top:.75rem;font:600 var(--t1)/1 var(--testo);letter-spacing:.14em;text-transform:uppercase;background:var(--notte);color:var(--crema);padding:.4rem .55rem}
+.cf-a .cf-e{left:.75rem}
+.cf-b .cf-e{right:.75rem}
+.cf-p{max-width:13em}
+.cf-a .cf-p{margin-right:40%}
+.cf-b .cf-p{margin-left:40%}
+.cf-m{position:absolute;top:0;bottom:0;left:var(--c);width:2px;margin-left:-1px;background:var(--mattone);pointer-events:none}
+.cf-m span{position:absolute;top:50%;left:50%;width:2.75rem;height:2.75rem;margin:-1.375rem 0 0 -1.375rem;border-radius:50%;background:var(--mattone);box-shadow:0 0 0 4px rgba(255,255,255,.7)}
+.cf-m span::before,.cf-m span::after{content:"";position:absolute;top:50%;width:.5rem;height:.5rem;border:solid #fff;border-width:2px 2px 0 0;margin-top:-.25rem}
+.cf-m span::before{left:.7rem;transform:rotate(-135deg)}
+.cf-m span::after{right:.7rem;transform:rotate(45deg)}
+.confronto input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.confronto:has(input:focus-visible) .cf-m span{outline:3px solid var(--notte);outline-offset:3px}
+.voci-h{margin-top:2.5rem}
+.voce-g{height:100%;display:flex;flex-direction:column;gap:.9rem;padding:1.25rem;border:1px solid var(--filo);background:#fff}
+.voce-g .stelle{color:var(--mattone);letter-spacing:.15em}
+.voce-g blockquote{flex:1;font:500 var(--t3)/1.4 var(--titoli)}
+.voce-g figcaption{font-size:var(--t1);color:var(--ardesia)}
+
+/* --- le file da scorrere di lato (telefono; sul computer solo dove serve) */
+.scorre{margin-top:1.5rem}
+.sc-t{overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:calc(var(--bordo) * -1);scroll-padding-inline:var(--bordo)}
+.sc-t::-webkit-scrollbar{display:none}
+.sc-t:focus-visible{outline-offset:-3px}
+.sc-t>ul{display:flex;gap:.9rem;width:max-content;padding:.25rem var(--bordo) .75rem}
+.sc-t>ul>li{flex:none;width:min(80vw,21rem);scroll-snap-align:start}
+.sc-c{display:flex;align-items:center;gap:.9rem;margin-top:.5rem}
+.sc-b{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid currentColor;border-radius:50%;transition:background .25s,color .25s,opacity .25s}
+.sc-b svg{width:1.15rem;height:1.15rem}
+.sc-b:disabled{opacity:.3;cursor:default}
+@media (hover:hover){ .sc-b:not(:disabled):hover{background:var(--notte);color:var(--crema)} }
+.sc-n{font:600 var(--t1)/1 var(--testo);letter-spacing:.08em;min-width:3.2em;text-align:center;font-variant-numeric:tabular-nums}
+.sc-l{flex:1;height:1px;background:var(--filo);position:relative;overflow:hidden}
+.sc-l i{position:absolute;inset:0;background:var(--mattone);transform-origin:left;transform:scaleX(var(--sp,.33))}
+.scorre.tutto .sc-c{display:none}
+@media (min-width:56rem){
+  .scorre[data-pc="griglia"] .sc-t{overflow:visible;margin-inline:0}
+  .scorre[data-pc="griglia"] .sc-t>ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;width:auto;padding:0}
+  .scorre[data-pc="griglia"] .sc-t>ul>li{width:auto}
+  .scorre[data-pc="griglia"] .sc-c{display:none}
+  .scorre[data-pc="scorre"] .sc-t>ul>li{width:min(30vw,24rem)}
+  .scorre[data-pc="scorre"] .sc-t{cursor:grab}
+  .scorre[data-pc="scorre"] .sc-t.tira{cursor:grabbing;scroll-snap-type:none;user-select:none}
+}
+.case-s .casa{height:100%}
+@media (max-width:47.99rem){ .case-s .casa .foto{aspect-ratio:16 / 10} }
+
+/* --- Tav. 06 · Chi c'è */
+.pers{height:100%;display:flex;flex-direction:column;border:1px solid var(--notte);background:#fff}
+.pf{aspect-ratio:4 / 4.4;display:flex;align-items:center;justify-content:center;text-align:center;padding:1rem;background:var(--sup) repeating-linear-gradient(-45deg,transparent 0 11px,rgba(74,85,104,.1) 11px 12px);border-bottom:1px dashed var(--ardesia);font-size:var(--t1);color:var(--ardesia)}
+@media (max-width:47.99rem){ .pf{aspect-ratio:16 / 11} }
+.pers figcaption{padding:1rem;display:grid;gap:.3rem}
+.pers .ru{font:600 var(--t1)/1.3 var(--testo);letter-spacing:.12em;text-transform:uppercase;color:var(--mattone)}
+.pers .nm{font:500 var(--t4)/1.2 var(--titoli)}
+.pers .cs{color:var(--ardesia);font-size:var(--t1)}
+.anni{margin-top:2rem;display:grid;border-top:1px solid var(--notte)}
+.anni li{display:grid;grid-template-columns:6.5rem 1fr;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--filo);align-items:baseline}
+.anni b{font:500 var(--t4)/1 var(--titoli)}
+@media (min-width:56rem){ .anni{grid-template-columns:repeat(3,1fr)} .anni li{grid-template-columns:1fr;gap:.5rem;border-bottom:0;padding:1.1rem 1.5rem 0 0} }
+
+/* --- la rete: un nastro di mestieri che si muove solo mentre scorri la pagina */
+.rete-n{padding-block:clamp(2.75rem,7vw,4.5rem);overflow:hidden}
+.nastro{margin-block:1.5rem .75rem;border-block:1px solid var(--riga);padding-block:1rem;overflow:hidden}
+.ns-in{display:flex;align-items:center;gap:1.5rem;width:max-content;transform:translateX(var(--x,0px));will-change:transform}
+.ns-in span{font:500 var(--t6)/1.1 var(--titoli);white-space:nowrap;color:var(--crema)}
+.ns-in i{width:.6rem;height:.6rem;background:var(--cotto);transform:rotate(45deg);flex:none}
+@media (prefers-reduced-motion:reduce){
+  .ns-in{flex-wrap:wrap;width:auto;padding-inline:var(--bordo);gap:.75rem 1.25rem;transform:none}
+  .ns-in span{font-size:var(--t4)}
+  .ns-in [aria-hidden="true"]:is(span){display:none}
+}
+
+/* --- Tav. 08 · Domande: una aperta alla volta, si apre piano */
+.dom-g{display:grid;gap:2rem}
+@media (min-width:56rem){ .dom-g{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:4rem;align-items:start} .dom-g>div:first-child{position:sticky;top:calc(var(--testata) + 2rem)} }
+.dom-l{border-top:1px solid var(--notte)}
+.dom-l details{border-bottom:1px solid var(--filo)}
+.dom-l summary{list-style:none;display:grid;grid-template-columns:2.25rem 1fr 1.5rem;gap:.75rem;align-items:center;min-height:56px;padding:.9rem 0;cursor:pointer;font:500 var(--t3)/1.3 var(--titoli)}
+.dom-l summary::-webkit-details-marker{display:none}
+.dq-n{font:600 var(--t1)/1 var(--testo);letter-spacing:.1em;color:var(--mattone)}
+.dq-s{position:relative;width:1.25rem;height:1.25rem}
+.dq-s::before,.dq-s::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;background:currentColor;transition:transform .35s var(--ease)}
+.dq-s::after{transform:rotate(90deg)}
+details[open] .dq-s::after{transform:rotate(0)}
+.dq-r{padding:0 1.5rem 1.25rem 3rem;color:var(--ardesia)}
+.dq-r a{color:var(--notte)}
+@media (max-width:47.99rem){ .dq-r{padding-left:3rem;padding-right:0} }
+.moto .dom-l details::details-content{block-size:0;overflow:hidden;transition:block-size .45s var(--ease),content-visibility .45s allow-discrete}
+.moto .dom-l details[open]::details-content{block-size:auto}
+
+/* --- Tav. 09 · Un passo solo */
+.chiusura.hs{padding-bottom:0;overflow:hidden}
+.chiusura .btn-l svg{width:1.25rem;height:1.25rem}
+.dopo-h{margin-top:2rem;display:grid;gap:.75rem;max-width:40rem}
+@media (min-width:56rem){ .dopo-h{grid-template-columns:repeat(3,1fr);max-width:none;gap:1.5rem} }
+.dopo-h li{display:flex;gap:.9rem;align-items:flex-start;border-top:1px solid var(--riga);padding-top:.9rem}
+.dh-n{flex:none;width:2rem;height:2rem;border:1px solid var(--cotto);color:var(--cotto);border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 var(--t1)/1 var(--testo)}
+.lista-c{margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--riga);color:var(--grigio)}
+.lista-c a{color:var(--crema)}
+.firma-f{margin-top:clamp(3rem,8vw,5rem);font:500 clamp(3rem,13.5vw,12.5rem)/.8 var(--titoli);letter-spacing:-.03em;white-space:nowrap;text-align:center;color:var(--blu);padding-bottom:.08em;user-select:none}
+.firma-f span{display:inline-block}
+
+/* ================= il movimento (solo con «moto») ================= */
+.moto [data-entra]{opacity:0;transform:translateY(1.5rem);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0) * 90ms)}
+.moto [data-entra].visto{opacity:1;transform:none}
+.moto .tv .tv-n::after{transform:scaleX(0);transition:transform 1s var(--ease) .2s}
+.moto .tv.visto .tv-n::after{transform:none}
+/* titoli: le parole salgono da sotto una riga, una dopo l'altra */
+.moto [data-righe] .pr{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.moto [data-righe] .pr>span{display:inline-block;transform:translateY(110%);transition:transform 1s var(--ease);transition-delay:calc(var(--w,0) * 55ms)}
+.moto [data-righe].visto .pr>span{transform:none}
+/* disegni a tratto: la linea si traccia */
+.moto .disegno *,.moto .sp *{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s var(--ease);transition-delay:calc(var(--i,0) * 90ms + .25s)}
+.moto .visto .disegno *,.moto .visto .sp *,.moto .visto.sp *{stroke-dashoffset:0}
+/* la scheda di controllo arriva come un foglio appoggiato sul tavolo */
+.moto .patto-s{transform:translateY(2rem) rotate(-2.5deg)}
+.moto .patto-s.visto{transform:rotate(0)}
+/* il marchio in fondo: le due parole entrano dai lati */
+.moto .firma-f span{transition:transform 1.4s var(--ease)}
+.moto .firma-f span:first-child{transform:translateX(-12%)}
+.moto .firma-f span:last-child{transform:translateX(12%)}
+.moto .firma-f.visto span{transform:none}
+/* la cornice del caso si disegna */
+.moto .caso{transform:none;opacity:1}
+.moto .caso::after{content:"";position:absolute;inset:-1px;background:var(--fondo);transform-origin:right;transition:transform 1.2s var(--ease) .1s;pointer-events:none;z-index:3}
+.moto .caso.visto::after{transform:scaleX(0)}
+@media (prefers-reduced-motion:reduce){
+  .sit::before,.sit-f,.dq-s::after{transition:none}
+}

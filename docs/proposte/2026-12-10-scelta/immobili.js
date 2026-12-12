@@ -133,6 +133,7 @@
   $$('input[name="c"]').forEach(function(r){ r.checked=r.value===contr; r.addEventListener('change',function(){ contr=r.value; prezzi(); zone(letti().zona); tutto(); }); });
   prezzi();
   if(Q.get('a')) f.elements.a.value=Q.get('a');
+  if(Q.get('scheda')==='1' && f.elements.scheda) f.elements.scheda.checked=true; /* dalla home: «Vedi solo le case con la scheda» */
   f.addEventListener('change',tutto); $('#ordina').addEventListener('change',tutto);
   document.addEventListener('click',function(e){
     var z=e.target.closest('[data-zona]'); if(z){ var i=f.querySelector('input[name="zona"][value="'+z.dataset.zona+'"]'); if(i){ i.checked=!i.checked; tutto(); } return; }

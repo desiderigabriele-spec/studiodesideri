@@ -162,7 +162,7 @@ def pagina(nome, titolo, qui, corpo, classe='', extra='', testa=''):
 {testata(qui)}
 <main id="corpo">
 {corpo}
-{C.CHIUSURA}
+{CHIUSURA_HOME if nome == 'home.html' else C.CHIUSURA}
 </main>
 {barra(qui)}
 <script src="case-esempio.js"></script>
@@ -202,7 +202,7 @@ TESTA_HOME = '''
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(c&&c.saveData)&&!/[?&]film=no/.test(location.search)&&(r||!q))document.documentElement.classList.add('intro-on');}catch(e){}})();</script>'''
 
 # sopra le porte, il segno per scorrere (richiesta del cliente, 10 dicembre notte): porta a «Chi siamo»
-SCORRI = f'''<a class="scorri" href="#carte"><span>Scorri</span>{ico('<path d="m6 9 6 6 6-6"/>')}</a>'''
+SCORRI = f'''<a class="scorri" href="#situazione"><span>Scorri</span>{ico('<path d="m6 9 6 6 6-6"/>')}</a>'''
 
 PORTE = f'''{SCORRI}
   <nav class="porte-n" aria-label="Le due parti dello studio">
@@ -233,6 +233,11 @@ def logo_intro():
     return svg.strip()
 
 INTRO = f'<div class="intro-logo" id="intro" hidden><div class="il">{logo_intro()}</div></div>'
+# movimento delle sezioni (home.css, home.js): la classe «moto» si mette subito, così niente compare e poi sparisce.
+# Se home.js non parte entro 3 secondi la classe si toglie e tutto resta visibile.
+TESTA_MOTO = '''
+<link rel="stylesheet" href="home.css">
+<script>(function(){try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var h=document.documentElement;h.classList.add('moto');setTimeout(function(){if(!window.__hs)h.classList.remove('moto');},3000);}}catch(e){}})();</script>'''
 I_RIVEDI = ico('<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v4.2h4.2"/>')
 
 # ------------------------------------------------------------ sezioni della home (10 dicembre sera, proposta 2026-12-10-sezioni-home)
@@ -270,6 +275,224 @@ CHI = '''<ul class="chi">
 # il titolo del 10 dicembre sera: la struttura è del cliente («geometri dal 1985 a Lamporecchio e poi sotto qualcosa inerente
 # all'agenzia e un sottotitolo»); le parole e le alternative sono in proposte/2026-12-10-cartiglio/.
 # Sul telefono girato (orizzontale) si usa la foto orizzontale: quella verticale mostrerebbe solo pavimento e divano.
+# ------------------------------------------------------------ le 9 sezioni della home (12 dicembre 2026)
+# Dalla proposta 2026-12-12-home-che-convince («Vai», scelta del cliente). Ogni sezione è una «tavola» numerata del
+# progetto, come i fogli di un geometra: Tav. 01 … Tav. 09. I dati che mancano sono in giallo (DA-CONFERMARE 117-125).
+# Movimento e scorrimento di lato: home.css e home.js (solo nella home).
+
+def svg(d, cls='disegno', vb='0 0 48 48'):
+    """Disegno a tratto: ogni linea ha pathLength=1, così home.css la può «tracciare» quando entra nello schermo."""
+    d = d.replace('<path ', '<path pathLength="1" ').replace('<rect ', '<rect pathLength="1" ').replace('<circle ', '<circle pathLength="1" ')
+    return f'<svg class="{cls}" viewBox="{vb}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
+
+def tav(n, nome):
+    """L'etichetta in alto a ogni sezione: il numero della tavola e il suo nome."""
+    return f'<p class="tv" data-entra><span class="tv-n">Tav. {n:02d}</span><span class="tv-t">{nome}</span></p>'
+
+I_SC_IND = ico('<path d="m15 6-6 6 6 6"/>')
+I_SC_AV = ico('<path d="m9 6 6 6-6 6"/>')
+def scorre(nome, voci, cls='', pc='griglia'):
+    """Sul telefono: una fila da scorrere di lato, con frecce, conteggio e linea di avanzamento.
+    Sul computer (pc='griglia') diventa una griglia; con pc='scorre' resta una fila anche lì."""
+    return (f'<div class="scorre {cls}" data-scorre data-entra data-pc="{pc}">'
+            f'<div class="sc-t" role="region" aria-label="{nome}" tabindex="0"><ul>{voci}</ul></div>'
+            f'<div class="sc-c"><button type="button" class="sc-b" data-dir="-1" aria-label="Indietro">{I_SC_IND}</button>'
+            f'<span class="sc-n" aria-hidden="true"><b>1</b> / <span>{voci.count("<li")}</span></span>'
+            f'<span class="sc-l" aria-hidden="true"><i></i></span>'
+            f'<button type="button" class="sc-b" data-dir="1" aria-label="Avanti">{I_SC_AV}</button></div></div>')
+
+SITUAZIONI = [
+    ('Vendo casa', 'Non voglio sorprese al rogito.', 'immobiliare.html#i-vendo',
+     '<path d="M8 23 24 11l16 12"/><path d="M12 20v18h24V20"/><path d="M20 38v-9h8v9"/><path d="M36 6v10M33 9h6"/>'),
+    ('Compro casa', 'Voglio sapere cosa compro.', 'immobili.html',
+     '<path d="M8 23 24 11l16 12"/><path d="M12 20v18h24V20"/><circle cx="24" cy="27" r="3.5"/><path d="M24 30.5V35"/>'),
+    ('Ho ereditato una casa', 'Non so da dove cominciare.', 'progettazione.html#p-carte',
+     '<rect x="11" y="8" width="20" height="28" rx="1"/><path d="M16 15h10M16 20h10M16 25h6"/><path d="m29 30 5 5 7-9"/>'),
+    ('Devo sistemare le carte', 'Una veranda, il Catasto, una pratica.', 'progettazione.html#p-carte',
+     '<path d="M8 40V8l32 32Z"/><path d="M15 33V23l10 10Z"/><path d="M8 16h4M8 22h3M8 28h4"/>'),
+]
+CARTE_SIT = ''.join(
+    f'<li data-entra style="--i:{i}"><a class="sit" href="{h}">{svg(d)}<span class="sit-n">0{i + 1}</span>'
+    f'<span class="sit-t">{t}</span><span class="sit-d">«{s}»</span><span class="sit-f">{I_FRECCIA}</span></a></li>'
+    for i, (t, s, h, d) in enumerate(SITUAZIONI))
+
+PASSI_H = [
+    ('Ci chiami o ci scrivi', 'Ti diciamo cosa serve, e cosa no.', '<span class="dc">la prima telefonata è gratis?</span>'),
+    ('Guardiamo le carte e la casa', 'Le carte in Comune e al Catasto, poi la casa com\'è oggi.', ''),
+    ('Ti scriviamo cosa abbiamo trovato', 'Cosa è in regola, cosa no, cosa non abbiamo controllato.', ''),
+    ('Decidi tu', 'Con tutto scritto davanti. Senza fretta.', ''),
+]
+PASSI_LI = ''.join(f'<li data-entra style="--i:{i}"><span class="ps-n">0{i + 1}</span><span class="ps-t">{t}</span><span class="ps-d">{d} {x}</span></li>'
+                   for i, (t, d, x) in enumerate(PASSI_H))
+
+SPUNTA = svg('<path d="M5 12.5 10 17 19 7"/>', 'sp', '0 0 24 24')
+TRATTO = svg('<path d="M6 12h12"/>', 'sp', '0 0 24 24')
+IMPEGNI = [
+    'La scheda di controllo è tua. La puoi portare a un\'altra agenzia o al notaio.',
+    'Il controllo ha il suo prezzo, staccato dalla vendita.',
+    'Il preventivo è scritto, prima di cominciare. Le sanzioni del Comune, se ci sono, te le scriviamo a parte.',
+    'Nessun lavoro parte senza la tua firma.',
+    'Ti aggiorniamo <span class="dc">ogni quanto?</span>',
+]
+NO = [
+    'Non diciamo «è tutto in regola». Scriviamo cosa abbiamo controllato e cosa no.',
+    'Chi controlla la casa non è chi la vende.',
+]
+PATTO_LI = (''.join(f'<li class="si" data-entra style="--i:{i}">{SPUNTA}<span>{t}</span></li>' for i, t in enumerate(IMPEGNI))
+            + ''.join(f'<li class="no" data-entra style="--i:{i + len(IMPEGNI)}">{TRATTO}<span>{t}</span></li>' for i, t in enumerate(NO)))
+
+VOCI_G = ''.join(f'<li><figure class="voce-g"><span class="stelle" aria-hidden="true">★★★★★</span>'
+                 f'<blockquote><span class="dc">testo vero della recensione, da Google</span></blockquote>'
+                 f'<figcaption><span class="dc">nome come appare</span> · <span class="dc">data</span></figcaption></figure></li>'
+                 for _ in range(4))
+
+PERSONE = '''<li><figure class="pers"><span class="pf">foto vera, con consenso</span><figcaption><span class="ru">Geometra</span><span class="nm"><span class="dc">nome</span></span><span class="cs">Iscritto all'Albo <span class="dc">numero</span>. Firma i progetti, le pratiche e la scheda di controllo.</span></figcaption></figure></li>
+<li><figure class="pers"><span class="pf">foto vera, con consenso</span><figcaption><span class="ru">Agente immobiliare</span><span class="nm"><span class="dc">nome</span></span><span class="cs"><span class="dc">iscrizione</span> Ti segue se vendi, compri o affitti.</span></figcaption></figure></li>
+<li><figure class="pers"><span class="pf">foto vera, con consenso</span><figcaption><span class="ru">Il fondatore</span><span class="nm">Dal 1985</span><span class="cs">Ha aperto lo studio di geometri a Lamporecchio.</span></figcaption></figure></li>'''
+
+MESTIERI = ['Notaio', 'Mediatore creditizio', 'Perito', 'Impresa edile', 'Ingegnere', 'Impiantista', 'Architetto']
+NASTRO = ''.join(f'<span>{m}</span><i aria-hidden="true"></i>' for m in MESTIERI)
+
+CASE_S = VETRINA
+
+FONTE_BI = 'https://www.bancaditalia.it/pubblicazioni/sondaggio-abitazioni/2026-sondaggio-abitazioni/03/statistiche_SAB_20261118.pdf'
+DOMANDE_H = [
+    ('Quanto costa? È un prezzo giusto?',
+     'Il prezzo te lo diciamo prima, per scritto. Il controllo ha il suo prezzo, staccato dalla vendita. Le sanzioni del Comune, se ci sono, non le decidiamo noi: te le scriviamo a parte. <span class="dc">prezzo del controllo, o come si calcola</span>'),
+    ('Ho il rogito tra un mese: faccio in tempo?',
+     'Dipende da cosa manca e da chi deve rispondere, il Catasto o il Comune. Chiamaci subito: dopo aver visto le carte ti diciamo se i tempi bastano. <span class="dc">tempi di solito: aggiornamento al Catasto, pratica in Comune</span>'),
+    ('Catasto o Comune: cosa devo sistemare?',
+     'Sono due cose diverse. Il Catasto descrive com\'è fatta la casa. Il Comune dice se quello che c\'è è permesso. A volte va sistemato uno, a volte tutti e due: te lo diciamo dopo aver visto le carte.'),
+    ('Quanto prende l\'agenzia? Per quanto tempo mi lego?',
+     'Lo trovi scritto nell\'incarico, prima di firmare: quanto prende l\'agenzia e per quanto tempo vale. <span class="dc">provvigione e durata dell\'incarico</span>'),
+    ('Chi controlla la casa è lo stesso che la vende?',
+     'No. La scheda la firma il geometra dello studio, iscritto all\'Albo. E la scheda è tua: la puoi portare a un\'altra agenzia o al notaio. <span class="dc">da confermare con le regole dello studio</span>'),
+    ('In quanto tempo si vende una casa?',
+     f'In Italia, per le case vendute tramite agenzia, in media 5,5 mesi, con uno sconto del 7,7% sul prezzo chiesto. Sono medie nazionali del terzo trimestre 2026: a Lamporecchio può essere diverso. '
+     f'<a href="{FONTE_BI}">Fonte: Banca d\'Italia, sondaggio sulle abitazioni</a> <span class="dc">i tempi della vostra agenzia, se li avete</span>'),
+]
+DOMANDE_D = ''.join(f'<details name="domande" data-entra style="--i:{i}"><summary><span class="dq-n">0{i + 1}</span><span class="dq-t">{q}</span><span class="dq-s" aria-hidden="true"></span></summary><div class="dq-r"><p>{r}</p></div></details>'
+                    for i, (q, r) in enumerate(DOMANDE_H))
+
+SEZIONI_HOME = f'''
+<section class="sez hs" id="situazione"><div class="dentro">
+  {tav(1, 'Da dove parti')}
+  <h2 class="tit6 hs-h" data-righe>Qual è la tua situazione?</h2>
+  <ul class="sit-g">{CARTE_SIT}</ul>
+  <p class="hs-sotto" data-entra>Non sai quale? <a class="btn-t" href="#contatti">Chiamaci: te lo diciamo noi.</a></p>
+</div></section>
+
+<section class="sez scuro hs" id="carte"><div class="dentro">
+  {tav(2, 'Le carte e la casa')}
+  <p class="tit5 accendi" data-accendi>Al rogito l'atto deve dire che la planimetria del Catasto corrisponde alla casa com'è. Una veranda chiusa, un muro spostato: spesso si scopre tardi, con la proposta già firmata.</p>
+  {C.SOVRA}
+  <div class="carte-p" data-entra>
+    <p>Il Notariato consiglia di controllarlo già prima del compromesso. <a class="fonte" href="https://www.notariato.it/wp-content/uploads/Garanzia_Preliminare_Guida_Notariato_QR_agg_marzo2023.pdf">Fonte: guida del Notariato sul preliminare</a></p>
+    <p class="tit4">Se lo sai prima, hai il tempo di decidere.</p>
+    <p><a class="btn" href="#contatti">Fai controllare la tua casa</a></p>
+  </div>
+</div></section>
+
+<section class="sez hs" id="come"><div class="dentro">
+  {tav(3, 'Come lavoriamo')}
+  <h2 class="tit6 hs-h" data-righe>Quattro passi. Il primo è una telefonata.</h2>
+  <div class="passi-h" data-linea><span class="ph-l" aria-hidden="true"><i></i></span><ol>{PASSI_LI}</ol></div>
+  <p class="nota-p" data-entra><span class="dc">passi da confermare con lo studio</span></p>
+</div></section>
+
+<section class="sez chiaro hs" id="impegni"><div class="dentro patto-g">
+  <div>
+    {tav(4, 'Cosa ti promettiamo')}
+    <h2 class="tit6 hs-h" data-righe>Cosa ti promettiamo, e cosa no.</h2>
+    <ul class="patto-l">{PATTO_LI}</ul>
+    <p class="nota-p" data-entra><span class="dc">impegni proposti: li decide lo studio</span></p>
+  </div>
+  <div class="patto-s" data-entra>{C.SCHEDA.replace(' style="margin-top:1.5rem"', '')}</div>
+</div></section>
+
+<section class="sez hs" id="fatti"><div class="dentro">
+  {tav(5, 'Lo dicono i fatti')}
+  <div class="fatti-a">
+    <h2 class="tit6 hs-h" data-righe>Lo dicono i fatti, non noi.</h2>
+    <p class="voto" data-entra><span class="v-n"><span class="dc">voto</span></span><span class="v-d">su 5 su Google, da <span class="dc">quante</span> recensioni</span></p>
+  </div>
+  <article class="caso" data-entra>
+    <div class="confronto" data-confronto>
+      <div class="cf cf-a"><span class="cf-e">Prima</span><span class="cf-p">foto vera di prima, con il permesso del proprietario</span></div>
+      <div class="cf cf-b"><span class="cf-e">Dopo</span><span class="cf-p">foto vera di dopo</span></div>
+      <span class="cf-m" aria-hidden="true"><span></span></span>
+      <input type="range" min="0" max="100" value="50" aria-label="Sposta per confrontare prima e dopo">
+    </div>
+    <div class="caso-t">
+      <p class="et">Un caso vero</p>
+      <h3 class="tit4">La veranda che non c'era sulle carte</h3>
+      <dl>
+        <div><dt>Il problema</dt><dd><span class="dc">cosa c'era che non andava</span></dd></div>
+        <div><dt>Cosa abbiamo fatto</dt><dd><span class="dc">la pratica, i tempi</span></dd></div>
+        <div><dt>Com'è finita</dt><dd><span class="dc">il rogito, con le carte a posto</span></dd></div>
+      </dl>
+      <p class="nota-p"><span class="dc">storia vera, con il permesso del cliente</span></p>
+    </div>
+  </article>
+  <h3 class="tit4 voci-h" data-entra>Le ultime recensioni</h3>
+  {scorre('Recensioni da Google', VOCI_G, 'voci-s', 'scorre')}
+  <p class="hs-sotto" data-entra><a class="btn-l" href="#contatti">Leggi tutte le recensioni su Google {I_FRECCIA}</a> <span class="dc">link alla scheda Google</span></p>
+</div></section>
+
+<section class="sez chiaro hs" id="chi"><div class="dentro">
+  {tav(6, 'Chi c\'è')}
+  <h2 class="tit6 hs-h" data-righe>Persone con un nome, a Lamporecchio.</h2>
+  {scorre('Le persone dello studio', PERSONE, 'pers-s')}
+  <ol class="anni" data-entra>
+    <li><b>1985</b><span>Apre lo studio di geometri a Lamporecchio.</span></li>
+    <li><b><span class="dc">anno</span></b><span>Apre l'agenzia immobiliare.</span></li>
+    <li><b>Oggi</b><span>Il geometra e l'agenzia lavorano insieme.</span></li>
+  </ol>
+  <p class="hs-sotto" data-entra><a class="btn-t" href="studio.html">La storia dello studio</a></p>
+</div></section>
+
+<section class="rete-n scuro" id="rete" aria-labelledby="rete-t">
+  <div class="dentro"><p class="tit5" id="rete-t" data-entra>Per il resto ti presentiamo noi chi lo fa.</p></div>
+  <div class="nastro" data-nastro><div class="ns-in">{NASTRO}{NASTRO.replace('<span>', '<span aria-hidden="true">')}</div></div>
+  <div class="dentro"><p class="nota-p"><span class="dc">nomi dei partner</span></p></div>
+</section>
+
+<section class="sez hs" id="case"><div class="dentro">
+  {tav(7, 'Case dell\'agenzia')}
+  <h2 class="tit6 hs-h" data-righe>Sai cosa compri, prima di vederla.</h2>
+  <p class="intro" data-entra>Le case con il bollino hanno la scheda di controllo del geometra. <span class="dc">primi annunci veri</span></p>
+  {scorre('Case in vendita e in affitto', CASE_S, 'case-s')}
+  <p class="hs-sotto" data-entra><a class="btn-l" href="immobili.html?scheda=1">Vedi solo le case con la scheda {I_FRECCIA}</a> <a class="btn-t" href="#contatti">Non la trovi? Te la cerchiamo noi</a></p>
+</div></section>
+
+<section class="sez chiaro hs" id="domande"><div class="dentro dom-g">
+  <div>
+    {tav(8, 'Domande')}
+    <h2 class="tit6 hs-h" data-righe>Le domande che ci fanno tutti.</h2>
+    <p class="intro" data-entra>Se la tua non c'è, chiedicela. <a class="btn-t" href="#contatti">Scrivici</a></p>
+  </div>
+  <div class="dom-l">{DOMANDE_D}</div>
+</div></section>'''
+
+CHIUSURA_HOME = f'''<section class="sez scuro chiusura hs" id="contatti"><div class="dentro">
+  {tav(9, 'Un passo solo')}
+  <h2 class="tit6 hs-h" data-righe>Raccontaci la tua casa. Ti diciamo cosa serve.</h2>
+  <div class="azioni" data-entra>
+    <a class="btn" href="#contatti">{TEL}<span data-chiama>Chiama lo studio</span></a>
+    <a class="btn-l" href="#contatti">{I_WA}Scrivi su WhatsApp</a>
+  </div>
+  <p class="sotto-btn" style="color:var(--grigio)"><span class="dc">numero di telefono e WhatsApp</span></p>
+  <ol class="dopo-h">
+    <li data-entra><span class="dh-n">1</span><span>Ti risponde una persona, entro <span class="dc">quanto?</span></span></li>
+    <li data-entra style="--i:1"><span class="dh-n">2</span><span>Ti dice cosa serve per cominciare, e cosa no.</span></li>
+    <li data-entra style="--i:2"><span class="dh-n">3</span><span>Nessun impegno prima del preventivo scritto.</span></li>
+  </ol>
+  <p class="lista-c" data-entra>Non sei ancora pronto? <a href="#contatti">La lista delle carte per vendere casa</a>: da stampare, gratis, senza lasciare l'email. <span class="dc">la lista: la prepariamo insieme</span></p>
+</div>
+<p class="firma-f" aria-hidden="true" data-entra><span>Studio</span> <span>Desideri</span></p>
+</section>
+<footer class="pie"><div class="dentro"><span>Studio Desideri · Lamporecchio (PT) <span class="dc">indirizzo, partita IVA, Albo, iscrizione REA dell'agenzia</span></span><span>Privacy · Cookie</span></div></footer>'''
+
 HOME = f'''{INTRO}
 <section class="primo-c" aria-label="Benvenuto">
   <div class="tav">
@@ -295,70 +518,7 @@ HOME = f'''{INTRO}
   {PORTE}
 </section>
 
-<section class="sez" id="carte"><div class="dentro due-col">
-  <div>
-    <p class="et">Le carte della casa</p>
-    <h2 class="tit5" style="margin-top:.6rem">Le carte della casa, se le vuoi.</h2>
-    <p class="intro" style="margin-top:1rem">Se vendi, i geometri dello studio possono controllare le carte della casa prima dell'annuncio, e scrivere cosa hanno controllato e cosa no. Lo decidi tu.</p>
-    {C.REGOLE}
-    <p style="margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center"><a class="btn" href="#contatti">Chiedi il controllo della tua casa</a><a class="btn-t" href="immobiliare.html#scheda">Come funziona la scheda</a></p>
-  </div>
-  {C.SCHEDA.replace('style="margin-top:1.5rem"', '')}
-</div></section>
-
-<section class="sez chiaro" id="case"><div class="dentro">
-  <p class="et">Case dell'agenzia</p>
-  <h2 class="tit5" style="margin-top:.6rem">Case in vendita e in affitto.</h2>
-  <p class="nota-p" style="margin-top:.8rem"><span class="dc">primi annunci veri, con foto e classe energetica</span></p>
-  <ul class="case">{VETRINA}</ul>
-  <p style="margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center"><a class="btn-l" href="immobili.html">Vedi tutte le case {I_FRECCIA}</a><a class="btn-t" href="#contatti">Non la trovi? Te la cerchiamo noi</a></p>
-</div></section>
-
-<section class="sez" id="lavori"><div class="dentro">
-  <p class="et">Lavori dello studio</p>
-  <h2 class="tit5" style="margin-top:.6rem">Cosa abbiamo fatto, e dove.</h2>
-  <p class="intro" style="margin-top:1rem">Case nuove, ristrutturazioni, carte sistemate. Ogni lavoro con il suo comune.</p>
-  <ul class="case">{LAVORI}</ul>
-  <p style="margin-top:1.25rem">Lavoriamo a Lamporecchio e dintorni. <span class="dc">elenco dei comuni dove lavora lo studio</span></p>
-  <p style="margin-top:1rem"><a class="btn-l" href="progettazione.html">Vai alla Progettazione {I_FRECCIA}</a></p>
-</div></section>
-
-<section class="sez chiaro" id="chi"><div class="dentro">
-  <p class="et">Chi c'è</p>
-  <h2 class="tit5" style="margin-top:.6rem">Le persone che ti seguono.</h2>
-  {CHI}
-  <p style="margin-top:1.25rem">Lo studio di geometri c'è dal 1985. L'agenzia immobiliare dello studio è nata dopo. <span class="dc">anno di apertura dell'agenzia</span></p>
-  <p style="margin-top:.6rem"><a class="btn-t" href="studio.html">La storia dello studio</a></p>
-</div></section>
-
-<section class="sez" id="clienti"><div class="dentro">
-  <p class="et">Cosa dicono i clienti</p>
-  <h2 class="tit5" style="margin-top:.6rem">Le recensioni, da Google.</h2>
-  <ul class="voci">
-    <li><span class="dc">recensione vera da Google: testo, nome come appare, data</span></li>
-    <li><span class="dc">recensione vera da Google: testo, nome come appare, data</span></li>
-    <li><span class="dc">recensione vera da Google: testo, nome come appare, data</span></li>
-  </ul>
-  <p class="nota-p" style="margin-top:1rem"><span class="dc">link alla scheda Google dello studio</span> <span class="dc">quali mostrare: consiglio le più recenti, non solo le migliori</span></p>
-</div></section>
-
-<section class="sez scuro" id="rete"><div class="dentro">
-  <p class="et">La rete</p>
-  <h2 class="tit5" style="margin-top:.6rem">Per quello che non facciamo noi, ti presentiamo chi lo fa.</h2>
-  <ul class="partner" style="margin-top:1.5rem"><li>Notaio</li><li>Mediatore creditizio</li><li>Perito</li><li>Impresa edile</li><li>Ingegnere</li><li>Impiantista</li><li>Architetto</li></ul>
-  <p class="nota-p" style="margin-top:.8rem"><span class="dc">nomi dei partner</span></p>
-</div></section>
-
-<section class="sez chiaro" id="domande"><div class="dentro">
-  <p class="et">Domande</p>
-  <h2 class="tit5" style="margin-top:.6rem">Quanto tempo, quanto costa.</h2>
-  <div class="domande">
-    <details><summary>Quanto costa il controllo delle carte?</summary><p>Ha il suo prezzo, staccato dalla vendita. Dipende dalla casa: te lo diciamo prima di cominciare. <span class="dc">prezzo, o come si calcola</span></p></details>
-    <details><summary>Quanto tempo serve per mettere in regola una casa?</summary><p>Dipende da cosa manca. Dopo il controllo ti scriviamo cosa serve, quanto tempo ci vuole e quanto costa. <span class="dc">tempi di solito: pratica in Comune, aggiornamento al Catasto</span></p></details>
-    <details><summary>Quanto prende l'agenzia se vendo?</summary><p>Te lo diciamo al primo incontro, e lo trovi scritto nell'incarico, prima di cominciare. <span class="dc">provvigione: percentuale o come si calcola</span></p></details>
-    <details><summary>Per il controllo devo vendere con voi?</summary><p>No. La scheda è tua: la puoi portare a un'altra agenzia o al tuo notaio. <span class="dc">da confermare con le regole dello studio</span></p></details>
-  </div>
-</div></section>'''
+{SEZIONI_HOME}'''
 
 # ------------------------------------------------------------ pagine delle due parti, dai contenuti di «Due strade»
 def parte(html, lato):
@@ -487,7 +647,7 @@ STUDIO = testa_pagina('', 'Lo studio') + f'''
 </div></section>'''
 
 PAGINE = [
-    ('home.html', 'Geometra e agenzia immobiliare a Lamporecchio', '', HOME, 'home', '', TESTA_HOME),
+    ('home.html', 'Geometra e agenzia immobiliare a Lamporecchio', '', HOME, 'home', '\n<script src="home.js"></script>', TESTA_HOME + TESTA_MOTO),
     ('immobiliare.html', 'Immobiliare', 'imm', testa_pagina('imm', 'Immobiliare') + con_video(IMM, 'imm'), 'parte'),
     ('progettazione.html', 'Progettazione', 'pro', testa_pagina('pro', 'Progettazione') + con_video(PRO, 'pro'), 'parte'),
     ('studio.html', 'Lo studio', '', STUDIO, 'studio'),

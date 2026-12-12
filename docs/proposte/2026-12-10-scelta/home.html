@@ -15,6 +15,8 @@
 <script>/* decide subito se parte il logo, così la pagina finita non si vede per un attimo prima del bianco. Stesse regole di sito.js */
 (function(){try{var c=navigator.connection,n=performance.getEntriesByType('navigation')[0],r=n&&n.type==='reload',q=!!document.referrer&&new URL(document.referrer).origin===location.origin;
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(c&&c.saveData)&&!/[?&]film=no/.test(location.search)&&(r||!q))document.documentElement.classList.add('intro-on');}catch(e){}})();</script>
+<link rel="stylesheet" href="home.css">
+<script>(function(){try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var h=document.documentElement;h.classList.add('moto');setTimeout(function(){if(!window.__hs)h.classList.remove('moto');},3000);}}catch(e){}})();</script>
 </head>
 <body class="home">
 <a class="vai" href="#corpo">Salta al contenuto</a>
@@ -118,7 +120,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(c&&c.saveData)&&!/
     </div>
     <div class="sq" aria-hidden="true"><span class="zn zn-t"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></span><span class="zn zn-b"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></span><span class="zn zn-l"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></span><span class="zn zn-r"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></span><span class="cm cm-t"></span><span class="cm cm-r"></span><span class="cm cm-b"></span><span class="cm cm-l"></span><span class="lf lf-t"></span><span class="lf lf-r"></span><span class="lf lf-b"></span><span class="lf lf-l"></span></div>
   </div>
-  <a class="scorri" href="#carte"><span>Scorri</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+  <a class="scorri" href="#situazione"><span>Scorri</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
   <nav class="porte-n" aria-label="Le due parti dello studio">
     <a class="po" href="immobiliare.html" data-lato="imm"><span class="th"><img src="img/d3-finestra-q.webp" alt="" width="600" height="600" loading="lazy"><video class="mini" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"><source src="video/imm-pc.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="video/imm-pc.mp4" type="video/mp4"></video></span><span class="k">01 · Agenzia immobiliare</span><span class="t">Immobiliare <svg class="fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="d">Vendita e affitto, con lo studio tecnico accanto</span></a>
     <a class="po" href="progettazione.html" data-lato="pro"><span class="th"><img src="img/c-tavolo-q.webp" alt="" width="600" height="600" loading="lazy"><video class="mini" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"><source src="video/pro-pc.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'><source src="video/pro-pc.mp4" type="video/mp4"></video></span><span class="k">02 · Studio tecnico</span><span class="t">Progettazione <svg class="fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="d">Progetti, pratiche in Comune e Catasto</span></a>
@@ -126,23 +128,66 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(c&&c.saveData)&&!/
   </nav>
 </section>
 
-<section class="sez" id="carte"><div class="dentro due-col">
-  <div>
-    <p class="et">Le carte della casa</p>
-    <h2 class="tit5" style="margin-top:.6rem">Le carte della casa, se le vuoi.</h2>
-    <p class="intro" style="margin-top:1rem">Se vendi, i geometri dello studio possono controllare le carte della casa prima dell'annuncio, e scrivere cosa hanno controllato e cosa no. Lo decidi tu.</p>
-    <div class="franco">
-      <p><strong>Chi controlla la casa non è chi la vende.</strong> Te lo diciamo noi per primi. E abbiamo tre regole:</p>
-      <ol class="regole">
-        <li>La scheda è tua. La puoi portare a un'altra agenzia o al tuo notaio.</li>
-        <li>Il controllo ha il suo prezzo, staccato dalla vendita.</li>
-        <li>Non devi decidere niente sul momento.</li>
-      </ol>
-      <p class="nota-p"><span class="dc">regole proposte: le decide lo studio, con commercialista e Collegio</span></p>
+
+<section class="sez hs" id="situazione"><div class="dentro">
+  <p class="tv" data-entra><span class="tv-n">Tav. 01</span><span class="tv-t">Da dove parti</span></p>
+  <h2 class="tit6 hs-h" data-righe>Qual è la tua situazione?</h2>
+  <ul class="sit-g"><li data-entra style="--i:0"><a class="sit" href="immobiliare.html#i-vendo"><svg class="disegno" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M8 23 24 11l16 12"/><path pathLength="1" d="M12 20v18h24V20"/><path pathLength="1" d="M20 38v-9h8v9"/><path pathLength="1" d="M36 6v10M33 9h6"/></svg><span class="sit-n">01</span><span class="sit-t">Vendo casa</span><span class="sit-d">«Non voglio sorprese al rogito.»</span><span class="sit-f"><svg class="fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li><li data-entra style="--i:1"><a class="sit" href="immobili.html"><svg class="disegno" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M8 23 24 11l16 12"/><path pathLength="1" d="M12 20v18h24V20"/><circle pathLength="1" cx="24" cy="27" r="3.5"/><path pathLength="1" d="M24 30.5V35"/></svg><span class="sit-n">02</span><span class="sit-t">Compro casa</span><span class="sit-d">«Voglio sapere cosa compro.»</span><span class="sit-f"><svg class="fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li><li data-entra style="--i:2"><a class="sit" href="progettazione.html#p-carte"><svg class="disegno" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect pathLength="1" x="11" y="8" width="20" height="28" rx="1"/><path pathLength="1" d="M16 15h10M16 20h10M16 25h6"/><path pathLength="1" d="m29 30 5 5 7-9"/></svg><span class="sit-n">03</span><span class="sit-t">Ho ereditato una casa</span><span class="sit-d">«Non so da dove cominciare.»</span><span class="sit-f"><svg class="fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li><li data-entra style="--i:3"><a class="sit" href="progettazione.html#p-carte"><svg class="disegno" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M8 40V8l32 32Z"/><path pathLength="1" d="M15 33V23l10 10Z"/><path pathLength="1" d="M8 16h4M8 22h3M8 28h4"/></svg><span class="sit-n">04</span><span class="sit-t">Devo sistemare le carte</span><span class="sit-d">«Una veranda, il Catasto, una pratica.»</span><span class="sit-f"><svg class="fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li></ul>
+  <p class="hs-sotto" data-entra>Non sai quale? <a class="btn-t" href="#contatti">Chiamaci: te lo diciamo noi.</a></p>
+</div></section>
+
+<section class="sez scuro hs" id="carte"><div class="dentro">
+  <p class="tv" data-entra><span class="tv-n">Tav. 02</span><span class="tv-t">Le carte e la casa</span></p>
+  <p class="tit5 accendi" data-accendi>Al rogito l'atto deve dire che la planimetria del Catasto corrisponde alla casa com'è. Una veranda chiusa, un muro spostato: spesso si scopre tardi, con la proposta già firmata.</p>
+  <div class="sovra" id="sovra">
+      <svg viewBox="0 0 340 250" role="img" aria-label="Disegno di esempio: la pianta sulle carte e la casa vera, una sopra l'altra. Un muro è in un punto diverso e c'è una veranda che sulle carte non c'è.">
+        <g fill="none" stroke="#F3EEE4" stroke-width="1.4" opacity=".75"><rect x="40" y="40" width="220" height="140"/><path d="M150 40v84M40 124h110M150 124h30M210 124h50"/></g>
+        <g class="reale" fill="none" stroke="#F3EEE4" stroke-width="3.2"><rect x="40" y="40" width="220" height="140"/><path d="M40 124h110M210 124h50"/></g>
+        <g class="diff" fill="none" stroke-width="3.2">
+          <path d="M150 40v84M150 124h30" stroke="#F2C230" stroke-dasharray="7 5"/>
+          <path d="M180 40v84M180 124h30" stroke="#E3866C"/>
+          <path d="M260 124h46v56h-46" stroke="#E3866C"/>
+          <path d="M260 124h46v56h-46z" fill="rgba(227,134,108,.16)" stroke="none"/>
+        </g>
+        <g font-family="Raleway,sans-serif" font-size="10" font-weight="600" letter-spacing="1" fill="#A9B1BF">
+          <text x="40" y="28">ESEMPIO · NON È UNA CASA VERA</text>
+          <g class="diff"><text x="266" y="200" fill="#E3866C">VERANDA</text></g>
+        </g>
+      </svg>
+      <div>
+        <div class="cursore">
+          <label for="v">Sovrapponi le carte alla casa</label>
+          <input id="v" type="range" min="0" max="100" value="100" aria-describedby="vcapi">
+          <div class="capi" id="vcapi"><span>Solo le carte</span><span>Carte e casa insieme</span></div>
+        </div>
+        <div class="legenda">
+          <span class="g"><i></i>Giallo tratteggiato: sulle carte c'è, nella casa no.</span>
+          <span><i></i>Rosso: nella casa c'è, sulle carte no.</span>
+        </div>
+      </div>
     </div>
-    <p style="margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center"><a class="btn" href="#contatti">Chiedi il controllo della tua casa</a><a class="btn-t" href="immobiliare.html#scheda">Come funziona la scheda</a></p>
+  <div class="carte-p" data-entra>
+    <p>Il Notariato consiglia di controllarlo già prima del compromesso. <a class="fonte" href="https://www.notariato.it/wp-content/uploads/Garanzia_Preliminare_Guida_Notariato_QR_agg_marzo2023.pdf">Fonte: guida del Notariato sul preliminare</a></p>
+    <p class="tit4">Se lo sai prima, hai il tempo di decidere.</p>
+    <p><a class="btn" href="#contatti">Fai controllare la tua casa</a></p>
   </div>
-  <article class="scheda" >
+</div></section>
+
+<section class="sez hs" id="come"><div class="dentro">
+  <p class="tv" data-entra><span class="tv-n">Tav. 03</span><span class="tv-t">Come lavoriamo</span></p>
+  <h2 class="tit6 hs-h" data-righe>Quattro passi. Il primo è una telefonata.</h2>
+  <div class="passi-h" data-linea><span class="ph-l" aria-hidden="true"><i></i></span><ol><li data-entra style="--i:0"><span class="ps-n">01</span><span class="ps-t">Ci chiami o ci scrivi</span><span class="ps-d">Ti diciamo cosa serve, e cosa no. <span class="dc">la prima telefonata è gratis?</span></span></li><li data-entra style="--i:1"><span class="ps-n">02</span><span class="ps-t">Guardiamo le carte e la casa</span><span class="ps-d">Le carte in Comune e al Catasto, poi la casa com'è oggi. </span></li><li data-entra style="--i:2"><span class="ps-n">03</span><span class="ps-t">Ti scriviamo cosa abbiamo trovato</span><span class="ps-d">Cosa è in regola, cosa no, cosa non abbiamo controllato. </span></li><li data-entra style="--i:3"><span class="ps-n">04</span><span class="ps-t">Decidi tu</span><span class="ps-d">Con tutto scritto davanti. Senza fretta. </span></li></ol></div>
+  <p class="nota-p" data-entra><span class="dc">passi da confermare con lo studio</span></p>
+</div></section>
+
+<section class="sez chiaro hs" id="impegni"><div class="dentro patto-g">
+  <div>
+    <p class="tv" data-entra><span class="tv-n">Tav. 04</span><span class="tv-t">Cosa ti promettiamo</span></p>
+    <h2 class="tit6 hs-h" data-righe>Cosa ti promettiamo, e cosa no.</h2>
+    <ul class="patto-l"><li class="si" data-entra style="--i:0"><svg class="sp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5 12.5 10 17 19 7"/></svg><span>La scheda di controllo è tua. La puoi portare a un'altra agenzia o al notaio.</span></li><li class="si" data-entra style="--i:1"><svg class="sp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5 12.5 10 17 19 7"/></svg><span>Il controllo ha il suo prezzo, staccato dalla vendita.</span></li><li class="si" data-entra style="--i:2"><svg class="sp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5 12.5 10 17 19 7"/></svg><span>Il preventivo è scritto, prima di cominciare. Le sanzioni del Comune, se ci sono, te le scriviamo a parte.</span></li><li class="si" data-entra style="--i:3"><svg class="sp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5 12.5 10 17 19 7"/></svg><span>Nessun lavoro parte senza la tua firma.</span></li><li class="si" data-entra style="--i:4"><svg class="sp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5 12.5 10 17 19 7"/></svg><span>Ti aggiorniamo <span class="dc">ogni quanto?</span></span></li><li class="no" data-entra style="--i:5"><svg class="sp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M6 12h12"/></svg><span>Non diciamo «è tutto in regola». Scriviamo cosa abbiamo controllato e cosa no.</span></li><li class="no" data-entra style="--i:6"><svg class="sp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M6 12h12"/></svg><span>Chi controlla la casa non è chi la vende.</span></li></ul>
+    <p class="nota-p" data-entra><span class="dc">impegni proposti: li decide lo studio</span></p>
+  </div>
+  <div class="patto-s" data-entra><article class="scheda">
       <header><span>Scheda di controllo</span><span class="dc">esempio · voci da confermare</span></header>
       <div class="gr ok"><h4><span class="segno"></span>Controllato</h4><ul>
         <li>La planimetria del Catasto, confrontata con la casa</li>
@@ -153,80 +198,91 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(c&&c.saveData)&&!/
       <div class="gr no"><h4><span class="segno"></span>Non controllato</h4><ul>
         <li>Impianti<small>Li controlla un impiantista: te lo presentiamo noi.</small></li><li>Strutture e fondazioni<small>Le controlla un ingegnere: te lo presentiamo noi.</small></li></ul></div>
       <footer>Controllo sui documenti, fatto dal geometra dello studio iscritto all'Albo <span class="dc">nome e numero</span>. Non sostituisce l'atto del notaio.</footer>
-    </article>
+    </article></div>
 </div></section>
 
-<section class="sez chiaro" id="case"><div class="dentro">
-  <p class="et">Case dell'agenzia</p>
-  <h2 class="tit5" style="margin-top:.6rem">Case in vendita e in affitto.</h2>
-  <p class="nota-p" style="margin-top:.8rem"><span class="dc">primi annunci veri, con foto e classe energetica</span></p>
-  <ul class="case"><li class="casa"><div class="foto"><span class="es">Esempio · non in vendita</span>Qui la foto vera della casa</div><div class="dati"><span class="pr">189.000 € <span class="mqp">1.454 €/m²</span></span><span class="tp">Terratetto o villetta a schiera · Lamporecchio</span><span class="nn">130 m² · 4 locali · 2 bagni</span><span class="nn"><span class="dc">classe energetica e indici APE</span></span><span class="bollino"><span class="segno"></span>Con la scheda di controllo</span></div></li><li class="casa"><div class="foto"><span class="es">Esempio · non in vendita</span>Qui la foto vera della casa</div><div class="dati"><span class="pr">155.000 € <span class="mqp">1.632 €/m²</span></span><span class="tp">Appartamento · Lamporecchio</span><span class="nn">95 m² · 4 locali · 1 bagno</span><span class="nn"><span class="dc">classe energetica e indici APE</span></span><span class="bollino"><span class="segno"></span>Con la scheda di controllo</span></div></li><li class="casa"><div class="foto"><span class="es">Esempio · non in vendita</span>Qui la foto vera della casa</div><div class="dati"><span class="pr">650 € al mese</span><span class="tp">Appartamento · Lamporecchio</span><span class="nn">80 m² · 3 locali · 1 bagno</span><span class="nn"><span class="dc">classe energetica e indici APE</span></span><span class="bollino"><span class="segno"></span>Con la scheda di controllo</span></div></li></ul>
-  <p style="margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center"><a class="btn-l" href="immobili.html">Vedi tutte le case <svg class="fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn-t" href="#contatti">Non la trovi? Te la cerchiamo noi</a></p>
-</div></section>
-
-<section class="sez" id="lavori"><div class="dentro">
-  <p class="et">Lavori dello studio</p>
-  <h2 class="tit5" style="margin-top:.6rem">Cosa abbiamo fatto, e dove.</h2>
-  <p class="intro" style="margin-top:1rem">Case nuove, ristrutturazioni, carte sistemate. Ogni lavoro con il suo comune.</p>
-  <ul class="case"><li class="casa lavoro"><div class="foto">foto vera del lavoro, con il permesso del proprietario</div><div class="dati"><span class="tp"><span class="dc">cosa: es. casa nuova</span></span><span class="nn"><span class="dc">comune e anno</span></span><span class="nn"><span class="dc">prima e dopo, se ci sono le foto</span></span></div></li><li class="casa lavoro"><div class="foto">foto vera del lavoro, con il permesso del proprietario</div><div class="dati"><span class="tp"><span class="dc">cosa: es. ristrutturazione</span></span><span class="nn"><span class="dc">comune e anno</span></span><span class="nn"><span class="dc">prima e dopo, se ci sono le foto</span></span></div></li><li class="casa lavoro"><div class="foto">foto vera del lavoro, con il permesso del proprietario</div><div class="dati"><span class="tp"><span class="dc">cosa: es. carte sistemate prima della vendita</span></span><span class="nn"><span class="dc">comune e anno</span></span><span class="nn"><span class="dc">prima e dopo, se ci sono le foto</span></span></div></li></ul>
-  <p style="margin-top:1.25rem">Lavoriamo a Lamporecchio e dintorni. <span class="dc">elenco dei comuni dove lavora lo studio</span></p>
-  <p style="margin-top:1rem"><a class="btn-l" href="progettazione.html">Vai alla Progettazione <svg class="fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
-</div></section>
-
-<section class="sez chiaro" id="chi"><div class="dentro">
-  <p class="et">Chi c'è</p>
-  <h2 class="tit5" style="margin-top:.6rem">Le persone che ti seguono.</h2>
-  <ul class="chi">
-    <li><span class="foto">foto vera, con consenso</span><span><span class="ruolo">Geometra</span><span class="nome"><span class="dc">nome</span></span>Firma i progetti, le pratiche e la scheda di controllo. <span class="dc">numero d'Albo</span></span></li>
-    <li><span class="foto">foto vera, con consenso</span><span><span class="ruolo">Agente immobiliare</span><span class="nome"><span class="dc">nome</span></span>Ti segue se vendi, compri o affitti. <span class="dc">iscrizione</span></span></li>
-    <li><span class="foto">foto vera, con consenso</span><span><span class="ruolo">Il fondatore</span>Ha aperto lo studio nel 1985.</span></li>
-  </ul>
-  <p style="margin-top:1.25rem">Lo studio di geometri c'è dal 1985. L'agenzia immobiliare dello studio è nata dopo. <span class="dc">anno di apertura dell'agenzia</span></p>
-  <p style="margin-top:.6rem"><a class="btn-t" href="studio.html">La storia dello studio</a></p>
-</div></section>
-
-<section class="sez" id="clienti"><div class="dentro">
-  <p class="et">Cosa dicono i clienti</p>
-  <h2 class="tit5" style="margin-top:.6rem">Le recensioni, da Google.</h2>
-  <ul class="voci">
-    <li><span class="dc">recensione vera da Google: testo, nome come appare, data</span></li>
-    <li><span class="dc">recensione vera da Google: testo, nome come appare, data</span></li>
-    <li><span class="dc">recensione vera da Google: testo, nome come appare, data</span></li>
-  </ul>
-  <p class="nota-p" style="margin-top:1rem"><span class="dc">link alla scheda Google dello studio</span> <span class="dc">quali mostrare: consiglio le più recenti, non solo le migliori</span></p>
-</div></section>
-
-<section class="sez scuro" id="rete"><div class="dentro">
-  <p class="et">La rete</p>
-  <h2 class="tit5" style="margin-top:.6rem">Per quello che non facciamo noi, ti presentiamo chi lo fa.</h2>
-  <ul class="partner" style="margin-top:1.5rem"><li>Notaio</li><li>Mediatore creditizio</li><li>Perito</li><li>Impresa edile</li><li>Ingegnere</li><li>Impiantista</li><li>Architetto</li></ul>
-  <p class="nota-p" style="margin-top:.8rem"><span class="dc">nomi dei partner</span></p>
-</div></section>
-
-<section class="sez chiaro" id="domande"><div class="dentro">
-  <p class="et">Domande</p>
-  <h2 class="tit5" style="margin-top:.6rem">Quanto tempo, quanto costa.</h2>
-  <div class="domande">
-    <details><summary>Quanto costa il controllo delle carte?</summary><p>Ha il suo prezzo, staccato dalla vendita. Dipende dalla casa: te lo diciamo prima di cominciare. <span class="dc">prezzo, o come si calcola</span></p></details>
-    <details><summary>Quanto tempo serve per mettere in regola una casa?</summary><p>Dipende da cosa manca. Dopo il controllo ti scriviamo cosa serve, quanto tempo ci vuole e quanto costa. <span class="dc">tempi di solito: pratica in Comune, aggiornamento al Catasto</span></p></details>
-    <details><summary>Quanto prende l'agenzia se vendo?</summary><p>Te lo diciamo al primo incontro, e lo trovi scritto nell'incarico, prima di cominciare. <span class="dc">provvigione: percentuale o come si calcola</span></p></details>
-    <details><summary>Per il controllo devo vendere con voi?</summary><p>No. La scheda è tua: la puoi portare a un'altra agenzia o al tuo notaio. <span class="dc">da confermare con le regole dello studio</span></p></details>
+<section class="sez hs" id="fatti"><div class="dentro">
+  <p class="tv" data-entra><span class="tv-n">Tav. 05</span><span class="tv-t">Lo dicono i fatti</span></p>
+  <div class="fatti-a">
+    <h2 class="tit6 hs-h" data-righe>Lo dicono i fatti, non noi.</h2>
+    <p class="voto" data-entra><span class="v-n"><span class="dc">voto</span></span><span class="v-d">su 5 su Google, da <span class="dc">quante</span> recensioni</span></p>
   </div>
+  <article class="caso" data-entra>
+    <div class="confronto" data-confronto>
+      <div class="cf cf-a"><span class="cf-e">Prima</span><span class="cf-p">foto vera di prima, con il permesso del proprietario</span></div>
+      <div class="cf cf-b"><span class="cf-e">Dopo</span><span class="cf-p">foto vera di dopo</span></div>
+      <span class="cf-m" aria-hidden="true"><span></span></span>
+      <input type="range" min="0" max="100" value="50" aria-label="Sposta per confrontare prima e dopo">
+    </div>
+    <div class="caso-t">
+      <p class="et">Un caso vero</p>
+      <h3 class="tit4">La veranda che non c'era sulle carte</h3>
+      <dl>
+        <div><dt>Il problema</dt><dd><span class="dc">cosa c'era che non andava</span></dd></div>
+        <div><dt>Cosa abbiamo fatto</dt><dd><span class="dc">la pratica, i tempi</span></dd></div>
+        <div><dt>Com'è finita</dt><dd><span class="dc">il rogito, con le carte a posto</span></dd></div>
+      </dl>
+      <p class="nota-p"><span class="dc">storia vera, con il permesso del cliente</span></p>
+    </div>
+  </article>
+  <h3 class="tit4 voci-h" data-entra>Le ultime recensioni</h3>
+  <div class="scorre voci-s" data-scorre data-entra data-pc="scorre"><div class="sc-t" role="region" aria-label="Recensioni da Google" tabindex="0"><ul><li><figure class="voce-g"><span class="stelle" aria-hidden="true">★★★★★</span><blockquote><span class="dc">testo vero della recensione, da Google</span></blockquote><figcaption><span class="dc">nome come appare</span> · <span class="dc">data</span></figcaption></figure></li><li><figure class="voce-g"><span class="stelle" aria-hidden="true">★★★★★</span><blockquote><span class="dc">testo vero della recensione, da Google</span></blockquote><figcaption><span class="dc">nome come appare</span> · <span class="dc">data</span></figcaption></figure></li><li><figure class="voce-g"><span class="stelle" aria-hidden="true">★★★★★</span><blockquote><span class="dc">testo vero della recensione, da Google</span></blockquote><figcaption><span class="dc">nome come appare</span> · <span class="dc">data</span></figcaption></figure></li><li><figure class="voce-g"><span class="stelle" aria-hidden="true">★★★★★</span><blockquote><span class="dc">testo vero della recensione, da Google</span></blockquote><figcaption><span class="dc">nome come appare</span> · <span class="dc">data</span></figcaption></figure></li></ul></div><div class="sc-c"><button type="button" class="sc-b" data-dir="-1" aria-label="Indietro"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><span class="sc-n" aria-hidden="true"><b>1</b> / <span>4</span></span><span class="sc-l" aria-hidden="true"><i></i></span><button type="button" class="sc-b" data-dir="1" aria-label="Avanti"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div></div>
+  <p class="hs-sotto" data-entra><a class="btn-l" href="#contatti">Leggi tutte le recensioni su Google <svg class="fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a> <span class="dc">link alla scheda Google</span></p>
 </div></section>
-<section class="sez scuro chiusura" id="contatti"><div class="dentro">
-  <p class="et">Contatti</p>
-  <h2 class="tit6" style="margin-top:.7rem">Dicci cosa devi fare con la casa.</h2>
-  <p class="intro" style="margin-top:.9rem">Al resto pensiamo dopo, insieme.</p>
-  <div class="azioni">
+
+<section class="sez chiaro hs" id="chi"><div class="dentro">
+  <p class="tv" data-entra><span class="tv-n">Tav. 06</span><span class="tv-t">Chi c'è</span></p>
+  <h2 class="tit6 hs-h" data-righe>Persone con un nome, a Lamporecchio.</h2>
+  <div class="scorre pers-s" data-scorre data-entra data-pc="griglia"><div class="sc-t" role="region" aria-label="Le persone dello studio" tabindex="0"><ul><li><figure class="pers"><span class="pf">foto vera, con consenso</span><figcaption><span class="ru">Geometra</span><span class="nm"><span class="dc">nome</span></span><span class="cs">Iscritto all'Albo <span class="dc">numero</span>. Firma i progetti, le pratiche e la scheda di controllo.</span></figcaption></figure></li>
+<li><figure class="pers"><span class="pf">foto vera, con consenso</span><figcaption><span class="ru">Agente immobiliare</span><span class="nm"><span class="dc">nome</span></span><span class="cs"><span class="dc">iscrizione</span> Ti segue se vendi, compri o affitti.</span></figcaption></figure></li>
+<li><figure class="pers"><span class="pf">foto vera, con consenso</span><figcaption><span class="ru">Il fondatore</span><span class="nm">Dal 1985</span><span class="cs">Ha aperto lo studio di geometri a Lamporecchio.</span></figcaption></figure></li></ul></div><div class="sc-c"><button type="button" class="sc-b" data-dir="-1" aria-label="Indietro"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><span class="sc-n" aria-hidden="true"><b>1</b> / <span>3</span></span><span class="sc-l" aria-hidden="true"><i></i></span><button type="button" class="sc-b" data-dir="1" aria-label="Avanti"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div></div>
+  <ol class="anni" data-entra>
+    <li><b>1985</b><span>Apre lo studio di geometri a Lamporecchio.</span></li>
+    <li><b><span class="dc">anno</span></b><span>Apre l'agenzia immobiliare.</span></li>
+    <li><b>Oggi</b><span>Il geometra e l'agenzia lavorano insieme.</span></li>
+  </ol>
+  <p class="hs-sotto" data-entra><a class="btn-t" href="studio.html">La storia dello studio</a></p>
+</div></section>
+
+<section class="rete-n scuro" id="rete" aria-labelledby="rete-t">
+  <div class="dentro"><p class="tit5" id="rete-t" data-entra>Per il resto ti presentiamo noi chi lo fa.</p></div>
+  <div class="nastro" data-nastro><div class="ns-in"><span>Notaio</span><i aria-hidden="true"></i><span>Mediatore creditizio</span><i aria-hidden="true"></i><span>Perito</span><i aria-hidden="true"></i><span>Impresa edile</span><i aria-hidden="true"></i><span>Ingegnere</span><i aria-hidden="true"></i><span>Impiantista</span><i aria-hidden="true"></i><span>Architetto</span><i aria-hidden="true"></i><span aria-hidden="true">Notaio</span><i aria-hidden="true"></i><span aria-hidden="true">Mediatore creditizio</span><i aria-hidden="true"></i><span aria-hidden="true">Perito</span><i aria-hidden="true"></i><span aria-hidden="true">Impresa edile</span><i aria-hidden="true"></i><span aria-hidden="true">Ingegnere</span><i aria-hidden="true"></i><span aria-hidden="true">Impiantista</span><i aria-hidden="true"></i><span aria-hidden="true">Architetto</span><i aria-hidden="true"></i></div></div>
+  <div class="dentro"><p class="nota-p"><span class="dc">nomi dei partner</span></p></div>
+</section>
+
+<section class="sez hs" id="case"><div class="dentro">
+  <p class="tv" data-entra><span class="tv-n">Tav. 07</span><span class="tv-t">Case dell'agenzia</span></p>
+  <h2 class="tit6 hs-h" data-righe>Sai cosa compri, prima di vederla.</h2>
+  <p class="intro" data-entra>Le case con il bollino hanno la scheda di controllo del geometra. <span class="dc">primi annunci veri</span></p>
+  <div class="scorre case-s" data-scorre data-entra data-pc="griglia"><div class="sc-t" role="region" aria-label="Case in vendita e in affitto" tabindex="0"><ul><li class="casa"><div class="foto"><span class="es">Esempio · non in vendita</span>Qui la foto vera della casa</div><div class="dati"><span class="pr">189.000 € <span class="mqp">1.454 €/m²</span></span><span class="tp">Terratetto o villetta a schiera · Lamporecchio</span><span class="nn">130 m² · 4 locali · 2 bagni</span><span class="nn"><span class="dc">classe energetica e indici APE</span></span><span class="bollino"><span class="segno"></span>Con la scheda di controllo</span></div></li><li class="casa"><div class="foto"><span class="es">Esempio · non in vendita</span>Qui la foto vera della casa</div><div class="dati"><span class="pr">155.000 € <span class="mqp">1.632 €/m²</span></span><span class="tp">Appartamento · Lamporecchio</span><span class="nn">95 m² · 4 locali · 1 bagno</span><span class="nn"><span class="dc">classe energetica e indici APE</span></span><span class="bollino"><span class="segno"></span>Con la scheda di controllo</span></div></li><li class="casa"><div class="foto"><span class="es">Esempio · non in vendita</span>Qui la foto vera della casa</div><div class="dati"><span class="pr">650 € al mese</span><span class="tp">Appartamento · Lamporecchio</span><span class="nn">80 m² · 3 locali · 1 bagno</span><span class="nn"><span class="dc">classe energetica e indici APE</span></span><span class="bollino"><span class="segno"></span>Con la scheda di controllo</span></div></li></ul></div><div class="sc-c"><button type="button" class="sc-b" data-dir="-1" aria-label="Indietro"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><span class="sc-n" aria-hidden="true"><b>1</b> / <span>3</span></span><span class="sc-l" aria-hidden="true"><i></i></span><button type="button" class="sc-b" data-dir="1" aria-label="Avanti"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div></div>
+  <p class="hs-sotto" data-entra><a class="btn-l" href="immobili.html?scheda=1">Vedi solo le case con la scheda <svg class="fr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a> <a class="btn-t" href="#contatti">Non la trovi? Te la cerchiamo noi</a></p>
+</div></section>
+
+<section class="sez chiaro hs" id="domande"><div class="dentro dom-g">
+  <div>
+    <p class="tv" data-entra><span class="tv-n">Tav. 08</span><span class="tv-t">Domande</span></p>
+    <h2 class="tit6 hs-h" data-righe>Le domande che ci fanno tutti.</h2>
+    <p class="intro" data-entra>Se la tua non c'è, chiedicela. <a class="btn-t" href="#contatti">Scrivici</a></p>
+  </div>
+  <div class="dom-l"><details name="domande" data-entra style="--i:0"><summary><span class="dq-n">01</span><span class="dq-t">Quanto costa? È un prezzo giusto?</span><span class="dq-s" aria-hidden="true"></span></summary><div class="dq-r"><p>Il prezzo te lo diciamo prima, per scritto. Il controllo ha il suo prezzo, staccato dalla vendita. Le sanzioni del Comune, se ci sono, non le decidiamo noi: te le scriviamo a parte. <span class="dc">prezzo del controllo, o come si calcola</span></p></div></details><details name="domande" data-entra style="--i:1"><summary><span class="dq-n">02</span><span class="dq-t">Ho il rogito tra un mese: faccio in tempo?</span><span class="dq-s" aria-hidden="true"></span></summary><div class="dq-r"><p>Dipende da cosa manca e da chi deve rispondere, il Catasto o il Comune. Chiamaci subito: dopo aver visto le carte ti diciamo se i tempi bastano. <span class="dc">tempi di solito: aggiornamento al Catasto, pratica in Comune</span></p></div></details><details name="domande" data-entra style="--i:2"><summary><span class="dq-n">03</span><span class="dq-t">Catasto o Comune: cosa devo sistemare?</span><span class="dq-s" aria-hidden="true"></span></summary><div class="dq-r"><p>Sono due cose diverse. Il Catasto descrive com'è fatta la casa. Il Comune dice se quello che c'è è permesso. A volte va sistemato uno, a volte tutti e due: te lo diciamo dopo aver visto le carte.</p></div></details><details name="domande" data-entra style="--i:3"><summary><span class="dq-n">04</span><span class="dq-t">Quanto prende l'agenzia? Per quanto tempo mi lego?</span><span class="dq-s" aria-hidden="true"></span></summary><div class="dq-r"><p>Lo trovi scritto nell'incarico, prima di firmare: quanto prende l'agenzia e per quanto tempo vale. <span class="dc">provvigione e durata dell'incarico</span></p></div></details><details name="domande" data-entra style="--i:4"><summary><span class="dq-n">05</span><span class="dq-t">Chi controlla la casa è lo stesso che la vende?</span><span class="dq-s" aria-hidden="true"></span></summary><div class="dq-r"><p>No. La scheda la firma il geometra dello studio, iscritto all'Albo. E la scheda è tua: la puoi portare a un'altra agenzia o al notaio. <span class="dc">da confermare con le regole dello studio</span></p></div></details><details name="domande" data-entra style="--i:5"><summary><span class="dq-n">06</span><span class="dq-t">In quanto tempo si vende una casa?</span><span class="dq-s" aria-hidden="true"></span></summary><div class="dq-r"><p>In Italia, per le case vendute tramite agenzia, in media 5,5 mesi, con uno sconto del 7,7% sul prezzo chiesto. Sono medie nazionali del terzo trimestre 2026: a Lamporecchio può essere diverso. <a href="https://www.bancaditalia.it/pubblicazioni/sondaggio-abitazioni/2026-sondaggio-abitazioni/03/statistiche_SAB_20261118.pdf">Fonte: Banca d'Italia, sondaggio sulle abitazioni</a> <span class="dc">i tempi della vostra agenzia, se li avete</span></p></div></details></div>
+</div></section>
+<section class="sez scuro chiusura hs" id="contatti"><div class="dentro">
+  <p class="tv" data-entra><span class="tv-n">Tav. 09</span><span class="tv-t">Un passo solo</span></p>
+  <h2 class="tit6 hs-h" data-righe>Raccontaci la tua casa. Ti diciamo cosa serve.</h2>
+  <div class="azioni" data-entra>
     <a class="btn" href="#contatti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" stroke-linejoin="round"/></svg><span data-chiama>Chiama lo studio</span></a>
-    <a class="btn-l" href="#contatti">Scrivi su WhatsApp</a>
+    <a class="btn-l" href="#contatti"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6Z"/><path d="M9 10.5c.5 2 2 3.6 4.3 4.2"/></svg>Scrivi su WhatsApp</a>
   </div>
-  <p class="sotto-btn" style="color:var(--grigio)"><span class="dc">un numero o due? agenzia e studio</span></p>
-  <div class="dopo"><h3>Cosa succede dopo</h3><ul>
-    <li>Ti risponde una persona. <span class="dc">orari · entro quanto</span></li>
-    <li>Ti dice cosa serve per cominciare, e cosa no.</li>
-    <li>Se vuoi, fissate il sopralluogo. Niente impegni prima.</li></ul></div>
-</div></section>
+  <p class="sotto-btn" style="color:var(--grigio)"><span class="dc">numero di telefono e WhatsApp</span></p>
+  <ol class="dopo-h">
+    <li data-entra><span class="dh-n">1</span><span>Ti risponde una persona, entro <span class="dc">quanto?</span></span></li>
+    <li data-entra style="--i:1"><span class="dh-n">2</span><span>Ti dice cosa serve per cominciare, e cosa no.</span></li>
+    <li data-entra style="--i:2"><span class="dh-n">3</span><span>Nessun impegno prima del preventivo scritto.</span></li>
+  </ol>
+  <p class="lista-c" data-entra>Non sei ancora pronto? <a href="#contatti">La lista delle carte per vendere casa</a>: da stampare, gratis, senza lasciare l'email. <span class="dc">la lista: la prepariamo insieme</span></p>
+</div>
+<p class="firma-f" aria-hidden="true" data-entra><span>Studio</span> <span>Desideri</span></p>
+</section>
 <footer class="pie"><div class="dentro"><span>Studio Desideri · Lamporecchio (PT) <span class="dc">indirizzo, partita IVA, Albo, iscrizione REA dell'agenzia</span></span><span>Privacy · Cookie</span></div></footer>
 </main>
 <div class="barra" role="region" aria-label="Scorciatoie">
@@ -258,5 +314,6 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(c&&c.saveData)&&!/
 </div>
 <script src="case-esempio.js"></script>
 <script src="sito.js"></script>
+<script src="home.js"></script>
 </body>
 </html>
