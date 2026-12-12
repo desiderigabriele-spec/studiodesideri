@@ -418,3 +418,45 @@ details[open] .dq-s::after{transform:rotate(0)}
 .ponte-p{margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--riga);display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;justify-content:space-between}
 .ponte-p p{font:500 var(--t4)/1.25 var(--titoli)}
 @media (prefers-reduced-motion:reduce){ .pt-r.cambia>*{animation:none} }
+
+/* ================= 12 dicembre, sera: la scelta giusta del cliente per la home (B3 e A2) ================= */
+/* Tav. 02 · una storia in quattro quadri */
+.quadri{display:grid;gap:.75rem;margin-top:2rem}
+@media (min-width:56rem){ .quadri{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:2.5rem} }
+.qd{display:grid;grid-template-columns:6.5rem 1fr;align-items:stretch;border:1px solid var(--riga);background:var(--blu)}
+.qd .disegno{width:100%;height:100%;min-height:5.5rem;padding:.6rem;color:var(--grigio);border-right:1px solid var(--riga)}
+.qd .disegno .ac{stroke:var(--cotto)}
+.qd p{padding:.9rem 1rem;line-height:1.45;color:var(--crema);align-self:center}
+.qd-m{display:block;margin-bottom:.25rem;font:600 var(--t1)/1.3 var(--testo);letter-spacing:.12em;text-transform:uppercase;color:var(--cotto)}
+@media (min-width:56rem){
+  .qd{grid-template-columns:1fr}
+  .qd .disegno{height:9rem;border-right:0;border-bottom:1px solid var(--riga)}
+  .qd p{align-self:start;padding:1.1rem 1.2rem 1.3rem}
+}
+.qd-noi{position:relative;display:grid;grid-template-columns:4.5rem 1fr;gap:1rem;align-items:start;margin-top:2rem;padding:1.6rem 1.25rem 1.3rem;background:var(--crema);color:var(--notte);box-shadow:8px 8px 0 var(--mattone)}
+.qd-noi .disegno{width:4.5rem;height:auto;color:var(--mattone);stroke-width:3}
+.qd-noi .qd-m{color:var(--mattone)}
+.qd-t{font:500 var(--t4)/1.2 var(--titoli)}
+.qd-noi ul{display:grid;gap:.55rem;margin-top:.9rem}
+.qd-noi li{display:flex;gap:.6rem;align-items:flex-start;line-height:1.45}
+.qd-noi .sp{flex:none;width:1.25rem;height:1.25rem;margin-top:.12rem;stroke-width:2.4;color:var(--mattone)}
+@media (min-width:56rem){ .qd-noi{grid-template-columns:7rem 1fr;gap:2rem;padding:2.2rem 2.5rem;margin-top:2.5rem} .qd-noi .disegno{width:7rem} .qd-noi ul{grid-template-columns:1fr 1fr;column-gap:2rem} }
+@media (max-width:47.99rem){ .qd-noi{grid-template-columns:1fr;gap:.25rem} .qd-noi .disegno{width:3rem} }
+.moto .qd-noi{transform:translateY(1.5rem) scale(.97)}
+.moto .qd-noi.visto{transform:none}
+/* La rete · il percorso */
+.pc-t{display:flex;flex-wrap:wrap;gap:.5rem}
+.pc-t button{min-height:48px;padding:0 1.2rem;border:1px solid var(--grigio);border-radius:24px;font-weight:600;color:var(--crema);transition:background .25s,color .25s,border-color .25s}
+.pc-t button[aria-selected="true"]{background:var(--crema);color:var(--notte);border-color:var(--crema)}
+@media (hover:hover){ .pc-t button:hover{border-color:var(--crema)} }
+.strada{margin:1.75rem 0 0 .6rem;border-left:2px solid var(--cotto)}
+.strada li{position:relative;padding:0 0 1.35rem 1.6rem}
+.strada li:last-child{padding-bottom:.2rem}
+.strada li::before{content:"";position:absolute;left:-.55rem;top:.3rem;width:1rem;height:1rem;border-radius:50%;background:var(--notte);border:2px solid var(--cotto);box-sizing:border-box}
+.strada li.noi::before{background:var(--cotto)}
+.strada b{display:block;font:500 var(--t4)/1.2 var(--titoli);color:var(--crema)}
+.strada span{display:block;margin-top:.2rem;color:var(--grigio)}
+.strada li.noi b{color:#fff}
+.pc-n{margin-top:1rem;font-size:var(--t1);color:var(--grigio)}
+.moto .pc-p:not([hidden]) .strada li{animation:pc-entra .5s var(--ease) both;animation-delay:calc(var(--k,0) * 90ms)}
+@keyframes pc-entra{from{opacity:0;transform:translateX(-1rem)}}

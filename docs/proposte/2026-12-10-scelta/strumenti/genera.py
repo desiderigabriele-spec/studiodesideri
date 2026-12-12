@@ -277,7 +277,7 @@ CHI = '''<ul class="chi">
 # Sul telefono girato (orizzontale) si usa la foto orizzontale: quella verticale mostrerebbe solo pavimento e divano.
 # ------------------------------------------------------------ le 9 sezioni della home (12 dicembre 2026)
 # Dalla proposta 2026-12-12-home-che-convince («Vai», scelta del cliente). Rete, Tav. 02 e Tav. 04 rifatte il 12 dicembre
-# dalla proposta 2026-12-12-rete-carte-impegni (scelte: A1, B2 con il vantaggio più evidente, C1 = Tav. 04 tolta). Ogni sezione è una «tavola» numerata del
+# dalla proposta 2026-12-12-rete-carte-impegni (scelte: A2 il percorso, B3 la storia in quattro quadri, C1 = Tav. 04 tolta). Ogni sezione è una «tavola» numerata del
 # progetto, come i fogli di un geometra: Tav. 01 … Tav. 09. I dati che mancano sono in giallo (DA-CONFERMARE 117-125).
 # Movimento e scorrimento di lato: home.css e home.js (solo nella home).
 
@@ -334,59 +334,45 @@ TRATTO = svg('<path d="M6 12h12"/>', 'sp', '0 0 24 24')
 RASS = ('<p class="rass" data-entra>' + ''.join(f'<span>{SPUNTA}{x}</span>' for x in
         ('Preventivo scritto, prima', 'Nessun impegno', 'La scheda è tua')) + '</p>')
 
-# Tav. 02: la prova in 30 secondi (proposta B2, con il vantaggio di venire da noi ben visibile)
-PROVA = [
-    ('Avete chiuso un balcone o una terrazza?', '<path d="M6 40h36M10 40V16h18v24"/><path d="M28 22h12v18H28M34 22v18"/>'),
-    ('Una soffitta, una cantina o un garage sono diventati stanze?', '<path d="M6 40h36M10 40V22L24 10l14 12v18"/><path d="M18 22h12v8H18z"/>'),
-    ('Avete spostato o tolto dei muri?', '<rect x="6" y="10" width="36" height="30"/><path d="M20 10v30" stroke-dasharray="3 3"/><path d="M28 10v30"/>'),
-    ('Avete fatto lavori senza una pratica in Comune?', '<rect x="12" y="6" width="24" height="34"/><path d="M17 14h14M17 20h14M17 26h8"/><path d="M30 30l4 4 7-9"/>'),
-]
-PROVA_LI = ''.join(
-    f'<li class="pv" data-entra style="--i:{i}">{svg(d, "disegno pv-d")}<p class="pv-q" id="pv{i}">{q}</p>'
-    f'<div class="pv-r" role="group" aria-labelledby="pv{i}">'
-    + ''.join(f'<button type="button" aria-pressed="false" data-v="{v}">{n}</button>' for v, n in (('s', 'Sì'), ('n', 'No'), ('?', 'Non so')))
-    + '</div></li>' for i, (q, d) in enumerate(PROVA))
-CROCE = svg('<path d="M7 7l10 10M17 7 7 17"/>', 'sp', '0 0 24 24')
-PRIMA = ['Il rogito può slittare finché non è sistemato.', 'Chi compra aspetta, e può ripensarci.', 'Sistemi di corsa, con meno tempo per scegliere.']
 DOPO = ['Lo sai prima dell\'annuncio, con il tempo di decidere.', 'Ti scriviamo cosa serve, quanto tempo, quanto costa.',
         'Vendi con la scheda di controllo da mostrare a chi compra.', 'Geometra e agenzia nello stesso studio: non devi mettere d\'accordo nessuno.']
-VS = (f'<div class="vs"><div class="vs-a" data-entra><p class="vs-t">Se lo scopri al rogito</p><ul>'
-      + ''.join(f'<li>{CROCE}<span>{x}</span></li>' for x in PRIMA)
-      + f'</ul></div><div class="vs-b" data-entra style="--i:1"><p class="vs-e">Il nostro vantaggio</p><p class="vs-t">Se lo scopri con noi, prima</p><ul>'
-      + ''.join(f'<li>{SPUNTA}<span>{x}</span></li>' for x in DOPO) + '</ul></div></div>')
+# Tav. 02, scelta del cliente dopo la proposta 2026-12-12-rete-carte-impegni: B3 «Una storia in quattro quadri»,
+# con l'ultimo quadro («con noi») ben in evidenza. Storia d'esempio, finché lo studio non ne dà una vera con il permesso.
+QUADRI = [
+    ('1 · Marzo', 'Anna trova chi compra la sua casa. Firmano la proposta.',
+     '<path d="M20 64V36l22-16 22 16v28z"/><path class="ac" d="M66 26h22v14H66zM70 40v24"/>'),
+    ('2 · Aprile', 'Per il rogito si guarda la documentazione: la veranda nei documenti non c\'è.',
+     '<rect x="26" y="14" width="40" height="52"/><path d="M34 26h24M34 34h24M34 42h14"/><circle class="ac" cx="56" cy="52" r="12"/>'),
+    ('3 · Giugno', 'Prima va sistemata. Il rogito slitta, chi compra aspetta.',
+     '<rect x="22" y="18" width="52" height="46"/><path d="M22 30h52M34 12v10M62 12v10"/><path class="ac" d="M36 46h22m-6-6 6 6-6 6"/>'),
+]
+QUADRI_LI = ''.join(f'<li class="qd" data-entra style="--i:{i}">{svg(d, "disegno", "0 0 96 80")}<p><span class="qd-m">{m}</span>{t}</p></li>'
+                    for i, (m, t, d) in enumerate(QUADRI))
+CON_NOI = ('<div class="qd-noi" data-entra><span class="vs-e">Il nostro vantaggio</span>'
+           + svg('<path d="M28 42l12 12 26-28"/>', 'disegno', '0 0 96 80')
+           + '<div><p class="qd-m">Con noi · Febbraio</p><p class="qd-t">La documentazione si guarda prima dell\'annuncio.</p><ul>'
+           + ''.join(f'<li>{SPUNTA}<span>{t}</span></li>' for t in DOPO) + '</ul></div></div>')
 
-# La rete: una casa, tante mani (proposta A1). Ogni numero è un pulsante; sotto, chi è e quando ti serve.
-MANI = [
-    ('1', 'Ingegnere', 'Muri portanti, solai, sicurezza sismica.', 'apri un muro portante, alzi un piano, fai un ampliamento.', 50, 27),
-    ('2', 'Impiantista', 'Luce, acqua, gas, riscaldamento.', 'rifai gli impianti o ti servono le certificazioni.', 30, 71),
-    ('3', 'Impresa edile', 'Fa i lavori in cantiere.', 'hai il progetto e i permessi, e si comincia.', 87.5, 40),
-    ('4', 'Notaio', 'Fa l\'atto: le chiavi passano di mano.', 'compri o vendi. Lo scegli tu; se non ne hai uno, te lo presentiamo.', 67, 77),
-    ('5', 'Perito', 'Stima quanto vale la casa per la banca.', 'compri con il mutuo.', 33.5, 42),
-    ('6', 'Mediatore creditizio', 'Ti aiuta a trovare il mutuo.', 'compri e chiedi un prestito alla banca.', 10.5, 76),
-    ('G', 'Noi, il geometra', 'La documentazione, il progetto, le pratiche. E chi chiamare, e quando.', 'sempre: siamo il primo passo.', 65, 52),
+# La rete, scelta del cliente: A2 «Il percorso». Tre bottoni, una linea di tappe per ognuno; i pallini pieni siamo noi.
+PERCORSI = [
+    ('Compro', [('noi', 'Noi: la documentazione della casa', 'Prima di firmare la proposta.'),
+                ('', 'Mediatore creditizio', 'Ti aiuta a trovare il mutuo.'),
+                ('', 'Perito della banca', 'Stima la casa per il mutuo.'),
+                ('', 'Notaio', 'Il rogito. Lo scegli tu; se non ne hai uno, te lo presentiamo.')]),
+    ('Vendo', [('noi', 'Noi: la documentazione e il prezzo', 'Prima dell\'annuncio.'),
+               ('noi', 'Noi: l\'agenzia', 'Annuncio, visite, proposta.'),
+               ('', 'Notaio', 'Il rogito.')]),
+    ('Ristrutturo', [('noi', 'Noi: progetto e pratiche', 'In Comune e al Catasto.'),
+                     ('', 'Ingegnere', 'Se si toccano muri portanti o solai.'),
+                     ('', 'Impresa e impiantista', 'Fanno i lavori.'),
+                     ('noi', 'Noi: fine lavori', 'Catasto aggiornato, documentazione a posto.')]),
 ]
-CASA_MANI = svg('<path d="M10 176H290"/><path d="M60 176v10h180v-10" stroke-dasharray="4 3"/><path d="M60 176V86M240 176V86M45 94 150 28l105 66"/>'
-                '<path d="M60 130h180M150 130v46"/><rect x="84" y="96" width="34" height="22"/><path d="M188 176v-30h26v30"/>'
-                '<path class="ac" d="M76 176v-34h62"/><path d="M252 176V62M272 176V62M252 98h20M252 138h20"/><path class="ac" d="M24 152h16M32 144v16"/>',
-                'disegno mani-svg', '0 0 300 200')
-PUNTI = ''.join(f'<button type="button" class="mp{" g" if k == "G" else ""}" style="left:{x}%;top:{y}%" aria-pressed="{"true" if i == 0 else "false"}" '
-                f'aria-label="{n}" data-i="{i}"><span>{k}</span></button>' for i, (k, n, d, q, x, y) in enumerate(MANI))
-NOMI = ''.join(f'<li><button type="button" aria-pressed="{"true" if i == 0 else "false"}" data-i="{i}"><b>{k}</b> {n}</button></li>' for i, (k, n, d, q, x, y) in enumerate(MANI))
-DATI_MANI = '|'.join('~'.join((n, d, q)) for (k, n, d, q, x, y) in MANI)
+TAB_P = ''.join(f'<button type="button" role="tab" id="pt-{i}" aria-controls="pp-{i}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}">{n}</button>'
+                for i, (n, _) in enumerate(PERCORSI))
+PANNELLI_P = ''.join(f'<div class="pc-p" role="tabpanel" id="pp-{i}" aria-labelledby="pt-{i}"{"" if i == 0 else " hidden"}><ol class="strada">'
+                     + ''.join(f'<li class="{c}" style="--k:{j}"><b>{t}</b><span>{d}</span></li>' for j, (c, t, d) in enumerate(tappe))
+                     + '</ol></div>' for i, (n, tappe) in enumerate(PERCORSI))
 
-IMPEGNI = [
-    'La scheda di controllo è tua. La puoi portare a un\'altra agenzia o al notaio.',
-    'Il controllo ha il suo prezzo, staccato dalla vendita.',
-    'Il preventivo è scritto, prima di cominciare. Le sanzioni del Comune, se ci sono, te le scriviamo a parte.',
-    'Nessun lavoro parte senza la tua firma.',
-    'Ti aggiorniamo <span class="dc">ogni quanto?</span>',
-]
-NO = [
-    'Non diciamo «è tutto in regola». Scriviamo cosa abbiamo controllato e cosa no.',
-    'Chi controlla la casa non è chi la vende.',
-]
-PATTO_LI = (''.join(f'<li class="si" data-entra style="--i:{i}">{SPUNTA}<span>{t}</span></li>' for i, t in enumerate(IMPEGNI))
-            + ''.join(f'<li class="no" data-entra style="--i:{i + len(IMPEGNI)}">{TRATTO}<span>{t}</span></li>' for i, t in enumerate(NO)))
 
 VOCI_G = ''.join(f'<li><figure class="voce-g"><span class="stelle" aria-hidden="true">★★★★★</span>'
                  f'<blockquote><span class="dc">testo vero della recensione, da Google</span></blockquote>'
@@ -396,9 +382,6 @@ VOCI_G = ''.join(f'<li><figure class="voce-g"><span class="stelle" aria-hidden="
 PERSONE = '''<li><figure class="pers"><span class="pf">foto vera, con consenso</span><figcaption><span class="ru">Geometra</span><span class="nm"><span class="dc">nome</span></span><span class="cs">Iscritto all'Albo <span class="dc">numero</span>. Firma i progetti, le pratiche e la scheda di controllo.</span></figcaption></figure></li>
 <li><figure class="pers"><span class="pf">foto vera, con consenso</span><figcaption><span class="ru">Agente immobiliare</span><span class="nm"><span class="dc">nome</span></span><span class="cs"><span class="dc">iscrizione</span> Ti segue se vendi, compri o affitti.</span></figcaption></figure></li>
 <li><figure class="pers"><span class="pf">foto vera, con consenso</span><figcaption><span class="ru">Il fondatore</span><span class="nm">Dal 1985</span><span class="cs">Ha aperto lo studio di geometri a Lamporecchio.</span></figcaption></figure></li>'''
-
-MESTIERI = ['Notaio', 'Mediatore creditizio', 'Perito', 'Impresa edile', 'Ingegnere', 'Impiantista', 'Architetto']
-NASTRO = ''.join(f'<span>{m}</span><i aria-hidden="true"></i>' for m in MESTIERI)
 
 CASE_S = VETRINA
 
@@ -433,21 +416,14 @@ SEZIONI_HOME = f'''
 
 <section class="sez scuro hs" id="documentazione"><div class="dentro">
   {tav(2, 'La documentazione e la casa')}
-  <h2 class="tit6 hs-h" data-righe>La tua casa è uguale ai suoi documenti?</h2>
-  <p class="intro" data-entra>Al rogito la casa deve corrispondere ai documenti del Catasto. Dopo anni di lavori, a volte non è così. Fai la prova: quattro domande, trenta secondi.</p>
-  <div class="doc-g">
-    <div class="prova" data-prova>
-      <ol>{PROVA_LI}</ol>
-      <div class="ris" data-ris aria-live="polite"><p class="ris-t">Rispondi alle domande.</p><p class="ris-d">Le risposte restano sul tuo telefono: non le salviamo. È solo un aiuto a capire, non un controllo.</p></div>
-    </div>
-    <div class="plus">
-      <h3 class="tit4" data-entra>Quando lo scopri fa tutta la differenza.</h3>
-      {VS}
-      <p class="fonte-n" data-entra>Il Notariato consiglia di controllarlo già prima del compromesso. <a href="https://www.notariato.it/wp-content/uploads/Garanzia_Preliminare_Guida_Notariato_QR_agg_marzo2023.pdf">Fonte: guida del Notariato sul preliminare</a></p>
-      <p data-entra style="margin-top:1.25rem"><a class="btn" href="#contatti">Fai controllare la documentazione</a></p>
-      {RASS}
-    </div>
-  </div>
+  <h2 class="tit6 hs-h" data-righe>Una storia che capita.</h2>
+  <p class="intro" data-entra>Al rogito la casa deve corrispondere ai documenti del Catasto. Dopo anni di lavori, a volte non è così. Quando lo scopri fa tutta la differenza.</p>
+  <ol class="quadri">{QUADRI_LI}</ol>
+  {CON_NOI}
+  <p class="nota-p" data-entra>Storia d'esempio. <span class="dc">o una storia vera dello studio, con il permesso</span></p>
+  <p class="fonte-n" data-entra>Il Notariato consiglia di controllarlo già prima del compromesso. <a href="https://www.notariato.it/wp-content/uploads/Garanzia_Preliminare_Guida_Notariato_QR_agg_marzo2023.pdf">Fonte: guida del Notariato sul preliminare</a></p>
+  <p data-entra style="margin-top:1.25rem"><a class="btn" href="#contatti">Fai controllare la documentazione</a></p>
+  {RASS}
 </div></section>
 
 <section class="sez chiaro hs" id="come"><div class="dentro">
@@ -501,14 +477,14 @@ SEZIONI_HOME = f'''
 <section class="sez scuro hs" id="rete"><div class="dentro rete-g">
   <div>
     {tav(6, 'La rete')}
-    <h2 class="tit6 hs-h" data-righe>Una casa, tante mani. Le teniamo insieme noi.</h2>
-    <p class="intro" data-entra>Per quello che non facciamo noi, ti presentiamo chi lo fa. Tocca un numero: vedi chi è e quando ti serve.</p>
+    <h2 class="tit6 hs-h" data-righe>Chi incontri, passo dopo passo.</h2>
+    <p class="intro" data-entra>Scegli cosa devi fare: vedi chi ti serve e quando. Noi ci siamo all'inizio e alla fine; per il resto ti presentiamo chi lo fa.</p>
     <p class="nota-p" data-entra>Puoi sempre scegliere altri: è un consiglio, non un obbligo. <span class="dc">nomi dei partner</span> <span class="dc">compensi per le segnalazioni: se ci sono, si scrive qui</span></p>
   </div>
-  <div class="mani" data-mani="{DATI_MANI}" data-entra>
-    <div class="mani-d">{CASA_MANI}{PUNTI}</div>
-    <div class="mani-s" aria-live="polite"><p class="ms-n">{MANI[0][1]}</p><p class="ms-d">{MANI[0][2]}</p><p class="ms-q"><b>Ti serve quando</b> {MANI[0][3]}</p></div>
-    <ul class="mani-l">{NOMI}</ul>
+  <div class="perc" data-percorso data-entra>
+    <div class="pc-t" role="tablist" aria-label="Cosa devi fare">{TAB_P}</div>
+    {PANNELLI_P}
+    <p class="pc-n">I pallini pieni siamo noi.</p>
   </div>
 </div></section>
 
@@ -928,7 +904,7 @@ PRO_P = f'''{testa_pagina('pro', 'Progettazione')}
   <h2 class="tit6 hs-h" data-righe>Un geometra che firma. Una squadra che lavora con lui.</h2>
   {scorre('Le persone dello studio', PERSONE_P, 'pers-s')}
   <p class="intro" data-entra style="margin-top:1.75rem">Parli con una persona sola. Se servono un ingegnere per le strutture, un impiantista o un'impresa, li chiamiamo noi e li teniamo insieme. Puoi sempre scegliere altri: è un consiglio, non un obbligo.</p>
-  <p class="hs-sotto" data-entra><a class="btn-l" href="home.html#rete">Vedi la casa con tutte le mani {I_FRECCIA}</a> <span class="dc">nomi dei partner</span></p>
+  <p class="hs-sotto" data-entra><a class="btn-l" href="home.html#rete">Chi incontri, passo dopo passo {I_FRECCIA}</a> <span class="dc">nomi dei partner</span></p>
 </div></section>
 
 <section class="sez hs" id="domande"><div class="dentro dom-g">

@@ -156,9 +156,9 @@ I riferimenti di legge sono in [ricerca/01-regole.md](ricerca/01-regole.md).
 | 125 | Home, Tav. 02: la frase «spesso si scopre tardi» non c'è più (la Tav. 02 è stata rifatta, scelta B2) | Superata |
 | 126 | Home, movimento: chi ha chiesto al telefono o al computer «meno movimento» vede tutto fermo. Il nastro dei mestieri si muove solo mentre si scorre la pagina, mai da solo | Fatto, da guardare |
 | 127 | Aste giudiziarie: cosa fate per chi compra all'asta (lettura della perizia del tribunale, controllo dei documenti, visita con il custode?) e quanto costa o come si calcola. Oggi c'è una domanda nelle «Domande» della home e una quinta carta in Tav. 01 | Manca |
-| 128 | Home, Tav. 02 «La prova»: le quattro domande (balcone o terrazza chiusi; soffitta, cantina o garage diventati stanze; muri spostati o tolti; lavori senza pratica in Comune) e le tre risposte vanno lette dal geometra. Le risposte restano sul telefono, non vengono salvate | Da confermare |
+| 128 | Home, Tav. 02: la prova a domande è stata tolta (il cliente ha scelto la storia in quattro quadri, B3). La storia di «Anna» è d'esempio e lo dice: meglio una storia vera dello studio, con i nomi cambiati e il permesso del cliente | Manca |
 | 129 | Home, Tav. 02 «Il nostro vantaggio»: le quattro righe «se lo scopri con noi, prima» vanno confermate dallo studio (soprattutto «vendi con la scheda di controllo») | Da confermare |
-| 130 | Home, Tav. 06 «La rete»: nomi dei partner; se ci sono compensi per le segnalazioni, si scrive accanto (oggi c'è un posto giallo). Il notaio lo sceglie il cliente | Manca |
+| 130 | Home, Tav. 06 «La rete» (il percorso: Compro, Vendo, Ristrutturo): confermare l'ordine delle tappe per ognuno; nomi dei partner; se ci sono compensi per le segnalazioni, si scrive accanto. Il notaio lo sceglie il cliente | Manca |
 | 131 | In tutto il sito «le carte» è diventato «la documentazione» / «i documenti». Da rileggere se qualche frase suona strana | Fatto, da guardare |
 | 132 | Le tre promesse vicino ai pulsanti: «Preventivo scritto, prima», «Nessun impegno», «La scheda è tua». Lo studio deve poterle mantenere sempre | Da confermare |
 | 133 | Home, Tav. 03 «Come lavoriamo», passo 3: «Poi ti aggiorniamo»: ogni quanto? | Manca |
