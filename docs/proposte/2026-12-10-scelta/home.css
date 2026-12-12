@@ -478,3 +478,31 @@ details[open] .dq-s::after{transform:rotate(0)}
 .pc-n{margin-top:1rem;font-size:var(--t1);color:var(--grigio)}
 .moto .pc-p:not([hidden]) .strada li{animation:pc-entra .5s var(--ease) both;animation-delay:calc(var(--k,0) * 90ms)}
 @keyframes pc-entra{from{opacity:0;transform:translateX(-1rem)}}
+
+/* Progettazione, scelte del 12 dicembre: 2B domande, 3E due tocchi, 6D prezzi, 10B messaggio */
+.alb{padding:1.25rem;border:1px solid var(--notte);background:#fff}
+.alb-p{font:600 .78rem/1.2 var(--testo);letter-spacing:.12em;text-transform:uppercase;color:var(--mattone)}
+.alb-q{margin-top:.5rem;font:500 var(--t4)/1.2 var(--titoli)}
+.alb-r{display:grid;gap:.5rem;margin-top:1rem}
+.alb-r button{min-height:52px;padding:.7rem 1rem;border:1px solid var(--notte);background:#fff;text-align:left;font-weight:600;line-height:1.3;transition:background .2s,box-shadow .2s}
+@media (hover:hover){ .alb-r button:hover{border-color:var(--mattone);box-shadow:4px 4px 0 var(--mattone)} }
+.alb-r.cambia>*{animation:entra-s .4s var(--ease)}
+.alb .pt-r[hidden],.alb [hidden]{display:none!important}
+.alb-0{margin-top:.75rem;min-height:44px}
+.sc{display:flex;flex-wrap:wrap;gap:.45rem}
+.sc-p{min-height:48px;padding:.55rem .95rem;border:1px solid currentColor;border-radius:24px;font-weight:600;line-height:1.2;text-align:left;transition:background .2s,color .2s}
+.scuro .sc-p{border-color:var(--grigio);color:var(--crema)}
+.sc-p[aria-pressed="true"]{background:var(--notte);color:var(--crema);border-color:var(--notte)}
+.scuro .sc-p[aria-pressed="true"]{background:var(--crema);color:var(--notte);border-color:var(--crema)}
+.tl-k{display:flex;align-items:center;gap:.6rem;margin-top:.6rem;font-weight:600}
+.tl-k span{display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--mattone);color:#fff;font-size:.85rem}
+.tl .sc{margin-bottom:.4rem}
+.pz-r{margin-top:1.25rem}
+.pz-n{margin-top:.4rem;font:500 var(--t4)/1.2 var(--titoli)}
+.pz-a{color:var(--ardesia)}
+.pz-r [hidden]{display:none}
+.msg{margin-top:1.5rem;max-width:40rem}
+.msg .tl-k{margin-top:0;margin-bottom:.6rem}
+.msg-f{margin-top:1.1rem;padding:1rem 1.1rem;background:#E3F4DC;color:#12321F;border-radius:14px 14px 14px 3px;font-size:var(--t3);line-height:1.45;max-width:34rem}
+.msg-f.cambia{animation:entra-s .4s var(--ease)}
+.msg .azioni{margin-top:1.1rem}
