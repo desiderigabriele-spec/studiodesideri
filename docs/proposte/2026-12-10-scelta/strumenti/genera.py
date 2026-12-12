@@ -704,29 +704,29 @@ CARTE_SIT_P = ''.join(
     f'<span class="sit-t">{t}</span><span class="sit-d">«{s}»</span><span class="sit-f">{I_FRECCIA}</span></a></li>'
     for i, (t, s, h, d) in enumerate(SITUAZIONI_P))
 
-# Tav. 02: che pratica serve. Testo e fonte di ogni risposta stanno nel pulsante; il geometra le deve confermare (DA-CONFERMARE 134).
-PRATICHE = [
-    ('Sposto muri interni, rifaccio gli impianti', 'Di solito: CILA.',
-     'È una comunicazione al Comune con l\'asseverazione del tecnico. Si usa per i lavori che non toccano le strutture. Se manca, la sanzione è di 1.000 €.',
-     'DPR 380/2001, art. 6-bis', 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~art6bis'),
-    ('Tocco le strutture: muri portanti, solai, tetto', 'Di solito: SCIA.',
-     'I lavori possono partire il giorno in cui la presenti. Il Comune ha 30 giorni per fermarli, se manca qualcosa.',
-     'Legge 241/1990, art. 19', 'https://www.normattiva.it/atto/caricaDettaglioAtto?atto.articolo.numero=19&atto.codiceRedazionale=090G0294&atto.dataPubblicazioneGazzetta=1990-08-18&tipoDettaglio=vigente'),
-    ('Costruisco nuovo o amplio', 'Di solito: permesso di costruire.',
-     'Il Comune ha 60 giorni per l\'istruttoria e 30 per decidere. Se non risponde vale il silenzio-assenso, ma non dove ci sono vincoli.',
-     'DPR 380/2001, art. 20', 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~art20'),
-    ('Ho lavori già fatti, senza pratica', 'Prima: forse è una tolleranza. Se no, la sanatoria.',
-     'Con la nuova sanatoria il Comune ha 45 giorni per rispondere; se non risponde, la domanda è accolta. Guarda la Tav. 03.',
-     'DPR 380/2001, art. 36-bis', 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~art36bis'),
-    ('Cambia la pianta al Catasto', 'L\'aggiornamento del Catasto (DOCFA).',
-     'Lo prepara un tecnico abilitato, anche un geometra, entro 30 giorni dalla variazione.',
-     'Agenzia delle Entrate, DOCFA', 'https://www.agenziaentrate.gov.it/portale/agenzia/amministrazione-trasparente/servizi-erogati/carta-servizi/i-nostri-servizi/area-servizi-catastali/docfa'),
-]
+# Tav. 02: tre domande, una risposta (scelta 2B del 12 dicembre). Il geometra le deve confermare (DA-CONFERMARE 134).
+# Ogni domanda: testo e risposte (etichetta, dove porta). Le risposte finali iniziano con «=».
+N380 = 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~'
+BRO = 'https://www.brocardi.it/testo-unico-edilizia/parte-i/titolo-ii/'
+ALBERO = {
+    'a': ['I lavori sono già fatti?', [['Sì, sono già fatti', 'b'], ['No, devo farli', 'c']]],
+    'b': ['C\u2019era una pratica per quei lavori?', [['Sì, ma la casa è diversa dai disegni', '=toll'], ['No', '=toll'], ['Non lo so', '=atti']]],
+    'c': ['Aumenti la superficie o il volume?', [['Sì: una stanza, un piano, una veranda', '=perm'], ['No', 'd']]],
+    'd': ['Tocchi muri portanti, solai o il tetto?', [['Sì', '=scia'], ['No', 'e']]],
+    'e': ['Sposti pareti interne, porte o impianti?', [['Sì', '=cila'], ['No: pavimenti, intonaci, sanitari al loro posto', '=lib']]],
+}
+RISPOSTE = {
+    'toll': ['Prima: forse è una tolleranza. Se no, la sanatoria.', 'Le piccole differenze dai disegni possono rientrare nello scarto di legge: guarda la Tav. 03. Se non rientrano, con la sanatoria il Comune ha 45 giorni per rispondere; se non risponde, la domanda è accolta.', 'DPR 380/2001, art. 36-bis', N380 + 'art36bis'],
+    'atti': ['Prima si cercano le pratiche in Comune.', 'Chiediamo noi le pratiche vecchie e le confrontiamo con la casa com\u2019è oggi. Poi sai se serve qualcosa, e cosa.', '', ''],
+    'perm': ['Di solito: permesso di costruire.', 'Il Comune ha 60 giorni per l\u2019istruttoria e 30 per decidere. Se non risponde vale il silenzio-assenso, ma non dove ci sono vincoli.', 'DPR 380/2001, art. 20', N380 + 'art20'],
+    'scia': ['Di solito: SCIA.', 'I lavori possono partire il giorno in cui la presenti; il Comune ha 30 giorni per fermarli se manca qualcosa. Per le strutture serve anche il calcolo di un ingegnere.', 'DPR 380/2001, art. 22; Legge 241/1990, art. 19', BRO + 'capo-iii/art22.html'],
+    'cila': ['Di solito: CILA.', 'Una comunicazione al Comune con l\u2019asseverazione del tecnico, per i lavori che non toccano le strutture. Se manca, la sanzione è di 1.000 €.', 'DPR 380/2001, art. 6-bis', N380 + 'art6bis'],
+    'lib': ['Spesso nessuna pratica.', 'Rifare pavimenti e intonaci, o cambiare i sanitari senza spostarli, è manutenzione ordinaria: edilizia libera.', 'DPR 380/2001, art. 6', BRO + 'capo-i/art6.html'],
+}
+import json as _js
+ALBERO_JSON = _js.dumps({'domande': ALBERO, 'risposte': RISPOSTE, 'catasto': 'Dopo i lavori, se cambia la pianta, si aggiorna anche il Catasto entro 30 giorni (DOCFA).'}, ensure_ascii=False).replace('</', '<\\/')
+ALBERO_B0 = ''.join(f'<button type="button" data-va="{v}">{t}</button>' for t, v in ALBERO['a'][1])
 def _att(s): return s.replace('&', '&amp;').replace('"', '&quot;')
-PRATICHE_B = ''.join(
-    f'<li><button type="button" aria-pressed="false" data-t="{_att(t)}" data-d="{_att(d)}" data-f="{_att(f)}" data-u="{_att(u)}">'
-    f'<span class="pt-n">0{i + 1}</span><span>{q}</span></button></li>'
-    for i, (q, t, d, f, u) in enumerate(PRATICHE))
 
 SEMAFORO = ''.join(f'<li data-entra style="--i:{i}"><i class="sm-{k}" aria-hidden="true"></i><span><b>{t}</b>{d}</span></li>' for i, (k, t, d) in enumerate([
     ('v', 'Tollerabile', 'Dentro lo scarto: non è un abuso.'),
@@ -748,8 +748,27 @@ PASSI_P_LI = ''.join(
     f'<span class="ps-d">{d} {x}<span class="ps-c{" uf" if c == "uf" else ""}">{"Dipende dagli uffici" if c == "uf" else "Dipende da noi"}</span></span></li>'
     for i, (t, d, c, x) in enumerate(PASSI_P))
 
-PREZZI = ['Planimetria al Catasto', 'CILA per una ristrutturazione', 'SCIA', 'Sanatoria', 'Controllo della documentazione prima di vendere']
-PREZZI_LI = ''.join(f'<li data-entra style="--i:{i}"><span>{p}</span><span class="pz-v"><span class="dc">da … a … €</span></span></li>' for i, p in enumerate(PREZZI))
+# Tav. 06: cosa ti serve, quanto costa (scelta 6D). Forbici e voci da far scrivere allo studio (DA-CONFERMARE 138).
+PREZZI = [
+    ('Planimetria al Catasto', 'Sale se manca il rilievo della casa o se ci sono più piani.', 'A parte il tributo all\u2019Agenzia delle Entrate.'),
+    ('CILA', 'Sale con la grandezza dei lavori e se servono i disegni degli impianti.', 'A parte i diritti di segreteria del Comune.'),
+    ('SCIA', 'Sale con la grandezza dei lavori e se servono i calcoli delle strutture.', 'A parte i diritti del Comune e il lavoro dell\u2019ingegnere.'),
+    ('Sanatoria', 'Sale con quanto c\u2019è da mettere in regola.', 'A parte la somma al Comune fissata dalla legge: da 516 a 10.328 €, secondo il caso.'),
+    ('Controllo prima di vendere', 'Sale se in Comune le pratiche sono tante, vecchie o mancano.', ''),
+]
+PREZZI_B = ''.join(f'<button type="button" class="sc-p" aria-pressed="{"true" if i == 0 else "false"}" data-t="{_att(t)}" data-s="{_att(su)}" data-a="{_att(a)}">{t}</button>' for i, (t, su, a) in enumerate(PREZZI))
+
+# Tav. 10: il messaggio già scritto (scelta 10B). WA_NUM in formato internazionale senza «+», vuoto finché lo studio non lo conferma.
+WA_NUM = ''
+MESSAGGI = [
+    ('Ristrutturo', 'vorrei ristrutturare casa'),
+    ('Costruisco o amplio', 'vorrei costruire o ampliare'),
+    ('Lavori senza pratica', 'ho dei lavori fatti senza pratica'),
+    ('Catasto', 'devo sistemare il Catasto'),
+    ('Ho ereditato', 'ho ereditato una casa e non so se è in regola'),
+    ('Compro all\u2019asta', 'vorrei comprare una casa all\u2019asta'),
+]
+MESSAGGI_B = ''.join(f'<button type="button" class="sc-p" aria-pressed="{"true" if i == 0 else "false"}" data-v="{_att(v)}">{t}</button>' for i, (t, v) in enumerate(MESSAGGI))
 
 PERSONE_P = '''<li><figure class="pers"><span class="pf">foto vera, con consenso</span><figcaption><span class="ru">Geometra</span><span class="nm"><span class="dc">nome</span></span><span class="cs">Iscritto all'Albo <span class="dc">numero</span>. Firma i progetti e le pratiche. Parli con lui dall'inizio alla fine.</span></figcaption></figure></li>
 <li><figure class="pers"><span class="pf">foto vera, con consenso</span><figcaption><span class="ru">Il fondatore</span><span class="nm">Dal 1985</span><span class="cs">Ha aperto lo studio di geometri a Lamporecchio.</span></figcaption></figure></li>
@@ -805,29 +824,34 @@ PRO_P = f'''{testa_pagina('pro', 'Progettazione')}
 <section class="sez chiaro hs" id="pratica"><div class="dentro pt-g">
   <div>
     {tav(2, 'Che pratica serve')}
-    <h2 class="tit6 hs-h" data-righe>Tocca quello che vuoi fare.</h2>
-    <p class="intro" data-entra>Ti diciamo come si chiama la pratica e cosa dice la legge sui tempi. Una riga, con la sua fonte.</p>
+    <h2 class="tit6 hs-h" data-righe>Tre domande, una risposta.</h2>
+    <p class="intro" data-entra>Non serve sapere i nomi delle pratiche: rispondi con parole di casa. Alla fine ti diciamo quale serve, cosa dice la legge sui tempi e la fonte.</p>
     <p class="nota-p" data-entra>«Di solito»: la pratica giusta la decide il geometra dopo il sopralluogo. In Toscana valgono anche le regole regionali. <span class="dc">da far confermare al geometra</span></p>
   </div>
-  <div class="pt" data-pratica>
-    <ul class="pt-l">{PRATICHE_B}</ul>
-    <div class="pt-r" aria-live="polite"><p class="pt-t">Scegli una riga.</p><p class="pt-d">La risposta compare qui.</p></div>
-    <p data-entra style="margin-top:1.25rem"><a class="btn" href="#contatti">Chiedi al geometra quale serve</a></p>
+  <div class="alb" data-albero data-entra>
+    <p class="alb-p" data-pass>Domanda 1</p>
+    <p class="alb-q" data-q>{ALBERO['a'][0]}</p>
+    <div class="alb-r" data-ris>{ALBERO_B0}</div>
+    <div class="pt-r" data-out hidden aria-live="polite"></div>
+    <button type="button" class="btn-t alb-0" data-ricomincia hidden>Ricomincia</button>
+    <p style="margin-top:1.25rem"><a class="btn" href="#contatti">Chiedi al geometra quale serve</a></p>
+    <script type="application/json" id="albero-dati">{ALBERO_JSON}</script>
   </div>
 </div></section>
 
 <section class="sez scuro hs" id="p-carte"><div class="dentro">
   {tav(3, 'Forse è già in regola')}
   <h2 class="tit6 hs-h" data-righe>Un piccolo scarto non è sempre un abuso.</h2>
-  <p class="intro" data-entra>Per i lavori fatti entro il 24 maggio 2024, la legge tollera uno scarto dalle misure del progetto. Quanto, dipende da quanto è grande la casa. Per i lavori dopo resta il 2%.</p>
+  <p class="intro" data-entra>La legge tollera uno scarto dalle misure del progetto. Quanto, dipende da due cose: quando sono stati fatti i lavori e quanto è grande la casa. Due tocchi e lo sai.</p>
   <div class="tl-g">
-    <div class="tl" data-toll data-entra>
-      <label for="mq">Quanti metri quadri è la casa?</label>
-      <div class="tl-in"><input type="number" id="mq" min="20" max="900" value="90" inputmode="numeric"><span>m² di superficie utile</span></div>
-      <input type="range" min="20" max="900" step="5" value="90" aria-label="Metri quadri, con il cursore">
-      <div class="tl-r" aria-live="polite"><p class="tl-p">Per una casa di <b data-mq>90</b> m²</p><p class="tl-n"><span data-pc>5</span>%</p>
-        <p class="tl-d">di scarto tollerato su altezza, distanze, cubatura, superficie. Sulla superficie sono circa <b data-es>4,5</b> m².</p></div>
-      <p class="fonte-n">Fonte: <a href="https://www.normattiva.it/eli/stato/DECRETO-LEGGE/2024/05/29/69/CONSOLIDATED">DL 69/2024</a>; in Toscana <a href="https://raccoltanormativa.consiglio.regione.toscana.it/articolo?urndoc=urn%3Anir%3Aregione.toscana%3Alegge%3A2025-08-20%3B51">L.R. 51/2025</a>. Lo conferma il geometra, misurando.</p>
+    <div class="tl" data-toll2 data-entra>
+      <p class="tl-k"><span>1</span> Quando sono stati fatti i lavori?</p>
+      <div class="sc" data-g="q"><button type="button" class="sc-p" aria-pressed="true" data-v="prima">Entro il 24 maggio 2024</button><button type="button" class="sc-p" aria-pressed="false" data-v="dopo">Dopo</button><button type="button" class="sc-p" aria-pressed="false" data-v="boh">Non lo so</button></div>
+      <p class="tl-k"><span>2</span> Quanto è grande la casa?</p>
+      <div class="sc" data-g="m"><button type="button" class="sc-p" aria-pressed="false" data-v="6">Meno di 60 m²</button><button type="button" class="sc-p" aria-pressed="true" data-v="5">Da 60 a 100 m²</button><button type="button" class="sc-p" aria-pressed="false" data-v="4">Da 100 a 300 m²</button><button type="button" class="sc-p" aria-pressed="false" data-v="3">Da 300 a 500 m²</button><button type="button" class="sc-p" aria-pressed="false" data-v="2">Oltre 500 m²</button></div>
+      <div class="tl-r" aria-live="polite"><p class="tl-p" data-tp>Per una casa da 60 a 100 m², lavori entro il 24 maggio 2024</p><p class="tl-n"><span data-pc>5</span>%</p>
+        <p class="tl-d" data-td>di scarto tollerato su altezza, distanze, cubatura e superficie.</p></div>
+      <p class="fonte-n">Fonte: <a href="https://www.normattiva.it/eli/stato/DECRETO-LEGGE/2024/05/29/69/CONSOLIDATED">DL 69/2024</a>; per i lavori dopo il 24 maggio 2024, <a href="https://www.mit.gov.it/nfsmitgov/files/media/basic/2025-01/Linee%20Guida%20DL%20Salva%20Casa.pdf">linee guida del Ministero</a>; in Toscana <a href="https://raccoltanormativa.consiglio.regione.toscana.it/articolo?urndoc=urn%3Anir%3Aregione.toscana%3Alegge%3A2025-08-20%3B51">L.R. 51/2025</a>. Lo conferma il geometra, misurando.</p>
     </div>
     <div>
       <h3 class="tit4" data-entra>Tre esiti possibili. Capire quale è il nostro lavoro.</h3>
@@ -884,11 +908,12 @@ PRO_P = f'''{testa_pagina('pro', 'Progettazione')}
 <section class="sez scuro hs" id="prezzi"><div class="dentro pt-g">
   <div>
     {tav(6, 'Quanto costa')}
-    <h2 class="tit6 hs-h" data-righe>Prezzi da… a…, prima di chiamare.</h2>
-    <p class="intro" data-entra>Poi il preventivo scritto, sempre prima di cominciare.</p>
+    <h2 class="tit6 hs-h" data-righe>Cosa ti serve? Ecco quanto costa.</h2>
+    <p class="intro" data-entra>Tocca il lavoro: vedi il prezzo da… a… e cosa lo fa salire. Poi il preventivo scritto, sempre prima di cominciare.</p>
   </div>
   <div>
-    <ul class="pz">{PREZZI_LI}</ul>
+    <div class="sc" data-prezzi data-entra>{PREZZI_B}</div>
+    <div class="tl-r pz-r" aria-live="polite" data-entra><p class="tl-p" data-pt>{PREZZI[0][0]}</p><p class="pz-n"><span class="dc">da … a … €</span></p><p class="tl-d" data-ps>{PREZZI[0][1]} <span class="dc">da confermare</span></p><p class="tl-d pz-a" data-pa>{PREZZI[0][2]}</p></div>
     <div class="pz-2" data-entra><div><p class="vs-t">Dentro il prezzo</p><p>Sopralluogo, pratica, firma del geometra, deposito. <span class="dc">da confermare</span></p></div>
       <div><p class="vs-t">A parte</p><p>Diritti del Comune, tributi del Catasto, oneri, e le somme della sanatoria se ci sono. Si pagano agli uffici, non a noi.</p></div></div>
     <p data-entra style="margin-top:1.5rem"><a class="btn" href="#contatti">Chiedi il preventivo scritto</a></p>
@@ -943,13 +968,15 @@ PRO_P = f'''{testa_pagina('pro', 'Progettazione')}
 
 CHIUSURA_PRO = f'''<section class="sez scuro chiusura hs" id="contatti"><div class="dentro">
   {tav(10, 'Un passo solo')}
-  <h2 class="tit6 hs-h" data-righe>Dicci cosa vuoi fare con la casa.</h2>
-  <div class="azioni" data-entra>
-    <a class="btn" href="#contatti">{TEL}<span data-chiama>Chiama il geometra</span></a>
-    <a class="btn-l" href="#contatti">{I_WA}Scrivi su WhatsApp</a>
+  <h2 class="tit6 hs-h" data-righe>Il messaggio è già scritto. Tu lo mandi.</h2>
+  <div class="msg" data-msg data-num="{WA_NUM}" data-entra>
+    <p class="tl-k">La tua situazione</p>
+    <div class="sc" data-g="sit">{MESSAGGI_B}</div>
+    <p class="msg-f" data-msg-t aria-live="polite">Buongiorno, {MESSAGGI[0][1]}. Potete aiutarmi?</p>
+    <div class="azioni"><a class="btn" data-msg-a href="https://wa.me/?text=">{I_WA}Apri WhatsApp con questo messaggio</a><a class="btn-l" href="#contatti">{TEL}Oppure chiama</a></div>
+    <p class="sotto-btn" style="color:var(--grigio)">Puoi cambiare il messaggio prima di mandarlo. <span class="dc">numero di telefono e WhatsApp</span></p>
   </div>
   {RASS_P}
-  <p class="sotto-btn" style="color:var(--grigio)"><span class="dc">numero di telefono e WhatsApp</span></p>
   <ol class="dopo-h">
     <li data-entra><span class="dh-n">1</span><span>Ti risponde una persona, entro <span class="dc">quanto?</span></span></li>
     <li data-entra style="--i:1"><span class="dh-n">2</span><span>Ti dice cosa serve per cominciare, e cosa no.</span></li>

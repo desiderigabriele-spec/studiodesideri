@@ -144,33 +144,68 @@
   addEventListener('hashchange', apriDomanda); apriDomanda();
 
 
-  /* Progettazione, Tav. 02: che pratica serve. Testo e fonte stanno nel pulsante. */
-  document.querySelectorAll('[data-pratica]').forEach(function(w){
-    var r = w.querySelector('.pt-r');
+  function num(n, d){ return n.toLocaleString('it-IT', {maximumFractionDigits: d || 0, useGrouping: 'always'}); }
+  function premi(b){ b.parentNode.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); }
+  function rinnova(r){ r.classList.remove('cambia'); void r.offsetWidth; r.classList.add('cambia'); }
+
+  /* Progettazione, Tav. 02: tre domande, una risposta. Domande e risposte stanno nella pagina (albero-dati). */
+  document.querySelectorAll('[data-albero]').forEach(function(w){
+    var D = JSON.parse(document.getElementById('albero-dati').textContent);
+    var q = w.querySelector('[data-q]'), ris = w.querySelector('[data-ris]'), o = w.querySelector('[data-out]'), ri = w.querySelector('[data-ricomincia]'), ps = w.querySelector('[data-pass]'), n = 0;
+    function p(c, t){ var e = document.createElement('p'); e.className = c; e.textContent = t; return e; }
+    function vai(k, fuoco){
+      if(k.charAt(0) === '='){
+        var r = D.risposte[k.slice(1)]; q.textContent = ''; ris.innerHTML = ''; ps.textContent = 'La risposta';
+        o.innerHTML = ''; o.hidden = false; o.append(p('pt-t', r[0]), p('pt-d', r[1]));
+        if(r[2]){ var f = p('pt-f', 'Fonte: '), a = document.createElement('a'); a.href = r[3]; a.textContent = r[2]; f.append(a); o.append(f); }
+        o.append(p('pt-f', D.catasto)); o.classList.add('pieno'); rinnova(o); ri.hidden = false; ri.focus(); return;
+      }
+      n++; ps.textContent = 'Domanda ' + n; q.textContent = D.domande[k][0]; ris.innerHTML = ''; o.hidden = true; ri.hidden = n === 1;
+      D.domande[k][1].forEach(function(s){ var b = document.createElement('button'); b.type = 'button'; b.textContent = s[0]; b.dataset.va = s[1]; ris.append(b); });
+      if(fuoco) ris.querySelector('button').focus();
+      rinnova(w.querySelector('.alb-r'));
+    }
+    ris.addEventListener('click', function(e){ var b = e.target.closest('button'); if(b) vai(b.dataset.va, true); });
+    ri.addEventListener('click', function(){ n = 0; vai('a', true); });
+  });
+
+  /* Progettazione, Tav. 03: lo scarto tollerato in due tocchi (DL 69/2024; dopo il 24 maggio 2024 resta il 2%) */
+  document.querySelectorAll('[data-toll2]').forEach(function(w){
+    function calc(){
+      var qq = w.querySelector('[data-g="q"] [aria-pressed="true"]').dataset.v, b = w.querySelector('[data-g="m"] [aria-pressed="true"]');
+      var s = +b.dataset.v, m = b.textContent.replace(/^./, function(c){ return c.toLowerCase(); }), pc = qq === 'dopo' ? 2 : s;
+      w.querySelector('[data-pc]').textContent = (qq === 'boh' ? 'fino al ' : '') + pc;
+      w.querySelector('[data-tp]').textContent = 'Per una casa ' + (/^da /.test(m) ? m : 'di ' + m) + (qq === 'dopo' ? ', lavori dopo il 24 maggio 2024' : qq === 'boh' ? ', data dei lavori da trovare' : ', lavori entro il 24 maggio 2024');
+      w.querySelector('[data-td]').textContent = qq === 'dopo' ? 'di scarto, uguale per tutte le case, su altezza, distanze, cubatura e superficie.' :
+        qq === 'boh' ? 'se i lavori sono di prima del 24 maggio 2024; se sono dopo, il 2%. La data la troviamo noi nelle pratiche del Comune.' :
+        'di scarto tollerato su altezza, distanze, cubatura e superficie.';
+      rinnova(w.querySelector('.tl-r'));
+    }
+    w.addEventListener('click', function(e){ var b = e.target.closest('[data-g] button'); if(!b) return; premi(b); calc(); });
+    calc();
+  });
+
+  /* Progettazione, Tav. 06: cosa ti serve, quanto costa */
+  document.querySelectorAll('[data-prezzi]').forEach(function(w){
+    var r = w.parentNode.querySelector('.pz-r');
     w.addEventListener('click', function(e){
-      var b = e.target.closest('.pt-l button'); if(!b) return;
-      w.querySelectorAll('.pt-l button').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      r.innerHTML = '<p class="pt-t"></p><p class="pt-d"></p><p class="pt-f">Fonte: <a></a></p>';
-      r.querySelector('.pt-t').textContent = b.dataset.t; r.querySelector('.pt-d').textContent = b.dataset.d;
-      var a = r.querySelector('a'); a.textContent = b.dataset.f; a.href = b.dataset.u;
-      r.classList.add('pieno'); r.classList.remove('cambia'); void r.offsetWidth; r.classList.add('cambia');
+      var b = e.target.closest('button'); if(!b) return; premi(b);
+      r.querySelector('[data-pt]').textContent = b.dataset.t;
+      var su = r.querySelector('[data-ps]'); su.firstChild.textContent = b.dataset.s + ' ';
+      var pa = r.querySelector('[data-pa]'); pa.textContent = b.dataset.a; pa.hidden = !b.dataset.a;
+      rinnova(r);
     });
   });
 
-  function num(n, d){ return n.toLocaleString('it-IT', {maximumFractionDigits: d || 0, useGrouping: 'always'}); }
-
-  /* Progettazione, Tav. 03: le tolleranze del Salva Casa (lavori fatti entro il 24 maggio 2024) */
-  document.querySelectorAll('[data-toll]').forEach(function(w){
-    var n = w.querySelector('input[type=number]'), r = w.querySelector('input[type=range]');
-    function soglia(m){ return m > 500 ? 2 : m >= 300 ? 3 : m >= 100 ? 4 : m >= 60 ? 5 : 6; }
-    function calc(v){
-      var m = Math.max(1, Math.round(+v || 0)), s = soglia(m);
-      w.querySelector('[data-mq]').textContent = num(m); w.querySelector('[data-pc]').textContent = s;
-      w.querySelector('[data-es]').textContent = num(m * s / 100, 1);
+  /* Progettazione, Tav. 10: il messaggio WhatsApp già scritto (link wa.me con il testo, guida ufficiale di WhatsApp) */
+  document.querySelectorAll('[data-msg]').forEach(function(w){
+    var t = w.querySelector('[data-msg-t]'), a = w.querySelector('[data-msg-a]'), num = w.dataset.num || '';
+    function scrivi(){
+      var b = w.querySelector('[data-g="sit"] [aria-pressed="true"]'), m = 'Buongiorno, ' + b.dataset.v + '. Potete aiutarmi?';
+      t.textContent = m; a.href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(m); rinnova(t);
     }
-    n.addEventListener('input', function(){ r.value = n.value; calc(n.value); });
-    r.addEventListener('input', function(){ n.value = r.value; calc(r.value); });
-    calc(n.value);
+    w.addEventListener('click', function(e){ var b = e.target.closest('[data-g] button'); if(!b) return; premi(b); scrivi(); });
+    scrivi();
   });
 
   /* Progettazione, Tav. 04: la detrazione per ristrutturare (Agenzia delle Entrate) */
