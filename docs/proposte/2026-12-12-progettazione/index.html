@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>La Progettazione che toglie i dubbi</title>
+<meta name="claude:search" content="Proposta per la pagina Progettazione di uno studio di geometri: sezione per sezione, con bozza al telefono, il dubbio del cliente che ogni sezione toglie, la tecnica di persuasione con le fonti, tre strumenti da toccare (che pratica serve, tolleranze del Salva Casa, bonus casa 2026). Simile a un piano di pagina servizi o a una mappa delle obiezioni.">
+<!-- Proposta del 12 dicembre 2026. Pagina scritta da zero, niente librerie. Caratteri Playfair Display e Raleway (SIL OFL 1.1),
+     copiati da proposte/2026-12-12-home-che-convince/fonts. Le fonti sono elencate in fondo alla pagina e in docs/CREDITI.md. -->
+<style>
+@font-face{font-family:'Playfair Display';font-weight:500;font-display:swap;src:url(fonts/playfair-display-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Raleway';font-weight:400;font-display:swap;src:url(fonts/raleway-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Raleway';font-weight:600;font-display:swap;src:url(fonts/raleway-latin-600-normal.woff2) format('woff2')}
+:root{color-scheme:light;--notte:#0F1E38;--mattone:#B8432F;--cotto:#E3866C;--crema:#F3EEE4;--ardesia:#4A5568;--filo:#D5D9E0;--giallo:#F2C230;--sup:#F2F3F5}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font:400 17px/1.6 Raleway,system-ui,sans-serif;color:var(--notte);background:#fff;overflow-x:clip}
+h1,h2,h3,h4{font-family:'Playfair Display',Georgia,serif;font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:.7rem 0 0}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--giallo);outline-offset:2px}
+.w{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.testa{background:var(--notte);color:var(--crema);padding:44px 0 40px}
+.testa h1{font-size:clamp(34px,5.4vw,52px)}
+.testa .sf{max-width:44rem;color:#D5D9E0;font-size:18px}
+/* la scala dei dubbi: il percorso del cliente, una riga per gradino */
+.scala{margin-top:28px;display:grid;gap:6px;max-width:52rem}
+.scala a{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:.2rem 1rem;text-decoration:none;padding:10px 14px;border-left:4px solid var(--cotto);background:#172847}
+.scala a:hover{background:#24385B}
+.scala b{font-weight:600}
+.scala span{color:#A9B1BF}
+@media (max-width:640px){.scala a{grid-template-columns:1fr}}
+.nota{font-size:15px;color:#A9B1BF;margin-top:14px;max-width:44rem}
+main{padding-bottom:30px}
+.sez{padding:56px 0;border-bottom:1px solid var(--filo)}
+.sez:nth-child(even){background:var(--sup)}
+.sez .g{display:grid;gap:28px}
+@media (min-width:900px){.sez .g{grid-template-columns:400px minmax(0,1fr);gap:48px;align-items:start}}
+.num{font:600 13px/1 Raleway,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mattone)}
+.sez h2{font-size:clamp(28px,3.6vw,40px);margin-top:8px}
+.perche{margin-top:10px;font-size:18px;max-width:40rem}
+/* il telefono: bozza della sezione */
+.tel{border:10px solid var(--notte);border-radius:28px;background:#fff;overflow:hidden;max-width:400px;box-shadow:0 18px 40px rgba(15,30,56,.18)}
+.tel .in{padding:22px 18px 24px}
+.tel .et{font:600 11px/1.3 Raleway,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mattone)}
+.tel h3{font-size:25px;margin-top:6px}
+.tel p{font-size:15px;line-height:1.5;color:var(--ardesia)}
+.tel .scuro{background:var(--notte);color:var(--crema)}
+.tel .scuro p{color:#D5D9E0}
+.tel .scuro .et{color:var(--cotto)}
+.bt{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;margin-top:12px;padding:0 14px;font:600 15px/1.2 Raleway,sans-serif;background:var(--mattone);color:#fff;border-radius:4px}
+.bt.l{background:transparent;color:inherit;border:1px solid currentColor}
+.dc{display:inline-block;background:var(--giallo);color:var(--notte);font:600 11px/1.3 Raleway,sans-serif;padding:2px 6px;border:1px dashed var(--notte)}
+.vuoto{border:1px dashed var(--ardesia);background:var(--sup);display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;color:var(--ardesia);padding:8px}
+.sit{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.sit div{border:1px solid var(--notte);padding:10px;font-size:14px;line-height:1.3}
+.sit b{display:block;font:500 17px/1.15 'Playfair Display',serif;margin-bottom:4px}
+.sit i{font-style:normal;color:var(--ardesia);font-size:12.5px}
+.passi{margin:12px 0 0;padding:0;list-style:none;border-left:2px solid var(--mattone)}
+.passi li{padding:0 0 12px 14px;font-size:14px;line-height:1.4;position:relative}
+.passi li b{display:block;font-size:15px}
+.passi li::before{content:"";position:absolute;left:-6px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--mattone)}
+.patto{margin:12px 0 0;padding:0;list-style:none}
+.patto li{padding:9px 0;border-top:1px solid var(--filo);font-size:14px;line-height:1.4;display:flex;gap:8px}
+.patto li::before{content:"✓";color:#2E7D4F;font-weight:600;flex:none;width:14px}
+.patto li.no::before{content:"–";color:var(--mattone)}
+.scheda{border:1px solid var(--notte);margin-top:12px;font-size:13px}
+.scheda div{padding:8px 10px;border-top:1px solid var(--filo)}
+.scheda div:first-child{border-top:0;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+.caso{border:1px solid var(--notte);margin-top:12px}
+.caso .pd{display:grid;grid-template-columns:1fr 1fr}
+.caso .pd .vuoto{aspect-ratio:1;border:0;border-right:1px dashed var(--ardesia)}
+.caso .t{padding:10px;font-size:13.5px;line-height:1.4}
+.caso .t b{display:block}
+.stelle{display:flex;align-items:baseline;gap:8px;margin-top:10px}
+.stelle strong{font:500 34px/1 'Playfair Display',serif}
+.rec{border:1px dashed var(--ardesia);background:var(--sup);padding:10px;margin-top:8px;font-size:13px}
+.persone{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.persone .vuoto{aspect-ratio:4/5;font-size:11px}
+.persone small{display:block;font-size:11.5px;line-height:1.3;margin-top:4px}
+.casa{border:1px solid var(--notte);margin-top:10px}
+.casa .vuoto{aspect-ratio:16/9;border:0;border-bottom:1px dashed var(--ardesia)}
+.casa .t{padding:8px 10px;font-size:13px;line-height:1.4}
+.casa .t b{font:500 18px/1.2 'Playfair Display',serif}
+.bol{display:inline-flex;gap:6px;align-items:center;font-weight:600;font-size:12.5px;margin-top:4px}
+.bol::before{content:"✓";display:inline-grid;place-items:center;width:16px;height:16px;background:var(--notte);color:#fff;font-size:11px}
+.faq div{border-top:1px solid var(--notte);padding:10px 0;display:flex;justify-content:space-between;gap:10px;font:500 16px/1.25 'Playfair Display',serif}
+.faq div::after{content:"+";color:var(--mattone)}
+.faq{margin-top:10px;border-bottom:1px solid var(--notte)}
+.dopo{margin:10px 0 0;padding-left:18px;font-size:14px;color:#D5D9E0}
+/* il ragionamento accanto al telefono */
+.rag{display:grid;gap:16px}
+.box{background:#fff;border:1px solid var(--filo);padding:16px 18px}
+.sez:nth-child(even) .box{background:#fff}
+.box h4{font:600 13px/1.3 Raleway,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ardesia)}
+.box p:first-of-type{margin-top:6px}
+.box.dub{border-left:4px solid var(--mattone)}
+.box.dub q{font-style:italic}
+.box.tec{border-left:4px solid var(--notte)}
+.box.non{border-left:4px solid var(--ardesia)}
+.box ul{margin:6px 0 0;padding-left:18px}
+.box li{margin-top:4px}
+.fonte{font-size:14px;color:var(--ardesia)}
+.fonte a{word-break:break-word}
+/* confronto e domande */
+.tab{overflow-x:auto;margin-top:16px}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--filo)}
+th{border-bottom:2px solid var(--notte);font-weight:600}
+.cosa{background:var(--crema);padding:28px clamp(18px,4vw,36px);margin-top:20px}
+.cosa h2{font-size:clamp(28px,3.6vw,38px)}
+.cosa ol{padding-left:22px;max-width:46rem}
+.cosa li{margin-top:12px}
+.cosa li b{display:block}
+.cons{color:var(--mattone);font-weight:600}
+.limiti li{margin-top:8px}
+.fonti{font-size:14px}
+.fonti li{margin-top:6px;word-break:break-word}
+/* aggiunte di questa proposta */
+.chip{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip button{min-height:44px;padding:8px 12px;font:600 13.5px/1.25 Raleway,sans-serif;text-align:left;background:#fff;color:var(--notte);border:1px solid var(--notte);border-radius:4px;cursor:pointer;flex:1 1 140px}
+.scuro .chip button{background:#172847;color:var(--crema);border-color:#5A6B8A}
+.chip button[aria-pressed="true"]{background:var(--crema);color:var(--notte);border-color:var(--mattone);box-shadow:inset 4px 0 0 var(--mattone)}
+.out{margin-top:12px;padding:12px 14px;background:var(--crema);color:var(--notte);border-left:4px solid var(--mattone);min-height:5.5em}
+.out b{display:block;font:500 20px/1.2 'Playfair Display',serif}
+.out p{color:var(--notte);font-size:14px;margin-top:6px}
+.out .fn{font-size:12px;color:var(--ardesia)}
+.tel .out p{color:var(--notte)}.tel .out p.fn{color:var(--ardesia)}
+.campo{display:grid;gap:6px;margin-top:12px;font-size:14px}
+.campo label{font-weight:600}
+.campo input[type=range]{width:100%;accent-color:var(--mattone);min-height:44px}
+.campo .riga{display:flex;gap:8px;align-items:center}
+.campo input[type=number]{width:7.5em;min-height:44px;padding:6px 8px;font:600 16px Raleway,sans-serif;border:1px solid var(--notte);border-radius:4px}
+.seg{display:flex;gap:0;margin-top:8px}
+.seg button{flex:1;min-height:44px;font:600 13.5px Raleway,sans-serif;border:1px solid var(--notte);background:#fff;color:var(--notte);cursor:pointer}
+.seg button+button{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--notte);color:#fff}
+.big{font:500 40px/1 'Playfair Display',serif;color:var(--mattone)}
+.sem{display:grid;gap:6px;margin-top:12px}
+.sem div{display:grid;grid-template-columns:14px 1fr;gap:10px;padding:9px 10px;border:1px solid var(--filo);font-size:13.5px;line-height:1.35}
+.sem i{width:14px;height:14px;border-radius:50%;margin-top:3px}
+.sem b{display:block;font-size:14.5px}
+.linea{margin:12px 0 0;padding:0;list-style:none}
+.linea li{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--filo);font-size:13.5px;line-height:1.35}
+.linea li span.n{font:500 18px/1 'Playfair Display',serif;color:var(--mattone)}
+.linea li b{display:block;font-size:14.5px}
+.linea .chi{display:inline-block;margin-top:3px;font:600 10.5px/1.3 Raleway,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;background:var(--sup)}
+.linea .chi.uf{background:#E7E9EE;color:var(--ardesia)}
+.prz{margin-top:12px;border:1px solid var(--notte);font-size:13.5px}
+.prz div{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-top:1px solid var(--filo)}
+.prz div:first-child{border-top:0;font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.dentro2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;font-size:12.5px;line-height:1.35}
+.dentro2 div{padding:8px;border:1px solid var(--filo)}
+.dentro2 b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.rass{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:10px;font-size:13px}
+.rass span::before{content:"✓ ";color:var(--mattone);font-weight:600}
+.scuro .rass span::before{color:var(--cotto)}
+.sit6{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.sit6 div{border:1px solid var(--notte);padding:10px;font-size:13px;line-height:1.3}
+.sit6 b{display:block;font:500 16.5px/1.15 'Playfair Display',serif;margin-bottom:4px}
+.sit6 i{font-style:normal;color:var(--ardesia);font-size:12px}
+.sit6 div.as{grid-column:1/-1;background:var(--crema)}
+.hero{position:relative}
+.hero .vuoto{aspect-ratio:4/3;margin:-22px -18px 14px}
+.tav{font:600 10.5px/1 Raleway,sans-serif;letter-spacing:.12em;color:var(--mattone);text-transform:uppercase}
+@media (prefers-reduced-motion:no-preference){.out{transition:background-color .25s}.out.nuovo{animation:ent .35s ease-out}@keyframes ent{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<header class="testa"><div class="w">
+  <p class="num" style="color:var(--cotto)">Proposta · 12 dicembre 2026</p>
+  <h1>La Progettazione che toglie i dubbi, uno alla volta.</h1>
+  <p class="sf">Chi apre la pagina della Progettazione vuole fare qualcosa alla casa: ristrutturare, ampliare, mettere in regola, aggiornare il Catasto. Prima di chiamare un tecnico si fa quasi sempre le stesse domande: che pratica serve, si può fare, quanto costa, quanto tempo ci vuole. Ogni sezione risponde a una di queste, nell'ordine in cui arrivano. Tre sezioni hanno uno strumento da toccare: le bozze qui sotto funzionano già.</p>
+  <nav class="scala" aria-label="Le sezioni, in ordine">
+    <a href="#s1"><b>1 · Sono nel posto giusto</b><span>«Fanno quello che serve a me?» · Prima schermata</span></a>
+    <a href="#s2"><b>2 · Mi riconosco</b><span>«È il mio caso?» · Cosa vuoi fare con la casa</span></a>
+    <a href="#s3"><b>3 · Capisco cosa serve</b><span>«Che pratica mi serve?» · Strumento: che pratica serve</span></a>
+    <a href="#s4"><b>4 · Spero che si possa</b><span>«E se c'è già qualcosa che non va?» · Strumento: le tolleranze</span></a>
+    <a href="#s5"><b>5 · Ci guadagno qualcosa</b><span>«Conviene farlo adesso?» · Strumento: i bonus 2026</span></a>
+    <a href="#s6"><b>6 · So cosa succede</b><span>«Se chiamo, poi cosa succede?» · Dal sopralluogo all'agibilità</span></a>
+    <a href="#s7"><b>7 · So quanto costa</b><span>«Quanto mi costa il geometra?» · Prezzi e cosa c'è dentro</span></a>
+    <a href="#s8"><b>8 · Lo hanno già fatto</b><span>«Sono bravi?» · Lavori prima e dopo, recensioni</span></a>
+    <a href="#s9"><b>9 · So chi trovo</b><span>«Chi firma? E il resto chi lo fa?» · Il geometra e la sua squadra</span></a>
+    <a href="#s10"><b>10 · Faccio un passo</b><span>«Mi resta una domanda» · Domande, aste, un passo solo</span></a>
+  </nav>
+  <p class="nota">Le bozze dei telefoni mostrano la forma, non i testi finali. Il giallo è un dato che manca. Le regole di legge sono scritte con la loro fonte; i numeri vanno riletti dal geometra prima di andare online. Tutte le fonti sono in fondo.</p>
+</div></header>
+<main>
+
+<section class="sez" id="s1"><div class="w g">
+  <div class="tel"><div class="in scuro hero"><div class="vuoto" style="background:#172847;color:#A9B1BF;border-color:#5A6B8A">foto vera di un cantiere o di un rilievo dello studio</div>
+    <p class="et">Progettazione · geometri dal 1985</p><h3>Prima di mettere mano alla casa, sappi cosa si può fare.</h3>
+    <p>Progetti, pratiche in Comune e Catasto, a Lamporecchio e dintorni <span class="dc">comuni</span>. Ti diciamo cosa serve, quanto costa e quanto tempo ci vuole. Prima di cominciare.</p>
+    <div class="bt">Chiama il geometra</div><div class="bt l">Scrivi su WhatsApp</div>
+    <p class="rass"><span>Preventivo scritto, prima</span><span>Nessun impegno</span></p></div></div>
+  <div class="rag">
+    <div><p class="num">Sezione 1</p><h2>Prima schermata</h2><p class="perche">Un titolo che parla del problema di chi legge, non di noi. Sotto, tre promesse concrete (cosa serve, quanto costa, quanto tempo) e i due pulsanti di sempre. La foto è un lavoro vero dello studio.</p></div>
+    <div class="box dub"><h4>Il dubbio che toglie</h4><p>«Questi fanno quello che serve a me? Sono vicini?» Oggi il titolo è «Progetti, pratiche e Catasto. Dal 1985, a Lamporecchio»: dice cosa siamo, non cosa ottiene il cliente.</p></div>
+    <div class="box tec"><h4>Come convince</h4><p><b>Le tre domande di tutti, subito.</b> Nella ricerca Valore Geometra 2026 su 1.000 famiglie, «oltre la metà» di chi ha fatto lavori negli ultimi cinque anni ha avuto ritardi, e per il 50% dei proprietari i problemi nei documenti peserebbero sulla decisione di fare i lavori. Chi arriva ha paura di partire e restare bloccato: la promessa è «prima di cominciare».</p><p><b>Il geometra come primo passo naturale.</b> Nella stessa ricerca il geometra è il primo professionista a cui le famiglie si rivolgono (27%), prima di impresa edile (19%), ingegnere (15%) e architetto (12%). Non serve convincere che serve un geometra: serve far capire che si comincia da qui. Attenzione: la ricerca è promossa dalla categoria dei geometri.</p><p class="fonte">Fonti: <a href="#f27">27</a>, <a href="#f5">5</a></p></div>
+    <div class="box non"><h4>Cosa evitiamo</h4><p>Foto di repertorio con caschi e progetti finti; parole come «soluzioni», «a 360 gradi», «eccellenza».</p></div>
+    <div class="box"><h4>Cosa serve da voi</h4><p>Una foto vera (un rilievo, un cantiere, lo studio), senza persone riconoscibili o con il loro consenso scritto. L'elenco dei comuni dove lavorate.</p></div>
+  </div>
+</div></section>
+
+<section class="sez" id="s2"><div class="w g">
+  <div class="tel"><div class="in"><p class="tav">Tav. 01</p><h3>Cosa vuoi fare con la casa?</h3>
+    <div class="sit6"><div><b>Ristrutturo</b><i>«Bagno, cucina, qualche muro.»</i></div><div><b>Costruisco o amplio</b><i>«Una casa nuova, una stanza in più.»</i></div>
+    <div><b>Ho lavori fatti senza pratica</b><i>«Una veranda, un muro spostato.»</i></div><div><b>Catasto</b><i>«Planimetria, accatastamento, voltura.»</i></div>
+    <div><b>Ho ereditato una casa</b><i>«Non so da dove cominciare.»</i></div><div><b>Compro all'asta</b><i>«Cosa dice davvero la perizia?»</i></div></div>
+    <p style="margin-top:12px">Non sai quale? <u>Chiamaci: te lo diciamo noi.</u></p></div></div>
+  <div class="rag">
+    <div><p class="num">Sezione 2</p><h2>Cosa vuoi fare con la casa?</h2><p class="perche">Sei situazioni scritte con le parole del cliente, non con i nomi delle pratiche. Ognuna porta alla parte della pagina che le serve. Qui entrano anche le aste giudiziarie.</p></div>
+    <div class="box dub"><h4>Il dubbio che toglie</h4><p>«Il mio caso come si chiama? CILA, SCIA, sanatoria, DOCFA?» Chi arriva non lo sa, e non deve saperlo. Dal forum (ricerca 03): <q>Non ho le idee molto chiare. Pensavo che dovesse solo adeguare la planimetria</q>.</p></div>
+    <div class="box tec"><h4>Come convince</h4><p><b>Poche porte, scritte come bisogni.</b> Troppe scelte bloccano soprattutto quando le opzioni sono poco familiari (raccolta di 63 esperimenti). I nomi delle pratiche sono il caso tipico: per questo sei situazioni, non quindici servizi.</p><p><b>Le sue parole, non le nostre.</b> Ci si fida di più di chi mostra di capirci (la «simpatia» di Cialdini).</p><p class="fonte">Fonti: <a href="#f3">3</a>, <a href="#f1">1</a>, <a href="#f33">33</a></p></div>
+    <div class="box non"><h4>Cosa evitiamo</h4><p>L'elenco dei servizi in testa alla pagina. L'elenco resta, ma più in basso e più corto.</p></div>
+    <div class="box"><h4>Cosa serve da voi</h4><p>Confermare che seguite successioni e aste (DA-CONFERMARE 117 e 127). Sulle aste <span class="cons">consiglio niente pagina a parte per ora</span>: una carta qui, una in home e una risposta nelle domande bastano. Se arrivano molte richieste, la facciamo dopo.</p></div>
+  </div>
+</div></section>
+
+<section class="sez" id="s3"><div class="w g">
+  <div class="tel"><div class="in scuro"><p class="et">Tav. 02 · Che pratica serve?</p><h3>Tocca quello che vuoi fare.</h3>
+    <div class="chip" data-pratica>
+      <button type="button" aria-pressed="false" data-k="0">Sposto muri interni, rifaccio gli impianti</button>
+      <button type="button" aria-pressed="false" data-k="1">Tocco le strutture: muri portanti, solai, tetto</button>
+      <button type="button" aria-pressed="false" data-k="2">Costruisco nuovo o amplio</button>
+      <button type="button" aria-pressed="false" data-k="3">Ho lavori già fatti, senza pratica</button>
+      <button type="button" aria-pressed="false" data-k="4">Cambia la pianta al Catasto</button>
+    </div>
+    <div class="out" data-out-pratica aria-live="polite"><b>Scegli una riga.</b><p>Ti diciamo come si chiama la pratica e cosa dice la legge sui tempi.</p></div>
+    <p style="font-size:12.5px">«Di solito»: la pratica giusta la decide il geometra dopo il sopralluogo. In Toscana valgono anche le regole regionali. <span class="dc">tabella da far confermare al geometra</span></p></div></div>
+  <div class="rag">
+    <div><p class="num">Sezione 3</p><h2>Che pratica serve?</h2><p class="perche">Uno strumento piccolo: tocchi cosa vuoi fare, leggi come si chiama la pratica e cosa dice la legge sui tempi. Una riga sola, con la fonte. Poi il pulsante per chiedere al geometra.</p></div>
+    <div class="box dub"><h4>Il dubbio che toglie</h4><p>«Mi serve un permesso? Quanto devo aspettare prima di cominciare?» È la paura di bloccare i lavori per mesi.</p></div>
+    <div class="box tec"><h4>Come convince</h4><p><b>Dare qualcosa prima di chiedere.</b> Chi riceve un aiuto utile e gratis è più disposto a ricambiare (reciprocità, Cialdini). Qui l'aiuto è vero: una risposta che altrove si trova solo leggendo il Testo unico.</p><p><b>Tempi di legge, detti con le parole della legge.</b> Con la SCIA i lavori possono partire il giorno in cui la presenti; il permesso di costruire ha 60 + 30 giorni; la nuova sanatoria 45 giorni, poi la domanda è accolta. Sono regole, non promesse nostre: per questo si possono scrivere.</p><p><b>Mostrare cosa c'è incluso, subito.</b> Nielsen Norman Group: i siti che non danno le informazioni di base vengono scartati quasi subito.</p><p class="fonte">Fonti: <a href="#f1">1</a>, <a href="#f18">18</a>, <a href="#f19">19</a>, <a href="#f20">20</a>, <a href="#f17">17</a>, <a href="#f22">22</a>, <a href="#f8">8</a></p></div>
+    <div class="box non"><h4>Cosa evitiamo</h4><p>Dire «ti basta la CILA» come una certezza. Promettere i tempi del Comune: scriviamo i termini di legge, non quanto ci mette davvero l'ufficio.</p></div>
+    <div class="box"><h4>Cosa serve da voi</h4><p>Il geometra rilegge le cinque righe, alla luce delle regole toscane (L.R. 65/2014). Se una riga non regge in Toscana, la cambiamo o la togliamo.</p></div>
+  </div>
+</div></section>
+
+<section class="sez" id="s4"><div class="w g">
+  <div class="tel"><div class="in"><p class="tav">Tav. 03 · Forse è già in regola</p><h3>Un piccolo scarto non è sempre un abuso.</h3>
+    <p>Per i lavori fatti entro il 24 maggio 2024, la legge tollera uno scarto dalle misure del progetto. Quanto, dipende da quanto è grande la casa.</p>
+    <div class="campo" data-toll><label for="mq">Quanti metri quadri è la casa?</label>
+      <div class="riga"><input type="number" id="mq" min="20" max="900" value="90" inputmode="numeric"><span>m² di superficie utile</span></div>
+      <input type="range" min="20" max="900" step="5" value="90" aria-label="Metri quadri, cursore">
+    </div>
+    <div class="out" data-out-toll aria-live="polite"></div>
+    <div class="sem"><div><i style="background:#2E7D4F"></i><span><b>Tollerabile</b>Dentro lo scarto: non è un abuso.</span></div>
+    <div><i style="background:var(--giallo)"></i><span><b>Sanabile</b>Si mette in regola con una pratica, e si paga.</span></div>
+    <div><i style="background:var(--mattone)"></i><span><b>Bloccante</b>Non si sistema con una pratica: va visto caso per caso.</span></div></div>
+    <div class="bt">Fai guardare la tua casa</div></div></div>
+  <div class="rag">
+    <div><p class="num">Sezione 4</p><h2>Forse è già in regola</h2><p class="perche">La notizia buona del Salva Casa, detta chiara: per i lavori vecchi c'è uno scarto tollerato, dal 2% al 6%. Scrivi i metri quadri e vedi la tua soglia. Sotto, i tre esiti possibili: tollerabile, sanabile, bloccante. Distinguerli è il lavoro del geometra.</p></div>
+    <div class="box dub"><h4>Il dubbio che toglie</h4><p>«Se il tecnico trova qualcosa, sono rovinato?» e «Me lo dice solo per farmi fare la sanatoria?» Nella ricerca Valore Geometra, il punto più difficile per i geometri stessi è proprio stabilire se una difformità è tollerabile, sanabile o bloccante (22%).</p></div>
+    <div class="box tec"><h4>Come convince</h4><p><b>Speranza vera al posto della paura.</b> Una raccolta di 165 studi trova che i messaggi che spaventano non convincono più di quelli positivi. Qui c'è una notizia positiva vera, scritta nella legge: non serve spaventare.</p><p><b>Mostrare anche il caso brutto.</b> Il semaforo dice che esiste anche «bloccante». Un messaggio che ammette il limite e lo spiega convince più di uno che dice solo il bello (Allen; O'Keefe).</p><p><b>Lo strumento fa vedere il lavoro.</b> La soglia la calcoli tu, ma per sapere in quale colore sei serve qualcuno che misuri: è il motivo per chiamare, detto senza forzare.</p><p class="fonte">Fonti: <a href="#f14">14</a>, <a href="#f15">15</a>, <a href="#f16">16</a>, <a href="#f27">27</a>, <a href="#f4">4</a>, <a href="#f2">2</a></p></div>
+    <div class="box non"><h4>Cosa evitiamo</h4><p>«Con il Salva Casa si sistema tutto». Le soglie alte valgono solo per i lavori fatti entro il 24 maggio 2024; dopo resta il 2%. Lo scriviamo sempre accanto.</p></div>
+    <div class="box"><h4>Cosa serve da voi</h4><p>Il geometra conferma testo ed esempio. Ogni volta che la legge cambia, questa sezione va aggiornata: in Parlamento c'è un disegno di legge per un nuovo Codice dell'edilizia (presentato a febbraio 2026).</p></div>
+  </div>
+</div></section>
+
+<section class="sez" id="s5"><div class="w g">
+  <div class="tel"><div class="in"><p class="tav">Tav. 04 · I bonus</p><h3>Quanto ti torna dei lavori?</h3>
+    <div class="campo" data-bonus><label for="spesa">Quanto pensi di spendere?</label>
+      <div class="riga"><input type="number" id="spesa" min="0" max="500000" step="1000" value="40000" inputmode="numeric"><span>euro</span></div>
+      <div class="seg" role="group" aria-label="Che casa è"><button type="button" aria-pressed="true" data-casa="p">Ci abito</button><button type="button" aria-pressed="false" data-casa="a">Altra casa</button></div>
+      <div class="seg" role="group" aria-label="Quando paghi"><button type="button" aria-pressed="true" data-anno="2026">Pago nel 2026</button><button type="button" aria-pressed="false" data-anno="2027">Pago nel 2027</button></div>
+    </div>
+    <div class="out" data-out-bonus aria-live="polite"></div>
+    <p style="font-size:12.5px">Detrazione per ristrutturazione, spesa massima 96.000 € per casa, in 10 rate. Quanto recuperi davvero dipende dalle tue tasse: chiedi al commercialista. <span class="dc">seguite voi la parte tecnica dei bonus?</span></p></div></div>
+  <div class="rag">
+    <div><p class="num">Sezione 5</p><h2>I bonus 2026</h2><p class="perche">Scrivi la spesa, scegli se ci abiti e quando paghi: vedi la detrazione e la rata all'anno. Il passaggio dal 2026 al 2027 si vede da solo: sulla casa dove abiti scende dal 50% al 36%.</p></div>
+    <div class="box dub"><h4>Il dubbio che toglie</h4><p>«Conviene farlo adesso o aspettare?» e «I bonus sono un labirinto». Nella ricerca Valore Geometra, il 30% delle famiglie avrebbe voluto usare gli incentivi e non ci è riuscito; il 55% si sente poco o per niente informato.</p></div>
+    <div class="box tec"><h4>Come convince</h4><p><b>Una scadenza vera, non inventata.</b> Le cose che stanno per finire valgono di più ai nostri occhi (scarsità, Cialdini). Le linee guida europee sulle pratiche sleali vietano le scadenze finte; questa è scritta dall'Agenzia delle Entrate, quindi si può dire. Senza conti alla rovescia e senza «ultimi giorni».</p><p><b>Un numero personale invece di una percentuale.</b> «Il 50%» è astratto; «20.000 € in dieci anni, 2.000 l'anno» si capisce subito. Mostrare il costo e il valore in modo concreto aumenta la fiducia (Nielsen Norman Group sui prezzi).</p><p class="fonte">Fonti: <a href="#f23">23</a>, <a href="#f24">24</a>, <a href="#f25">25</a>, <a href="#f26">26</a>, <a href="#f27">27</a>, <a href="#f1">1</a>, <a href="#f12">12</a>, <a href="#f7">7</a></p></div>
+    <div class="box non"><h4>Cosa evitiamo</h4><p>Promettere che il bonus spetta: dipende da chi paga, dal tipo di lavoro e dalle tasse di ognuno. Lo strumento dice «circa» e rimanda al commercialista. Niente ecobonus e sismabonus nel calcolo: hanno regole loro, li citiamo nelle domande.</p></div>
+    <div class="box"><h4>Cosa serve da voi</h4><p>Dire se lo studio segue la parte tecnica dei bonus (asseverazioni, comunicazioni). La legge di bilancio 2027 è ancora in discussione: prima di pubblicare ricontrolliamo le percentuali.</p></div>
+  </div>
+</div></section>
+
+<section class="sez" id="s6"><div class="w g">
+  <div class="tel"><div class="in"><p class="tav">Tav. 05 · Come lavoriamo</p><h3>Dalla telefonata all'agibilità.</h3>
+    <ol class="linea">
+      <li><span class="n">1</span><span><b>La telefonata</b>Ci dici cosa vuoi fare. Ti diciamo cosa serve. <span class="dc">gratis?</span><br><span class="chi">dipende da noi</span></span></li>
+      <li><span class="n">2</span><span><b>Sopralluogo e rilievo</b>Misuriamo la casa com'è. <span class="chi">dipende da noi · <span class="dc">giorni</span></span></span></li>
+      <li><span class="n">3</span><span><b>Controllo dei documenti</b>Comune e Catasto: la casa è in regola? Ti scriviamo cosa abbiamo trovato. <span class="chi">dipende da noi</span></span></li>
+      <li><span class="n">4</span><span><b>Il progetto, con te</b>E il preventivo scritto. Nessuna pratica parte senza la tua firma. <span class="chi">dipende da noi</span></span></li>
+      <li><span class="n">5</span><span><b>La pratica in Comune</b>CILA, SCIA o permesso. <span class="chi uf">dipende dagli uffici · tempi di legge</span></span></li>
+      <li><span class="n">6</span><span><b>Il cantiere</b>Con l'impresa che scegli tu. <span class="dc">direzione lavori?</span></span></li>
+      <li><span class="n">7</span><span><b>Fine lavori</b>Catasto aggiornato entro 30 giorni, agibilità entro 15. Ti restano i documenti in ordine. <span class="chi">dipende da noi</span></span></li>
+    </ol></div></div>
+  <div class="rag">
+    <div><p class="num">Sezione 6</p><h2>Dalla telefonata all'agibilità</h2><p class="perche">Sette passi, ognuno con chi lo fa: «dipende da noi» o «dipende dagli uffici». Il passo 3 è quello che ci distingue: guardiamo i documenti prima di progettare, così il cantiere non si ferma a metà. L'ultimo passo è la fine vera: Catasto e agibilità, non la fine del cantiere.</p></div>
+    <div class="box dub"><h4>Il dubbio che toglie</h4><p>«Mi lasceranno a metà?» e «Di chi è la colpa se si blocca?» Ogni anno circa 132.000 pratiche edilizie restano bloccate per problemi di stato legittimo (stima dei geometri su dati 2024, edilizianews). Valore Geometra: oltre la metà di chi ha fatto lavori ha avuto ritardi.</p></div>
+    <div class="box tec"><h4>Come convince</h4><p><b>Far vedere il lavoro.</b> Negli esperimenti di Buell e Norton (Harvard), quando un servizio mostra il lavoro che fa, le persone lo apprezzano di più, anche se devono aspettare di più.</p><p><b>Separare quello che dipende da noi da quello che no.</b> Chi promette i tempi degli uffici perde credibilità alla prima attesa. Dire il limite con onestà rende credibile il resto (messaggi a due facce).</p><p><b>Un primo passo piccolo.</b> Secondo il modello di Fogg si agisce quando motivo, facilità e invito arrivano insieme: la telefonata è il passo più facile.</p><p class="fonte">Fonti: <a href="#f6">6</a>, <a href="#f2">2</a>, <a href="#f5">5</a>, <a href="#f28">28</a>, <a href="#f27">27</a>, <a href="#f21">21</a>, <a href="#f22">22</a></p></div>
+    <div class="box non"><h4>Cosa evitiamo</h4><p>«Chiavi in mano», «senza pensieri», tempi garantiti. Il numero 132.000 va scritto come stima dei geometri, o non va scritto.</p></div>
+    <div class="box"><h4>Cosa serve da voi</h4><p>Confermare i sette passi; dire se fate direzione lavori e sicurezza in cantiere; in quanti giorni di solito fate il sopralluogo. Il termine dei 15 giorni per l'agibilità va ricontrollato sul testo ufficiale.</p></div>
+  </div>
+</div></section>
+
+<section class="sez" id="s7"><div class="w g">
+  <div class="tel"><div class="in"><p class="tav">Tav. 06 · Quanto costa</p><h3>Prezzi da… a…, prima di chiamare.</h3>
+    <div class="prz"><div><span>Lavoro tipo</span><span>Da · a</span></div>
+      <div><span>Planimetria al Catasto</span><span class="dc">€ · €</span></div>
+      <div><span>CILA per una ristrutturazione</span><span class="dc">€ · €</span></div>
+      <div><span>SCIA</span><span class="dc">€ · €</span></div>
+      <div><span>Sanatoria</span><span class="dc">€ · €</span></div>
+      <div><span>Controllo prima di vendere</span><span class="dc">€ · €</span></div></div>
+    <div class="dentro2"><div><b>Dentro</b>Sopralluogo, pratica, firma del geometra, deposito. <span class="dc">da confermare</span></div><div><b>A parte</b>Diritti del Comune, tributi del Catasto, oneri, sanzioni se ci sono.</div></div>
+    <p style="font-size:12.5px">Per la sanatoria di lavori da SCIA, la legge fissa una somma da 1.032 a 10.328 € (da 516 a 5.164 € se l'opera era in regola sia allora sia oggi). Si paga al Comune, non a noi.</p>
+    <div class="bt">Chiedi il preventivo scritto</div></div></div>
+  <div class="rag">
+    <div><p class="num">Sezione 7</p><h2>Quanto costa</h2><p class="perche">Cinque lavori tipo con un prezzo «da… a…», cosa c'è dentro e cosa si paga a parte. Poi il preventivo scritto, sempre prima di cominciare.</p></div>
+    <div class="box dub"><h4>Il dubbio che toglie</h4><p>«Mi faranno spendere più del previsto?» Dal forum (ricerca 03): <q>ovvio nenache sono stato avvisato e senza uno straccio di preventivo.</q></p></div>
+    <div class="box tec"><h4>Come convince</h4><p><b>Mostrare il prezzo, anche solo una forbice.</b> Nielsen Norman Group vede le persone andare dai concorrenti quando un sito non mostra i prezzi; se il prezzo esatto non si può dare, consiglia prezzi per casi tipici o una forbice.</p><p><b>Dire cosa c'è dentro e cosa no.</b> Sempre NN/g: scrivere cosa comprende il prezzo e i costi in più è un segno di affidabilità. Le somme dovute al Comune le separiamo dal nostro compenso: così nessuno pensa che le «gonfiamo».</p><p><b>Prezzo, informazioni e garanzia, insieme.</b> In un esperimento sui servizi (Boshoff) mettere insieme informazioni sul servizio, prezzo e una garanzia aumenta di molto l'intenzione di comprare. La nostra garanzia è piccola e precisa: preventivo scritto, prima.</p><p class="fonte">Fonti: <a href="#f7">7</a>, <a href="#f8">8</a>, <a href="#f10">10</a>, <a href="#f13">13</a>, <a href="#f17">17</a>, <a href="#f33">33</a></p></div>
+    <div class="box non"><h4>Cosa evitiamo</h4><p>Il preventivo gratis come esca, e la prima consulenza gratis senza limiti: uno studio avverte che il «gratis» può far sembrare il servizio meno prezioso (Bednall e altri). Gratis solo la telefonata.</p></div>
+    <div class="box"><h4>Cosa serve da voi</h4><p>Le forbici di prezzo dei cinque lavori, o almeno di tre. È la cosa che più di tutte fa chiamare chi è indeciso. Se preferite non scriverle, mettiamo «come si calcola».</p></div>
+  </div>
+</div></section>
+
+<section class="sez" id="s8"><div class="w g">
+  <div class="tel"><div class="in"><p class="tav">Tav. 07 · Lavori fatti</p><h3>Prima, dopo, e quanto ci è voluto.</h3>
+    <div class="caso"><div class="pd"><div class="vuoto">prima · foto vera</div><div class="vuoto" style="border-right:0">dopo · foto vera</div></div>
+    <div class="t"><b>Veranda chiusa, da mettere in regola</b>Cosa non tornava · cosa abbiamo fatto · <span class="dc">quanto tempo</span></div></div>
+    <div class="stelle"><strong><span class="dc">voto</span></strong><span><span class="dc">numero</span> recensioni su Google</span></div>
+    <div class="rec">«Testo vero di una recensione recente.» <span class="dc">nome come appare · data</span></div></div></div>
+  <div class="rag">
+    <div><p class="num">Sezione 8</p><h2>Lavori fatti e recensioni</h2><p class="perche">Due o tre lavori veri: foto prima e dopo (si sposta il cursore, come in home), cosa non tornava, cosa avete fatto, quanto tempo. Sotto, le recensioni più recenti di Google.</p></div>
+    <div class="box dub"><h4>Il dubbio che toglie</h4><p>«Sono bravi? L'hanno già fatto per qualcuno come me?»</p></div>
+    <div class="box tec"><h4>Come convince</h4><p><b>Foto vere, non belle.</b> Nei test con il tracciamento dello sguardo di Nielsen Norman Group le foto vere di prodotti e persone vengono guardate con attenzione; le immagini decorative vengono saltate.</p><p><b>Recensioni recenti.</b> BrightLocal 2026 (campione negli Stati Uniti): il 97% legge le recensioni delle attività locali e il 74% guarda solo quelle degli ultimi tre mesi. Rispondere a tutte le recensioni rende più probabile essere scelti per l'80%. Dati italiani non ne abbiamo trovati.</p><p><b>Prova sociale.</b> Si guarda cosa hanno fatto altri come noi (Cialdini).</p><p class="fonte">Fonti: <a href="#f9">9</a>, <a href="#f11">11</a>, <a href="#f1">1</a></p></div>
+    <div class="box non"><h4>Cosa evitiamo</h4><p>Foto generate o di repertorio presentate come lavori vostri; recensioni scelte solo tra le migliori.</p></div>
+    <div class="box"><h4>Cosa serve da voi</h4><p>Due o tre lavori con foto prima e dopo e il permesso scritto del cliente (senza indirizzo e senza persone riconoscibili). Le recensioni vere (DA-CONFERMARE 120).</p></div>
+  </div>
+</div></section>
+
+<section class="sez" id="s9"><div class="w g">
+  <div class="tel"><div class="in"><p class="tav">Tav. 08 · Chi c'è</p><h3>Un geometra che firma. Una squadra che lavora con lui.</h3>
+    <div class="persone"><div><div class="vuoto">foto con consenso</div><small><b>Geometra</b> <span class="dc">nome · n. Albo</span></small></div><div><div class="vuoto">foto con consenso</div><small><b>Il fondatore</b> Ha aperto lo studio nel 1985.</small></div><div><div class="vuoto">lo studio</div><small>Lamporecchio <span class="dc">indirizzo</span></small></div></div>
+    <p>Parli con una persona sola. Se servono un ingegnere per le strutture, un impiantista o un'impresa, li chiamiamo noi e li teniamo insieme.</p>
+    <p style="font-size:13px"><u>Vedi la casa con tutte le mani</u> · Puoi sempre scegliere altri: è un consiglio, non un obbligo.</p></div></div>
+  <div class="rag">
+    <div><p class="num">Sezione 9</p><h2>Chi firma, chi lavora con noi</h2><p class="perche">La persona che firma, con il numero d'Albo; il fondatore e il 1985; lo studio vero. Poi la squadra, con il collegamento alla «casa con le mani» della home.</p></div>
+    <div class="box dub"><h4>Il dubbio che toglie</h4><p>«Chi mi segue davvero? E se serve un ingegnere, devo cercarlo io?» Nell'indagine Tecnoborsa 2024, il 42,9% dei venditori insoddisfatti avrebbe voluto aiuto per trovare tecnici e operai per sistemare le irregolarità (campione piccolo).</p></div>
+    <div class="box tec"><h4>Come convince</h4><p><b>Volti e nomi.</b> Per Nielsen Norman Group e per le linee guida di Stanford sulla credibilità, sapere chi c'è dietro un sito è tra le cose che più aumentano la fiducia.</p><p><b>Autorità vera, verificabile.</b> Il numero d'Albo si può controllare: è autorità che non chiede di essere creduta sulla parola (Cialdini).</p><p class="fonte">Fonti: <a href="#f8">8</a>, <a href="#f1">1</a>, <a href="#f29">29</a></p></div>
+    <div class="box non"><h4>Cosa evitiamo</h4><p>Il nome del fondatore (è in pensione e non è più nell'Albo: resta «il fondatore»). Far sembrare che i partner siano dipendenti dello studio.</p></div>
+    <div class="box"><h4>Cosa serve da voi</h4><p>Nome e numero d'Albo del geometra, foto con consenso, i nomi dei partner e se ci sono compensi per le segnalazioni (DA-CONFERMARE 121 e 130).</p></div>
+  </div>
+</div></section>
+
+<section class="sez" id="s10"><div class="w g">
+  <div class="tel"><div class="in scuro"><p class="et">Tav. 09 · Domande</p><h3>Le domande vere.</h3>
+    <div class="faq" style="border-color:#5A6B8A"><div style="border-color:#5A6B8A">Posso cominciare subito i lavori?</div><div style="border-color:#5A6B8A">Quanto costa una sanatoria?</div><div style="border-color:#5A6B8A">Ho ereditato una casa: cosa devo fare?</div><div style="border-color:#5A6B8A">Compro all'asta: mi leggete la perizia?</div><div style="border-color:#5A6B8A">Mi seguite anche per i bonus?</div></div>
+    <h3 style="margin-top:22px">Dicci cosa vuoi fare con la casa.</h3>
+    <div class="bt">Chiama il geometra</div><div class="bt l">Scrivi su WhatsApp</div>
+    <p class="rass"><span>Preventivo scritto, prima</span><span>Nessun impegno</span></p></div></div>
+  <div class="rag">
+    <div><p class="num">Sezione 10</p><h2>Domande, aste, un passo solo</h2><p class="perche">Cinque domande con risposte corte e fonti, poi un solo invito. Per chi compra all'asta la risposta dice cosa fa lo studio: leggere la perizia del tribunale, controllare i documenti in Comune e al Catasto e, se si può, andare alla visita con il custode.</p></div>
+    <div class="box dub"><h4>Il dubbio che toglie</h4><p>L'ultima domanda che tiene ferma la persona. Per le aste: il Notariato scrive che le condizioni della casa «potrebbero essere peggiori rispetto a quelle descritte dalla perizia» e che bisogna «saper interpretare ogni informazione contenuta nel documento». È il lavoro di un tecnico.</p></div>
+    <div class="box tec"><h4>Come convince</h4><p><b>Rispondere prima che chiedano.</b> Le informazioni che mancano fanno scartare un sito (NN/g). Le domande vengono dalle ricerche e dai forum, non da noi.</p><p><b>Un solo passo alla fine.</b> Troppe richieste insieme fanno andare via (NN/g); un invito chiaro e facile funziona meglio (Fogg).</p><p class="fonte">Fonti: <a href="#f8">8</a>, <a href="#f5">5</a>, <a href="#f30">30</a>, <a href="#f31">31</a>, <a href="#f32">32</a></p></div>
+    <div class="box non"><h4>Cosa evitiamo</h4><p>Sulle aste: promettere che la visita si fa sempre in 15 giorni (dipende dal tribunale) o dire che il tecnico è obbligatorio (il Notariato cita delegato, custode e avvocato).</p></div>
+    <div class="box"><h4>Cosa serve da voi</h4><p>Cosa fate per chi compra all'asta e quanto costa (DA-CONFERMARE 127); se seguite le successioni; se seguite la parte tecnica dei bonus.</p></div>
+  </div>
+</div></section>
+</main>
+
+<section class="w"><h2 style="font-size:clamp(28px,3.6vw,38px);margin-top:50px">Cosa cambia rispetto alla pagina di oggi</h2>
+<div class="tab"><table><thead><tr><th>Oggi</th><th>Con la proposta</th></tr></thead><tbody>
+<tr><td>Titolo «Progetti, pratiche e Catasto. Dal 1985, a Lamporecchio.»</td><td>Titolo sul problema di chi legge: «Prima di mettere mano alla casa, sappi cosa si può fare.»</td></tr>
+<tr><td>Due porte: «Sistemo la documentazione», «Costruisco o ristrutturo».</td><td>Sei situazioni, con ereditare e comprare all'asta.</td></tr>
+<tr><td>Disegno dei documenti sopra la casa e scheda di controllo.</td><td>Restano, dentro la sezione 4 «Forse è già in regola», insieme alle tolleranze e al semaforo.</td></tr>
+<tr><td>Niente su pratiche, tempi di legge, bonus, prezzi.</td><td>Tre strumenti da toccare (pratica, tolleranze, bonus) e una sezione prezzi.</td></tr>
+<tr><td>Quattro passi, finiscono con il cantiere.</td><td>Sette passi, finiscono con Catasto e agibilità; ogni passo dice da chi dipende.</td></tr>
+<tr><td>Elenco dei servizi, persone, partner come parole.</td><td>Lavori prima e dopo, recensioni, persone con numero d'Albo, squadra collegata alla «casa con le mani».</td></tr>
+</tbody></table></div>
+<h2 style="font-size:clamp(28px,3.6vw,38px);margin-top:50px">Cosa non facciamo, anche se «funziona»</h2>
+<ul class="limiti" style="max-width:46rem"><li>Niente conti alla rovescia sui bonus. La scadenza del 2027 è vera e la diciamo una volta, con la fonte.</li><li>Niente «ti diciamo gratis se la tua casa è in regola» per raccogliere numeri di telefono. Gli strumenti funzionano senza lasciare dati.</li><li>Niente percentuali spaventose senza fonte sulle case irregolari.</li><li>Niente «garantito», «chiavi in mano», «senza pensieri».</li></ul>
+</section>
+
+<section class="w"><div class="cosa">
+  <h2>Cosa mi serve da te</h2>
+  <ol>
+    <li><b>L'ordine ti convince?</b> Situazione → che pratica → forse è in regola → bonus → passi → prezzi → lavori fatti → persone → domande. <span class="cons">Consiglio questo ordine</span>: prima la speranza (si può fare), poi il come, poi il quanto, poi le prove.</li>
+    <li><b>I tre strumenti: tutti e tre?</b> <span class="cons">Consiglio sì</span>, perché nessun sito di studio vicino li ha e sono utili anche a chi non chiama oggi. Se vuoi meno, il primo da tenere è «Forse è già in regola»: dà una buona notizia vera e porta al sopralluogo.</li>
+    <li><b>Lo studio scrive i prezzi «da… a…»?</b> <span class="cons">Consiglio sì, almeno per tre lavori</span> (planimetria, CILA, controllo prima di vendere). Sono la cosa che più fa chiamare chi è indeciso.</li>
+    <li><b>Quali servizi fate davvero?</b> Direzione lavori, sicurezza in cantiere, successioni, la parte tecnica dei bonus, le aste (lettura della perizia, documenti, visita con il custode). Per ognuno: sì, no, o con un partner.</li>
+    <li><b>Avete due o tre lavori con foto prima e dopo?</b> Con il permesso scritto del cliente, senza indirizzo. Se non ci sono ancora, la sezione 8 resta con le sole recensioni finché non le fate.</li>
+  </ol>
+  <p>Quando hai deciso, cambio la pagina della Progettazione nel sito di prova. Prima non tocco il sito.</p>
+</div></section>
+
+<section class="w fonti" id="fonti">
+  <h2 style="font-size:28px;margin-top:50px">Fonti</h2>
+  <ol class="fonti" style="padding-left:22px">
+<li id="f1">Cialdini, i sette principi della persuasione (sito ufficiale). <a href="https://www.influenceatwork.com/7-principles-of-persuasion/">https://www.influenceatwork.com/7-principles-of-persuasion/</a></li>
+<li id="f2">Messaggi a due facce: Allen 1991 (riassunto); O'Keefe 1999. <a href="https://www.tandfonline.com/doi/abs/10.1080/10570319109374395">https://www.tandfonline.com/doi/abs/10.1080/10570319109374395</a> · <a href="https://dokeefe.net/pub/OKeefe99AICA.pdf">https://dokeefe.net/pub/OKeefe99AICA.pdf</a></li>
+<li id="f3">Troppa scelta: Scheibehenne, Greifeneder e Todd 2010, 63 esperimenti. <a href="https://scheibehenne.com/ScheibehenneGreifenederTodd2010.pdf">https://scheibehenne.com/ScheibehenneGreifenederTodd2010.pdf</a></li>
+<li id="f4">Messaggi che spaventano: O'Keefe e Jensen 2006, 165 risultati (soprattutto salute). <a href="https://jakobdjensen.com/wp-content/uploads/2016/04/57.-OKeefe-Jensen-2006-Communication-Yearbook.pdf">https://jakobdjensen.com/wp-content/uploads/2016/04/57.-OKeefe-Jensen-2006-Communication-Yearbook.pdf</a></li>
+<li id="f5">Modello del comportamento di Fogg (sito ufficiale). <a href="https://behaviormodel.org/">https://behaviormodel.org/</a></li>
+<li id="f6">Buell e Norton, «The Labor Illusion», Management Science 2011. <a href="https://www.hbs.edu/ris/Publication%20Files/Norton_Michael_The%20labor%20illusion%20How%20operational_f4269b70-3732-4fc4-8113-72d0c47533e0.pdf">hbs.edu (PDF)</a></li>
+<li id="f7">Nielsen Norman Group, mostrare i prezzi. <a href="https://www.nngroup.com/articles/show-price/">https://www.nngroup.com/articles/show-price/</a></li>
+<li id="f8">Nielsen Norman Group, Trustworthy design; Stanford Web Credibility Guidelines (2002). <a href="https://www.nngroup.com/articles/trustworthy-design/">https://www.nngroup.com/articles/trustworthy-design/</a> · <a href="https://credibility.stanford.edu/guidelines/index.html">https://credibility.stanford.edu/guidelines/index.html</a></li>
+<li id="f9">Nielsen Norman Group, foto come contenuto (tracciamento dello sguardo). <a href="https://www.nngroup.com/articles/photos-as-web-content/">https://www.nngroup.com/articles/photos-as-web-content/</a></li>
+<li id="f10">Boshoff 2003; Bednall e altri 2018 (prove gratuite: possono anche svalutare il servizio). <a href="https://doi.org/10.4102/sajbm.v34i1.676">https://doi.org/10.4102/sajbm.v34i1.676</a> · <a href="https://doi.org/10.1108/jsm-12-2016-0420">https://doi.org/10.1108/jsm-12-2016-0420</a></li>
+<li id="f11">BrightLocal, Local Consumer Review Survey 2026 (1.002 adulti negli Stati Uniti). <a href="https://www.brightlocal.com/research/local-consumer-review-survey/">https://www.brightlocal.com/research/local-consumer-review-survey/</a></li>
+<li id="f12">Trucchi da evitare: Mathur e altri 2019 (riassunto); Commissione europea, linee guida sulla direttiva pratiche commerciali sleali, 2021. <a href="https://arxiv.org/abs/1907.07032">https://arxiv.org/abs/1907.07032</a> · <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=oj%3AJOC_2021_526_R_0001">https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=oj%3AJOC_2021_526_R_0001</a></li>
+<li id="f13">Garanzie nei servizi: Hogreve e Gremler 2009, sintesi di 109 articoli. <a href="https://www.gremler.net/personal/research/2009_Guarantee_Synthesis_JSR.pdf">https://www.gremler.net/personal/research/2009_Guarantee_Synthesis_JSR.pdf</a></li>
+<li id="f14">DL 69/2024 «Salva Casa», testo coordinato (Normattiva): tolleranze dal 2% al 6% per i lavori fatti entro il 24 maggio 2024. <a href="https://www.normattiva.it/eli/stato/DECRETO-LEGGE/2024/05/29/69/CONSOLIDATED">https://www.normattiva.it/eli/stato/DECRETO-LEGGE/2024/05/29/69/CONSOLIDATED</a></li>
+<li id="f15">Ministero delle Infrastrutture, Linee guida sul Salva Casa (gennaio 2025): per i lavori dopo il 24 maggio 2024 resta il 2%. <a href="https://www.mit.gov.it/nfsmitgov/files/media/basic/2025-01/Linee%20Guida%20DL%20Salva%20Casa.pdf">mit.gov.it (PDF)</a></li>
+<li id="f16">Regione Toscana, L.R. 51/2025 (stesse soglie nell'art. 198 della L.R. 65/2014). <a href="https://raccoltanormativa.consiglio.regione.toscana.it/articolo?urndoc=urn%3Anir%3Aregione.toscana%3Alegge%3A2025-08-20%3B51">raccoltanormativa.consiglio.regione.toscana.it</a></li>
+<li id="f17">DPR 380/2001, art. 36-bis: sanatoria, 45 giorni poi silenzio-assenso; somme da 1.032 a 10.328 € o da 516 a 5.164 €. <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~art36bis">normattiva.it</a></li>
+<li id="f18">DPR 380/2001, art. 6-bis: CILA; se manca, sanzione di 1.000 €. <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~art6bis">normattiva.it</a></li>
+<li id="f19">Legge 241/1990, art. 19: con la SCIA si comincia dalla presentazione; per l'edilizia il Comune ha 30 giorni. <a href="https://www.normattiva.it/atto/caricaDettaglioAtto?atto.articolo.numero=19&amp;atto.codiceRedazionale=090G0294&amp;atto.dataPubblicazioneGazzetta=1990-08-18&amp;tipoDettaglio=vigente">normattiva.it</a></li>
+<li id="f20">DPR 380/2001, art. 20: permesso di costruire, 60 + 30 giorni, silenzio-assenso salvo vincoli. <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~art20">normattiva.it</a></li>
+<li id="f21">DPR 380/2001, art. 24: agibilità entro 15 giorni dalla fine dei lavori. Letto su Brocardi (Normattiva non caricava): da ricontrollare. <a href="https://www.brocardi.it/testo-unico-edilizia/parte-i/titolo-iii/capo-i/art24.html">brocardi.it</a></li>
+<li id="f22">Agenzia delle Entrate, DOCFA: lo prepara un tecnico abilitato, entro 30 giorni dalla variazione. <a href="https://www.agenziaentrate.gov.it/portale/agenzia/amministrazione-trasparente/servizi-erogati/carta-servizi/i-nostri-servizi/area-servizi-catastali/docfa">agenziaentrate.gov.it</a></li>
+<li id="f23">Agenzia delle Entrate, misura della detrazione: 50% abitazione principale, 36% altri casi, spesa massima 96.000 €. <a href="https://www.agenziaentrate.gov.it/portale/la-misura-della-detrazione-limiti-detraibilita">agenziaentrate.gov.it</a></li>
+<li id="f24">Agenzia delle Entrate, scheda ristrutturazioni: per il 2027 36% abitazione principale, 30% altri casi. <a href="https://www.agenziaentrate.gov.it/portale/schede/agevolazioni/detrristredil36/schinfodetrristredil36">agenziaentrate.gov.it</a></li>
+<li id="f25">Camera dei deputati, tassazione degli immobili: ecobonus e sismabonus 2025-2026, stesse aliquote. <a href="https://temi.camera.it/leg19/temi/19_tl18_tassazione_immobili.html">temi.camera.it</a></li>
+<li id="f26">Agenzia delle Entrate, bonus mobili: 50% su 5.000 € per il 2026. <a href="https://www.agenziaentrate.gov.it/portale/aree-tematiche/casa/agevolazioni/bonus-mobili-ed-elettrodomestici">agenziaentrate.gov.it</a></li>
+<li id="f27">Valore Geometra 2026 (Fondazione Geometri Italiani con Smart Land e CGIA Mestre): 8.945 questionari di geometri e 1.000 famiglie. Promossa dalla categoria. <a href="https://www.ingenio-web.it/files/valore-geometra-2026-scheda-di-approfondimento.pdf">https://www.ingenio-web.it/files/valore-geometra-2026-scheda-di-approfondimento.pdf</a></li>
+<li id="f28">Edilizianews, stato legittimo: circa 132.000 pratiche bloccate l'anno (stima dei geometri). <a href="https://www.edilizianews.it/geometri-stato-legittimo-degli-immobili-67-miliardi-di-investimenti-bloccati-la-proposta-a-governo-e-parlamento/">edilizianews.it</a></li>
+<li id="f29">Tecnoborsa, Le famiglie italiane e il mercato immobiliare 2024 (i venditori sono pochi, margine d'errore ampio). <a href="https://www.tecnoborsa.com/wp-content/uploads/2024/09/Tecnoborsa_famiglie_italiane_mercato_immobiliare_2024_interm_valut_CS.pdf">tecnoborsa.com (PDF)</a></li>
+<li id="f30">Consiglio Nazionale del Notariato, acquisto all'asta: consigli utili e guida. <a href="https://notariato.it/wp-content/uploads/Acquisto_Asta_Consigli_utili.pdf">Consigli (PDF)</a> · <a href="https://www.notariato.it/wp-content/uploads/Acquisto_Asta_Guida_Notariato.pdf">Guida (PDF)</a></li>
+<li id="f31">Codice di procedura civile, art. 560 (visite con il custode, secondo l'ordinanza del giudice); Portale delle Vendite Pubbliche, guida. <a href="https://pvp.giustizia.it/pvp/it/guida.page">https://pvp.giustizia.it/pvp/it/guida.page</a></li>
+<li id="f32">Disposizioni di attuazione c.p.c., art. 173-bis: cosa contiene la perizia (testo non ufficiale). <a href="https://lextools.it/biblioteca/disposizioni-attuazione-cpc/art-173-bis">lextools.it</a></li>
+<li id="f33">Le nostre ricerche: docs/ricerca/03-settore-voce-clienti.md (forum e recensioni), docs/ricerca/08-progettazione-fonti.md (tutte le citazioni di questa pagina), docs/ricerca/01-regole.md.</li>
+  </ol><p class="fonte">Di alcuni studi abbiamo letto solo il riassunto: è scritto accanto. Il disegno di legge sul nuovo Codice dell'edilizia (A.C. 2826, presentato il 27 febbraio 2026) non è ancora legge: se cambia, cambiano le sezioni 3 e 4.</p>
+</section>
+<div style="height:60px"></div>
+<script>
+(function(){
+  var P=[
+    ['Di solito: CILA.','È una comunicazione al Comune con l\'asseverazione del tecnico. Si usa per i lavori che non toccano le strutture. Se manca, la sanzione è di 1.000 €.','DPR 380/2001, art. 6-bis'],
+    ['Di solito: SCIA.','I lavori possono partire il giorno in cui la presenti. Il Comune ha 30 giorni per fermarli se manca qualcosa.','Legge 241/1990, art. 19'],
+    ['Di solito: permesso di costruire.','Il Comune ha 60 giorni per l\'istruttoria e 30 per decidere. Se non risponde vale il silenzio-assenso, ma non dove ci sono vincoli.','DPR 380/2001, art. 20'],
+    ['Prima: forse è una tolleranza. Se no, sanatoria.','Con la nuova sanatoria il Comune ha 45 giorni per rispondere; se non risponde, la domanda è accolta. Guarda la Tav. 03.','DPR 380/2001, art. 36-bis'],
+    ['Aggiornamento del Catasto (DOCFA).','Lo prepara un tecnico abilitato, anche un geometra, entro 30 giorni dalla variazione.','Agenzia delle Entrate']
+  ];
+  function nuovo(o){o.classList.remove('nuovo');void o.offsetWidth;o.classList.add('nuovo');}
+  var c=document.querySelector('[data-pratica]'),o=document.querySelector('[data-out-pratica]');
+  if(c)c.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+    c.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    var d=P[+b.dataset.k];o.innerHTML='';var t=document.createElement('b');t.textContent=d[0];var p=document.createElement('p');p.textContent=d[1];var f=document.createElement('p');f.className='fn';f.textContent='Fonte: '+d[2];o.append(t,p,f);nuovo(o);});
+  var eu=function(n){return n.toLocaleString('it-IT',{maximumFractionDigits:0})+' €'};
+  var tw=document.querySelector('[data-toll]'),to=document.querySelector('[data-out-toll]');
+  if(tw){var n=tw.querySelector('input[type=number]'),r=tw.querySelector('input[type=range]');
+    function soglia(m){return m>500?2:m>=300?3:m>=100?4:m>=60?5:6}
+    function calc(v){var m=Math.max(1,+v||0),s=soglia(m);to.innerHTML='';
+      var a=document.createElement('p');a.style.marginTop='0';a.textContent='Per una casa di '+m+' m²:';
+      var b=document.createElement('div');b.className='big';b.textContent=s+'%';
+      var c2=document.createElement('p');c2.textContent='di scarto tollerato su altezza, distanze, cubatura, superficie. Esempio sulla superficie: '+(m*s/100).toLocaleString('it-IT',{maximumFractionDigits:1})+' m². Vale per i lavori fatti entro il 24 maggio 2024; per quelli dopo resta il 2%.';
+      var f=document.createElement('p');f.className='fn';f.textContent='Fonte: DL 69/2024; in Toscana L.R. 51/2025. Lo conferma il geometra misurando.';
+      to.append(a,b,c2,f);}
+    n.addEventListener('input',function(){r.value=n.value;calc(n.value)});
+    r.addEventListener('input',function(){n.value=r.value;calc(r.value)});calc(n.value);}
+  var bw=document.querySelector('[data-bonus]'),bo=document.querySelector('[data-out-bonus]');
+  if(bw){var st={casa:'p',anno:'2026'},inp=bw.querySelector('input');
+    function calcB(){var sp=Math.max(0,+inp.value||0),base=Math.min(sp,96000);
+      var pc={'2026':{p:50,a:36},'2027':{p:36,a:30}}[st.anno][st.casa],d=base*pc/100;bo.innerHTML='';
+      var a=document.createElement('p');a.style.marginTop='0';a.textContent='Detrazione del '+pc+'%, circa:';
+      var b=document.createElement('div');b.className='big';b.textContent=eu(d);
+      var c3=document.createElement('p');c3.textContent='in 10 anni: circa '+eu(d/10)+' l\'anno.'+(sp>96000?' Oltre 96.000 € di spesa non si detrae.':'');
+      var f=document.createElement('p');f.className='fn';f.textContent=st.anno==='2026'?'Nel 2027 sulla casa dove abiti scende al 36%. Fonte: Agenzia delle Entrate.':'Fonte: Agenzia delle Entrate, spese 2027.';
+      bo.append(a,b,c3,f);nuovo(bo);}
+    bw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.dataset.casa?'casa':'anno';st[k]=b.dataset[k];
+      b.parentNode.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});calcB();});
+    inp.addEventListener('input',calcB);calcB();}
+})();
+</script>
+</body>
+</html>
