@@ -760,7 +760,7 @@ DOMANDE_P = [
     ('Quanto costa una sanatoria?', 'Ci sono due parti. Il nostro lavoro, con un preventivo scritto prima <span class="dc">da … a … €</span>. E la somma da pagare al Comune, che fissa la legge: per i lavori da SCIA va da 1.032 a 10.328 €, oppure da 516 a 5.164 € se l\'opera era in regola sia quando è stata fatta sia oggi. Le due cose te le scriviamo separate. <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~art36bis">Fonte: DPR 380/2001, art. 36-bis</a>'),
     ('Ho ereditato una casa: cosa devo fare?', 'Prima di tutto controllare che la documentazione sia in ordine: Catasto, intestazioni, pratiche in Comune. Poi decidi con calma se tenerla, affittarla o venderla. <span class="dc">seguite anche la successione e la voltura? Con chi?</span>'),
     ('Compro all\'asta: mi leggete la perizia?', 'Sì: leggiamo con te la perizia del tribunale, controlliamo la documentazione in Comune e al Catasto e, se si può, veniamo alla visita con il custode. Il Notariato consiglia di visitare la casa prima dell\'asta: le condizioni possono essere peggiori di come le descrive la perizia. <span class="dc">servizio e costo da confermare</span> <a href="https://notariato.it/wp-content/uploads/Acquisto_Asta_Consigli_utili.pdf">Fonte: Notariato, acquisto all\'asta</a>'),
-    ('Mi seguite anche per i bonus?', 'Per le spese del 2026 la detrazione per ristrutturare è del 50% sulla casa dove abiti e del 36% sulle altre, su una spesa massima di 96.000 € per casa. Ecobonus e sismabonus hanno le stesse percentuali. Quanto recuperi dipende dalle tue tasse: chiedi al tuo commercialista. <span class="dc">seguite voi la parte tecnica dei bonus?</span> <a href="https://temi.camera.it/leg19/temi/19_tl18_tassazione_immobili.html">Fonte: Camera dei deputati</a>'),
+    ('Mi seguite anche per i bonus?', 'Le percentuali di oggi e il calcolo di quanto risparmi sono nella <a href="#bonus">Tav. 04</a>, controllati sulle fonti ufficiali. Quanto recuperi davvero dipende dalle tue tasse: chiedi al tuo commercialista. <span class="dc">seguite voi la parte tecnica dei bonus?</span>'),
     ('In quanto tempo fate il sopralluogo?', 'Di solito entro <span class="dc">quanti giorni?</span> dalla telefonata. I tempi degli uffici (Comune, Catasto) non dipendono da noi: ti diciamo sempre quali sono quelli di legge.'),
 ]
 def _id_dom(q):
@@ -772,6 +772,17 @@ TESTO_EROE_P = '''      <p class="et">Progettazione · geometri dal 1985</p>
       <h1 class="tit6 eroe-h">Prima di mettere mano alla casa, sappi cosa si può fare.</h1>
       <p class="intro" style="margin-top:.9rem">Progetti, pratiche in Comune e Catasto, a Lamporecchio e dintorni. Ti diciamo cosa serve, quanto costa e quanto tempo ci vuole. Prima di cominciare.</p>
 '''
+
+# ---- Tav. 04 · i bonus: i dati stanno in bonus.json (li aggiorna il controllo settimanale, li approva il geometra)
+import json as _json, datetime as _dt
+_B = _json.loads((pathlib.Path(__file__).parent / 'bonus.json').read_text(encoding='utf-8'))
+_OGGI = _dt.date.today().isoformat()
+_VALIDI = [b for b in _B['bonus'] if any(p['fino'] >= _OGGI for p in b['periodi'])]
+BONUS_LAVORI = ''.join('<button type="button" aria-pressed="%s" data-bn="%s">%s</button>' % ('true' if i == 0 else 'false', b['id'], b['lavoro']) for i, b in enumerate(_VALIDI))
+BONUS_AVVISI = ''.join('<li>%s <a href="%s">Fonte</a></li>' % (a['testo'], a['url']) for a in _B['avvisi'])
+BONUS_DATA = _dt.date.fromisoformat(_B['controllato']).strftime('%d/%m/%Y')
+BONUS_BARRE = '<i></i>' * 10
+BONUS_JSON = _json.dumps({'controllato': _B['controllato'], 'bonus': _B['bonus']}, ensure_ascii=False).replace('</', '<\\/')
 
 PRO_P = f'''{testa_pagina('pro', 'Progettazione')}
 <div class="lato pro-p" data-lato="pro" id="progettazione">
@@ -834,17 +845,30 @@ PRO_P = f'''{testa_pagina('pro', 'Progettazione')}
 <section class="sez hs" id="bonus"><div class="dentro pt-g">
   <div>
     {tav(4, 'I bonus')}
-    <h2 class="tit6 hs-h" data-righe>Quanto ti torna dei lavori?</h2>
-    <p class="intro" data-entra>Detrazione per ristrutturare, sulle spese del 2026: 50% sulla casa dove abiti, 36% sulle altre, su una spesa massima di 96.000 € per casa. Nel 2027 scende.</p>
-    <p class="nota-p" data-entra>Si scala dalle tasse in 10 rate. Quanto recuperi davvero dipende dalle tue tasse: chiedi al commercialista. <a href="https://www.agenziaentrate.gov.it/portale/la-misura-della-detrazione-limiti-detraibilita">Fonte: Agenzia delle Entrate</a> <span class="dc">seguite voi la parte tecnica dei bonus?</span></p>
+    <h2 class="tit6 hs-h" data-righe>Quanto risparmi con i lavori?</h2>
+    <p class="intro" data-entra>Scegli il lavoro e scrivi quanto pensi di spendere: vedi quanto ti torna, in quante rate, e quanto cambia se paghi l'anno dopo.</p>
+    <ul class="bn-av" data-entra>{BONUS_AVVISI}</ul>
+    <p class="nota-p" data-entra>Percentuali controllate sulle fonti ufficiali il <span data-bn-data>{BONUS_DATA}</span>. <span class="dc">seguite voi la parte tecnica dei bonus?</span></p>
   </div>
   <div class="bn" data-bonus data-entra>
+    <p class="bn-k" id="bn-lav">Che lavoro fai?</p>
+    <div class="bn-l" role="group" aria-labelledby="bn-lav">{BONUS_LAVORI}</div>
     <label for="spesa">Quanto pensi di spendere?</label>
-    <div class="tl-in"><input type="number" id="spesa" min="0" max="500000" step="1000" value="40000" inputmode="numeric"><span>euro</span></div>
-    <div class="seg-b" role="group" aria-label="Che casa è"><button type="button" aria-pressed="true" data-casa="p">Ci abito</button><button type="button" aria-pressed="false" data-casa="a">Un'altra casa</button></div>
-    <div class="seg-b" role="group" aria-label="Quando paghi"><button type="button" aria-pressed="true" data-anno="2026">Pago nel 2026</button><button type="button" aria-pressed="false" data-anno="2027">Pago nel 2027</button></div>
-    <div class="bn-r" aria-live="polite"><p class="tl-p">Detrazione del <b data-bp>50</b>%, circa</p><p class="tl-n" data-bt>20.000 €</p><p class="tl-d">In 10 anni: circa <b data-ba>2.000 €</b> l'anno.<span data-bx></span></p></div>
+    <div class="tl-in"><input type="number" id="spesa" min="0" max="500000" step="500" value="40000" inputmode="numeric"><span>euro</span></div>
+    <input type="range" class="bn-rg" min="0" max="120000" step="1000" value="40000" aria-label="Quanto pensi di spendere, in euro">
+    <div class="seg-b" role="group" aria-label="Che casa è" data-bn-casa><button type="button" aria-pressed="true" data-casa="principale">Ci abito</button><button type="button" aria-pressed="false" data-casa="altre">Un'altra casa</button></div>
+    <div class="seg-b bn-anni" role="group" aria-label="Quando paghi" data-bn-anni></div>
+    <div class="bn-r" aria-live="polite">
+      <p class="tl-p" data-bn-nome>Bonus casa</p>
+      <p class="tl-n" data-bt>—</p>
+      <p class="tl-d">Ti torna in <b data-bn-rate>10</b> rate da circa <b data-ba>—</b> l'anno.</p>
+      <div class="bn-b" aria-hidden="true">{BONUS_BARRE}</div>
+      <p class="bn-poi" data-bn-poi></p>
+      <p class="bn-x" data-bx></p>
+      <p class="bn-f" data-bn-f></p>
+    </div>
   </div>
+  <script type="application/json" id="bonus-dati">{BONUS_JSON}</script>
 </div></section>
 
 <section class="sez chiaro hs" id="p-costruisco"><div class="dentro pt-g">

@@ -170,3 +170,4 @@ I riferimenti di legge sono in [ricerca/01-regole.md](ricerca/01-regole.md).
 | 139 | Progettazione, Tav. 07: due o tre lavori veri con foto prima e dopo e permesso scritto del cliente; voto e recensioni Google | Manca |
 | 140 | Progettazione, domande: seguite successioni e volture? Servizio e costo per chi compra all'asta (vedi riga 127). La scheda di controllo ora sta solo nella pagina Immobiliare e nella home | Manca |
 | 141 | Progettazione, varianti del 12 dicembre: numero WhatsApp, chi risponde ed entro quanto (2E, 10B, 10C); giorni e fasce per il sopralluogo (10C); informativa privacy per le foto ricevute (10E); se lo studio prepara la parte tecnica dei bonus, asseverazioni e pratiche ENEA (4D); quali pacchetti esistono davvero (6C) | Manca |
+| 142 | Bonus: chi approva le richieste del controllo settimanale (il geometra, deciso il 12 dicembre) e come gli arriva la notifica (la gira il cliente o serve un suo accesso a GitHub?) | Manca |
