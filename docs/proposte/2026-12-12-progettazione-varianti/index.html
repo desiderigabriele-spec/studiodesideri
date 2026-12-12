@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Progettazione: cinque varianti per cinque sezioni</title>
+<!-- Proposta del 12 dicembre 2026. Pagina scritta da zero, niente librerie. Caratteri Playfair Display e Raleway (SIL OFL 1.1),
+     copiati da proposte/2026-12-12-progettazione/fonts. I disegni sono fatti a mano in SVG per questa pagina. -->
+<style>
+@font-face{font-family:'Playfair Display';font-weight:500;font-display:swap;src:url(fonts/playfair-display-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Raleway';font-weight:400;font-display:swap;src:url(fonts/raleway-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Raleway';font-weight:600;font-display:swap;src:url(fonts/raleway-latin-600-normal.woff2) format('woff2')}
+:root{color-scheme:light;--notte:#0F1E38;--mattone:#B8432F;--cotto:#E3866C;--crema:#F3EEE4;--ardesia:#4A5568;--filo:#D5D9E0;--giallo:#F2C230;--sup:#F2F3F5}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font:400 17px/1.6 Raleway,system-ui,sans-serif;color:var(--notte);background:#fff;overflow-x:clip}
+h1,h2,h3,h4{font-family:'Playfair Display',Georgia,serif;font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:.7rem 0 0}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--giallo);outline-offset:2px}
+.w{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.testa{background:var(--notte);color:var(--crema);padding:44px 0 40px}
+.testa h1{font-size:clamp(34px,5.4vw,52px)}
+.testa .sf{max-width:44rem;color:#D5D9E0;font-size:18px}
+/* la scala dei dubbi: il percorso del cliente, una riga per gradino */
+.scala{margin-top:28px;display:grid;gap:6px;max-width:52rem}
+.scala a{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:.2rem 1rem;text-decoration:none;padding:10px 14px;border-left:4px solid var(--cotto);background:#172847}
+.scala a:hover{background:#24385B}
+.scala b{font-weight:600}
+.scala span{color:#A9B1BF}
+@media (max-width:640px){.scala a{grid-template-columns:1fr}}
+.nota{font-size:15px;color:#A9B1BF;margin-top:14px;max-width:44rem}
+main{padding-bottom:30px}
+.sez{padding:56px 0;border-bottom:1px solid var(--filo)}
+.sez:nth-child(even){background:var(--sup)}
+.sez .g{display:grid;gap:28px}
+@media (min-width:900px){.sez .g{grid-template-columns:400px minmax(0,1fr);gap:48px;align-items:start}}
+.num{font:600 13px/1 Raleway,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mattone)}
+.sez h2{font-size:clamp(28px,3.6vw,40px);margin-top:8px}
+.perche{margin-top:10px;font-size:18px;max-width:40rem}
+/* il telefono: bozza della sezione */
+.tel{border:10px solid var(--notte);border-radius:28px;background:#fff;overflow:hidden;max-width:400px;box-shadow:0 18px 40px rgba(15,30,56,.18)}
+.tel .in{padding:22px 18px 24px}
+.tel .et{font:600 11px/1.3 Raleway,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mattone)}
+.tel h3{font-size:25px;margin-top:6px}
+.tel p{font-size:15px;line-height:1.5;color:var(--ardesia)}
+.tel .scuro{background:var(--notte);color:var(--crema)}
+.tel .scuro p{color:#D5D9E0}
+.tel .scuro .et{color:var(--cotto)}
+.bt{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;margin-top:12px;padding:0 14px;font:600 15px/1.2 Raleway,sans-serif;background:var(--mattone);color:#fff;border-radius:4px}
+.bt.l{background:transparent;color:inherit;border:1px solid currentColor}
+.dc{display:inline-block;background:var(--giallo);color:var(--notte);font:600 11px/1.3 Raleway,sans-serif;padding:2px 6px;border:1px dashed var(--notte)}
+.vuoto{border:1px dashed var(--ardesia);background:var(--sup);display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;color:var(--ardesia);padding:8px}
+.sit{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.sit div{border:1px solid var(--notte);padding:10px;font-size:14px;line-height:1.3}
+.sit b{display:block;font:500 17px/1.15 'Playfair Display',serif;margin-bottom:4px}
+.sit i{font-style:normal;color:var(--ardesia);font-size:12.5px}
+.passi{margin:12px 0 0;padding:0;list-style:none;border-left:2px solid var(--mattone)}
+.passi li{padding:0 0 12px 14px;font-size:14px;line-height:1.4;position:relative}
+.passi li b{display:block;font-size:15px}
+.passi li::before{content:"";position:absolute;left:-6px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--mattone)}
+.patto{margin:12px 0 0;padding:0;list-style:none}
+.patto li{padding:9px 0;border-top:1px solid var(--filo);font-size:14px;line-height:1.4;display:flex;gap:8px}
+.patto li::before{content:"✓";color:#2E7D4F;font-weight:600;flex:none;width:14px}
+.patto li.no::before{content:"–";color:var(--mattone)}
+.scheda{border:1px solid var(--notte);margin-top:12px;font-size:13px}
+.scheda div{padding:8px 10px;border-top:1px solid var(--filo)}
+.scheda div:first-child{border-top:0;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+.caso{border:1px solid var(--notte);margin-top:12px}
+.caso .pd{display:grid;grid-template-columns:1fr 1fr}
+.caso .pd .vuoto{aspect-ratio:1;border:0;border-right:1px dashed var(--ardesia)}
+.caso .t{padding:10px;font-size:13.5px;line-height:1.4}
+.caso .t b{display:block}
+.stelle{display:flex;align-items:baseline;gap:8px;margin-top:10px}
+.stelle strong{font:500 34px/1 'Playfair Display',serif}
+.rec{border:1px dashed var(--ardesia);background:var(--sup);padding:10px;margin-top:8px;font-size:13px}
+.persone{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.persone .vuoto{aspect-ratio:4/5;font-size:11px}
+.persone small{display:block;font-size:11.5px;line-height:1.3;margin-top:4px}
+.casa{border:1px solid var(--notte);margin-top:10px}
+.casa .vuoto{aspect-ratio:16/9;border:0;border-bottom:1px dashed var(--ardesia)}
+.casa .t{padding:8px 10px;font-size:13px;line-height:1.4}
+.casa .t b{font:500 18px/1.2 'Playfair Display',serif}
+.bol{display:inline-flex;gap:6px;align-items:center;font-weight:600;font-size:12.5px;margin-top:4px}
+.bol::before{content:"✓";display:inline-grid;place-items:center;width:16px;height:16px;background:var(--notte);color:#fff;font-size:11px}
+.faq div{border-top:1px solid var(--notte);padding:10px 0;display:flex;justify-content:space-between;gap:10px;font:500 16px/1.25 'Playfair Display',serif}
+.faq div::after{content:"+";color:var(--mattone)}
+.faq{margin-top:10px;border-bottom:1px solid var(--notte)}
+.dopo{margin:10px 0 0;padding-left:18px;font-size:14px;color:#D5D9E0}
+/* il ragionamento accanto al telefono */
+.rag{display:grid;gap:16px}
+.box{background:#fff;border:1px solid var(--filo);padding:16px 18px}
+.sez:nth-child(even) .box{background:#fff}
+.box h4{font:600 13px/1.3 Raleway,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ardesia)}
+.box p:first-of-type{margin-top:6px}
+.box.dub{border-left:4px solid var(--mattone)}
+.box.dub q{font-style:italic}
+.box.tec{border-left:4px solid var(--notte)}
+.box.non{border-left:4px solid var(--ardesia)}
+.box ul{margin:6px 0 0;padding-left:18px}
+.box li{margin-top:4px}
+.fonte{font-size:14px;color:var(--ardesia)}
+.fonte a{word-break:break-word}
+/* confronto e domande */
+.tab{overflow-x:auto;margin-top:16px}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--filo)}
+th{border-bottom:2px solid var(--notte);font-weight:600}
+.cosa{background:var(--crema);padding:28px clamp(18px,4vw,36px);margin-top:20px}
+.cosa h2{font-size:clamp(28px,3.6vw,38px)}
+.cosa ol{padding-left:22px;max-width:46rem}
+.cosa li{margin-top:12px}
+.cosa li b{display:block}
+.cons{color:var(--mattone);font-weight:600}
+.limiti li{margin-top:8px}
+.fonti{font-size:14px}
+.fonti li{margin-top:6px;word-break:break-word}
+/* aggiunte di questa proposta */
+.chip{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip button{min-height:44px;padding:8px 12px;font:600 13.5px/1.25 Raleway,sans-serif;text-align:left;background:#fff;color:var(--notte);border:1px solid var(--notte);border-radius:4px;cursor:pointer;flex:1 1 140px}
+.scuro .chip button{background:#172847;color:var(--crema);border-color:#5A6B8A}
+.chip button[aria-pressed="true"]{background:var(--crema);color:var(--notte);border-color:var(--mattone);box-shadow:inset 4px 0 0 var(--mattone)}
+.out{margin-top:12px;padding:12px 14px;background:var(--crema);color:var(--notte);border-left:4px solid var(--mattone);min-height:5.5em}
+.out b{display:block;font:500 20px/1.2 'Playfair Display',serif}
+.out p{color:var(--notte);font-size:14px;margin-top:6px}
+.out .fn{font-size:12px;color:var(--ardesia)}
+.tel .out p{color:var(--notte)}.tel .out p.fn{color:var(--ardesia)}
+.campo{display:grid;gap:6px;margin-top:12px;font-size:14px}
+.campo label{font-weight:600}
+.campo input[type=range]{width:100%;accent-color:var(--mattone);min-height:44px}
+.campo .riga{display:flex;gap:8px;align-items:center}
+.campo input[type=number]{width:7.5em;min-height:44px;padding:6px 8px;font:600 16px Raleway,sans-serif;border:1px solid var(--notte);border-radius:4px}
+.seg{display:flex;gap:0;margin-top:8px}
+.seg button{flex:1;min-height:44px;font:600 13.5px Raleway,sans-serif;border:1px solid var(--notte);background:#fff;color:var(--notte);cursor:pointer}
+.seg button+button{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--notte);color:#fff}
+.big{font:500 40px/1 'Playfair Display',serif;color:var(--mattone)}
+.sem{display:grid;gap:6px;margin-top:12px}
+.sem div{display:grid;grid-template-columns:14px 1fr;gap:10px;padding:9px 10px;border:1px solid var(--filo);font-size:13.5px;line-height:1.35}
+.sem i{width:14px;height:14px;border-radius:50%;margin-top:3px}
+.sem b{display:block;font-size:14.5px}
+.linea{margin:12px 0 0;padding:0;list-style:none}
+.linea li{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--filo);font-size:13.5px;line-height:1.35}
+.linea li span.n{font:500 18px/1 'Playfair Display',serif;color:var(--mattone)}
+.linea li b{display:block;font-size:14.5px}
+.linea .chi{display:inline-block;margin-top:3px;font:600 10.5px/1.3 Raleway,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;background:var(--sup)}
+.linea .chi.uf{background:#E7E9EE;color:var(--ardesia)}
+.prz{margin-top:12px;border:1px solid var(--notte);font-size:13.5px}
+.prz div{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-top:1px solid var(--filo)}
+.prz div:first-child{border-top:0;font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.dentro2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;font-size:12.5px;line-height:1.35}
+.dentro2 div{padding:8px;border:1px solid var(--filo)}
+.dentro2 b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.rass{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:10px;font-size:13px}
+.rass span::before{content:"✓ ";color:var(--mattone);font-weight:600}
+.scuro .rass span::before{color:var(--cotto)}
+.sit6{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.sit6 div{border:1px solid var(--notte);padding:10px;font-size:13px;line-height:1.3}
+.sit6 b{display:block;font:500 16.5px/1.15 'Playfair Display',serif;margin-bottom:4px}
+.sit6 i{font-style:normal;color:var(--ardesia);font-size:12px}
+.sit6 div.as{grid-column:1/-1;background:var(--crema)}
+.hero{position:relative}
+.hero .vuoto{aspect-ratio:4/3;margin:-22px -18px 14px}
+.tav{font:600 10.5px/1 Raleway,sans-serif;letter-spacing:.12em;color:var(--mattone);text-transform:uppercase}
+@media (prefers-reduced-motion:no-preference){.out{transition:background-color .25s}.out.nuovo{animation:ent .35s ease-out}@keyframes ent{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}}
+
+
+/* aggiunte delle varianti */
+.indice{margin-top:26px;display:grid;gap:6px;max-width:56rem}
+.indice a{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:.2rem 1rem;text-decoration:none;padding:10px 14px;border-left:4px solid var(--cotto);background:#172847}
+.indice a:hover{background:#24385B}
+.indice b{font-weight:600}.indice span{color:#A9B1BF}
+@media (max-width:640px){.indice a{grid-template-columns:1fr}}
+.gruppo{padding:56px 0 10px;border-top:6px solid var(--notte)}
+.gruppo>.w>h2{font-size:clamp(30px,4vw,44px);margin-top:8px}
+.problema{margin-top:18px;max-width:50rem;background:var(--crema);padding:16px 18px;border-left:4px solid var(--mattone)}
+.problema h3{font:600 13px/1.3 Raleway,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ardesia)}
+.var{padding:40px 0;border-bottom:1px solid var(--filo)}
+.var:nth-of-type(even){background:var(--sup)}
+.var .g{display:grid;gap:26px}
+@media (min-width:900px){.var .g{grid-template-columns:400px minmax(0,1fr);gap:48px;align-items:start}}
+.var h3.vt{font-size:clamp(25px,3vw,32px)}
+.cons-t{display:inline-block;margin-top:8px;background:var(--mattone);color:#fff;font:600 12px/1 Raleway,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:6px 8px}
+.oggi-t{display:inline-block;margin-top:8px;background:var(--notte);color:#fff;font:600 12px/1 Raleway,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:6px 8px}
+.box.idea{border-left:4px solid var(--notte)}
+.box.pro{border-left:4px solid #2E7D4F}
+.box.contro{border-left:4px solid var(--mattone)}
+.box.serve{border-left:4px solid var(--giallo)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.libero{font-size:12.5px;margin-top:10px;color:var(--ardesia)}
+.scuro .libero{color:#D5D9E0}
+.tel .scuro .out p{color:var(--notte)}
+/* 2B albero */
+.alb .q{font:500 20px/1.2 'Playfair Display',serif;margin-top:14px;color:var(--notte)}
+.alb .pass{font:600 11px/1 Raleway,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ardesia);margin-top:12px}
+.alb .ris{display:grid;gap:6px;margin-top:10px}
+.alb .ris button{min-height:48px;padding:10px 12px;text-align:left;border:1px solid var(--notte);border-radius:4px;background:#fff;font-weight:600;font-size:14.5px}
+.alb .ris button:hover{background:var(--crema)}
+.alb .ind{margin-top:10px;font:600 13px Raleway,sans-serif;text-decoration:underline;min-height:44px;color:var(--mattone)}
+/* 2C casa da toccare, 2D carte */
+.casa-m{position:relative;margin-top:12px}
+.pt{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--mattone);color:#fff;font:600 15px/44px Raleway,sans-serif;text-align:center;box-shadow:0 0 0 3px #fff}
+.pt[aria-pressed="true"]{background:var(--notte);box-shadow:0 0 0 3px var(--giallo)}
+.dis{display:block;width:100%;height:auto}
+.dis .t{fill:none;stroke:var(--notte);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dis .c{fill:none;stroke:var(--mattone);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dis .tr{stroke-dasharray:4 3}
+.carte{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.carta{min-height:104px;padding:10px;border:1px solid var(--notte);border-radius:4px;background:#fff;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.carta .f{font:500 17px/1.15 'Playfair Display',serif}
+.carta .r{display:none;font-size:13px;line-height:1.35}
+.carta .r b{display:block;font-size:14.5px;color:var(--mattone)}
+.carta small{font:600 10.5px/1 Raleway,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ardesia)}
+.carta[aria-pressed="true"]{background:var(--crema);border-color:var(--mattone)}
+.carta[aria-pressed="true"] .f,.carta[aria-pressed="true"] small{display:none}
+.carta[aria-pressed="true"] .r{display:block}
+@media (prefers-reduced-motion:no-preference){.carta[aria-pressed="true"] .r{animation:ent .35s ease-out}}
+/* gruppi di scelta piccoli */
+.gr{margin-top:12px}
+.gr>p.l{font:600 11px/1.2 Raleway,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ardesia);margin:0 0 6px}
+.scuro .gr>p.l{color:#A9B1BF}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills button{min-height:44px;padding:8px 12px;border:1px solid var(--notte);border-radius:22px;background:#fff;color:var(--notte);font:600 13.5px/1.2 Raleway,sans-serif}
+.scuro .pills button{background:#172847;color:var(--crema);border-color:#5A6B8A}
+.pills button[aria-pressed="true"]{background:var(--notte);color:#fff}
+.scuro .pills button[aria-pressed="true"]{background:var(--crema);color:var(--notte);border-color:var(--crema)}
+.fum{margin-top:12px;background:#E3F4DC;color:#12321F;padding:10px 12px;border-radius:10px 10px 10px 2px;font-size:14.5px;line-height:1.45;position:relative}
+.fum small{display:block;font-size:11px;color:#3F5F49;margin-top:4px}
+/* 3B pianta col margine */
+.pianta{margin-top:12px;display:grid;place-items:center;height:210px;background:#fff;border:1px solid var(--filo)}
+.pianta .m{display:grid;place-items:center;border:2px dashed var(--mattone);background:rgba(227,134,108,.16);transition:padding .2s}
+.pianta .d{width:120px;height:120px;border:2px solid var(--notte);background:var(--sup);display:grid;place-items:center;font:600 12px/1.2 Raleway,sans-serif;text-align:center;padding:6px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;margin-top:6px;color:var(--ardesia)}
+.leg i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:4px}
+/* 3E passi */
+.step-n{font:600 11px/1 Raleway,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mattone);margin-top:14px}
+.scuro .step-n{color:var(--cotto)}
+/* 4B barre */
+.barre{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;align-items:end;height:120px;margin-top:14px;border-bottom:1px solid var(--notte)}
+.barre i{display:block;background:var(--mattone);transition:height .3s}
+.barre-l{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;font-size:10.5px;text-align:center;color:var(--ardesia);margin-top:4px}
+/* 4C due colonne */
+.due{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.due div{padding:10px;border:1px solid var(--notte);background:#fff}
+.due div.giu{border-style:dashed;background:var(--sup)}
+.due small{display:block;font:600 11px/1.2 Raleway,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ardesia)}
+.due b{display:block;font:500 28px/1.05 'Playfair Display',serif;margin-top:6px}
+.due span{display:block;font-size:13px;color:var(--ardesia);margin-top:4px}
+/* 4E numeri */
+.tre-n{display:grid;gap:10px;margin-top:12px}
+.tre-n div{display:grid;grid-template-columns:7.2rem 1fr;gap:10px;align-items:baseline;border-top:1px solid #33476B;padding-top:10px}
+.tre-n b{font:500 34px/1 'Playfair Display',serif;color:var(--cotto)}
+.tre-n span{font-size:14px;color:#D5D9E0}
+/* 6B scontrino */
+.scontr{margin-top:12px;background:#FFFDF8;border:1px solid var(--filo);padding:12px 12px 6px;font:400 13.5px/1.35 Raleway,sans-serif;box-shadow:0 6px 0 -3px #fff,0 6px 0 -2px var(--filo)}
+.scontr .r{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px dotted var(--ardesia)}
+.scontr .r:first-of-type{border-top:0}
+.scontr .k{font:600 10.5px/1 Raleway,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ardesia);margin-top:8px}
+.scontr .tot{font-weight:600;border-top:2px solid var(--notte)}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:10px;font-weight:600;font-size:14px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--mattone)}
+/* 6C pacchetti */
+.pac{margin-top:12px;border:1px solid var(--notte);background:#fff}
+.pac .seg{margin:0}
+.pac .seg button{border-top:0;border-left:0;border-right:1px solid var(--notte);font-size:13px}
+.pac .seg button:last-child{border-right:0}
+.pac .c{padding:12px}
+.pac ul{margin:8px 0 0;padding-left:18px;font-size:13.5px}
+/* 6E fattori */
+.fatt{margin:10px 0 0;padding:0;list-style:none;counter-reset:f}
+.fatt li{counter-increment:f;display:grid;grid-template-columns:28px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--filo);font-size:14px;line-height:1.35}
+.fatt li::before{content:counter(f);font:500 20px/1 'Playfair Display',serif;color:var(--mattone)}
+.fatt b{display:block}
+details.dd{margin-top:10px;border:1px solid var(--notte)}
+details.dd summary{min-height:44px;display:flex;align-items:center;padding:0 12px;font-weight:600;cursor:pointer}
+details.dd p{padding:0 12px 12px;margin:0;font-size:14px}
+/* 10C giorni */
+.giorni{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.giorni button{min-height:48px;border:1px solid #5A6B8A;border-radius:4px;background:#172847;color:var(--crema);font:600 13px/1.1 Raleway,sans-serif}
+.giorni button[aria-pressed="true"]{background:var(--crema);color:var(--notte)}
+/* 10D persona */
+.pers{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:start;margin-top:12px}
+.pers .vuoto{aspect-ratio:4/5;border-color:#A9B1BF;background:#172847;color:#D5D9E0;font-size:10.5px}
+.cit{font:500 20px/1.3 'Playfair Display',serif;color:var(--crema);margin:0}
+.firma{font-size:13px;color:#A9B1BF;margin-top:8px}
+.tab td .dc{white-space:nowrap}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="testa"><div class="w">
+  <p class="num" style="color:var(--cotto)">Proposta · 12 dicembre 2026</p>
+  <h1>Progettazione: cinque modi per ognuna delle cinque sezioni da rifare.</h1>
+  <p class="sf">Restano come sono la prima schermata, la Tav. 01 (le situazioni), la Tav. 05 (come lavoriamo), la Tav. 07 (prima e dopo, recensioni), la Tav. 08 (le persone) e la Tav. 09 (le domande). Per le altre cinque trovi cinque bozze ciascuna: la prima è com'è oggi, una è quella che consiglio. Tutte le bozze al telefono si possono toccare.</p>
+  <nav class="indice" aria-label="Le cinque sezioni">
+    <a href="#t02"><b>Tav. 02 · Che pratica serve</b><span>Consiglio 2B: tre domande, una risposta</span></a>
+    <a href="#t03"><b>Tav. 03 · Forse è già in regola</b><span>Consiglio 3E: due tocchi, quando e quanto</span></a>
+    <a href="#t04"><b>Tav. 04 · I bonus</b><span>Consiglio 4D: quale bonus per il tuo lavoro</span></a>
+    <a href="#t06"><b>Tav. 06 · Quanto costa</b><span>Consiglio 6D: cosa ti serve, quanto costa</span></a>
+    <a href="#t10"><b>Tav. 10 · Un passo solo</b><span>Consiglio 10B: il messaggio già scritto</span></a>
+  </nav>
+  <p class="nota">Il giallo è un dato che manca. Le bozze mostrano la forma, non i testi finali. Il sito non è cambiato: aspetta la tua scelta.</p>
+</div></header>
+<main>
+<section class="gruppo" id="t02" aria-labelledby="t02-t">
+  <div class="w">
+    <p class="num">Tav. 02</p>
+    <h2 id="t02-t">Che pratica serve</h2>
+    <div class="problema"><h3>Cosa non va oggi</h3><p>Un elenco di cinque lavori. Funziona, ma chiede di sapere già se un muro è portante, e mette «lavori già fatti» come un caso tra tanti, quando per molti è il dubbio principale.</p></div>
+  </div>
+  <article class="var" id="v2a"><div class="w g">
+    <div class="tel"><div class="in "><p class="tav">Tav. 02 · Che pratica serve</p><h3>Cosa vuoi fare?</h3><div class="chip" data-scegli><button type="button" aria-pressed="false" data-t="Di solito: CILA." data-d="Una comunicazione al Comune con la firma del tecnico. Per i lavori che non toccano le strutture. Se manca, la sanzione è di 1.000 €." data-f="DPR 380/2001, art. 6-bis" data-dc="">Rifare gli interni senza toccare i muri portanti</button><button type="button" aria-pressed="false" data-t="Di solito: SCIA." data-d="Si può cominciare il giorno in cui la presenti. Il Comune ha 30 giorni per fermare i lavori se manca qualcosa." data-f="Legge 241/1990, art. 19" data-dc="">Aprire un muro portante o rinforzare</button><button type="button" aria-pressed="false" data-t="Di solito: permesso di costruire." data-d="Il Comune ha 60 giorni per l’istruttoria e 30 per decidere. Se tace vale il silenzio-assenso, ma non dove ci sono vincoli." data-f="DPR 380/2001, art. 20" data-dc="">Ampliare o costruire</button><button type="button" aria-pressed="false" data-t="Prima: forse è una tolleranza. Se no, sanatoria." data-d="Le piccole differenze dai disegni possono rientrare nel margine di legge. Se non rientrano, con la sanatoria il Comune ha 45 giorni per rispondere." data-f="DL 69/2024; DPR 380/2001, art. 36-bis" data-dc="">Ho lavori già fatti senza pratica</button><button type="button" aria-pressed="false" data-t="Aggiornamento del Catasto (DOCFA)." data-d="Lo prepara un tecnico abilitato, anche un geometra, entro 30 giorni dalla variazione." data-f="Agenzia delle Entrate" data-dc="">Cambiare la planimetria al Catasto</button></div><div class="out" data-out aria-live="polite"><p style="margin:0">Tocca un lavoro: qui compare la pratica.</p></div><p class="libero">Di solito. In Toscana alcune regole regionali cambiano la risposta: la conferma il geometra dopo il sopralluogo. <span class="dc">tabella da controllare</span></p></div></div>
+    <div class="rag">
+      <div><h3 class="vt">2A · Elenco da toccare</h3><span class="oggi-t">Com’è oggi</span></div>
+      <div class="box idea"><h4>L'idea</h4><p>Cinque lavori in fila. Tocchi il tuo e sotto compare la pratica, con la legge.</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>Funziona già ed è stato provato al telefono.</li><li>Dice subito il nome della pratica e la fonte: niente promesse vaghe.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>Chi legge deve sapere già se un muro è portante o no.</li><li>Cinque frasi lunghe una sotto l’altra: sul telefono si legge poco <a href="#f3">[3]</a>.</li></ul></div>
+      <div class="box serve"><h4>Cosa serve</h4><p>Che il geometra controlli la tabella sulle regole toscane <a href="#f16">[16]</a>.</p></div>
+    </div>
+  </div></article>
+  <article class="var" id="v2b"><div class="w g">
+    <div class="tel"><div class="in "><p class="tav">Tav. 02 · Che pratica serve</p><h3>Tre domande, una risposta.</h3>
+<p>Non serve sapere i nomi delle pratiche.</p>
+<div class="alb" data-albero><p class="pass" data-pass>Domanda 1</p><p class="q" data-q></p><div class="ris" data-ris></div>
+<div class="out" data-out hidden aria-live="polite"></div><button type="button" class="ind" data-ricomincia hidden>Ricomincia</button></div><p class="libero">Di solito. In Toscana alcune regole regionali cambiano la risposta: la conferma il geometra dopo il sopralluogo. <span class="dc">tabella da controllare</span></p></div></div>
+    <div class="rag">
+      <div><h3 class="vt">2B · Tre domande, una risposta</h3><span class="cons-t">Consigliata</span></div>
+      <div class="box idea"><h4>L'idea</h4><p>Una domanda alla volta, con due o tre risposte: «I lavori sono già fatti?», «Aumenti la superficie?», «Tocchi muri portanti?». Alla fine una sola pratica, con la fonte e il prossimo passo.</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>A ogni passo poche scelte: meno fatica e meno errori di un elenco lungo <a href="#f3">[3]</a> <a href="#f34">[34]</a>.</li><li>Le domande usano parole di casa, non di legge. Il nome della pratica arriva solo alla fine, già spiegato.</li><li>Copre anche «i lavori sono già fatti», che oggi è un caso tra cinque e invece è il dubbio più comune <a href="#f33">[33]</a>.</li><li>Le risposte vengono dal Testo unico dell’edilizia: edilizia libera, CILA, SCIA, permesso <a href="#f39">[39]</a> <a href="#f18">[18]</a> <a href="#f20">[20]</a>.</li><li>Nessuno strumento simile nei siti di studi della zona che abbiamo visto <a href="#f33">[33]</a>.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>Un clic in più rispetto all’elenco: chi sa già cosa gli serve ci mette due secondi di più.</li><li>L’albero semplifica: ci sono casi di confine. Per questo ogni risposta dice «di solito» e invita a chiamare.</li></ul></div>
+      <div class="box serve"><h4>Cosa serve</h4><p>Che il geometra controlli le domande e le risposte sulle regole toscane e del Comune <a href="#f16">[16]</a>.</p></div>
+    </div>
+  </div></article>
+  <article class="var" id="v2c"><div class="w g">
+    <div class="tel"><div class="in "><p class="tav">Tav. 02 · Che pratica serve</p><h3>Tocca la parte della casa.</h3>
+<div class="casa-m" data-scegli>
+<svg class="dis" viewBox="0 0 300 200" aria-hidden="true"><path class="t" d="M6 186H294"/><path class="t" d="M60 186V92M240 186V92M44 100 150 30l106 70"/><path class="t" d="M60 140h180"/><path class="t" d="M150 140v46"/><rect class="t" x="74" y="150" width="30" height="20"/><path class="t" d="M206 186V92"/><path class="c" d="M240 112h30v74h-30"/><path class="c tr" d="M60 120H18v66h42"/></svg>
+<button type="button" class="pt" style="left:50%;top:24%" aria-pressed="false" aria-label="Il tetto" data-t="Tetto: dipende da cosa tocchi." data-d="Cambiare solo le tegole è spesso edilizia libera. Se rifai la struttura del tetto, di solito serve la SCIA." data-f="DPR 380/2001, art. 6 e art. 22" data-dc="">1</button><button type="button" class="pt" style="left:30%;top:58%" aria-pressed="false" aria-label="Il bagno" data-t="Bagno: CILA se sposti gli impianti." data-d="Se cambi solo piastrelle e sanitari al loro posto, spesso non serve una pratica. Se sposti scarichi o pareti, di solito CILA." data-f="DPR 380/2001, art. 6 e 6-bis" data-dc="">2</button><button type="button" class="pt" style="left:50%;top:62%" aria-pressed="false" aria-label="La parete in mezzo" data-t="Parete interna: di solito CILA." data-d="Spostare o togliere una parete che non regge la casa è manutenzione straordinaria leggera." data-f="DPR 380/2001, art. 6-bis" data-dc="">3</button><button type="button" class="pt" style="left:70%;top:74%" aria-pressed="false" aria-label="Il muro portante" data-t="Muro portante: di solito SCIA." data-d="Aprire un varco o rinforzare tocca le strutture: serve la SCIA e il calcolo di un ingegnere." data-f="DPR 380/2001, art. 22" data-dc="">4</button><button type="button" class="pt" style="left:89%;top:66%" aria-pressed="false" aria-label="La veranda già chiusa" data-t="Veranda chiusa senza pratica: tolleranza o sanatoria." data-d="Si guarda prima se rientra nel margine di legge. Se è volume nuovo, serve la sanatoria, se le regole lo permettono." data-f="DL 69/2024; DPR 380/2001, art. 36-bis" data-dc="">5</button><button type="button" class="pt" style="left:11%;top:66%" aria-pressed="false" aria-label="La stanza in più" data-t="Ampliamento: permesso di costruire." data-d="Più superficie o più volume: di solito serve il permesso. Il Comune ha 60 + 30 giorni." data-f="DPR 380/2001, art. 20" data-dc="">6</button></div><div class="out" data-out aria-live="polite"><p style="margin:0">Sei punti: tetto, bagno, parete, muro portante, veranda, stanza in più.</p></div><p class="libero">Di solito. In Toscana alcune regole regionali cambiano la risposta: la conferma il geometra dopo il sopralluogo. <span class="dc">tabella da controllare</span></p></div></div>
+    <div class="rag">
+      <div><h3 class="vt">2C · La casa da toccare</h3></div>
+      <div class="box idea"><h4>L'idea</h4><p>Un disegno della casa in sezione, nel tratto delle tavole. Sei punti: tetto, bagno, parete, muro portante, veranda, stanza in più. Tocchi la parte che vuoi cambiare e sotto compare la pratica.</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>Si guarda la casa, non un elenco: chi non conosce le parole tecniche indica col dito <a href="#f9">[9]</a>.</li><li>È la cosa più riconoscibile delle cinque: lo stesso disegno può tornare in altre pagine.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>Sei punti su un disegno largo 360 punti: stanno, ma stretti.</li><li>Chi deve fare due lavori insieme (bagno e parete) vede due risposte separate.</li><li>Chi non tocca il disegno non vede niente: sotto serve comunque un testo.</li></ul></div>
+      <div class="box serve"><h4>Cosa serve</h4><p>Il disegno lo faccio io. Serve la stessa tabella controllata dal geometra.</p></div>
+    </div>
+  </div></article>
+  <article class="var" id="v2d"><div class="w g">
+    <div class="tel"><div class="in "><p class="tav">Tav. 02 · Che pratica serve</p><h3>Sei lavori tipo. Girali.</h3><div class="carte" data-gira><button type="button" class="carta" aria-pressed="false"><span class="f">Rifaccio il bagno</span><small>Tocca per girare</small><span class="r"><b>CILA, di solito</b>Se sposti gli impianti. Solo piastrelle: spesso niente.</span></button><button type="button" class="carta" aria-pressed="false"><span class="f">Tolgo una parete</span><small>Tocca per girare</small><span class="r"><b>CILA, se non è portante</b>Se regge la casa: SCIA.</span></button><button type="button" class="carta" aria-pressed="false"><span class="f">Apro un varco nel muro portante</span><small>Tocca per girare</small><span class="r"><b>SCIA</b>Più il calcolo dell’ingegnere.</span></button><button type="button" class="carta" aria-pressed="false"><span class="f">Faccio una stanza in più</span><small>Tocca per girare</small><span class="r"><b>Permesso di costruire</b>Il Comune ha 60 + 30 giorni.</span></button><button type="button" class="carta" aria-pressed="false"><span class="f">La veranda è già chiusa</span><small>Tocca per girare</small><span class="r"><b>Tolleranza o sanatoria</b>Prima si misura.</span></button><button type="button" class="carta" aria-pressed="false"><span class="f">Il Catasto è diverso</span><small>Tocca per girare</small><span class="r"><b>DOCFA</b>Entro 30 giorni dalla variazione.</span></button></div><p class="libero">Di solito. In Toscana alcune regole regionali cambiano la risposta: la conferma il geometra dopo il sopralluogo. <span class="dc">tabella da controllare</span></p></div></div>
+    <div class="rag">
+      <div><h3 class="vt">2D · Sei carte da girare</h3></div>
+      <div class="box idea"><h4>L'idea</h4><p>Sei lavori tipo, come carte. Davanti il lavoro, dietro la pratica in due righe.</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>Gioco semplice: si capisce senza istruzioni e invoglia a girarne più di una <a href="#f5">[5]</a>.</li><li>Ogni carta è corta: sul telefono stanno tutte e sei in uno schermo.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>Due righe sono poche: niente tempi del Comune, niente fonte sulla carta.</li><li>Se il tuo lavoro non è tra i sei, non trovi niente.</li></ul></div>
+      <div class="box serve"><h4>Cosa serve</h4><p>Scegliere con lo studio i sei lavori più chiesti.</p></div>
+    </div>
+  </div></article>
+  <article class="var" id="v2e"><div class="w g">
+    <div class="tel"><div class="in "><p class="tav">Tav. 02 · Che pratica serve</p><h3>Raccontaci il lavoro. Il nome della pratica lo trovi tu? No: lo diciamo noi.</h3>
+<div data-frase data-tpl="Buongiorno, vorrei {cosa} in {dove}. Vorrei cominciare {quando}. Che pratica serve?">
+<div class="gr"><p class="l">Cosa</p><div class="pills" data-g="cosa"><button type="button" aria-pressed="true" data-v="rifare il bagno">Bagno</button><button type="button" aria-pressed="false" data-v="spostare una parete">Una parete</button><button type="button" aria-pressed="false" data-v="fare una stanza in più">Stanza in più</button><button type="button" aria-pressed="false" data-v="sistemare lavori fatti senza pratica">Lavori vecchi</button></div></div>
+<div class="gr"><p class="l">Dove</p><div class="pills" data-g="dove"><button type="button" aria-pressed="true" data-v="casa mia">Casa mia</button><button type="button" aria-pressed="false" data-v="una casa che sto comprando">Casa da comprare</button><button type="button" aria-pressed="false" data-v="una casa ereditata">Ereditata</button></div></div>
+<div class="gr"><p class="l">Quando</p><div class="pills" data-g="quando"><button type="button" aria-pressed="true" data-v="entro tre mesi">Entro 3 mesi</button><button type="button" aria-pressed="false" data-v="quest’anno">Quest'anno</button><button type="button" aria-pressed="false" data-v="appena so quanto costa">Sto valutando</button></div></div>
+<div class="fum" data-frase-out aria-live="polite"></div>
+<span class="bt">Manda su WhatsApp</span>
+<p class="libero">Puoi cambiare il messaggio prima di mandarlo. Ti rispondiamo entro <span class="dc">quanto?</span></p></div></div></div>
+    <div class="rag">
+      <div><h3 class="vt">2E · Raccontaci il lavoro</h3></div>
+      <div class="box idea"><h4>L'idea</h4><p>Tre scelte (cosa, dove, quando) che scrivono un messaggio pronto. Il nome della pratica non lo devi sapere: te lo diciamo noi.</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>Toglie tutta la fatica: scrivere al geometra diventa toccare tre bottoni <a href="#f5">[5]</a> <a href="#f35">[35]</a>.</li><li>Porta dritto al contatto: è la variante che fa scrivere di più.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>Non dà la risposta subito: chi voleva solo capire se ne va senza averla.</li><li>Si sovrappone alla Tav. 10: se scegli questa, la chiusura va cambiata.</li><li>Serve qualcuno che risponda in fretta.</li></ul></div>
+      <div class="box serve"><h4>Cosa serve</h4><p>Il numero WhatsApp, chi risponde e in quanto tempo.</p></div>
+    </div>
+  </div></article>
+</section>
+<section class="gruppo" id="t03" aria-labelledby="t03-t">
+  <div class="w">
+    <p class="num">Tav. 03</p>
+    <h2 id="t03-t">Forse è già in regola</h2>
+    <div class="problema"><h3>Cosa non va oggi</h3><p>Il calcolatore chiede di scrivere i metri quadri sul telefono. E la data del 24 maggio 2024, che cambia il margine, è scritta in piccolo.</p></div>
+  </div>
+  <article class="var" id="v3a"><div class="w g">
+    <div class="tel"><div class="in scuro"><p class="tav" style="color:var(--cotto)">Tav. 03 · Forse è già in regola</p><h3>Quanto margine ha la tua casa?</h3>
+<div class="campo" data-toll><label for="mq3a">Superficie in m²</label><div class="riga"><input id="mq3a" type="number" min="20" max="800" value="110" inputmode="numeric"><input type="range" min="20" max="800" value="110" aria-label="Superficie in m²"></div></div>
+<div class="out" data-out aria-live="polite"></div><div class="sem"><div><i style="background:#2E7D4F"></i><span><b>Tollerabile</b>Rientra nel margine: basta una dichiarazione del tecnico.</span></div><div><i style="background:#C98A00"></i><span><b>Sanabile</b>Si sistema con una pratica e una somma al Comune.</span></div><div><i style="background:var(--mattone)"></i><span><b>Bloccante</b>Va rimesso com’era, o il rogito si ferma.</span></div></div></div></div>
+    <div class="rag">
+      <div><h3 class="vt">3A · Calcolatore e semaforo</h3><span class="oggi-t">Com’è oggi</span></div>
+      <div class="box idea"><h4>L'idea</h4><p>Scrivi i metri quadri, esce il margine in percentuale e in metri. Sotto il semaforo: tollerabile, sanabile, bloccante.</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>Dà una buona notizia vera: molte piccole differenze rientrano <a href="#f14">[14]</a>.</li><li>Il semaforo spiega in tre righe cosa succede dopo.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>Scrivere un numero sul telefono è la cosa più faticosa da chiedere.</li><li>La data del 24 maggio 2024 c’è, ma in piccolo: chi ha lavori recenti legge un margine che non ha <a href="#f15">[15]</a>.</li></ul></div>
+      <div class="box serve"><h4>Cosa serve</h4><p>Niente di nuovo.</p></div>
+    </div>
+  </div></article>
+  <article class="var" id="v3b"><div class="w g">
+    <div class="tel"><div class="in "><p class="tav">Tav. 03 · Forse è già in regola</p><h3>Ogni casa ha un margine. Ecco il tuo.</h3>
+<div data-pianta><div class="pianta"><div class="m" data-m><div class="d" data-d>Come nei documenti</div></div></div>
+<div class="leg"><span><i style="background:var(--sup);border:2px solid var(--notte)"></i>Documenti</span><span><i style="background:rgba(227,134,108,.4);border:2px dashed var(--mattone)"></i>Margine di legge</span></div>
+<div class="campo"><label for="mq3b">Superficie: <span data-v>110</span> m²</label><input id="mq3b" type="range" min="30" max="700" value="110"></div>
+<div class="out" data-out aria-live="polite"></div><p class="libero">Il margine nel disegno è ingrandito per vederlo.</p></div></div></div>
+    <div class="rag">
+      <div><h3 class="vt">3B · La pianta con il margine</h3></div>
+      <div class="box idea"><h4>L'idea</h4><p>Un quadrato è la casa dei documenti. Intorno una fascia tratteggiata: il margine di legge. Muovi la barra e la fascia cresce o si stringe.</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>Si vede invece di leggere: «c’è spazio intorno» si capisce prima dei numeri <a href="#f9">[9]</a>.</li><li>È nello stile delle tavole: disegno, tratteggio, mattone.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>Il margine va ingrandito per vederlo: rischia di sembrare più grande di com’è.</li><li>Non tiene conto della data dei lavori.</li></ul></div>
+      <div class="box serve"><h4>Cosa serve</h4><p>Niente di nuovo; il disegno lo faccio io.</p></div>
+    </div>
+  </div></article>
+  <article class="var" id="v3c"><div class="w g">
+    <div class="tel"><div class="in "><p class="tav">Tav. 03 · Forse è già in regola</p><h3>Quattro casi che vediamo spesso.</h3><div class="chip" data-scegli><button type="button" aria-pressed="false" data-t="Spesso tollerabile." data-d="Spostare opere interne durante i lavori di una pratica è tra le tolleranze esecutive, se la casa non è vincolata." data-f="DPR 380/2001, art. 34-bis (DL 69/2024)" data-dc="indicativo">Parete interna spostata</button><button type="button" aria-pressed="false" data-t="Spesso tollerabile." data-d="Se la differenza sta nel margine dal 2% al 6% sulle misure. Sopra, si sana." data-f="DL 69/2024" data-dc="indicativo">Finestra più larga di 10 cm</button><button type="button" aria-pressed="false" data-t="Di solito sanabile." data-d="È volume o superficie nuova: serve la sanatoria, se rispetta le regole. Se no, può bloccare." data-f="DPR 380/2001, art. 36-bis" data-dc="indicativo">Veranda chiusa</button><button type="button" aria-pressed="false" data-t="Sanabile o bloccante." data-d="Dipende da altezza e superficie. Qui decide solo la misura." data-f="DPR 380/2001, art. 36-bis" data-dc="indicativo">Soppalco aggiunto</button></div><div class="out" data-out aria-live="polite"><p style="margin:0">Tocca un caso: vedi di che colore è, di solito.</p></div><div class="sem"><div><i style="background:#2E7D4F"></i><span><b>Tollerabile</b>Rientra nel margine: basta una dichiarazione del tecnico.</span></div><div><i style="background:#C98A00"></i><span><b>Sanabile</b>Si sistema con una pratica e una somma al Comune.</span></div><div><i style="background:var(--mattone)"></i><span><b>Bloccante</b>Va rimesso com’era, o il rogito si ferma.</span></div></div></div></div>
+    <div class="rag">
+      <div><h3 class="vt">3C · Quattro casi tipo</h3></div>
+      <div class="box idea"><h4>L'idea</h4><p>Quattro differenze che si trovano spesso (parete spostata, finestra più larga, veranda, soppalco). Tocchi e vedi il colore del semaforo, di solito.</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>Gli esempi concreti si ricordano meglio delle regole <a href="#f1">[1]</a>.</li><li>Chi ha una veranda chiusa si riconosce subito.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>«Di solito» non basta: ogni caso ha le sue misure. Deve restare chiaro che è un esempio.</li><li>Non dice niente sulla tua casa.</li></ul></div>
+      <div class="box serve"><h4>Cosa serve</h4><p>Che il geometra scelga i quattro casi più frequenti nella zona e ne confermi il colore.</p></div>
+    </div>
+  </div></article>
+  <article class="var" id="v3d"><div class="w g">
+    <div class="tel"><div class="in scuro"><p class="tav" style="color:var(--cotto)">Tav. 03 · Forse è già in regola</p><h3>Una data cambia tutto: 24 maggio 2024.</h3>
+<p>Quando sono stati fatti i lavori?</p><div class="chip" data-scegli><button type="button" aria-pressed="false" data-t="Margine dal 2% al 6%." data-d="Più la casa è piccola, più il margine è largo: 6% sotto i 60 m², 5% fino a 100, 4% fino a 300, 3% fino a 500, 2% sopra." data-f="DL 69/2024; Linee guida MIT" data-dc="">Entro il 24 maggio 2024</button><button type="button" aria-pressed="false" data-t="Margine del 2%." data-d="Per i lavori fatti dopo, il margine resta quello di prima, uguale per tutte le case." data-f="Linee guida MIT, gennaio 2025" data-dc="">Dopo il 24 maggio 2024</button><button type="button" aria-pressed="false" data-t="Lo scopriamo dagli atti." data-d="Guardiamo in Comune le pratiche e le date. Intanto: se i lavori sono vecchi, il margine può essere più largo." data-f="DL 69/2024" data-dc="">Non lo so</button></div><div class="out" data-out aria-live="polite"><p style="margin:0">Tocca una risposta.</p></div></div></div>
+    <div class="rag">
+      <div><h3 class="vt">3D · La data che cambia tutto</h3></div>
+      <div class="box idea"><h4>L'idea</h4><p>Una sola domanda: i lavori sono di prima o dopo il 24 maggio 2024? Due risposte, due margini, più «non lo so».</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>Mette davanti la cosa che più sbagliano anche i siti dei tecnici: il margine largo vale solo per i lavori vecchi <a href="#f14">[14]</a> <a href="#f15">[15]</a>.</li><li>Brevissima: si legge in cinque secondi.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>Senza i metri quadri non dà un numero tuo.</li><li>Una data in grande può spaventare chi ha appena fatto lavori.</li></ul></div>
+      <div class="box serve"><h4>Cosa serve</h4><p>Niente di nuovo.</p></div>
+    </div>
+  </div></article>
+  <article class="var" id="v3e"><div class="w g">
+    <div class="tel"><div class="in scuro"><p class="tav" style="color:var(--cotto)">Tav. 03 · Forse è già in regola</p><h3>Due tocchi e sai quanto margine hai.</h3>
+<div data-stepper><p class="step-n">1 · Quando sono stati fatti i lavori?</p><div class="pills" data-g="q"><button type="button" aria-pressed="true" data-v="prima">Prima del 24/5/2024</button><button type="button" aria-pressed="false" data-v="dopo">Dopo</button><button type="button" aria-pressed="false" data-v="boh">Non lo so</button></div>
+<p class="step-n">2 · Quanto è grande la casa?</p><div class="pills" data-g="m"><button type="button" aria-pressed="false" data-v="6">Meno di 60 m²</button><button type="button" aria-pressed="true" data-v="5">60–100</button><button type="button" aria-pressed="false" data-v="4">100–300</button><button type="button" aria-pressed="false" data-v="3">300–500</button><button type="button" aria-pressed="false" data-v="2">Oltre 500</button></div>
+<div class="out" data-out aria-live="polite"></div></div><div class="sem"><div><i style="background:#2E7D4F"></i><span><b>Tollerabile</b>Rientra nel margine: basta una dichiarazione del tecnico.</span></div><div><i style="background:#C98A00"></i><span><b>Sanabile</b>Si sistema con una pratica e una somma al Comune.</span></div><div><i style="background:var(--mattone)"></i><span><b>Bloccante</b>Va rimesso com’era, o il rogito si ferma.</span></div></div></div></div>
+    <div class="rag">
+      <div><h3 class="vt">3E · Due tocchi: quando e quanto</h3><span class="cons-t">Consigliata</span></div>
+      <div class="box idea"><h4>L'idea</h4><p>Prima la data dei lavori, poi la grandezza della casa, con bottoni e non numeri da scrivere. Esce il tuo margine, e con «non lo so» ti diciamo come lo scopriamo.</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>Due tocchi invece di scrivere: meno fatica, più persone arrivano alla risposta <a href="#f5">[5]</a>.</li><li>Corregge il difetto di oggi: la data conta quanto i metri quadri <a href="#f14">[14]</a> <a href="#f15">[15]</a>.</li><li>«Non lo so» è una risposta accettata: chi non sa non si sente escluso e trova il passo successivo <a href="#f34">[34]</a>.</li><li>Il semaforo resta sotto, uguale a oggi.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>Le fasce di superficie sono larghe: il numero esatto lo dà solo la misura (ed è giusto dirlo).</li></ul></div>
+      <div class="box serve"><h4>Cosa serve</h4><p>Niente di nuovo. Le soglie sono nella legge e già nel sito.</p></div>
+    </div>
+  </div></article>
+</section>
+<section class="gruppo" id="t04" aria-labelledby="t04-t">
+  <div class="w">
+    <p class="num">Tav. 04</p>
+    <h2 id="t04-t">I bonus</h2>
+    <div class="problema"><h3>Cosa non va oggi</h3><p>Il calcolatore dà un numero preciso, ma il bonus dipende anche dalle tasse che paghi. E prima di «quanto» le persone chiedono «c’è un bonus per il mio lavoro?».</p></div>
+  </div>
+  <article class="var" id="v4a"><div class="w g">
+    <div class="tel"><div class="in "><p class="tav">Tav. 04 · I bonus</p><h3>Quanto ti torna indietro?</h3>
+<div data-bonus><div class="seg" data-g="casa"><button type="button" aria-pressed="true" data-v="p">Casa dove abito</button><button type="button" aria-pressed="false" data-v="a">Altra casa</button></div>
+<div class="seg" data-g="anno"><button type="button" aria-pressed="true" data-v="2026">Pago nel 2026</button><button type="button" aria-pressed="false" data-v="2027">Nel 2027</button></div>
+<div class="campo"><label for="sp4a">Quanto spendi (€)</label><input id="sp4a" type="number" min="0" step="1000" value="40000" inputmode="numeric"></div>
+<div class="out" data-out aria-live="polite"></div></div></div></div>
+    <div class="rag">
+      <div><h3 class="vt">4A · Il calcolatore</h3><span class="oggi-t">Com’è oggi</span></div>
+      <div class="box idea"><h4>L'idea</h4><p>Scegli casa e anno, scrivi la spesa: esce la detrazione totale e la rata annuale.</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>Risponde alla domanda «quanto mi torna?» con un numero tuo <a href="#f23">[23]</a> <a href="#f24">[24]</a>.</li><li>Dice il calo del 2027 senza mettere fretta.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>Un numero preciso sembra una promessa: dipende anche da quante tasse paghi <a href="#f36">[36]</a>.</li><li>Tre comandi e un numero da scrivere: tanto, per una sezione che non è il nostro mestiere principale.</li></ul></div>
+      <div class="box serve"><h4>Cosa serve</h4><p>Niente di nuovo.</p></div>
+    </div>
+  </div></article>
+  <article class="var" id="v4b"><div class="w g">
+    <div class="tel"><div class="in "><p class="tav">Tav. 04 · I bonus</p><h3>Il bonus torna in dieci rate.</h3><p>Casa dove abiti, spese 2026: 50%.</p>
+<div data-rate><div class="pills" data-g="s"><button type="button" aria-pressed="false" data-v="20000">20.000 €</button><button type="button" aria-pressed="true" data-v="50000">50.000 €</button><button type="button" aria-pressed="false" data-v="96000">96.000 €</button></div>
+<div class="barre" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="barre-l" aria-hidden="true"><span>1°</span><span>2°</span><span>3°</span><span>4°</span><span>5°</span><span>6°</span><span>7°</span><span>8°</span><span>9°</span><span>10°</span></div>
+<div class="out" data-out aria-live="polite"></div></div></div></div>
+    <div class="rag">
+      <div><h3 class="vt">4B · Dieci rate</h3></div>
+      <div class="box idea"><h4>L'idea</h4><p>Tre spese tipo e dieci barre uguali: una per anno. Si vede che il bonus non arriva tutto insieme.</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>È la verità che molti non sanno: torna in dieci anni <a href="#f23">[23]</a>. Dirla prima evita delusioni dopo <a href="#f2">[2]</a>.</li><li>Tre bottoni, niente da scrivere.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>Barre tutte uguali: graficamente povero.</li><li>Vale per un solo caso (casa dove abiti, 2026).</li></ul></div>
+      <div class="box serve"><h4>Cosa serve</h4><p>Niente di nuovo.</p></div>
+    </div>
+  </div></article>
+  <article class="var" id="v4c"><div class="w g">
+    <div class="tel"><div class="in "><p class="tav">Tav. 04 · I bonus</p><h3>Stessi lavori, due anni diversi.</h3>
+<div data-anni><div class="seg" data-g="casa"><button type="button" aria-pressed="true" data-v="p">Casa dove abito</button><button type="button" aria-pressed="false" data-v="a">Altra casa</button></div>
+<div class="campo"><label for="sp4c">Quanto spendi (€)</label><input id="sp4c" type="number" min="0" step="1000" value="40000" inputmode="numeric"></div>
+<div class="due"><div><small>Spese 2026</small><b data-a>—</b><span data-ap></span></div><div class="giu"><small>Spese 2027</small><b data-b>—</b><span data-bp></span></div></div>
+<p class="libero" data-diff></p><p class="libero">La data è scritta nella legge: nessun conto alla rovescia.</p></div></div></div>
+    <div class="rag">
+      <div><h3 class="vt">4C · 2026 contro 2027</h3></div>
+      <div class="box idea"><h4>L'idea</h4><p>Due colonne: la stessa spesa pagata nel 2026 e nel 2027. Sotto la differenza in euro.</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>Una scadenza vera, detta con i numeri, è un motivo onesto per non rimandare <a href="#f24">[24]</a> <a href="#f12">[12]</a>.</li><li>Il confronto si legge in un colpo d’occhio.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>Spinge sulla fretta: è il lato del bonus più vicino alla pressione. Va tenuto sobrio.</li><li>Dal 2028 la sezione va riscritta.</li></ul></div>
+      <div class="box serve"><h4>Cosa serve</h4><p>Niente di nuovo.</p></div>
+    </div>
+  </div></article>
+  <article class="var" id="v4d"><div class="w g">
+    <div class="tel"><div class="in "><p class="tav">Tav. 04 · I bonus</p><h3>C’è un bonus per il tuo lavoro?</h3><div class="chip" data-scegli><button type="button" aria-pressed="false" data-t="Bonus casa: 50% o 36%." data-d="Per le spese 2026: 50% sulla casa dove abiti, 36% sulle altre, fino a 96.000 € di spesa. Torna in 10 anni. Nel 2027 scende al 36% e al 30%." data-f="Agenzia delle Entrate" data-dc="">Ristrutturo</button><button type="button" aria-pressed="false" data-t="Ecobonus." data-d="Per il 2026 stesse percentuali del bonus casa. I limiti di spesa cambiano secondo il lavoro: li guardiamo insieme." data-f="Camera dei deputati" data-dc="">Cambio gli infissi o isolo la casa</button><button type="button" aria-pressed="false" data-t="Sismabonus." data-d="Per il 2026 stesse percentuali del bonus casa. Serve un progetto strutturale firmato." data-f="Camera dei deputati" data-dc="">Rinforzo contro il terremoto</button><button type="button" aria-pressed="false" data-t="Bonus mobili: 50% su 5.000 €." data-d="Per il 2026, solo se stai ristrutturando la stessa casa." data-f="Agenzia delle Entrate" data-dc="">Arredo la casa che ristrutturo</button></div><div class="out" data-out aria-live="polite"><p style="margin:0">Tocca il tuo lavoro.</p></div><p class="libero">Il bonus si toglie dalle tasse che paghi: se ne paghi poche, ne recuperi meno. La parte tecnica la prepariamo noi <span class="dc">confermare</span>, i conti li fai con il commercialista.</p></div></div>
+    <div class="rag">
+      <div><h3 class="vt">4D · Quale bonus per il tuo lavoro</h3><span class="cons-t">Consigliata</span></div>
+      <div class="box idea"><h4>L'idea</h4><p>Quattro lavori (ristrutturo, infissi o isolamento, terremoto, mobili). Tocchi il tuo e vedi quale bonus c’è, la percentuale e da dove viene. Una riga onesta: si toglie dalle tasse, i conti li fa il commercialista.</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>Risponde alla prima domanda vera, «c’è un bonus per quello che faccio?», prima di «quanto» <a href="#f23">[23]</a> <a href="#f25">[25]</a> <a href="#f26">[26]</a>.</li><li>Non dà un numero preciso che non possiamo garantire: niente promesse <a href="#f36">[36]</a> <a href="#f12">[12]</a>.</li><li>Fa capire cosa fa il geometra (la parte tecnica) e cosa no: chiarezza sui ruoli <a href="#f8">[8]</a>.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>Meno «effetto»: non c’è una cifra grande che colpisce.</li><li>Ecobonus e sismabonus hanno regole lunghe: qui si dice solo l’essenziale.</li></ul></div>
+      <div class="box serve"><h4>Cosa serve</h4><p>Sapere se lo studio prepara la parte tecnica dei bonus (asseverazioni, pratiche ENEA).</p></div>
+    </div>
+  </div></article>
+  <article class="var" id="v4e"><div class="w g">
+    <div class="tel"><div class="in scuro"><p class="tav" style="color:var(--cotto)">Tav. 04 · I bonus</p><h3>Il bonus in tre numeri.</h3>
+<div class="tre-n"><div><b>50%</b><span>della spesa, sulla casa dove abiti. 36% sulle altre.</span></div><div><b>96.000 €</b><span>la spesa massima.</span></div><div><b>10 anni</b><span>le rate con cui torna, togliendolo dalle tasse.</span></div></div>
+<p>Per le spese del 2027: 36% e 30%. Fonte: Agenzia delle Entrate.</p><span class="bt">Chiedi se il tuo lavoro rientra</span></div></div>
+    <div class="rag">
+      <div><h3 class="vt">4E · Tre numeri e basta</h3></div>
+      <div class="box idea"><h4>L'idea</h4><p>Niente strumenti: tre numeri grandi (50%, 96.000 €, 10 anni) e una riga sul 2027.</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>La più veloce da leggere; i numeri grandi si ricordano <a href="#f23">[23]</a>.</li><li>Pochissimo da mantenere.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>Non risponde a «per il mio lavoro?».</li><li>Su una pagina piena di strumenti, sembra più povera delle altre sezioni.</li></ul></div>
+      <div class="box serve"><h4>Cosa serve</h4><p>Niente di nuovo.</p></div>
+    </div>
+  </div></article>
+</section>
+<section class="gruppo" id="t06" aria-labelledby="t06-t">
+  <div class="w">
+    <p class="num">Tav. 06</p>
+    <h2 id="t06-t">Quanto costa</h2>
+    <div class="problema"><h3>Cosa non va oggi</h3><p>Cinque righe «da… a…» senza dire cosa fa salire il prezzo. Una forbice larga senza spiegazione sembra vaga.</p></div>
+  </div>
+  <article class="var" id="v6a"><div class="w g">
+    <div class="tel"><div class="in scuro"><p class="tav" style="color:var(--cotto)">Tav. 06 · Quanto costa</p><h3>Prezzi indicativi, prima di chiamarci.</h3><div class="prz" style="border-color:#5A6B8A;background:#fff;color:var(--notte)"><div><span>Lavoro</span><span>Da … a …</span></div><div><span>Planimetria catastale</span><span class="dc">da … a … €</span></div><div><span>CILA</span><span class="dc">da … a … €</span></div><div><span>Controllo prima di vendere</span><span class="dc">da … a … €</span></div><div><span>Sanatoria</span><span class="dc">da … a … €</span></div><div><span>Progetto di ampliamento</span><span class="dc">da … a … €</span></div></div><p class="libero">Preventivo scritto dopo il sopralluogo.</p></div></div>
+    <div class="rag">
+      <div><h3 class="vt">6A · Elenco da… a…</h3><span class="oggi-t">Com’è oggi</span></div>
+      <div class="box idea"><h4>L'idea</h4><p>Cinque lavori con il prezzo da… a…, e una nota sul preventivo.</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>Mostrare un prezzo, anche indicativo, è quello che le persone cercano di più e fa chiamare chi è indeciso <a href="#f7">[7]</a>.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>Cinque righe uguali: chi ha un caso diverso non sa dove guardare.</li><li>Non dice cosa fa salire il prezzo: «da 300 a 1.500» spaventa se non si sa perché.</li></ul></div>
+      <div class="box serve"><h4>Cosa serve</h4><p>Le forbici di prezzo dello studio.</p></div>
+    </div>
+  </div></article>
+  <article class="var" id="v6b"><div class="w g">
+    <div class="tel"><div class="in "><p class="tav">Tav. 06 · Quanto costa</p><h3>Un preventivo vero, voce per voce.</h3><p>Esempio: rifare il bagno spostando gli scarichi.</p>
+<div class="scontr" data-scontr><p class="k">A noi</p><div class="r"><span>Sopralluogo e misure</span><span class="dc">€</span></div><div class="r"><span>Disegni e CILA</span><span class="dc">€</span></div><div class="r" data-extra hidden><span>Aggiornamento del Catasto</span><span class="dc">€</span></div>
+<p class="k">Al Comune e all'Agenzia</p><div class="r"><span>Diritti di segreteria</span><span class="dc">€</span></div><div class="r" data-extra hidden><span>Tributo catastale</span><span class="dc">€</span></div>
+<div class="r tot"><span>Totale</span><span class="dc">€</span></div></div>
+<label class="chk"><input type="checkbox" data-mostra> Cambia anche la planimetria</label><p class="libero">Le voci in giallo le scrive lo studio.</p></div></div>
+    <div class="rag">
+      <div><h3 class="vt">6B · Il preventivo voce per voce</h3></div>
+      <div class="box idea"><h4>L'idea</h4><p>Un preventivo d’esempio come uno scontrino. Si separa ciò che va a noi da ciò che va al Comune e all’Agenzia. Con un tocco si aggiunge il Catasto.</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>Far vedere il lavoro che c’è dietro aumenta il valore percepito <a href="#f6">[6]</a>.</li><li>Separare le somme agli enti evita il sospetto che il geometra «costi tanto» <a href="#f7">[7]</a>.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>Un solo esempio: gli altri lavori restano senza prezzo.</li><li>Sette cifre da scrivere e tenere aggiornate.</li></ul></div>
+      <div class="box serve"><h4>Cosa serve</h4><p>Un preventivo vero, anche anonimo, da usare come esempio.</p></div>
+    </div>
+  </div></article>
+  <article class="var" id="v6c"><div class="w g">
+    <div class="tel"><div class="in "><p class="tav">Tav. 06 · Quanto costa</p><h3>Tre modi di lavorare insieme.</h3>
+<div class="pac" data-tabs><div class="seg" role="tablist"><button type="button" aria-pressed="true" data-p="0">Controllo</button><button type="button" aria-pressed="false" data-p="1">Pratica</button><button type="button" aria-pressed="false" data-p="2">Pratica e cantiere</button></div>
+<div class="c" data-pan="0"><b>Controllo dei documenti</b> <span class="dc">da … a … €</span><ul><li>Accesso agli atti in Comune</li><li>Confronto con la casa</li><li>Relazione scritta: in regola, tollerabile, da sanare</li></ul></div>
+<div class="c" data-pan="1" hidden><b>Pratica</b> <span class="dc">da … a … €</span><ul><li>Sopralluogo e misure</li><li>Disegni e pratica al Comune</li><li>Catasto, se serve</li></ul></div>
+<div class="c" data-pan="2" hidden><b>Pratica e cantiere</b> <span class="dc">da … a … €</span><ul><li>Tutto della pratica</li><li>Direzione lavori <span class="dc">la fate?</span></li><li>Fine lavori e agibilità</li></ul></div></div></div></div>
+    <div class="rag">
+      <div><h3 class="vt">6C · Tre pacchetti</h3></div>
+      <div class="box idea"><h4>L'idea</h4><p>Tre modi di lavorare insieme: solo controllo, pratica, pratica e cantiere. Per ognuno cosa c’è dentro e la forbice.</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>Chi sceglie tra tre opzioni chiare decide più in fretta; spesso sceglie quella di mezzo <a href="#f37">[37]</a>.</li><li>Fa vedere servizi che oggi non si conoscono (controllo, direzione lavori).</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>Il pacchetto di mezzo «vince» anche per come è messo: va bene solo se tutti e tre sono veri e utili <a href="#f12">[12]</a>.</li><li>I lavori del geometra non sono tutti uguali: i pacchetti stringono.</li></ul></div>
+      <div class="box serve"><h4>Cosa serve</h4><p>Sapere cosa fa lo studio (direzione lavori, sicurezza) e le forbici per i tre pacchetti.</p></div>
+    </div>
+  </div></article>
+  <article class="var" id="v6d"><div class="w g">
+    <div class="tel"><div class="in scuro"><p class="tav" style="color:var(--cotto)">Tav. 06 · Quanto costa</p><h3>Cosa ti serve? Ecco la forbice.</h3><div class="chip" data-scegli><button type="button" aria-pressed="false" data-t="Planimetria catastale" data-d="Sale se manca il rilievo o se la casa ha più piani. Più il tributo all’Agenzia." data-f="Preventivo dello studio" data-dc="da … a … €">Planimetria catastale</button><button type="button" aria-pressed="false" data-t="CILA" data-d="Sale con la grandezza dei lavori e se servono disegni degli impianti. Più i diritti al Comune." data-f="Preventivo dello studio" data-dc="da … a … €">CILA</button><button type="button" aria-pressed="false" data-t="Controllo prima di vendere" data-d="Sale se in Comune le pratiche sono tante o mancano." data-f="Preventivo dello studio" data-dc="da … a … €">Controllo prima di vendere</button><button type="button" aria-pressed="false" data-t="Sanatoria" data-d="Più la somma al Comune, che per legge va da 516 € a 10.328 € secondo il caso." data-f="Preventivo dello studio; DPR 380/2001, art. 36-bis" data-dc="da … a … €">Sanatoria</button><button type="button" aria-pressed="false" data-t="Progetto di ampliamento" data-d="Su misura: dipende dal progetto. Te lo scriviamo dopo il sopralluogo." data-f="Preventivo dello studio" data-dc="da … a … €">Ampliamento</button></div><div class="out" data-out aria-live="polite"><p style="margin:0">Tocca un lavoro: vedi il prezzo da… a… e cosa lo fa salire.</p></div><p class="libero">Preventivo scritto prima di cominciare. Nessuna pratica senza la tua firma.</p></div></div>
+    <div class="rag">
+      <div><h3 class="vt">6D · Cosa ti serve, quanto costa</h3><span class="cons-t">Consigliata</span></div>
+      <div class="box idea"><h4>L'idea</h4><p>Cinque lavori da toccare. Per quello che scegli: la forbice da… a… e, soprattutto, cosa la fa salire. Per la sanatoria anche la somma al Comune, che è scritta nella legge.</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>Prezzo mostrato, come chiedono le persone <a href="#f7">[7]</a>, ma una sola forbice per volta: niente tabella da decifrare <a href="#f3">[3]</a>.</li><li>«Cosa fa salire il prezzo» spiega la forbice e la rende credibile, invece di farla sembrare vaga <a href="#f2">[2]</a>.</li><li>Dire subito le somme al Comune evita la brutta sorpresa dopo <a href="#f17">[17]</a>.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>Servono cinque forbici scritte dallo studio. Senza, la sezione non ha senso.</li></ul></div>
+      <div class="box serve"><h4>Cosa serve</h4><p>Le cinque forbici di prezzo e le voci che le fanno salire.</p></div>
+    </div>
+  </div></article>
+  <article class="var" id="v6e"><div class="w g">
+    <div class="tel"><div class="in "><p class="tav">Tav. 06 · Quanto costa</p><h3>Come facciamo il prezzo.</h3>
+<ol class="fatt"><li><span><b>Quanto è grande il lavoro</b>Metri, stanze, piani.</span></li><li><span><b>Cosa c’è già in Comune</b>Pratiche vecchie in ordine o da cercare.</span></li><li><span><b>Quali pratiche servono</b>Una sola o più insieme (Comune e Catasto).</span></li><li><span><b>Le somme agli enti</b>Diritti e tributi: vanno al Comune e all’Agenzia, non a noi.</span></li></ol>
+<details class="dd"><summary>Quando arriva il preventivo?</summary><p>Scritto, entro <span class="dc">giorni</span> dal sopralluogo. Il sopralluogo: <span class="dc">gratis?</span></p></details></div></div>
+    <div class="rag">
+      <div><h3 class="vt">6E · Come si calcola</h3></div>
+      <div class="box idea"><h4>L'idea</h4><p>Nessun prezzo: quattro cose che lo decidono, e quando arriva il preventivo scritto.</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>Onesta e facile da mantenere.</li><li>Spiega perché un prezzo al telefono non si può dare.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>Chi cerca un prezzo e non lo trova spesso se ne va: è la cosa più chiesta <a href="#f7">[7]</a>.</li><li>Si somiglia ai siti di tutti.</li></ul></div>
+      <div class="box serve"><h4>Cosa serve</h4><p>Quanti giorni per il preventivo e se il sopralluogo si paga.</p></div>
+    </div>
+  </div></article>
+</section>
+<section class="gruppo" id="t10" aria-labelledby="t10-t">
+  <div class="w">
+    <p class="num">Tav. 10</p>
+    <h2 id="t10-t">Un passo solo</h2>
+    <div class="problema"><h3>Cosa non va oggi</h3><p>Due bottoni e tre passi: chiari, ma il primo messaggio lo devi scrivere tu, ed è lì che molti rimandano.</p></div>
+  </div>
+  <article class="var" id="v10a"><div class="w g">
+    <div class="tel"><div class="in scuro"><p class="tav" style="color:var(--cotto)">Tav. 10 · Un passo solo</p><h3>Dicci cosa vuoi fare con la casa.</h3>
+<span class="bt">Chiama il geometra</span><span class="bt l">Scrivi su WhatsApp</span>
+<div class="rass"><span>Preventivo scritto, prima</span><span>Nessun impegno</span></div>
+<ol class="dopo"><li>Ci racconti il lavoro.</li><li>Veniamo a vedere.</li><li>Ti scriviamo il preventivo.</li></ol></div></div>
+    <div class="rag">
+      <div><h3 class="vt">10A · Due bottoni e tre passi</h3><span class="oggi-t">Com’è oggi</span></div>
+      <div class="box idea"><h4>L'idea</h4><p>Il titolo «Dicci cosa vuoi fare con la casa», chiama o WhatsApp, e cosa succede dopo in tre passi.</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>Dire cosa succede dopo il clic toglie la paura di impegnarsi <a href="#f8">[8]</a>.</li><li>Semplice e già nel sito.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>Scrivere il primo messaggio resta faticoso: chi non sa come spiegarsi rimanda <a href="#f5">[5]</a>.</li><li>Uguale alla chiusura di quasi tutti i siti.</li></ul></div>
+      <div class="box serve"><h4>Cosa serve</h4><p>Niente di nuovo.</p></div>
+    </div>
+  </div></article>
+  <article class="var" id="v10b"><div class="w g">
+    <div class="tel"><div class="in scuro"><p class="tav" style="color:var(--cotto)">Tav. 10 · Un passo solo</p><h3>Il messaggio è già scritto. Tu lo mandi.</h3>
+<div data-frase data-tpl="Buongiorno, {sit}. Potete aiutarmi?">
+<div class="gr"><p class="l">La tua situazione</p><div class="pills" data-g="sit"><button type="button" aria-pressed="true" data-v="vorrei ristrutturare casa">Ristrutturo</button><button type="button" aria-pressed="false" data-v="ho dei lavori fatti senza pratica">Lavori senza pratica</button><button type="button" aria-pressed="false" data-v="devo aggiornare il Catasto">Catasto</button><button type="button" aria-pressed="false" data-v="ho ereditato una casa e non so se è in regola">Ho ereditato</button><button type="button" aria-pressed="false" data-v="vorrei comprare una casa all’asta">Asta</button></div></div>
+<div class="fum" data-frase-out aria-live="polite"></div>
+<span class="bt">Apri WhatsApp con questo messaggio</span><span class="bt l">Oppure chiama</span>
+<p class="libero">Puoi cambiare il messaggio prima di mandarlo.</p></div></div></div>
+    <div class="rag">
+      <div><h3 class="vt">10B · Il messaggio già scritto</h3><span class="cons-t">Consigliata</span></div>
+      <div class="box idea"><h4>L'idea</h4><p>Tocchi la tua situazione e il messaggio WhatsApp si scrive da solo. Un tocco e si apre WhatsApp con il testo pronto, che puoi cambiare. Sotto resta «Oppure chiama».</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>Toglie il passo più faticoso, trovare le parole: con meno fatica, più persone agiscono <a href="#f5">[5]</a>.</li><li>È una funzione normale di WhatsApp: il link apre la chat con il testo già scritto <a href="#f35">[35]</a>.</li><li>Le situazioni sono le stesse della Tav. 01: chi ha letto la pagina si ritrova.</li><li>Il messaggio dice già la situazione: lo studio risponde meglio e prima.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>Serve qualcuno che risponda su WhatsApp in orario.</li><li>Chi preferisce telefonare ha un bottone in meno in evidenza.</li></ul></div>
+      <div class="box serve"><h4>Cosa serve</h4><p>Il numero WhatsApp, chi risponde e in quanto tempo.</p></div>
+    </div>
+  </div></article>
+  <article class="var" id="v10c"><div class="w g">
+    <div class="tel"><div class="in scuro"><p class="tav" style="color:var(--cotto)">Tav. 10 · Un passo solo</p><h3>Scegli quando possiamo venire a vedere.</h3>
+<div data-frase data-tpl="Hai chiesto: {g}, {f}. Ti chiamiamo per confermare.">
+<div class="gr"><p class="l">Il giorno</p><div class="giorni" data-g="g"><button type="button" aria-pressed="false" data-v="lunedì">Lun</button><button type="button" aria-pressed="true" data-v="martedì">Mar</button><button type="button" aria-pressed="false" data-v="mercoledì">Mer</button><button type="button" aria-pressed="false" data-v="giovedì">Gio</button><button type="button" aria-pressed="false" data-v="venerdì">Ven</button></div></div>
+<div class="gr"><p class="l">Quando</p><div class="pills" data-g="f"><button type="button" aria-pressed="true" data-v="di mattina">Mattina</button><button type="button" aria-pressed="false" data-v="di pomeriggio">Pomeriggio</button></div></div>
+<div class="fum" data-frase-out aria-live="polite"></div><span class="bt">Manda la richiesta</span>
+<p class="libero">È una richiesta, non un appuntamento: lo confermiamo noi entro <span class="dc">quanto?</span></p></div></div></div>
+    <div class="rag">
+      <div><h3 class="vt">10C · Prenota il sopralluogo</h3></div>
+      <div class="box idea"><h4>L'idea</h4><p>Scegli un giorno e mattina o pomeriggio. Parte una richiesta, e lo studio richiama per confermare.</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>Chi decide quando farà una cosa la fa più spesso <a href="#f38">[38]</a>.</li><li>Dice che il primo passo è una visita: concreto.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>Senza un calendario vero è solo una richiesta: va detto chiaro, o delude.</li><li>Chi è all’inizio non vuole ancora un sopralluogo: il passo è troppo grande.</li></ul></div>
+      <div class="box serve"><h4>Cosa serve</h4><p>Giorni e fasce in cui il geometra può uscire, e chi conferma.</p></div>
+    </div>
+  </div></article>
+  <article class="var" id="v10d"><div class="w g">
+    <div class="tel"><div class="in scuro"><p class="tav" style="color:var(--cotto)">Tav. 10 · Un passo solo</p>
+<div class="pers"><div class="vuoto">Foto del geometra, con il suo permesso scritto</div><div><p class="cit">«Prima di dirti quanto costa, vengo a vedere la casa. Di solito basta <span class="dc">un’ora?</span>»</p><p class="firma"><span class="dc">Nome</span> · geometra, Albo n. <span class="dc">numero</span></p></div></div>
+<span class="bt">Chiama <span class="dc">Nome</span></span><span class="bt l">Scrivi su WhatsApp</span></div></div>
+    <div class="rag">
+      <div><h3 class="vt">10D · Il geometra ti parla</h3></div>
+      <div class="box idea"><h4>L'idea</h4><p>La foto del geometra iscritto all’Albo, una frase in prima persona e il suo nome sul bottone.</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>Una persona vera con nome e numero d’Albo dà più fiducia di un logo <a href="#f8">[8]</a> <a href="#f9">[9]</a>.</li><li>Chiami una persona, non un ufficio.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>Serve la foto con il permesso scritto e una frase sua.</li><li>Se la persona cambia, la sezione va rifatta.</li></ul></div>
+      <div class="box serve"><h4>Cosa serve</h4><p>Foto, nome, numero d’Albo e una frase vera del geometra.</p></div>
+    </div>
+  </div></article>
+  <article class="var" id="v10e"><div class="w g">
+    <div class="tel"><div class="in scuro"><p class="tav" style="color:var(--cotto)">Tav. 10 · Un passo solo</p><h3>Mandaci una foto. Partiamo da lì.</h3><p>Cosa hai in mano?</p><div class="chip" data-scegli><button type="button" aria-pressed="false" data-t="Fotografa la planimetria intera." data-d="Anche storta va bene. Se hai più fogli, mandali tutti." data-f="Le foto le usiamo solo per risponderti" data-dc="">La planimetria</button><button type="button" aria-pressed="false" data-t="Tre foto bastano." data-d="Una della stanza intera, una da vicino, una da fuori se è una veranda o un tetto." data-f="Le foto le usiamo solo per risponderti" data-dc="">Foto dei lavori</button><button type="button" aria-pressed="false" data-t="Fotografa la prima pagina." data-d="Ci basta per capire di cosa si tratta e quanto tempo c’è." data-f="Le foto le usiamo solo per risponderti" data-dc="">Una lettera del Comune</button><button type="button" aria-pressed="false" data-t="Va bene lo stesso." data-d="Scrivici l’indirizzo del Comune dove si trova la casa: i documenti li cerchiamo noi." data-f="" data-dc="">Non ho niente</button></div><div class="out" data-out aria-live="polite"><p style="margin:0">Tocca una risposta.</p></div><span class="bt">Manda su WhatsApp</span><p class="libero">Non mandare documenti d’identità. <span class="dc">informativa privacy</span></p></div></div>
+    <div class="rag">
+      <div><h3 class="vt">10E · Mandaci una foto</h3></div>
+      <div class="box idea"><h4>L'idea</h4><p>La domanda «cosa hai in mano?»: planimetria, foto dei lavori, lettera del Comune, niente. Per ognuna ti diciamo cosa fotografare.</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>Una foto spiega più di un messaggio, e mandarla è facile <a href="#f5">[5]</a>.</li><li>«Non ho niente» è una risposta accettata: nessuno si sente escluso.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>Le foto possono contenere dati personali: serve un’informativa sulla privacy chiara.</li><li>Più lento: chi vuole solo parlare aspetta.</li></ul></div>
+      <div class="box serve"><h4>Cosa serve</h4><p>L’informativa privacy per le foto ricevute e chi le guarda.</p></div>
+    </div>
+  </div></article>
+</section>
+<section class="w"><h2 style="font-size:clamp(28px,3.6vw,38px);margin-top:50px">In breve</h2>
+<div class="tab"><table><thead><tr><th>Sezione</th><th>Consiglio</th><th>Perché, in una riga</th><th>Seconda scelta</th></tr></thead><tbody>
+<tr><td>Tav. 02 · Che pratica serve</td><td><a href="#v2b">2B · Tre domande</a></td><td>Parole di casa, una scelta alla volta, una risposta sola.</td><td><a href="#v2c">2C · La casa da toccare</a></td></tr>
+<tr><td>Tav. 03 · Forse è già in regola</td><td><a href="#v3e">3E · Quando e quanto</a></td><td>Due tocchi, e conta anche la data dei lavori.</td><td><a href="#v3b">3B · La pianta con il margine</a></td></tr>
+<tr><td>Tav. 04 · I bonus</td><td><a href="#v4d">4D · Quale bonus</a></td><td>Risponde alla prima domanda e non promette cifre.</td><td><a href="#v4b">4B · Dieci rate</a></td></tr>
+<tr><td>Tav. 06 · Quanto costa</td><td><a href="#v6d">6D · Cosa ti serve</a></td><td>Un prezzo alla volta, con cosa lo fa salire.</td><td><a href="#v6b">6B · Voce per voce</a></td></tr>
+<tr><td>Tav. 10 · Un passo solo</td><td><a href="#v10b">10B · Il messaggio già scritto</a></td><td>Toglie la fatica di trovare le parole.</td><td><a href="#v10e">10E · Mandaci una foto</a></td></tr>
+</tbody></table></div>
+<h2 style="font-size:clamp(28px,3.6vw,38px);margin-top:50px">Cosa non facciamo, anche se «funziona»</h2>
+<ul class="limiti" style="max-width:46rem"><li>Niente conto alla rovescia sul bonus 2027: la data la diciamo una volta, con la fonte.</li><li>Niente pacchetto messo lì solo per far sembrare conveniente un altro.</li><li>Niente «scopri se la tua casa è in regola» che chiede il telefono prima della risposta: tutti gli strumenti rispondono senza lasciare dati.</li><li>Niente cifre di bonus presentate come sicure.</li></ul>
+</section>
+<section class="w"><div class="cosa">
+  <h2>Cosa mi serve da te</h2>
+  <ol>
+    <li><b>Quale variante per ogni sezione?</b> Scrivimi cinque sigle, per esempio «2B, 3E, 4D, 6D, 10B». <span class="cons">Consiglio queste cinque</span>: sono quelle che chiedono meno fatica a chi legge e non promettono niente che non sappiamo.</li>
+    <li><b>Le risposte sulle pratiche (2B, 2C, 2D):</b> il geometra le controlla sulle regole toscane e del Comune? Bastano dieci minuti con la tabella in mano.</li>
+    <li><b>I prezzi:</b> per la 6D servono cinque forbici «da… a…» e cosa le fa salire. E il sopralluogo si paga o no?</li>
+    <li><b>WhatsApp:</b> per la 10B (e la 2E) il numero, chi risponde e in quanto tempo, anche solo «entro il giorno dopo».</li>
+    <li><b>Bonus:</b> lo studio prepara la parte tecnica (asseverazioni, pratiche ENEA)? Cambia una riga della 4D.</li>
+  </ol>
+  <p>Quando hai scelto, cambio la pagina della Progettazione nel sito di prova. Prima non tocco il sito.</p>
+</div></section>
+<section class="w fonti" id="fonti"><h2 style="font-size:28px;margin-top:50px">Fonti</h2>
+<ol class="fonti" style="padding-left:22px"><li id="f1" value="1">Cialdini, i sette principi della persuasione (sito ufficiale). <a href="https://www.influenceatwork.com/7-principles-of-persuasion/">https://www.influenceatwork.com/7-principles-of-persuasion/</a></li><li id="f2" value="2">Messaggi a due facce: Allen 1991 (riassunto); O’Keefe 1999. <a href="https://dokeefe.net/pub/OKeefe99AICA.pdf">https://dokeefe.net/pub/OKeefe99AICA.pdf</a></li><li id="f3" value="3">Troppa scelta: Scheibehenne, Greifeneder e Todd 2010, 63 esperimenti. <a href="https://scheibehenne.com/ScheibehenneGreifenederTodd2010.pdf">https://scheibehenne.com/ScheibehenneGreifenederTodd2010.pdf</a></li><li id="f5" value="5">Modello del comportamento di Fogg: motivazione, facilità, spunto (sito ufficiale). <a href="https://behaviormodel.org/">https://behaviormodel.org/</a></li><li id="f6" value="6">Buell e Norton, «The Labor Illusion», Management Science 2011. <a href="https://www.hbs.edu/ris/Publication%20Files/Norton_Michael_The%20labor%20illusion%20How%20operational_f4269b70-3732-4fc4-8113-72d0c47533e0.pdf">https://www.hbs.edu/ris/Publication%20Files/Norton_Michael_The%20labor%20illusion%20How%20operational_f4269b70-3732-4fc4-8113-72d0c47533e0.pdf</a></li><li id="f7" value="7">Nielsen Norman Group, mostrare i prezzi. <a href="https://www.nngroup.com/articles/show-price/">https://www.nngroup.com/articles/show-price/</a></li><li id="f8" value="8">Nielsen Norman Group, Trustworthy design; Stanford Web Credibility Guidelines. <a href="https://www.nngroup.com/articles/trustworthy-design/">https://www.nngroup.com/articles/trustworthy-design/</a></li><li id="f9" value="9">Nielsen Norman Group, foto come contenuto. <a href="https://www.nngroup.com/articles/photos-as-web-content/">https://www.nngroup.com/articles/photos-as-web-content/</a></li><li id="f12" value="12">Trucchi da evitare: Mathur e altri 2019 (riassunto); Commissione europea, linee guida sulle pratiche commerciali sleali, 2021. <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=oj%3AJOC_2021_526_R_0001">https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=oj%3AJOC_2021_526_R_0001</a></li><li id="f14" value="14">DL 69/2024 «Salva Casa», testo coordinato: tolleranze dal 2% al 6% e tolleranze esecutive (art. 34-bis). <a href="https://www.normattiva.it/eli/stato/DECRETO-LEGGE/2024/05/29/69/CONSOLIDATED">https://www.normattiva.it/eli/stato/DECRETO-LEGGE/2024/05/29/69/CONSOLIDATED</a></li><li id="f15" value="15">Ministero delle Infrastrutture, Linee guida sul Salva Casa (gennaio 2025): dopo il 24 maggio 2024 resta il 2%. <a href="https://www.mit.gov.it/nfsmitgov/files/media/basic/2025-01/Linee%20Guida%20DL%20Salva%20Casa.pdf">https://www.mit.gov.it/nfsmitgov/files/media/basic/2025-01/Linee%20Guida%20DL%20Salva%20Casa.pdf</a></li><li id="f16" value="16">Regione Toscana, L.R. 51/2025. <a href="https://raccoltanormativa.consiglio.regione.toscana.it/articolo?urndoc=urn%3Anir%3Aregione.toscana%3Alegge%3A2025-08-20%3B51">https://raccoltanormativa.consiglio.regione.toscana.it/articolo?urndoc=urn%3Anir%3Aregione.toscana%3Alegge%3A2025-08-20%3B51</a></li><li id="f17" value="17">DPR 380/2001, art. 36-bis: sanatoria, 45 giorni; somme da 1.032 a 10.328 € o da 516 a 5.164 €. <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~art36bis">https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~art36bis</a></li><li id="f18" value="18">DPR 380/2001, art. 6-bis: CILA; se manca, 1.000 €. <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~art6bis">https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~art6bis</a></li><li id="f19" value="19">Legge 241/1990, art. 19: SCIA. <a href="https://www.normattiva.it/atto/caricaDettaglioAtto?atto.articolo.numero=19&amp;atto.codiceRedazionale=090G0294&amp;atto.dataPubblicazioneGazzetta=1990-08-18&amp;tipoDettaglio=vigente">https://www.normattiva.it/atto/caricaDettaglioAtto?atto.articolo.numero=19&amp;atto.codiceRedazionale=090G0294&amp;atto.dataPubblicazioneGazzetta=1990-08-18&amp;tipoDettaglio=vigente</a></li><li id="f20" value="20">DPR 380/2001, art. 20: permesso di costruire, 60 + 30 giorni. <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~art20">https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~art20</a></li><li id="f22" value="22">Agenzia delle Entrate, DOCFA: entro 30 giorni. <a href="https://www.agenziaentrate.gov.it/portale/agenzia/amministrazione-trasparente/servizi-erogati/carta-servizi/i-nostri-servizi/area-servizi-catastali/docfa">https://www.agenziaentrate.gov.it/portale/agenzia/amministrazione-trasparente/servizi-erogati/carta-servizi/i-nostri-servizi/area-servizi-catastali/docfa</a></li><li id="f23" value="23">Agenzia delle Entrate, misura della detrazione: 50% e 36%, fino a 96.000 €. <a href="https://www.agenziaentrate.gov.it/portale/la-misura-della-detrazione-limiti-detraibilita">https://www.agenziaentrate.gov.it/portale/la-misura-della-detrazione-limiti-detraibilita</a></li><li id="f24" value="24">Agenzia delle Entrate, scheda ristrutturazioni: 2027 al 36% e 30%. <a href="https://www.agenziaentrate.gov.it/portale/schede/agevolazioni/detrristredil36/schinfodetrristredil36">https://www.agenziaentrate.gov.it/portale/schede/agevolazioni/detrristredil36/schinfodetrristredil36</a></li><li id="f25" value="25">Camera dei deputati, ecobonus e sismabonus 2025-2026. <a href="https://temi.camera.it/leg19/temi/19_tl18_tassazione_immobili.html">https://temi.camera.it/leg19/temi/19_tl18_tassazione_immobili.html</a></li><li id="f26" value="26">Agenzia delle Entrate, bonus mobili. <a href="https://www.agenziaentrate.gov.it/portale/aree-tematiche/casa/agevolazioni/bonus-mobili-ed-elettrodomestici">https://www.agenziaentrate.gov.it/portale/aree-tematiche/casa/agevolazioni/bonus-mobili-ed-elettrodomestici</a></li><li id="f33" value="33">Le nostre ricerche: docs/ricerca/03-settore-voce-clienti.md, docs/ricerca/08-progettazione-fonti.md.</li><li id="f34" value="34">Nielsen Norman Group, «Progressive Disclosure» (Nielsen 2006): mostrare prima poche scelte importanti rende più facile e riduce gli errori. <a href="https://www.nngroup.com/articles/progressive-disclosure/">https://www.nngroup.com/articles/progressive-disclosure/</a></li><li id="f35" value="35">WhatsApp, «Come usare click to chat»: il link wa.me con ?text= apre la chat con il messaggio già scritto. <a href="https://faq.whatsapp.com/5913398998672934">https://faq.whatsapp.com/5913398998672934</a></li><li id="f36" value="36">Agenzia delle Entrate, «Altre regole sulla detrazione»: la quota che supera l’imposta dell’anno non si recupera. <a href="https://www.agenziaentrate.gov.it/portale/la-misura-della-detrazione">https://www.agenziaentrate.gov.it/portale/la-misura-della-detrazione</a></li><li id="f37" value="37">Simonson, «Choice Based on Reasons», Journal of Consumer Research 1989 (riassunto): un’opzione guadagna quando diventa quella di mezzo. <a href="https://academic.oup.com/jcr/article-abstract/16/2/158/1800431">https://academic.oup.com/jcr/article-abstract/16/2/158/1800431</a></li><li id="f38" value="38">Gollwitzer, «Implementation intentions: Strong effects of simple plans», American Psychologist 1999 (riassunto): decidere quando e dove fare una cosa aiuta a farla. <a href="https://psycnet.apa.org/record/1999-05760-004">https://psycnet.apa.org/record/1999-05760-004</a></li><li id="f39" value="39">DPR 380/2001, art. 6 (edilizia libera, manutenzione ordinaria) e art. 22 (SCIA per le parti strutturali e i prospetti). Letti su Brocardi, aggiornato al 1° marzo 2026. <a href="https://www.brocardi.it/testo-unico-edilizia/parte-i/titolo-ii/capo-iii/art22.html">https://www.brocardi.it/testo-unico-edilizia/parte-i/titolo-ii/capo-iii/art22.html</a></li></ol>
+<p class="fonte">I numeri delle fonti seguono quelli della proposta del 12 dicembre sulla Progettazione: dove manca un numero, quella fonte qui non serve. Di alcuni studi abbiamo letto solo il riassunto: è scritto accanto.</p></section>
+<div style="height:60px"></div></main>
+<script>
+(function(){
+  function nuovo(o){o.classList.remove('nuovo');void o.offsetWidth;o.classList.add('nuovo');}
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  function premi(b){b.parentNode.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});}
+  function riempi(o,titolo,testo,fonte,dc){o.innerHTML='';o.hidden=false;var b=el('b','',titolo);if(dc){b.append(' ');b.append(el('span','dc',dc));}
+    o.append(b);if(testo)o.append(el('p','',testo));if(fonte)o.append(el('p','fn','Fonte: '+fonte));nuovo(o);}
+  var eu=function(n){return Math.round(n).toLocaleString('it-IT',{useGrouping:'always'})+' €'};
+
+  /* scelta semplice: il bottone porta titolo, testo, fonte */
+  document.querySelectorAll('[data-scegli]').forEach(function(g){
+    var o=g.closest('.in').querySelector('[data-out]');
+    g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!g.contains(b))return;
+      g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+      riempi(o,b.dataset.t,b.dataset.d,b.dataset.f,b.dataset.dc);});
+  });
+
+  /* 2D carte da girare */
+  document.querySelectorAll('[data-gira]').forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('.carta');if(!b)return;
+    b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');});});
+
+  /* 2B albero di domande */
+  var R={
+    toll:['Prima: forse è una tolleranza. Se no, sanatoria.','Le piccole differenze dai disegni possono rientrare nel margine di legge (guarda la Tav. 03). Se non rientrano, con la sanatoria il Comune ha 45 giorni per rispondere.','DL 69/2024; DPR 380/2001, art. 36-bis'],
+    atti:['Prima si cercano le carte in Comune.','Chiediamo noi le pratiche vecchie (accesso agli atti) e le confrontiamo con la casa. Poi sai se serve qualcosa.','Lo fa il geometra'],
+    perm:['Di solito: permesso di costruire.','Il Comune ha 60 giorni per l’istruttoria e 30 per decidere. Se tace vale il silenzio-assenso, ma non dove ci sono vincoli.','DPR 380/2001, art. 20'],
+    scia:['Di solito: SCIA.','Si può cominciare il giorno in cui la presenti. Serve anche il calcolo di un ingegnere per le strutture.','DPR 380/2001, art. 22; Legge 241/1990, art. 19'],
+    cila:['Di solito: CILA.','Una comunicazione al Comune con la firma del tecnico. Se manca, la sanzione è di 1.000 €.','DPR 380/2001, art. 6-bis'],
+    lib:['Spesso nessuna pratica.','Rifare pavimenti, intonaci, sanitari al loro posto è manutenzione ordinaria: edilizia libera.','DPR 380/2001, art. 6']
+  };
+  var N={
+    a:['I lavori sono già fatti?',[['Sì, sono già fatti','b'],['No, devo farli','c']]],
+    b:['C’era una pratica per quei lavori?',[['Sì, ma la casa è diversa dai disegni','=toll'],['No','=toll'],['Non lo so','=atti']]],
+    c:['Aumenti la superficie o il volume?',[['Sì: una stanza, un piano, una veranda','=perm'],['No','d']]],
+    d:['Tocchi muri portanti, solai o il tetto?',[['Sì','=scia'],['No','e']]],
+    e:['Sposti pareti interne, porte o impianti?',[['Sì','=cila'],['No: pavimenti, intonaci, sanitari','=lib']]]
+  };
+  document.querySelectorAll('[data-albero]').forEach(function(a){
+    var q=a.querySelector('[data-q]'),r=a.querySelector('[data-ris]'),o=a.querySelector('[data-out]'),ri=a.querySelector('[data-ricomincia]'),ps=a.querySelector('[data-pass]'),n=0;
+    function vai(k){
+      if(k.charAt(0)==='='){var d=R[k.slice(1)];q.textContent='';r.innerHTML='';ps.textContent='La risposta';riempi(o,d[0],d[1],d[2]);
+        o.append(el('p','fn','Dopo i lavori, se cambia la pianta, si aggiorna anche il Catasto.'));ri.hidden=false;ri.focus();return;}
+      n++;ps.textContent='Domanda '+n;q.textContent=N[k][0];r.innerHTML='';o.hidden=true;ri.hidden=n===1;
+      N[k][1].forEach(function(s){var b=el('button','',s[0]);b.type='button';b.addEventListener('click',function(){vai(s[1])});r.append(b);});
+    }
+    ri.addEventListener('click',function(){n=0;vai('a');r.querySelector('button').focus();});
+    vai('a');
+  });
+
+  /* frase costruita: 2E, 10B, 10C */
+  document.querySelectorAll('[data-frase]').forEach(function(f){
+    var o=f.querySelector('[data-frase-out]'),tpl=f.dataset.tpl;
+    function scrivi(){var t=tpl;f.querySelectorAll('[data-g]').forEach(function(g){var b=g.querySelector('[aria-pressed="true"]');t=t.replace('{'+g.dataset.g+'}',b?b.dataset.v:'…');});
+      o.textContent=t;nuovo(o);}
+    f.addEventListener('click',function(e){var b=e.target.closest('[data-g] button');if(!b)return;premi(b);scrivi();});scrivi();
+  });
+
+  /* 3A calcolatore */
+  function soglia(m){return m>500?2:m>=300?3:m>=100?4:m>=60?5:6}
+  document.querySelectorAll('[data-toll]').forEach(function(w){var n=w.querySelector('input[type=number]'),r=w.querySelector('input[type=range]'),o=w.closest('.in').querySelector('[data-out]');
+    function calc(v){var m=Math.max(1,+v||0),s=soglia(m);
+      riempi(o,s+'% di margine','Su '+m+' m², sulla superficie sono circa '+(m*s/100).toLocaleString('it-IT',{maximumFractionDigits:1})+' m². Vale per i lavori fatti entro il 24 maggio 2024; dopo resta il 2%.','DL 69/2024; in Toscana L.R. 51/2025');}
+    n.addEventListener('input',function(){r.value=n.value;calc(n.value)});r.addEventListener('input',function(){n.value=r.value;calc(r.value)});calc(n.value);});
+
+  /* 3B pianta col margine */
+  document.querySelectorAll('[data-pianta]').forEach(function(w){var r=w.querySelector('input'),m=w.querySelector('[data-m]'),v=w.querySelector('[data-v]'),o=w.querySelector('[data-out]');
+    function calc(){var q=+r.value,s=soglia(q);v.textContent=q;m.style.padding=(s*5)+'px';
+      riempi(o,'Margine del '+s+'%','Circa '+(q*s/100).toLocaleString('it-IT',{maximumFractionDigits:1})+' m² in più o in meno sulla superficie, per i lavori fatti entro il 24 maggio 2024.','DL 69/2024');}
+    r.addEventListener('input',calc);calc();});
+
+  /* 3E due tocchi */
+  document.querySelectorAll('[data-stepper]').forEach(function(w){var o=w.querySelector('[data-out]');
+    function calc(){var q=w.querySelector('[data-g="q"] [aria-pressed="true"]').dataset.v,b=w.querySelector('[data-g="m"] [aria-pressed="true"]'),s=+b.dataset.v;
+      if(q==='dopo')riempi(o,'2% di margine','Per i lavori fatti dopo il 24 maggio 2024 il margine è uguale per tutte le case.','Linee guida MIT, gennaio 2025');
+      else if(q==='boh')riempi(o,'Fino al '+s+'%, se i lavori sono vecchi','Le date le troviamo noi negli atti del Comune. Se i lavori sono recenti, il margine è il 2%.','DL 69/2024');
+      else riempi(o,s+'% di margine','Per una casa di '+b.textContent.replace('Meno di','meno di').replace('Oltre','oltre')+(/m²/.test(b.textContent)?'':' m²')+', su altezze, distanze, cubatura e superficie. Lo conferma il geometra misurando.','DL 69/2024; in Toscana L.R. 51/2025');}
+    w.addEventListener('click',function(e){var b=e.target.closest('[data-g] button');if(!b)return;premi(b);calc();});calc();});
+
+  /* 4A calcolatore bonus */
+  var PC={'2026':{p:50,a:36},'2027':{p:36,a:30}};
+  document.querySelectorAll('[data-bonus]').forEach(function(w){var i=w.querySelector('input'),o=w.closest('.in').querySelector('[data-out]');
+    function calc(){var c=w.querySelector('[data-g="casa"] [aria-pressed="true"]').dataset.v,a=w.querySelector('[data-g="anno"] [aria-pressed="true"]').dataset.v,sp=Math.max(0,+i.value||0),pc=PC[a][c],d=Math.min(sp,96000)*pc/100;
+      riempi(o,eu(d),'Detrazione del '+pc+'%, in 10 anni: circa '+eu(d/10)+' l’anno.'+(sp>96000?' Oltre 96.000 € di spesa non si detrae.':''),'Agenzia delle Entrate');}
+    w.addEventListener('click',function(e){var b=e.target.closest('[data-g] button');if(!b)return;premi(b);calc();});i.addEventListener('input',calc);calc();});
+
+  /* 4B dieci rate */
+  document.querySelectorAll('[data-rate]').forEach(function(w){var o=w.querySelector('[data-out]'),bs=w.querySelectorAll('.barre i');
+    function calc(){var s=+w.querySelector('[data-g="s"] [aria-pressed="true"]').dataset.v,d=s*.5,h=Math.round(d/10/4800*100);
+      bs.forEach(function(x){x.style.height=Math.max(6,h)+'%'});riempi(o,eu(d/10)+' l’anno, per 10 anni','In tutto '+eu(d)+'. Si tolgono dalle tasse che paghi: se in un anno ne paghi meno, la differenza si perde.','Agenzia delle Entrate');}
+    w.addEventListener('click',function(e){var b=e.target.closest('[data-g] button');if(!b)return;premi(b);calc();});calc();});
+
+  /* 4C due anni */
+  document.querySelectorAll('[data-anni]').forEach(function(w){var i=w.querySelector('input'),A=w.querySelector('[data-a]'),B=w.querySelector('[data-b]'),Ap=w.querySelector('[data-ap]'),Bp=w.querySelector('[data-bp]'),D=w.querySelector('[data-diff]');
+    function calc(){var c=w.querySelector('[data-g="casa"] [aria-pressed="true"]').dataset.v,base=Math.min(Math.max(0,+i.value||0),96000),a=PC['2026'][c],b=PC['2027'][c];
+      A.textContent=eu(base*a/100);B.textContent=eu(base*b/100);Ap.textContent=a+'% della spesa';Bp.textContent=b+'% della spesa';
+      D.textContent='Differenza: '+eu(base*(a-b)/100)+'. Fonte: Agenzia delle Entrate.';}
+    w.addEventListener('click',function(e){var b=e.target.closest('[data-g] button');if(!b)return;premi(b);calc();});i.addEventListener('input',calc);calc();});
+
+  /* 6B scontrino */
+  document.querySelectorAll('[data-mostra]').forEach(function(c){var s=c.closest('.in').querySelector('[data-scontr]');
+    c.addEventListener('change',function(){s.querySelectorAll('[data-extra]').forEach(function(r){r.hidden=!c.checked});});});
+
+  /* 6C pacchetti */
+  document.querySelectorAll('[data-tabs]').forEach(function(t){t.addEventListener('click',function(e){var b=e.target.closest('button[data-p]');if(!b)return;premi(b);
+    t.querySelectorAll('[data-pan]').forEach(function(p){p.hidden=p.dataset.pan!==b.dataset.p});});});
+})();
+</script>
+</body>
+</html>

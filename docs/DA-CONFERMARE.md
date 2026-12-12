@@ -169,3 +169,4 @@ I riferimenti di legge sono in [ricerca/01-regole.md](ricerca/01-regole.md).
 | 138 | Progettazione, Tav. 06 «Quanto costa»: prezzi «da… a…» per planimetria, CILA, SCIA, sanatoria e controllo prima di vendere (almeno tre); cosa c'è dentro il prezzo | Manca |
 | 139 | Progettazione, Tav. 07: due o tre lavori veri con foto prima e dopo e permesso scritto del cliente; voto e recensioni Google | Manca |
 | 140 | Progettazione, domande: seguite successioni e volture? Servizio e costo per chi compra all'asta (vedi riga 127). La scheda di controllo ora sta solo nella pagina Immobiliare e nella home | Manca |
+| 141 | Progettazione, varianti del 12 dicembre: numero WhatsApp, chi risponde ed entro quanto (2E, 10B, 10C); giorni e fasce per il sopralluogo (10C); informativa privacy per le foto ricevute (10E); se lo studio prepara la parte tecnica dei bonus, asseverazioni e pratiche ENEA (4D); quali pacchetti esistono davvero (6C) | Manca |
