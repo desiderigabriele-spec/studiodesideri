@@ -70,3 +70,15 @@ Ogni fonte citata è stata letta. Le query di ricerca erano tutte generiche: nes
 - Ricerche specifiche sull'effetto dei portfolio prima/dopo nei servizi tecnici o edili: non trovate. Il dato NN/g sulle foto è indiretto.
 - Dati italiani sulle recensioni locali: non trovati. BrightLocal si basa su un campione USA.
 - L'art. 24 DPR 380 l'ho letto su Brocardi (aggiornato all'01/03/2026) perché normattiva dava errore. Va ricontrollato sulla fonte ufficiale prima di pubblicare.
+
+## Aggiunte del 12 dicembre, varianti delle sezioni
+
+Lette per la proposta `proposte/2026-12-12-progettazione-varianti/`.
+
+- Nielsen Norman Group, «Progressive Disclosure» (Nielsen, 2006), https://www.nngroup.com/articles/progressive-disclosure/ : «Initially, show users only a few of the most important options.» e «progressive disclosure helps novice users avoid mistakes».
+- WhatsApp, «How to use click to chat», https://faq.whatsapp.com/5913398998672934 : «Use https://wa.me/whatsappphonenumber?text=urlencodedtext … The pre-filled message will automatically appear in the text field of a chat.»
+- Agenzia delle Entrate, «Altre regole sulla detrazione», https://www.agenziaentrate.gov.it/portale/la-misura-della-detrazione : «la quota annuale della detrazione che non trova capienza nell'imposta lorda di ciascun anno, non può essere utilizzata in diminuzione dell'imposta lorda dei periodi d'imposta successivi, né essere chiesta a rimborso».
+- Agenzia delle Entrate, «La misura della detrazione e i limiti di detraibilità»: «Dal 2025, invece, non è più ammessa la detrazione per interventi di sostituzione degli impianti di climatizzazione invernale con caldaie uniche alimentate a combustibili fossili». Per questo nella bozza 4D non si parla di caldaie.
+- Simonson 1989, Journal of Consumer Research, riassunto, https://academic.oup.com/jcr/article-abstract/16/2/158/1800431 : «brands tend to gain share when they become compromise alternatives in a choice set». Letto solo il riassunto.
+- Gollwitzer 1999, American Psychologist, riassunto, https://psycnet.apa.org/record/1999-05760-004 : «implementation intentions further the attainment of goals». Letto solo il riassunto.
+- DPR 380/2001, art. 6 e art. 22, letti su Brocardi (aggiornato al 1° marzo 2026) perché normattiva non si raggiungeva: art. 6, la manutenzione ordinaria si fa «senza alcun titolo abilitativo»; art. 22, con la SCIA la manutenzione straordinaria «qualora riguardino le parti strutturali dell'edificio o i prospetti». Da ricontrollare sulla fonte ufficiale.
