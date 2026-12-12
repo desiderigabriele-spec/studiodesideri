@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rete, carte, impegni: 15 proposte</title>
+<meta name="claude:search" content="Proposta per tre sezioni della pagina iniziale di uno studio di geometri con agenzia immobiliare: la rete dei professionisti partner, la spiegazione delle carte della casa e gli impegni verso il cliente. Cinque varianti per ognuna, con bozza al telefono, pro e contro, consiglio e prompt per le foto.">
+<!-- Proposta del 12 dicembre 2026. Pagina scritta da zero, niente librerie. Caratteri Playfair Display e Raleway (SIL OFL 1.1),
+     copiati da proposte/2026-12-12-home-che-convince/fonts. I disegni sono fatti a mano in SVG per questa pagina. -->
+<style>
+@font-face{font-family:'Playfair Display';font-weight:500;font-display:swap;src:url(fonts/playfair-display-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Raleway';font-weight:400;font-display:swap;src:url(fonts/raleway-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Raleway';font-weight:600;font-display:swap;src:url(fonts/raleway-latin-600-normal.woff2) format('woff2')}
+:root{color-scheme:light;--notte:#0F1E38;--blu:#172847;--riga:#24385B;--mattone:#B8432F;--cotto:#E3866C;--crema:#F3EEE4;--ardesia:#4A5568;--grigio:#A9B1BF;--filo:#D5D9E0;--giallo:#F2C230;--sup:#F2F3F5;--verde:#2E7D4F}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font:400 17px/1.6 Raleway,system-ui,sans-serif;color:var(--notte);background:#fff;overflow-x:clip}
+h1,h2,h3,h4{font-family:'Playfair Display',Georgia,serif;font-weight:500;line-height:1.12;margin:0;text-wrap:balance}
+p{margin:.7rem 0 0}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--giallo);outline-offset:2px}
+.w{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.num{font:600 13px/1.2 Raleway,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mattone)}
+.dc{display:inline-block;background:var(--giallo);color:var(--notte);font:600 11px/1.3 Raleway,sans-serif;padding:2px 6px;border:1px dashed var(--notte);vertical-align:middle}
+/* testata */
+.testa{background:var(--notte);color:var(--crema);padding:44px 0 42px}
+.testa h1{font-size:clamp(32px,5vw,50px);margin-top:10px}
+.testa .sf{max-width:46rem;color:#D5D9E0;font-size:18px}
+.indice{margin-top:26px;display:grid;gap:8px;max-width:56rem}
+.indice a{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:.2rem 1rem;text-decoration:none;padding:12px 14px;border-left:4px solid var(--cotto);background:var(--blu)}
+.indice a:hover{background:var(--riga)}
+.indice b{font-weight:600}
+.indice span{color:var(--grigio)}
+@media (max-width:640px){.indice a{grid-template-columns:1fr}}
+.nota{font-size:15px;color:var(--grigio);margin-top:14px;max-width:46rem}
+/* gruppi */
+.gruppo{padding:56px 0 20px;border-top:6px solid var(--notte)}
+.gruppo>.w>h2{font-size:clamp(30px,4vw,44px);margin-top:8px}
+.gruppo .perche{font-size:18px;max-width:46rem}
+.problema{margin-top:18px;max-width:50rem;background:var(--crema);padding:16px 18px;border-left:4px solid var(--mattone)}
+.problema h3{font:600 13px/1.3 Raleway,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ardesia)}
+.var{padding:40px 0;border-bottom:1px solid var(--filo)}
+.var:nth-of-type(even){background:var(--sup)}
+.var .g{display:grid;gap:26px}
+@media (min-width:900px){.var .g{grid-template-columns:380px minmax(0,1fr);gap:48px;align-items:start}}
+.var h3{font-size:clamp(25px,3vw,32px)}
+.var .cons-t{display:inline-block;margin-top:8px;background:var(--mattone);color:#fff;font:600 12px/1 Raleway,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:6px 8px}
+.rag{display:grid;gap:14px}
+.box{background:#fff;border:1px solid var(--filo);padding:14px 16px}
+.box h4{font:600 13px/1.3 Raleway,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ardesia)}
+.box p:first-of-type{margin-top:6px}
+.box ul{margin:6px 0 0;padding-left:18px}
+.box li{margin-top:4px}
+.box.idea{border-left:4px solid var(--notte)}
+.box.pro{border-left:4px solid var(--verde)}
+.box.contro{border-left:4px solid var(--mattone)}
+.box.serve{border-left:4px solid var(--giallo)}
+.voto{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.voto span{font:600 12px/1 Raleway,sans-serif;padding:6px 8px;background:var(--sup);border:1px solid var(--filo)}
+.var:nth-of-type(even) .voto span{background:#fff}
+/* il telefono */
+.tel{border:10px solid var(--notte);border-radius:28px;background:#fff;overflow:hidden;max-width:380px;box-shadow:0 18px 40px rgba(15,30,56,.18)}
+.tel .in{padding:22px 18px 24px}
+.tel .scuro{background:var(--notte);color:var(--crema)}
+.tel .chiaro{background:var(--sup)}
+.tel .tv{font:600 10.5px/1.3 Raleway,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mattone);display:flex;gap:8px;align-items:center}
+.tel .tv::after{content:"";width:22px;height:1px;background:currentColor;order:0}
+.tel .scuro .tv{color:var(--cotto)}
+.tel h5{font:500 24px/1.12 'Playfair Display',serif;margin:8px 0 0}
+.tel p{font-size:14.5px;line-height:1.5;color:var(--ardesia)}
+.tel .scuro p{color:#D5D9E0}
+.bt{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;margin-top:12px;padding:0 14px;font:600 15px/1.2 Raleway,sans-serif;background:var(--mattone);color:#fff;border-radius:3px;text-decoration:none}
+.bt.l{background:transparent;color:inherit;border:1px solid currentColor}
+.mc{font-size:12.5px;color:var(--ardesia);margin-top:8px;display:flex;flex-wrap:wrap;gap:4px 12px}
+.mc span::before{content:"✓ ";color:var(--verde);font-weight:600}
+.scuro .mc{color:#D5D9E0}
+.scuro .mc span::before{color:var(--cotto)}
+.vuoto{border:1px dashed var(--ardesia);background:var(--sup) repeating-linear-gradient(-45deg,transparent 0 10px,rgba(74,85,104,.1) 10px 11px);display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;color:var(--ardesia);padding:10px;position:relative}
+.dis{display:block;width:100%;height:auto}
+.dis .t{fill:none;stroke:var(--notte);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.scuro .dis .t{stroke:var(--crema)}
+.dis .c{fill:none;stroke:var(--mattone);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dis .tr{stroke-dasharray:4 3}
+/* A1 casa con le mani */
+.casa-m{position:relative;margin-top:14px}
+.pt{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--mattone);color:#fff;font:600 13px/30px Raleway,sans-serif;text-align:center;box-shadow:0 0 0 3px #fff;transition:transform .2s}
+.pt.g{background:var(--notte)}
+.pt[aria-pressed="true"]{transform:scale(1.18);box-shadow:0 0 0 3px var(--giallo)}
+.scheda-m{margin-top:12px;border:1px solid var(--notte);padding:12px;min-height:118px}
+.scheda-m b{display:block;font:500 19px/1.2 'Playfair Display',serif}
+.scheda-m small{display:block;font:600 10.5px/1.3 Raleway,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mattone);margin-top:8px}
+.scheda-m p{margin-top:4px;font-size:14px}
+.libero{font-size:12.5px;margin-top:10px;color:var(--ardesia)}
+/* tab */
+.tabs{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.tabs button{min-height:40px;padding:0 12px;border:1px solid var(--notte);border-radius:20px;font:600 13px/1 Raleway,sans-serif}
+.tabs button[aria-selected="true"]{background:var(--notte);color:#fff}
+.strada{margin:14px 0 0;padding:0;list-style:none;border-left:2px solid var(--mattone);margin-left:8px}
+.strada li{position:relative;padding:0 0 12px 16px;font-size:13.5px;line-height:1.4}
+.strada li::before{content:"";position:absolute;left:-7px;top:3px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--mattone)}
+.strada li.noi::before{background:var(--mattone)}
+.strada b{display:block;font:500 16px/1.2 'Playfair Display',serif}
+/* A3 chi chiamare */
+.chi-c{margin-top:12px;border-top:1px solid var(--notte)}
+.chi-c details{border-bottom:1px solid var(--filo)}
+.chi-c summary{list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:48px;padding:8px 0;font:500 16px/1.25 'Playfair Display',serif;cursor:pointer}
+.chi-c summary::-webkit-details-marker{display:none}
+.chi-c summary::after{content:"+";color:var(--mattone);font:400 22px/1 Raleway,sans-serif}
+.chi-c details[open] summary::after{content:"−"}
+.chi-c .r{padding:0 0 10px;font-size:13.5px}
+.chi-c .r b{color:var(--mattone)}
+/* A4 biglietti */
+.mazzo{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px -18px 0;padding:6px 18px 12px;scrollbar-width:none}
+.mazzo::-webkit-scrollbar{display:none}
+.big{flex:none;width:78%;scroll-snap-align:start;background:#fff;border:1px solid var(--notte);padding:14px;box-shadow:5px 5px 0 var(--notte);font-size:13px}
+.big .m{font:600 10.5px/1.3 Raleway,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mattone)}
+.big .n{font:500 19px/1.2 'Playfair Display',serif;margin-top:6px}
+.big .lin{border-top:1px solid var(--filo);margin-top:10px;padding-top:8px;color:var(--ardesia)}
+/* A5 tavolo */
+.tavolo{position:relative;aspect-ratio:4/5;margin-top:12px}
+.tavolo .pt{font-size:11px}
+/* B1 differenze */
+.diff{display:grid;gap:8px;margin-top:12px}
+.diff figure{margin:0;border:1px solid var(--notte);position:relative}
+.diff figcaption{position:absolute;top:6px;left:6px;font:600 10px/1 Raleway,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--notte);color:#fff;padding:4px 6px}
+.diff .carte{background:#FBF8F1}
+.diff .carte .t{stroke:#2B4A7A;stroke-width:1.2}
+.df{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%}
+.df.ok{box-shadow:inset 0 0 0 3px var(--mattone);background:rgba(184,67,47,.08)}
+.conta{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font:600 13px/1.3 Raleway,sans-serif}
+.esito{margin-top:8px;font-size:13.5px;padding:10px;background:var(--crema);display:none}
+.esito.si{display:block}
+/* B2 prova */
+.prova{margin-top:12px;display:grid;gap:8px}
+.dom{border:1px solid var(--filo);padding:10px;font-size:14px;line-height:1.35}
+.dom .sn{display:flex;gap:6px;margin-top:8px}
+.dom .sn button{flex:1;min-height:40px;border:1px solid var(--notte);border-radius:3px;font:600 13px/1 Raleway,sans-serif}
+.dom .sn button[aria-pressed="true"]{background:var(--notte);color:#fff}
+.scuro .dom{border-color:var(--riga);color:var(--crema)}
+.scuro .dom .sn button{border-color:var(--crema)}
+.scuro .dom .sn button[aria-pressed="true"]{background:var(--crema);color:var(--notte)}
+.ris{margin-top:10px;padding:12px;border:1px solid var(--notte);font-size:14px;background:#fff}
+.ris b{display:block;font:500 18px/1.2 'Playfair Display',serif}
+/* B3 fumetto */
+.quadri{display:grid;gap:8px;margin-top:12px}
+.quadro{border:1px solid var(--notte);display:grid;grid-template-columns:96px 1fr;align-items:center}
+.quadro .dis{border-right:1px solid var(--filo);background:var(--sup)}
+.quadro p{margin:0;padding:8px 10px;font-size:13.5px;color:var(--notte)}
+.quadro p small{display:block;font:600 10px/1.3 Raleway,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mattone)}
+.quadro.bene{border-color:var(--verde);border-width:2px}
+/* B4 cinque cose */
+.fila{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:12px -18px 0;padding:0 18px 8px;scrollbar-width:none}
+.fila::-webkit-scrollbar{display:none}
+.cosa{flex:none;width:62%;scroll-snap-align:start;border:1px solid var(--notte);background:#fff}
+.cosa .dis{background:var(--sup);border-bottom:1px solid var(--filo)}
+.cosa p{margin:0;padding:8px 10px;font-size:13px;color:var(--notte)}
+.cosa p b{display:block;font:500 16px/1.2 'Playfair Display',serif}
+.punti{display:flex;gap:5px;justify-content:center;margin-top:6px}
+.punti i{width:6px;height:6px;border-radius:50%;background:var(--filo)}
+.punti i:first-child{background:var(--mattone)}
+/* B5 */
+.foto-c{position:relative;aspect-ratio:4/3;margin-top:12px}
+.cerchio{position:absolute;right:6%;top:30%;width:42%;height:52%;border:3px solid var(--mattone);border-radius:50%;transform:rotate(-8deg)}
+.cerchio-t{position:absolute;right:4%;top:8%;background:var(--mattone);color:#fff;font:600 11px/1.2 Raleway,sans-serif;padding:4px 7px}
+/* C2 tre promesse */
+.tre{margin-top:12px;display:grid;gap:10px}
+.tre div{display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:start;padding-top:10px;border-top:1px solid var(--riga)}
+.tre .n{font:500 38px/1 'Playfair Display',serif;color:var(--cotto)}
+.tre b{display:block;font:500 18px/1.2 'Playfair Display',serif;color:var(--crema)}
+.tre span{font-size:13px;color:#D5D9E0}
+/* C3 cartella */
+.cartella{position:relative;margin-top:12px}
+.voci-c{margin:8px 0 0;padding:0;list-style:none;font-size:13.5px}
+.voci-c li{display:flex;gap:8px;padding:6px 0;border-top:1px solid var(--filo)}
+.voci-c li b{color:var(--mattone);flex:none}
+/* C4 foglio */
+.foglio{margin-top:12px;background:#FBF8F1;border:1px solid #CFC6B4;padding:16px 14px 18px;box-shadow:4px 6px 0 rgba(15,30,56,.12);position:relative;transform:rotate(-1deg)}
+.foglio h6{font:600 11px/1.3 Raleway,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:0;color:var(--ardesia)}
+.foglio ol{margin:8px 0 0;padding-left:18px;font-size:13.5px}
+.foglio li{margin-top:5px}
+.firme{display:flex;justify-content:space-between;margin-top:16px;font-size:11px;color:var(--ardesia)}
+.firme span{border-top:1px solid var(--ardesia);padding-top:3px;width:42%}
+.timbro{position:absolute;right:14px;bottom:-16px;border:2px solid var(--mattone);color:var(--mattone);font:600 10px/1.2 Raleway,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 8px;transform:rotate(-12deg);text-align:center;background:rgba(251,248,241,.8)}
+/* C5 e se */
+.ese{display:grid;gap:8px;margin-top:12px}
+.ese button{display:block;width:100%;text-align:left;border:1px solid var(--notte);padding:12px;min-height:56px}
+.ese button b{display:block;font:500 16px/1.25 'Playfair Display',serif}
+.ese button span{display:none;font-size:13.5px;color:var(--ardesia);margin-top:6px}
+.ese button[aria-expanded="true"]{background:var(--notte);color:var(--crema)}
+.ese button[aria-expanded="true"] span{display:block;color:#D5D9E0}
+.ese button::after{content:"Tocca per la risposta";display:block;font:600 10.5px/1.3 Raleway,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mattone);margin-top:6px}
+.ese button[aria-expanded="true"]::after{content:none}
+/* C1 */
+.dove{margin:10px 0 0;padding:0;list-style:none;font-size:13px}
+.dove li{display:grid;grid-template-columns:1fr auto;gap:8px;padding:7px 0;border-top:1px solid var(--filo)}
+.dove li span:last-child{color:var(--mattone);font-weight:600;text-align:right}
+/* foto e prompt */
+.foto-s{padding:56px 0;background:var(--crema);border-top:6px solid var(--notte)}
+.foto-s h2{font-size:clamp(30px,4vw,42px)}
+.prompt{margin-top:18px;background:#fff;border:1px solid var(--filo);padding:16px 18px}
+.prompt h3{font-size:22px}
+.prompt pre{white-space:pre-wrap;word-break:break-word;background:var(--notte);color:var(--crema);font:400 14px/1.55 ui-monospace,Menlo,Consolas,monospace;padding:14px;margin:10px 0 0;border-radius:3px}
+.copia{margin-top:8px;min-height:44px;padding:0 14px;border:1px solid var(--notte);border-radius:3px;font:600 14px/1 Raleway,sans-serif}
+.regole li{margin-top:8px}
+/* riepilogo */
+.tab{overflow-x:auto;margin-top:16px}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:620px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--filo)}
+th{border-bottom:2px solid var(--notte);font-weight:600}
+.serve-s{background:var(--notte);color:var(--crema);padding:48px 0 56px}
+.serve-s h2{font-size:clamp(30px,4vw,42px)}
+.serve-s ol{padding-left:22px;max-width:48rem}
+.serve-s li{margin-top:14px}
+.serve-s li b{display:block}
+.serve-s .cons{color:var(--cotto);font-weight:600}
+.serve-s p{color:#D5D9E0;max-width:48rem}
+</style>
+</head>
+<body>
+<header class="testa"><div class="w">
+  <p class="num" style="color:var(--cotto)">Proposta · 12 dicembre 2026</p>
+  <h1>Tre sezioni da rifare: la rete, le carte, gli impegni.</h1>
+  <p class="sf">Hai ragione: la pianta che si sovrappone (Tav. 02) e l'elenco degli impegni con la scheda (Tav. 04) sono chiari per un geometra, non per chi deve vendere la casa della nonna. E il nastro dei mestieri dice chi c'è, ma non perché ti serve. Qui trovi cinque modi diversi per ognuna. Tutte le bozze al telefono si possono toccare.</p>
+  <nav class="indice" aria-label="Le tre sezioni">
+    <a href="#rete"><b>A · La rete dei partner</b><span>Cinque modi per far capire chi ti presentiamo e quando ti serve</span></a>
+    <a href="#carte"><b>B · Tav. 02, le carte e la casa</b><span>Cinque modi per far capire il rischio senza la planimetria</span></a>
+    <a href="#impegni"><b>C · Tav. 04, cosa ti promettiamo</b><span>Cinque modi, compreso toglierla</span></a>
+    <a href="#foto"><b>Foto e disegni</b><span>Cosa disegno io, cosa fotografi tu, i prompt se vuoi generarle</span></a>
+  </nav>
+  <p class="nota">Il giallo è un dato che manca. Le bozze mostrano la forma, non i testi finali. Il sito non è cambiato: aspetta la tua scelta.</p>
+</div></header>
+
+<main>
+<!-- ======================================================= A · RETE -->
+<section class="gruppo" id="rete" aria-labelledby="rete-t">
+  <div class="w">
+    <p class="num">A · La rete dei partner</p>
+    <h2 id="rete-t">Chi ti presentiamo, e quando ti serve.</h2>
+    <div class="problema"><h3>Cosa non va oggi</h3><p>Il nastro che scorre fa scena, ma è un elenco di parole: «Perito», «Mediatore creditizio». Chi non ha mai comprato casa non sa cosa fanno né quando servono. E non capisce perché presentarglieli dovremmo essere noi.</p></div>
+  </div>
+
+  <article class="var" id="a1"><div class="w g">
+    <div class="tel"><div class="in">
+      <p class="tv">La rete</p>
+      <h5>Una casa, tante mani. Le teniamo insieme noi.</h5>
+      <p>Tocca un numero: vedi chi fa cosa.</p>
+      <div class="casa-m" data-casa>
+        <svg class="dis" viewBox="0 0 300 200" aria-hidden="true">
+          <path class="t" d="M10 176H290"/>
+          <path class="t tr" d="M60 176v10h180v-10"/>
+          <path class="t" d="M60 176V86M240 176V86M45 94 150 28l105 66"/>
+          <path class="t" d="M60 130h180M150 130v46"/>
+          <rect class="t" x="84" y="96" width="34" height="22"/>
+          <path class="t" d="M188 176v-30h26v30"/>
+          <path class="c tr" d="M76 176v-34h62"/>
+          <path class="t" d="M252 176V62M272 176V62M252 98h20M252 138h20"/>
+          <path class="c" d="M24 152h16M32 144v16"/>
+        </svg>
+        <button type="button" class="pt" style="left:50%;top:27%" data-k="0" aria-pressed="true">1</button>
+        <button type="button" class="pt" style="left:30%;top:71%" data-k="1" aria-pressed="false">2</button>
+        <button type="button" class="pt" style="left:87.5%;top:40%" data-k="2" aria-pressed="false">3</button>
+        <button type="button" class="pt" style="left:67%;top:77%" data-k="3" aria-pressed="false">4</button>
+        <button type="button" class="pt" style="left:33.5%;top:42%" data-k="4" aria-pressed="false">5</button>
+        <button type="button" class="pt" style="left:10.5%;top:76%" data-k="5" aria-pressed="false">6</button>
+        <button type="button" class="pt g" style="left:65%;top:52%" data-k="6" aria-pressed="false">G</button>
+      </div>
+      <div class="scheda-m" aria-live="polite"><b data-n>Ingegnere</b><p data-d>Muri portanti, solai, sicurezza sismica.</p><small>Ti serve quando</small><p data-q>apri un muro portante, alzi un piano, fai un ampliamento.</p></div>
+      <p class="libero">Te li presentiamo noi. Puoi sempre scegliere altri: è un consiglio, non un obbligo. <span class="dc">nomi dei partner</span></p>
+    </div></div>
+    <div class="rag">
+      <div><h3>A1 · Una casa, tante mani</h3><span class="cons-t">Consigliata</span></div>
+      <div class="box idea"><h4>L'idea</h4><p>Un disegno della casa in sezione, nello stesso tratto della prima schermata. Su ogni parte un numero: tetto e muri → ingegnere, tubi → impiantista, ponteggio → impresa, porta (le chiavi che passano) → notaio, finestra (quanto vale) → perito, € → mediatore per il mutuo. In mezzo la «G»: noi, che teniamo insieme tutto. Tocchi un numero e sotto compare chi è e quando ti serve.</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>La persona guarda <b>la sua casa</b>, non un elenco: capisce in tre secondi chi tocca cosa.</li><li>Il messaggio «il geometra è il punto di partenza» si vede, non serve scriverlo.</li><li>È unico: nessuna agenzia della zona ce l'ha, e il disegno è nello stile della tavola.</li><li>Lo disegno io: nessuna foto, nessun costo.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>I numeri sul telefono devono restare grandi (almeno 44 punti): la casa occupa tutta la larghezza.</li><li>Si capisce bene solo toccando: per chi non tocca, sotto c'è già la prima scheda aperta.</li></ul></div>
+      <div class="box serve"><h4>Cosa serve</h4><p>I nomi dei partner (anche dopo), e sapere se lo studio riceve compensi dalle segnalazioni: se sì, va scritto.</p></div>
+    </div>
+  </div></article>
+
+  <article class="var" id="a2"><div class="w g">
+    <div class="tel"><div class="in">
+      <p class="tv">La rete</p>
+      <h5>Chi incontri, passo dopo passo.</h5>
+      <div class="tabs" role="tablist" data-tabs>
+        <button type="button" role="tab" aria-selected="true" data-t="0">Compro</button>
+        <button type="button" role="tab" aria-selected="false" data-t="1">Vendo</button>
+        <button type="button" role="tab" aria-selected="false" data-t="2">Ristrutturo</button>
+      </div>
+      <div data-p="0"><ol class="strada">
+        <li><b>Mediatore creditizio</b>Ti aiuta a trovare il mutuo.</li>
+        <li class="noi"><b>Noi: le carte della casa</b>Prima di firmare la proposta.</li>
+        <li><b>Perito della banca</b>Stima la casa per il mutuo.</li>
+        <li><b>Notaio</b>Il rogito. Lo scegli tu, se non ne hai uno te lo presentiamo.</li></ol></div>
+      <div data-p="1" hidden><ol class="strada">
+        <li class="noi"><b>Noi: le carte e il prezzo</b>Prima dell'annuncio.</li>
+        <li class="noi"><b>Noi: l'agenzia</b>Annuncio, visite, proposta.</li>
+        <li><b>Notaio</b>Il rogito.</li></ol></div>
+      <div data-p="2" hidden><ol class="strada">
+        <li class="noi"><b>Noi: progetto e pratiche</b>In Comune e al Catasto.</li>
+        <li><b>Ingegnere</b>Se si toccano muri portanti o solai.</li>
+        <li><b>Impresa e impiantista</b>Fanno i lavori.</li>
+        <li class="noi"><b>Noi: fine lavori</b>Catasto aggiornato, carte a posto.</li></ol></div>
+      <p class="libero">I pallini pieni siamo noi. <span class="dc">nomi dei partner</span></p>
+    </div></div>
+    <div class="rag">
+      <div><h3>A2 · Il percorso</h3></div>
+      <div class="box idea"><h4>L'idea</h4><p>Tre bottoni: Compro, Vendo, Ristrutturo. Per ognuno una linea con le tappe, nell'ordine in cui arrivano. I pallini pieni siamo noi, quelli vuoti sono i partner.</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>Risponde a «quando mi serve?», che è la domanda vera.</li><li>Si vede che noi ci siamo all'inizio e alla fine: siamo il filo.</li><li>Corta sul telefono: una linea sola alla volta.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>Assomiglia alla Tav. 03 «Come lavoriamo»: due linee di tappe nella stessa pagina.</li><li>Meno «figa» da vedere della A1.</li></ul></div>
+      <div class="box serve"><h4>Cosa serve</h4><p>Confermare l'ordine delle tappe per ogni percorso.</p></div>
+    </div>
+  </div></article>
+
+  <article class="var" id="a3"><div class="w g">
+    <div class="tel"><div class="in">
+      <p class="tv">La rete</p>
+      <h5>Chi chiamare se…</h5>
+      <p>Non sai a chi rivolgerti? Parti da qui.</p>
+      <div class="chi-c">
+        <details open><summary>Mi serve un mutuo</summary><p class="r">Ti presentiamo un <b>mediatore creditizio</b>.</p></details>
+        <details><summary>La banca vuole sapere quanto vale la casa</summary><p class="r">Ci pensa un <b>perito</b>.</p></details>
+        <details><summary>Voglio rifare il bagno o la cucina</summary><p class="r">Noi per le pratiche, poi <b>impresa</b> e <b>impiantista</b>.</p></details>
+        <details><summary>Voglio aprire un muro o alzare un piano</summary><p class="r">Serve anche un <b>ingegnere</b>.</p></details>
+        <details><summary>Devo firmare il rogito</summary><p class="r">Ci vuole un <b>notaio</b>. Se non ne hai uno, te lo presentiamo.</p></details>
+      </div>
+      <p class="libero">Puoi sempre scegliere altri. <span class="dc">nomi dei partner</span></p>
+    </div></div>
+    <div class="rag">
+      <div><h3>A3 · Chi chiamare se…</h3></div>
+      <div class="box idea"><h4>L'idea</h4><p>Niente nomi di mestieri in grande: frasi che la persona direbbe al bar. Tocchi la tua e sotto c'è chi ti serve.</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>È la più chiara di tutte: parla con le parole del cliente.</li><li>Funziona anche quando i nomi dei partner non ci sono ancora.</li><li>Facile da allungare con altre situazioni.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>Assomiglia alla Tav. 08 «Domande»: due elenchi a fisarmonica.</li><li>Poco da vedere: è utile, non stupisce.</li></ul></div>
+      <div class="box serve"><h4>Cosa serve</h4><p>Le situazioni giuste per la vostra zona: aggiungete quelle che vi chiedono più spesso.</p></div>
+    </div>
+  </div></article>
+
+  <article class="var" id="a4"><div class="w g">
+    <div class="tel"><div class="in">
+      <p class="tv">La rete</p>
+      <h5>Le persone con cui lavoriamo.</h5>
+      <p>Scorri di lato.</p>
+      <div class="mazzo">
+        <div class="big"><p class="m">Notaio</p><p class="n"><span class="dc">nome</span></p><p class="lin">Studio a <span class="dc">comune</span><br>Lavoriamo insieme dal <span class="dc">anno</span></p></div>
+        <div class="big"><p class="m">Impresa edile</p><p class="n"><span class="dc">nome</span></p><p class="lin">Sede a <span class="dc">comune</span><br>Lavoriamo insieme dal <span class="dc">anno</span></p></div>
+        <div class="big"><p class="m">Ingegnere</p><p class="n"><span class="dc">nome</span></p><p class="lin">Albo di <span class="dc">provincia</span></p></div>
+      </div>
+      <p class="libero">Te li presentiamo noi. Puoi sempre scegliere altri.</p>
+    </div></div>
+    <div class="rag">
+      <div><h3>A4 · I biglietti da visita</h3></div>
+      <div class="box idea"><h4>L'idea</h4><p>Una fila di biglietti da visita da scorrere di lato: mestiere, nome vero, dove lavora, da quanto lavoriamo insieme.</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>Nomi veri e anni insieme convincono più di qualsiasi disegno.</li><li>Ai partner fa piacere comparire: possono rimandare al vostro sito.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>Senza nomi veri non si può fare: oggi sarebbe tutta gialla.</li><li>Serve il permesso scritto di ogni partner per nome, foto o logo.</li></ul></div>
+      <div class="box serve"><h4>Cosa serve</h4><p>Nomi, comuni, anni, e il permesso di ognuno. Si può fare più avanti, dentro la A1: la scheda del numero mostra anche il biglietto.</p></div>
+    </div>
+  </div></article>
+
+  <article class="var" id="a5"><div class="w g">
+    <div class="tel"><div class="in">
+      <p class="tv">La rete</p>
+      <h5>Sul nostro tavolo passano tutti.</h5>
+      <div class="tavolo vuoto">foto dall'alto del tavolo dello studio, con un oggetto per ogni mestiere (vedi il prompt)
+        <button type="button" class="pt" style="left:24%;top:22%" aria-label="Notaio">1</button>
+        <button type="button" class="pt" style="left:74%;top:30%" aria-label="Impresa">2</button>
+        <button type="button" class="pt" style="left:40%;top:62%" aria-label="Mediatore">3</button>
+        <button type="button" class="pt g" style="left:70%;top:76%" aria-label="Noi">G</button>
+      </div>
+      <p class="libero">Il timbro è del notaio, il casco dell'impresa, la calcolatrice del mediatore. La squadra è nostra.</p>
+    </div></div>
+    <div class="rag">
+      <div><h3>A5 · Il tavolo dello studio</h3></div>
+      <div class="box idea"><h4>L'idea</h4><p>Una foto dall'alto di un tavolo da lavoro: timbro e penna (notaio), casco giallo (impresa), calcolatrice e chiavi (mutuo), tester (impiantista), rotolo di disegni (architetto), squadra e metro (noi). Sui punti, i numeri come nella A1.</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>È la più bella da vedere, e sembra una rivista.</li><li>Se la foto è vera, del vostro tavolo, è anche la più personale.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>Gli oggetti sono simboli: il casco = impresa va spiegato.</li><li>Serve una foto molto curata. Se è generata, non va fatta passare per il vostro studio.</li></ul></div>
+      <div class="box serve"><h4>Cosa serve</h4><p>La foto: vera, fatta da te (consigliato), oppure generata con il prompt in fondo.</p></div>
+    </div>
+  </div></article>
+</section>
+
+<!-- ======================================================= B · CARTE -->
+<section class="gruppo" id="carte" aria-labelledby="carte-t">
+  <div class="w">
+    <p class="num">B · Tav. 02 · Le carte e la casa</p>
+    <h2 id="carte-t">Far capire il rischio, senza la planimetria.</h2>
+    <div class="problema"><h3>Cosa non va oggi</h3><p>Pianta vista dall'alto, linee gialle e rosse, «planimetria del Catasto», «conformità»: per chi non è del mestiere sono quattro rettangoli. Il messaggio giusto è semplice: <b>a volte la casa è diversa da come la dicono le carte, e prima di vendere va sistemato</b>. Serve mostrarlo con cose che la gente riconosce: una veranda, una soffitta, un garage.</p></div>
+  </div>
+
+  <article class="var" id="b1"><div class="w g">
+    <div class="tel"><div class="in">
+      <p class="tv">Tav. 02 · Le carte e la casa</p>
+      <h5>Trova le tre differenze.</h5>
+      <p>Tocca nella casa vera quello che sulle carte non c'è.</p>
+      <div class="diff" data-diff>
+        <figure>
+          <svg class="dis" viewBox="0 0 200 140" aria-hidden="true">
+            <path class="t" d="M4 128H196"/><rect class="t" x="34" y="58" width="100" height="70"/><path class="t" d="M26 62 84 22l58 40"/>
+            <rect class="t" x="74" y="96" width="20" height="32"/><rect class="t" x="46" y="70" width="18" height="15"/><rect class="t" x="104" y="70" width="18" height="15"/>
+            <rect class="t" x="134" y="82" width="46" height="46"/><path class="t" d="M149 82v46M164 82v46M134 82l8-6h38l-0 6"/>
+            <path class="t" d="M96 38l14 9v-7l-6-4z"/>
+            <rect class="t" x="46" y="98" width="18" height="15"/>
+          </svg>
+          <figcaption>La casa oggi</figcaption>
+          <button type="button" class="df" style="left:78.5%;top:73%" aria-label="Veranda chiusa"></button>
+          <button type="button" class="df" style="left:51.5%;top:28%" aria-label="Finestra nel tetto: la soffitta è diventata una stanza"></button>
+          <button type="button" class="df" style="left:27.5%;top:75%" aria-label="Una finestra in più"></button>
+        </figure>
+        <figure class="carte">
+          <svg class="dis" viewBox="0 0 200 140" aria-hidden="true">
+            <path class="t" d="M4 128H196"/><rect class="t" x="34" y="58" width="100" height="70"/><path class="t" d="M26 62 84 22l58 40"/>
+            <rect class="t" x="74" y="96" width="20" height="32"/><rect class="t" x="46" y="70" width="18" height="15"/><rect class="t" x="104" y="70" width="18" height="15"/>
+          </svg>
+          <figcaption>Com'è sulle carte</figcaption>
+        </figure>
+      </div>
+      <p class="conta"><span>Trovate: <b data-trovate>0</b> / 3</span><span style="color:var(--ardesia);font-weight:400">Esempio, non una casa vera</span></p>
+      <p class="esito" data-fine>Veranda chiusa, soffitta diventata stanza, finestra in più. Sulle carte non ci sono: prima di vendere vanno sistemate. Noi lo guardiamo prima, quando hai ancora tempo.</p>
+      <a class="bt" href="#b1">Fai controllare la tua casa</a>
+    </div></div>
+    <div class="rag">
+      <div><h3>B1 · Trova le differenze</h3><span class="cons-t">La più bella</span></div>
+      <div class="box idea"><h4>L'idea</h4><p>Il gioco della Settimana Enigmistica: la casa vista da fuori, com'è oggi, e la stessa casa come la dicono le carte. Tocchi le differenze; quando le hai trovate tutte compare la spiegazione e il pulsante.</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>Una facciata la capisce chiunque; una planimetria no.</li><li>Quando trovi una differenza da solo, il messaggio ti resta: l'hai scoperto tu.</li><li>Disegnata da me nel tratto della tavola: nessuna foto.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>Chi non ha voglia di giocare salta tutto: la spiegazione deve essere visibile anche senza trovarle (un tasto «mostrale»).</li><li>Le difformità vere sono spesso dentro casa (un muro spostato): da fuori se ne vedono solo alcune.</li></ul></div>
+    </div>
+  </div></article>
+
+  <article class="var" id="b2"><div class="w g">
+    <div class="tel"><div class="in scuro">
+      <p class="tv">Tav. 02 · Le carte e la casa</p>
+      <h5>La tua casa: la prova in 30 secondi.</h5>
+      <div class="prova" data-prova>
+        <div class="dom">Hai chiuso un balcone o una terrazza?<div class="sn"><button type="button" aria-pressed="false" data-v="1">Sì</button><button type="button" aria-pressed="false" data-v="0">No</button></div></div>
+        <div class="dom">Una soffitta, una cantina o un garage sono diventati stanze?<div class="sn"><button type="button" aria-pressed="false" data-v="1">Sì</button><button type="button" aria-pressed="false" data-v="0">No</button></div></div>
+        <div class="dom">Avete spostato o tolto dei muri?<div class="sn"><button type="button" aria-pressed="false" data-v="1">Sì</button><button type="button" aria-pressed="false" data-v="0">No</button></div></div>
+        <div class="dom">Lavori fatti senza pratica in Comune, o non lo sai?<div class="sn"><button type="button" aria-pressed="false" data-v="1">Sì</button><button type="button" aria-pressed="false" data-v="0">No</button></div></div>
+      </div>
+      <div class="ris" data-ris style="color:var(--notte)"><b>Rispondi alle domande.</b>Le risposte restano sul tuo telefono: non le salviamo.</div>
+      <a class="bt" href="#b2">Fai controllare la tua casa</a>
+    </div></div>
+    <div class="rag">
+      <div><h3>B2 · La prova in 30 secondi</h3><span class="cons-t">Consigliata</span></div>
+      <div class="box idea"><h4>L'idea</h4><p>Quattro domande sì/no, con parole di tutti i giorni. In fondo una risposta che cambia: con almeno un «sì», «Conviene far controllare le carte prima di mettere in vendita: ti diciamo cosa serve». Con tutti «no», «Bene: probabilmente è a posto. Un controllo prima del compromesso te lo conferma». Nessun dato salvato, nessuna email.</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>La persona pensa alla <b>sua</b> casa, non a un esempio.</li><li>Il rischio lo scopre da sola, senza che le mettiamo paura.</li><li>Finisce con il pulsante proprio quando la domanda è nella testa.</li><li>Più corta della sezione di oggi: niente pianta, niente cursore.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>Non è una diagnosi: va scritto chiaro che è solo un aiuto a capire.</li><li>Il risultato «tutto no» non deve sembrare una garanzia.</li></ul></div>
+      <div class="box serve"><h4>Cosa serve</h4><p>Che lo studio confermi le quattro domande e le due risposte.</p></div>
+    </div>
+  </div></article>
+
+  <article class="var" id="b3"><div class="w g">
+    <div class="tel"><div class="in">
+      <p class="tv">Tav. 02 · Le carte e la casa</p>
+      <h5>Una storia che capita.</h5>
+      <div class="quadri">
+        <div class="quadro"><svg class="dis" viewBox="0 0 96 80" aria-hidden="true"><path class="t" d="M20 64V36l22-16 22 16v28z"/><path class="c" d="M66 26h22v14H66zM70 40v24"/></svg><p><small>1 · Marzo</small>Anna trova chi compra la sua casa. Firmano la proposta.</p></div>
+        <div class="quadro"><svg class="dis" viewBox="0 0 96 80" aria-hidden="true"><rect class="t" x="26" y="14" width="40" height="52"/><path class="t" d="M34 26h24M34 34h24M34 42h14"/><circle class="c" cx="56" cy="52" r="12"/></svg><p><small>2 · Aprile</small>Per il rogito si guardano le carte: la veranda non c'è.</p></div>
+        <div class="quadro"><svg class="dis" viewBox="0 0 96 80" aria-hidden="true"><rect class="t" x="22" y="18" width="52" height="46"/><path class="t" d="M22 30h52M34 12v10M62 12v10"/><path class="c" d="M36 46h22m-6-6 6 6-6 6"/></svg><p><small>3 · Giugno</small>Prima va sistemata. Il rogito slitta, chi compra aspetta.</p></div>
+        <div class="quadro bene"><svg class="dis" viewBox="0 0 96 80" aria-hidden="true"><path class="c" d="M28 42l12 12 26-28"/></svg><p><small>Con noi</small>Le carte si guardano a febbraio, prima dell'annuncio.</p></div>
+      </div>
+      <p class="libero">Storia d'esempio. <span class="dc">o una storia vera, con il permesso</span></p>
+      <a class="bt" href="#b3">Fai controllare la tua casa</a>
+    </div></div>
+    <div class="rag">
+      <div><h3>B3 · Una storia in quattro quadri</h3></div>
+      <div class="box idea"><h4>L'idea</h4><p>Un fumetto in quattro quadri, con i mesi: proposta, problema, ritardo. L'ultimo quadro è come va con noi. I disegni li faccio io nel tratto della tavola; oppure illustrazioni generate (prompt in fondo).</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>Le storie si ricordano più delle spiegazioni.</li><li>I mesi fanno capire il vero danno: il tempo perso.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>Se la storia è inventata va scritto, e convince meno di una vera.</li><li>Rischia di mettere un po' di paura: il tono va tenuto calmo.</li></ul></div>
+      <div class="box serve"><h4>Cosa serve</h4><p>Meglio una storia vera dello studio, con i nomi cambiati e il permesso del cliente.</p></div>
+    </div>
+  </div></article>
+
+  <article class="var" id="b4"><div class="w g">
+    <div class="tel"><div class="in">
+      <p class="tv">Tav. 02 · Le carte e la casa</p>
+      <h5>Cose che sulle carte spesso non ci sono.</h5>
+      <p>Ne hai una? Scorri di lato.</p>
+      <div class="fila">
+        <div class="cosa"><svg class="dis" viewBox="0 0 160 100" aria-hidden="true"><path class="t" d="M20 86h120M30 86V30h50v56"/><rect class="c" x="80" y="46" width="44" height="40"/><path class="c" d="M95 46v40M110 46v40"/></svg><p><b>La veranda chiusa</b>Il balcone è diventato una stanza.</p></div>
+        <div class="cosa"><svg class="dis" viewBox="0 0 160 100" aria-hidden="true"><path class="t" d="M20 86h120M30 86V46l50-30 50 30v40"/><path class="c" d="M60 46h40v18H60z"/><path class="c" d="M66 64v-8h8v8"/></svg><p><b>La soffitta abitata</b>Ora ci si dorme.</p></div>
+        <div class="cosa"><svg class="dis" viewBox="0 0 160 100" aria-hidden="true"><path class="t" d="M20 86h120M40 86V40h80v46"/><rect class="c" x="60" y="56" width="40" height="30"/><path class="c" d="M68 70h24"/></svg><p><b>Il garage diventato stanza</b>Con la finestra al posto della serranda.</p></div>
+        <div class="cosa"><svg class="dis" viewBox="0 0 160 100" aria-hidden="true"><rect class="t" x="24" y="14" width="112" height="72"/><path class="t tr" d="M70 14v72"/><path class="c" d="M92 14v72"/></svg><p><b>Il muro spostato</b>Per fare la cucina più grande.</p></div>
+        <div class="cosa"><svg class="dis" viewBox="0 0 160 100" aria-hidden="true"><path class="t" d="M20 86h120M30 86V40h50v46"/><path class="c" d="M80 46h50M90 46v40M124 46v40"/></svg><p><b>La tettoia in giardino</b>O il pergolato chiuso.</p></div>
+      </div>
+      <div class="punti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <a class="bt" href="#b4">Ne ho una: cosa devo fare?</a>
+    </div></div>
+    <div class="rag">
+      <div><h3>B4 · Le cinque cose</h3></div>
+      <div class="box idea"><h4>L'idea</h4><p>Cinque schede da scorrere di lato, ognuna con un disegno (o una foto vera di un dettaglio) e una frase. Il pulsante dice esattamente quello che pensa chi ne ha una: «Ne ho una: cosa devo fare?».</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>Concreta: la gente si riconosce in una veranda, non in un «abuso».</li><li>Corta sul telefono: una scheda alla volta.</li><li>Si può fare subito con i disegni e poi passare alle foto vere.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>Non si può dire «le cose più frequenti» senza un dato: per ora scrivo «spesso», senza numeri, o lo togliamo.</li><li>Meno sorprendente della B1.</li></ul></div>
+      <div class="box serve"><h4>Cosa serve</h4><p>Confermare le cinque cose (sono quelle che trovate davvero?). Se vuoi, foto di dettagli senza persone.</p></div>
+    </div>
+  </div></article>
+
+  <article class="var" id="b5"><div class="w g">
+    <div class="tel"><div class="in">
+      <p class="tv">Tav. 02 · Le carte e la casa</p>
+      <h5>Prima di vendere, le carte devono dire com'è davvero la casa.</h5>
+      <div class="foto-c vuoto">foto di una casa toscana con una veranda chiusa (vera, o generata con il prompt)<span class="cerchio" aria-hidden="true"></span><span class="cerchio-t">Sulle carte non c'è</span></div>
+      <p>Se lo sai prima, hai il tempo di sistemarlo. Se lo scopri al rogito, aspettano tutti.</p>
+      <a class="bt" href="#b5">Fai controllare la tua casa</a>
+    </div></div>
+    <div class="rag">
+      <div><h3>B5 · Una frase e una foto</h3></div>
+      <div class="box idea"><h4>L'idea</h4><p>La versione più corta: una frase grande, una foto con un cerchio rosso fatto a mano sulla veranda, una riga sotto e il pulsante.</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>Si capisce in tre secondi, anche scorrendo veloce.</li><li>La sezione diventa la metà di oggi.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>Dipende tutto dalla foto: se è debole, la sezione è debole.</li><li>Non coinvolge: si guarda e si passa oltre.</li></ul></div>
+      <div class="box serve"><h4>Cosa serve</h4><p>Una foto vera (una casa che avete sistemato, con il permesso) o generata con il prompt.</p></div>
+    </div>
+  </div></article>
+</section>
+
+<!-- ======================================================= C · IMPEGNI -->
+<section class="gruppo" id="impegni" aria-labelledby="impegni-t">
+  <div class="w">
+    <p class="num">C · Tav. 04 · Cosa ti promettiamo</p>
+    <h2 id="impegni-t">Gli impegni: meno righe, più vicino al pulsante.</h2>
+    <div class="problema"><h3>Cosa non va oggi</h3><p>Sette righe da leggere più una scheda con dieci voci: sul telefono sono più di 1.300 pixel. Chi scorre non le legge, e la scheda ripete cose dette nella Tav. 02. Le promesse servono, ma nel momento giusto: <b>quando la persona sta per chiamare</b>.</p></div>
+  </div>
+
+  <article class="var" id="c1"><div class="w g">
+    <div class="tel"><div class="in scuro">
+      <p class="tv">Tav. 09 · Un passo solo</p>
+      <h5>Raccontaci la tua casa. Ti diciamo cosa serve.</h5>
+      <a class="bt" href="#c1">Chiama lo studio</a>
+      <p class="mc"><span>Preventivo scritto, prima</span><span>Nessun impegno</span><span>Le carte restano tue</span></p>
+    </div>
+    <div class="in">
+      <p style="margin-top:0;font-weight:600;color:var(--notte)">Dove vanno le altre promesse</p>
+      <ul class="dove">
+        <li><span>«La scheda è tua»</span><span>Tav. 02, sotto il pulsante</span></li>
+        <li><span>«Prezzo staccato dalla vendita»</span><span>Domande, n. 1</span></li>
+        <li><span>«Chi controlla non è chi vende»</span><span>Domande, n. 5</span></li>
+        <li><span>«Niente lavori senza firma»</span><span>Come lavoriamo, passo 4</span></li>
+        <li><span>«Ti aggiorniamo ogni…»</span><span>Come lavoriamo, passo 3</span></li>
+      </ul>
+    </div></div>
+    <div class="rag">
+      <div><h3>C1 · Toglierla, e spargere le promesse</h3><span class="cons-t">Consigliata</span></div>
+      <div class="box idea"><h4>L'idea</h4><p>La Tav. 04 sparisce. Le tre promesse più forti diventano una riga piccola, con le spunte, sotto ogni pulsante «Chiama» o «Fai controllare». Le altre vanno dove qualcuno le cerca: nelle domande e nei passi.</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>Le rassicurazioni accanto al pulsante sono il punto dove servono: tolgono il dubbio nel momento in cui uno decide.</li><li>La pagina sul telefono si accorcia di circa 1.300 pixel.</li><li>Niente viene perso: ogni promessa resta, in un posto più utile.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>Non c'è più un «momento» in cui la pagina dice tutte le promesse insieme.</li></ul></div>
+      <div class="box serve"><h4>Cosa serve</h4><p>Scegliere le tre promesse della riga sotto i pulsanti (propongo quelle della bozza).</p></div>
+    </div>
+  </div></article>
+
+  <article class="var" id="c2"><div class="w g">
+    <div class="tel"><div class="in scuro">
+      <p class="tv">Tav. 04 · Le promesse</p>
+      <h5>Tre cose, scritte.</h5>
+      <div class="tre">
+        <div><span class="n">1</span><p style="margin:0"><b>Il prezzo, prima.</b><span>Scritto, prima di cominciare.</span></p></div>
+        <div><span class="n">2</span><p style="margin:0"><b>Niente senza la tua firma.</b><span>Nessun lavoro parte se non lo firmi.</span></p></div>
+        <div><span class="n">3</span><p style="margin:0"><b>Le carte sono tue.</b><span>Le porti dove vuoi: un'altra agenzia, il notaio.</span></p></div>
+      </div>
+    </div></div>
+    <div class="rag">
+      <div><h3>C2 · Tre promesse grandi</h3><span class="cons-t">Se vuoi tenerla</span></div>
+      <div class="box idea"><h4>L'idea</h4><p>Su fondo blu, tre numeri grandi e tre frasi di quattro parole. Tutto il resto va nelle domande. Entrano una alla volta mentre scorri.</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>Tre cose si ricordano, sette no.</li><li>Corta: circa un terzo della sezione di oggi.</li><li>È anche una pausa visiva tra due sezioni chiare.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>È ancora una sezione in più da scorrere.</li></ul></div>
+    </div>
+  </div></article>
+
+  <article class="var" id="c3"><div class="w g">
+    <div class="tel"><div class="in">
+      <p class="tv">Tav. 04 · Cosa ricevi</p>
+      <h5>Alla fine, in mano hai questo.</h5>
+      <div class="cartella">
+        <svg class="dis" viewBox="0 0 300 170" aria-hidden="true">
+          <path class="t" d="M30 150V40h80l12 12h150v98z"/>
+          <rect class="t" x="58" y="22" width="90" height="118" transform="rotate(-8 103 81)" style="fill:#fff"/>
+          <rect class="t" x="118" y="18" width="90" height="118" style="fill:#fff"/>
+          <rect class="t" x="176" y="24" width="90" height="118" transform="rotate(7 221 83)" style="fill:#fff"/>
+          <path class="c" d="M132 40h60M132 52h60M132 64h40"/><path class="c" d="M134 92l8 8 16-18"/>
+          <path class="t" d="M70 48l44-6M72 60l44-6"/><path class="t" d="M196 50h50v40h-50zM220 50v40"/>
+        </svg>
+      </div>
+      <ul class="voci-c">
+        <li><b>1</b>La scheda: cosa è a posto, cosa no, cosa non abbiamo guardato.</li>
+        <li><b>2</b>Il preventivo scritto, se c'è da sistemare.</li>
+        <li><b>3</b>Le carte trovate in Comune e al Catasto.</li>
+      </ul>
+    </div></div>
+    <div class="rag">
+      <div><h3>C3 · Cosa ti mettiamo in mano</h3></div>
+      <div class="box idea"><h4>L'idea</h4><p>Invece di promesse, l'oggetto: una cartella aperta con tre fogli. Disegnata da me, oppure una foto vera della vostra cartella (o generata con il prompt).</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>Un oggetto si capisce più di una promessa: «pago e ricevo questo».</li><li>Rende concreto il controllo, che oggi è un'idea astratta.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>Deve corrispondere a quello che consegnate davvero.</li><li>Le altre promesse vanno comunque spostate altrove.</li></ul></div>
+      <div class="box serve"><h4>Cosa serve</h4><p>Sapere cosa consegnate al cliente alla fine del controllo.</p></div>
+    </div>
+  </div></article>
+
+  <article class="var" id="c4"><div class="w g">
+    <div class="tel"><div class="in chiaro">
+      <p class="tv">Tav. 04 · Il nostro patto</p>
+      <h5>Lo scriviamo anche nel preventivo.</h5>
+      <div class="foglio">
+        <h6>Studio Desideri · Patto con il cliente</h6>
+        <ol><li>Il prezzo te lo scriviamo prima.</li><li>Nessun lavoro senza la tua firma.</li><li>La scheda è tua.</li><li>Ti aggiorniamo ogni <span class="dc">quanto?</span></li></ol>
+        <div class="firme"><span>Lo studio</span><span>Tu</span></div>
+        <span class="timbro">Scritto<br>e firmato</span>
+      </div>
+    </div></div>
+    <div class="rag">
+      <div><h3>C4 · Il foglio firmato</h3></div>
+      <div class="box idea"><h4>L'idea</h4><p>Le promesse scritte su un foglio un po' storto, con le due firme e un timbro che «cade» quando arriva nello schermo. Il titolo dice la cosa importante: non sono parole del sito, sono scritte nel preventivo.</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>Una promessa scritta e firmata vale più di una detta.</li><li>Il timbro animato è un bel momento, e fa molto «studio tecnico».</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>Va fatto davvero: le promesse devono essere nel preventivo, se no è una presa in giro.</li><li>Il foglio non deve sembrare un contratto vero da firmare online.</li></ul></div>
+      <div class="box serve"><h4>Cosa serve</h4><p>Che lo studio metta queste frasi nel preventivo.</p></div>
+    </div>
+  </div></article>
+
+  <article class="var" id="c5"><div class="w g">
+    <div class="tel"><div class="in">
+      <p class="tv">Tav. 04 · E se…?</p>
+      <h5>Le paure, con la risposta.</h5>
+      <div class="ese" data-ese>
+        <button type="button" aria-expanded="false"><b>E se poi non voglio vendere con voi?</b><span>La scheda è tua. La porti a un'altra agenzia o al notaio.</span></button>
+        <button type="button" aria-expanded="false"><b>E se costa più del previsto?</b><span>Il preventivo è scritto prima. Se cambia qualcosa, te lo diciamo prima di farlo. <span class="dc" style="display:inline-block">da confermare</span></span></button>
+        <button type="button" aria-expanded="false"><b>E se trovate un problema?</b><span>Ti scriviamo cosa serve, quanto tempo, quanto costa. Decidi tu.</span></button>
+      </div>
+    </div></div>
+    <div class="rag">
+      <div><h3>C5 · «E se…?»</h3></div>
+      <div class="box idea"><h4>L'idea</h4><p>Tre carte con la paura scritta come la pensa il cliente. La tocchi e si gira: sotto c'è la risposta.</p></div>
+      <div class="box pro"><h4>Perché funziona</h4><ul><li>Parte dalla paura vera, non dalla nostra promessa.</li><li>Corta: tre carte.</li></ul></div>
+      <div class="box contro"><h4>Contro</h4><ul><li>Fa lo stesso lavoro delle Domande (Tav. 08): meglio unirle là che averle due volte.</li></ul></div>
+    </div>
+  </div></article>
+</section>
+
+<!-- ======================================================= FOTO -->
+<section class="foto-s" id="foto" aria-labelledby="foto-t"><div class="w">
+  <p class="num">Foto e disegni</p>
+  <h2 id="foto-t">Cosa disegno io, cosa fotografi tu.</h2>
+  <p style="max-width:48rem">Per queste tre sezioni consiglio <b>i disegni a tratto</b>, fatti da me nello stile della prima schermata: sono leggeri, si animano (la linea che si traccia), sono uguali in tutto il sito e non serve Figma o Adobe. Le foto servono solo per A5, B5 e, se vuoi, B3 e C3.</p>
+  <ul class="regole" style="max-width:48rem">
+    <li><b>Meglio vere.</b> Una foto vera del vostro tavolo o di una veranda che avete sistemato (con il permesso del proprietario) vale più di qualsiasi immagine generata.</li>
+    <li><b>Se le generi:</b> niente persone riconoscibili, niente scritte o loghi (vengono storti), e non vanno fatte passare per lavori o luoghi dello studio. Come dirlo sul sito è la domanda ancora aperta in DA-CONFERMARE, riga 89.</li>
+    <li>Formato: 4:5 per il telefono, 3:2 per il computer. Mandamele e le preparo io (peso, tagli, versioni).</li>
+  </ul>
+
+  <div class="prompt"><h3>Per A5 · Il tavolo dello studio</h3>
+    <pre id="p1">Top-down flat lay photograph of a wooden architect's desk in a Tuscan surveyor's office, soft natural window light from the left. Neatly arranged objects, each clearly separated: a rubber stamp and a fountain pen on a cream document (notary), a yellow construction hard hat (builder), a calculator next to a set of house keys (mortgage broker), a small electrical tester with coiled wires (electrician), a rolled architectural drawing tied with string (architect), a steel set square, a folding ruler and a pencil on a technical drawing (surveyor). Colour palette: deep navy, terracotta, warm cream, natural wood. No people, no hands, no text, no logos, no readable writing. Realistic editorial photography, 4:5 vertical, high detail, calm and tidy.</pre>
+    <button type="button" class="copia" data-copia="p1">Copia il prompt</button></div>
+
+  <div class="prompt"><h3>Per B5 · La casa con la veranda</h3>
+    <pre id="p2">Photograph of a typical two-storey Tuscan country house with ochre plastered walls and terracotta roof tiles, in the Montalbano hills near Pistoia, late afternoon light. On the right side, a ground-floor balcony has been closed with an aluminium and glass veranda that clearly looks added later. Olive trees and a gravel courtyard. Shot from the courtyard at eye level, straight and calm composition, the veranda well visible on the right third of the frame. No people, no cars, no text, no signs. Realistic real-estate photography, 4:3, natural colours.</pre>
+    <button type="button" class="copia" data-copia="p2">Copia il prompt</button></div>
+
+  <div class="prompt"><h3>Per B3 · I quadri della storia (illustrazioni, non foto)</h3>
+    <pre id="p3">Minimal line illustration, single continuous thin navy ink line (#0F1E38) on warm cream paper (#F3EEE4), with one accent colour terracotta (#B8432F), in the style of an architect's sketch. Scene: [1: a small Tuscan house with a "for sale" sign in the garden] [2: a property document on a desk with one part circled in terracotta] [3: a wall calendar with a terracotta arrow moving the date forward] [4: the same house with a terracotta check mark]. No people, no faces, no text, no letters. Square format, lots of empty space.</pre>
+    <button type="button" class="copia" data-copia="p3">Copia il prompt</button>
+    <p style="font-size:15px">Fai quattro immagini cambiando solo la parte tra parentesi quadre.</p></div>
+
+  <div class="prompt"><h3>Per C3 · La cartella</h3>
+    <pre id="p4">Overhead photograph of an open cream cardboard document folder on a light wooden desk, with three sheets fanned out: one technical floor plan drawing, one sheet with a checklist layout, one typed estimate page. The writing is blurred and not readable. A pencil and a steel set square next to it. Soft daylight, terracotta and navy details. No people, no hands, no logos, no readable text. Realistic, 3:2, calm and tidy.</pre>
+    <button type="button" class="copia" data-copia="p4">Copia il prompt</button></div>
+</div></section>
+
+<!-- ======================================================= RIEPILOGO -->
+<section class="var" style="background:#fff"><div class="w">
+  <p class="num">Riepilogo</p>
+  <h2 style="font-size:clamp(28px,3.6vw,38px);margin-top:8px">Il mio consiglio, in una tabella.</h2>
+  <div class="tab"><table>
+    <thead><tr><th>Sezione</th><th>Consiglio</th><th>Perché</th><th>Seconda scelta</th></tr></thead>
+    <tbody>
+      <tr><td>La rete</td><td><b>A1 · Una casa, tante mani</b></td><td>Si capisce in tre secondi chi tocca cosa, ed è unica. Quando arrivano i nomi, la scheda mostra anche il biglietto (A4).</td><td>A3 · Chi chiamare se…</td></tr>
+      <tr><td>Tav. 02</td><td><b>B2 · La prova in 30 secondi</b></td><td>La persona pensa alla sua casa e scopre il rischio da sola, senza paura messa da noi.</td><td>B1 · Trova le differenze (la più bella)</td></tr>
+      <tr><td>Tav. 04</td><td><b>C1 · Toglierla</b></td><td>Le promesse vanno accanto ai pulsanti, dove uno decide. La pagina si accorcia di circa 1.300 pixel.</td><td>C2 · Tre promesse grandi</td></tr>
+    </tbody>
+  </table></div>
+  <p style="max-width:48rem">Si possono anche unire: per esempio B2 con, sotto, la fila delle cinque cose della B4 per chi vuole vedere degli esempi.</p>
+</div></section>
+</main>
+
+<section class="serve-s"><div class="w">
+  <p class="num" style="color:var(--cotto)">Adesso tocca a te</p>
+  <h2>Cosa mi serve da te</h2>
+  <ol>
+    <li><b>La rete: quale variante?</b>A1, A2, A3, A4, A5, o un mix. <span class="cons">Consiglio A1.</span></li>
+    <li><b>Tav. 02: quale variante?</b>B1, B2, B3, B4, B5, o un mix. <span class="cons">Consiglio B2.</span></li>
+    <li><b>Tav. 04: quale variante?</b>C1 (toglierla), C2, C3, C4, C5. <span class="cons">Consiglio C1.</span></li>
+    <li><b>Foto: disegni miei, foto vere tue, o foto generate?</b><span class="cons">Consiglio i disegni per queste tre sezioni</span>, e le foto vere più avanti per i lavori e le persone.</li>
+    <li><b>Lo studio riceve compensi quando presenta un partner?</b>Se sì, va scritto vicino alla rete, per correttezza verso il cliente.</li>
+  </ol>
+  <p>Quando scegli, metto le nuove sezioni nel sito di prova e te le faccio vedere al telefono.</p>
+</div></section>
+
+<script>
+/* bozze che si toccano: tutto qui, niente librerie */
+(function(){
+  var M=[
+    ['Ingegnere','Muri portanti, solai, sicurezza sismica.','apri un muro portante, alzi un piano, fai un ampliamento.'],
+    ['Impiantista','Luce, acqua, gas, riscaldamento.','rifai gli impianti o ti servono le certificazioni.'],
+    ['Impresa edile','Fa i lavori in cantiere.','hai il progetto e i permessi, e si comincia.'],
+    ['Notaio','Fa l’atto: le chiavi passano di mano.','compri o vendi. Lo scegli tu; se non ne hai uno, te lo presentiamo.'],
+    ['Perito','Stima quanto vale la casa per la banca.','compri con il mutuo.'],
+    ['Mediatore creditizio','Ti aiuta a trovare il mutuo.','compri e chiedi un prestito alla banca.'],
+    ['Noi, il geometra','Le carte, il progetto, le pratiche. E chi chiamare, e quando.','sempre: siamo il primo passo.']
+  ];
+  document.querySelectorAll('[data-casa]').forEach(function(c){
+    var s=c.nextElementSibling;
+    c.querySelectorAll('.pt').forEach(function(b){ b.addEventListener('click',function(){
+      c.querySelectorAll('.pt').forEach(function(x){ x.setAttribute('aria-pressed','false'); }); b.setAttribute('aria-pressed','true');
+      var m=M[+b.dataset.k]; s.querySelector('[data-n]').textContent=m[0]; s.querySelector('[data-d]').textContent=m[1]; s.querySelector('[data-q]').textContent=m[2];
+    }); });
+  });
+  document.querySelectorAll('[data-tabs]').forEach(function(t){
+    var ps=t.parentNode.querySelectorAll('[data-p]');
+    t.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){
+      t.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-selected','false'); }); b.setAttribute('aria-selected','true');
+      ps.forEach(function(p){ p.hidden = p.dataset.p!==b.dataset.t; });
+    }); });
+  });
+  document.querySelectorAll('[data-diff]').forEach(function(d){
+    var n=d.parentNode.querySelector('[data-trovate]'), f=d.parentNode.querySelector('[data-fine]');
+    d.querySelectorAll('.df').forEach(function(b){ b.addEventListener('click',function(){
+      b.classList.add('ok'); var k=d.querySelectorAll('.df.ok').length; n.textContent=k; if(k===3) f.classList.add('si');
+    }); });
+  });
+  document.querySelectorAll('[data-prova]').forEach(function(p){
+    var r=p.parentNode.querySelector('[data-ris]');
+    p.querySelectorAll('.sn button').forEach(function(b){ b.addEventListener('click',function(){
+      b.parentNode.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed','false'); }); b.setAttribute('aria-pressed','true');
+      var risp=p.querySelectorAll('[aria-pressed="true"]'), si=p.querySelectorAll('[aria-pressed="true"][data-v="1"]').length;
+      if(si>0) r.innerHTML='<b>Conviene far controllare le carte.</b>Prima di mettere in vendita: ti diciamo cosa serve, quanto tempo e quanto costa.';
+      else if(risp.length===4) r.innerHTML='<b>Bene: probabilmente è a posto.</b>Questa prova non è un controllo. Prima del compromesso, guardare le carte te lo conferma.';
+    }); });
+  });
+  document.querySelectorAll('[data-ese] button').forEach(function(b){ b.addEventListener('click',function(){
+    b.setAttribute('aria-expanded', b.getAttribute('aria-expanded')==='true'?'false':'true');
+  }); });
+  document.querySelectorAll('[data-copia]').forEach(function(b){ b.addEventListener('click',function(){
+    var t=document.getElementById(b.dataset.copia).textContent;
+    function ok(){ b.textContent='Copiato'; setTimeout(function(){ b.textContent='Copia il prompt'; },1800); }
+    if(navigator.clipboard) navigator.clipboard.writeText(t).then(ok,function(){ b.textContent='Selezionalo e copialo a mano'; }); else b.textContent='Selezionalo e copialo a mano';
+  }); });
+  document.querySelectorAll('.tel a.bt').forEach(function(a){ a.addEventListener('click',function(e){ e.preventDefault(); }); });
+})();
+</script>
+</body>
+</html>
