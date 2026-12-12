@@ -147,11 +147,18 @@ I riferimenti di legge sono in [ricerca/01-regole.md](ricerca/01-regole.md).
 | 116 | Pagina nuova «Lo studio» (`studio.html`): storia 1985 → oggi e persone. Il menu «Lo studio» ora porta lì. Mancano nomi, numero d'Albo, iscrizione dell'agente, foto con consenso (punti già aperti) | Da riempire |
 | 117 | Home, Tav. 01 «Qual è la tua situazione?»: dove portano le quattro carte. «Ho ereditato una casa» ora porta alle carte della Progettazione: serve una pagina sulle successioni? | Manca |
 | 118 | Home, Tav. 03 «Come lavoriamo»: i quattro passi vanno confermati; la prima telefonata è gratis? | Manca |
-| 119 | Home, Tav. 04 «Cosa ti promettiamo»: i cinque impegni e le due cose che non facciamo li decide lo studio; ogni quanto aggiornate il cliente | Manca |
+| 119 | Home, Tav. 04 «Cosa ti promettiamo»: tolta il 12 dicembre (scelta C1). Le promesse ora sono tre righe vicino ai pulsanti: vedi riga 132 | Superata |
 | 120 | Home, Tav. 05 «Lo dicono i fatti»: voto e numero di recensioni su Google, link alla scheda Google, quattro recensioni vere (testo, nome come appare, data), un caso vero «prima e dopo» con foto e permesso del cliente | Manca |
 | 121 | Home, Tav. 06 «Chi c'è»: nome e numero d'Albo del geometra, nome e iscrizione dell'agente, foto vere con consenso scritto, anno di apertura dell'agenzia, nomi dei partner | Manca |
 | 122 | Home, Tav. 07 «Case»: primi annunci veri (le tre case sono d'esempio). Il pulsante «Vedi solo le case con la scheda» apre Immobili con il filtro già messo | Manca |
 | 123 | Home, Tav. 08 «Domande»: prezzo del controllo o come si calcola; tempi di solito per Catasto e Comune; provvigione e durata dell'incarico; regola «la scheda è tua»; tempi di vendita della vostra agenzia, se li avete. Il dato di Banca d'Italia (5,5 mesi, sconto 7,7%, terzo trimestre 2026, media italiana, solo vendite tramite agenzia) ha la sua fonte | Manca |
 | 124 | Home, Tav. 09 «Un passo solo»: numero di telefono e WhatsApp; entro quanto risponde una persona; la «lista delle carte per vendere casa» da stampare (da preparare insieme) | Manca |
-| 125 | Home, Tav. 02: il testo dice «spesso si scopre tardi». È una frase generica, senza numero: confermare che va bene così, o toglierla | Da decidere |
+| 125 | Home, Tav. 02: la frase «spesso si scopre tardi» non c'è più (la Tav. 02 è stata rifatta, scelta B2) | Superata |
 | 126 | Home, movimento: chi ha chiesto al telefono o al computer «meno movimento» vede tutto fermo. Il nastro dei mestieri si muove solo mentre si scorre la pagina, mai da solo | Fatto, da guardare |
+| 127 | Aste giudiziarie: cosa fate per chi compra all'asta (lettura della perizia del tribunale, controllo dei documenti, visita con il custode?) e quanto costa o come si calcola. Oggi c'è una domanda nelle «Domande» della home e una quinta carta in Tav. 01 | Manca |
+| 128 | Home, Tav. 02 «La prova»: le quattro domande (balcone o terrazza chiusi; soffitta, cantina o garage diventati stanze; muri spostati o tolti; lavori senza pratica in Comune) e le tre risposte vanno lette dal geometra. Le risposte restano sul telefono, non vengono salvate | Da confermare |
+| 129 | Home, Tav. 02 «Il nostro vantaggio»: le quattro righe «se lo scopri con noi, prima» vanno confermate dallo studio (soprattutto «vendi con la scheda di controllo») | Da confermare |
+| 130 | Home, Tav. 06 «La rete»: nomi dei partner; se ci sono compensi per le segnalazioni, si scrive accanto (oggi c'è un posto giallo). Il notaio lo sceglie il cliente | Manca |
+| 131 | In tutto il sito «le carte» è diventato «la documentazione» / «i documenti». Da rileggere se qualche frase suona strana | Fatto, da guardare |
+| 132 | Le tre promesse vicino ai pulsanti: «Preventivo scritto, prima», «Nessun impegno», «La scheda è tua». Lo studio deve poterle mantenere sempre | Da confermare |
+| 133 | Home, Tav. 03 «Come lavoriamo», passo 3: «Poi ti aggiorniamo»: ogni quanto? | Manca |

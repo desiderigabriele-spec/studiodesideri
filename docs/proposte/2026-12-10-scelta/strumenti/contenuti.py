@@ -19,7 +19,7 @@ SCHEDA = '''<article class="scheda" style="margin-top:1.5rem">
     </article>'''
 
 SOVRA = '''<div class="sovra" id="sovra">
-      <svg viewBox="0 0 340 250" role="img" aria-label="Disegno di esempio: la pianta sulle carte e la casa vera, una sopra l'altra. Un muro è in un punto diverso e c'è una veranda che sulle carte non c'è.">
+      <svg viewBox="0 0 340 250" role="img" aria-label="Disegno di esempio: la pianta nei documenti e la casa vera, una sopra l'altra. Un muro è in un punto diverso e c'è una veranda che nei documenti non c'è.">
         <g fill="none" stroke="#F3EEE4" stroke-width="1.4" opacity=".75"><rect x="40" y="40" width="220" height="140"/><path d="M150 40v84M40 124h110M150 124h30M210 124h50"/></g>
         <g class="reale" fill="none" stroke="#F3EEE4" stroke-width="3.2"><rect x="40" y="40" width="220" height="140"/><path d="M40 124h110M210 124h50"/></g>
         <g class="diff" fill="none" stroke-width="3.2">
@@ -35,13 +35,13 @@ SOVRA = '''<div class="sovra" id="sovra">
       </svg>
       <div>
         <div class="cursore">
-          <label for="v">Sovrapponi le carte alla casa</label>
+          <label for="v">Sovrapponi i documenti alla casa</label>
           <input id="v" type="range" min="0" max="100" value="100" aria-describedby="vcapi">
-          <div class="capi" id="vcapi"><span>Solo le carte</span><span>Carte e casa insieme</span></div>
+          <div class="capi" id="vcapi"><span>Solo i documenti</span><span>Documenti e casa insieme</span></div>
         </div>
         <div class="legenda">
-          <span class="g"><i></i>Giallo tratteggiato: sulle carte c'è, nella casa no.</span>
-          <span><i></i>Rosso: nella casa c'è, sulle carte no.</span>
+          <span class="g"><i></i>Giallo tratteggiato: nei documenti c'è, nella casa no.</span>
+          <span><i></i>Rosso: nella casa c'è, nei documenti no.</span>
         </div>
       </div>
     </div>'''
@@ -60,7 +60,7 @@ IMM = f'''<div class="lato" data-lato="imm" id="immobiliare" hidden>
 <section class="sez testa"><div class="dentro">
   <p class="et">Immobiliare</p>
   <h2 class="tit6" style="margin-top:.7rem">Vendere o comprare casa, con lo studio tecnico accanto.</h2>
-  <p class="intro" style="margin-top:.9rem">L'agenzia dello studio. Se vuoi, i geometri ti aiutano anche con le carte della casa.</p>
+  <p class="intro" style="margin-top:.9rem">L'agenzia dello studio. Se vuoi, i geometri ti aiutano anche con la documentazione della casa.</p>
   <nav class="stanze" aria-label="Le due situazioni">
     <a href="#i-vendo"><span class="l">A</span><span class="nome">Vendo una casa</span><span class="giu">Come funziona</span></a>
     <a href="#i-compro"><span class="l">B</span><span class="nome">Compro una casa</span><span class="giu">Cosa controlliamo</span></a>
@@ -71,7 +71,7 @@ IMM = f'''<div class="lato" data-lato="imm" id="immobiliare" hidden>
 <section class="sez chiaro"><div class="dentro">
   <p class="et">La differenza</p>
   <h3 class="tit5" style="margin-top:.6rem;max-width:20em">La scheda di controllo, se la vuoi.</h3>
-  <p style="margin-top:.8rem;max-width:34em;color:var(--sec)">Se vendi, i geometri dello studio guardano le carte e scrivono cosa hanno controllato, cosa c'è da sistemare e cosa no. Chi compra la legge prima di firmare.</p>
+  <p style="margin-top:.8rem;max-width:34em;color:var(--sec)">Se vendi, i geometri dello studio guardano la documentazione e scrivono cosa hanno controllato, cosa c'è da sistemare e cosa no. Chi compra la legge prima di firmare.</p>
   {SCHEDA}
   <div class="ponte"><p>La scheda la fanno i geometri dello studio, nella Progettazione.</p><a href="#progettazione" data-vai="pro">Vai alla Progettazione</a></div>
 </div></section>
@@ -90,10 +90,10 @@ IMM = f'''<div class="lato" data-lato="imm" id="immobiliare" hidden>
 <section class="sez chiaro"><div class="dentro due-col">
   <div id="i-vendo">
     <p class="et">A · Vendo</p>
-    <h3 class="tit5" style="margin-top:.6rem">Le carte prima dell'annuncio, se vuoi.</h3>
+    <h3 class="tit5" style="margin-top:.6rem">La documentazione prima dell'annuncio, se vuoi.</h3>
     <ol class="passi" style="display:block;border-top:0">
-      <li><span class="n">01</span><span class="nome">La telefonata</span>Ci dici dov'è la casa e cosa sai delle carte.</li>
-      <li><span class="n">02</span><span class="nome">Le carte, se vuoi</span>Il geometra guarda le carte e la casa, e ti dà la scheda. Se non ti serve, si salta.</li>
+      <li><span class="n">01</span><span class="nome">La telefonata</span>Ci dici dov'è la casa e cosa sai della sua documentazione.</li>
+      <li><span class="n">02</span><span class="nome">La documentazione, se vuoi</span>Il geometra guarda la documentazione e la casa, e ti dà la scheda. Se non ti serve, si salta.</li>
       <li><span class="n">03</span><span class="nome">Il prezzo e l'annuncio</span>Con la scheda allegata, chi compra sa già cosa è stato controllato e cosa no.</li>
       <li><span class="n">04</span><span class="nome">Visite e rogito</span>Ti accompagniamo fino dal notaio.<span class="chi"><span class="dc">passi da confermare</span></span></li>
     </ol>
@@ -114,7 +114,7 @@ IMM = f'''<div class="lato" data-lato="imm" id="immobiliare" hidden>
   <h3 class="tit5" style="margin-top:.6rem">Due persone, due mestieri.</h3>
   <ul class="chi">
     <li><span class="foto">foto vera, con consenso</span><span><span class="ruolo">Agente immobiliare</span><span class="nome"><span class="dc">nome</span></span>Ti segue nella vendita o nell'acquisto. <span class="dc">iscrizione</span></span></li>
-    <li><span class="foto">foto vera, con consenso</span><span><span class="ruolo">Geometra</span><span class="nome"><span class="dc">nome</span></span>Controlla le carte e firma la scheda. <span class="dc">numero d'Albo</span></span></li>
+    <li><span class="foto">foto vera, con consenso</span><span><span class="ruolo">Geometra</span><span class="nome"><span class="dc">nome</span></span>Controlla la documentazione e firma la scheda. <span class="dc">numero d'Albo</span></span></li>
   </ul>
   {REGOLE}
   <p class="et" style="margin-top:2.25rem">Partner di questa parte</p>
@@ -127,16 +127,16 @@ PRO = f'''<div class="lato" data-lato="pro" id="progettazione" hidden>
 <section class="sez testa"><div class="dentro">
   <p class="et">Progettazione</p>
   <h2 class="tit6" style="margin-top:.7rem">Progetti, pratiche e Catasto. Dal 1985, a Lamporecchio.</h2>
-  <p class="intro" style="margin-top:.9rem">Lo studio dei geometri. Disegniamo la casa nuova e mettiamo in regola le carte di quella che c'è.</p>
+  <p class="intro" style="margin-top:.9rem">Lo studio dei geometri. Disegniamo la casa nuova e mettiamo in regola la documentazione di quella che c'è.</p>
   <nav class="stanze" aria-label="Le due situazioni">
-    <a href="#p-carte"><span class="l">C</span><span class="nome">Sistemo le carte</span><span class="giu">Cosa controlliamo</span></a>
+    <a href="#p-carte"><span class="l">C</span><span class="nome">Sistemo la documentazione</span><span class="giu">Cosa controlliamo</span></a>
     <a href="#p-costruisco"><span class="l">D</span><span class="nome">Costruisco o ristrutturo</span><span class="giu">Come lavoriamo</span></a>
   </nav>
 </div></section>
 
 <section class="sez scuro" id="p-carte"><div class="dentro">
-  <p class="et">C · Le carte</p>
-  <h3 class="tit5" style="margin-top:.6rem;max-width:20em">Mettiamo le carte sopra la casa vera.</h3>
+  <p class="et">C · La documentazione</p>
+  <h3 class="tit5" style="margin-top:.6rem;max-width:20em">Mettiamo i documenti sopra la casa vera.</h3>
   <p style="margin-top:.8rem;max-width:34em;color:var(--sec)">Catasto e Comune non sono la stessa cosa. Li guardiamo tutti e due, e li confrontiamo con la casa.</p>
   {SOVRA}
 </div></section>
@@ -154,7 +154,7 @@ PRO = f'''<div class="lato" data-lato="pro" id="progettazione" hidden>
     <li><span class="n">01</span><span class="nome">La telefonata</span>Ci dici cosa vuoi fare. Ti diciamo cosa serve.</li>
     <li><span class="n">02</span><span class="nome">Il sopralluogo</span>Veniamo a vedere e misuriamo.</li>
     <li><span class="n">03</span><span class="nome">Il progetto</span>Lo disegniamo con te, poi lo portiamo in Comune.</li>
-    <li><span class="n">04</span><span class="nome">I lavori e il Catasto</span>Seguiamo il cantiere e aggiorniamo le carte.<span class="chi"><span class="dc">passi da confermare</span></span></li>
+    <li><span class="n">04</span><span class="nome">I lavori e il Catasto</span>Seguiamo il cantiere e aggiorniamo la documentazione.<span class="chi"><span class="dc">passi da confermare</span></span></li>
   </ol>
   <div class="due">
     <div><h4>Dipende da noi</h4><ul><li><span>Sopralluogo</span><span class="dc">giorni</span></li><li><span>Progetto</span><span class="dc">settimane</span></li></ul></div>
@@ -164,12 +164,12 @@ PRO = f'''<div class="lato" data-lato="pro" id="progettazione" hidden>
 
 <section class="sez"><div class="dentro">
   <p class="et">Quello che facciamo</p>
-  <h3 class="tit5" style="margin-top:.6rem">Le carte e il progetto della casa: ecco cosa facciamo.</h3>
+  <h3 class="tit5" style="margin-top:.6rem">La documentazione e il progetto della casa: ecco cosa facciamo.</h3>
   <ul class="elenco">
     <li><span class="l">1</span><span class="nome">Case nuove</span><span class="d">Dal disegno al permesso.</span></li>
     <li><span class="l">2</span><span class="nome">Ristrutturazioni</span><span class="d">Progetto e pratiche in Comune.</span></li>
     <li><span class="l">3</span><span class="nome">Catasto</span><span class="d">Planimetrie, accatastamenti, volture.</span></li>
-    <li><span class="l">4</span><span class="nome">Carte in regola</span><span class="d">Controllo prima di vendere o di comprare.</span></li>
+    <li><span class="l">4</span><span class="nome">Documentazione in regola</span><span class="d">Controllo prima di vendere o di comprare.</span></li>
     <li><span class="l">5</span><span class="nome">Successioni, rilievi, stime</span><span class="d"><span class="dc">da confermare</span></span></li>
     <li><span class="l">6</span><span class="nome">Cantiere e sicurezza</span><span class="d"><span class="dc">da confermare</span></span></li>
   </ul>
@@ -191,7 +191,7 @@ BIVIO = '''<section class="sez bivio" id="bivio"><div class="dentro">
     <a class="porta" href="#immobiliare" data-vai="imm" data-lato="imm"><span class="k">Immobiliare</span><span class="t">Vendere o comprare casa</span>
       <ul><li>Vendo una casa</li><li>Compro una casa</li><li>Case in vendita, con la scheda</li></ul><span class="vai">Entra nell'Immobiliare</span></a>
     <a class="porta" href="#progettazione" data-vai="pro" data-lato="pro"><span class="k">Progettazione</span><span class="t">Progetti, pratiche e Catasto</span>
-      <ul><li>Sistemo le carte della casa</li><li>Costruisco o ristrutturo</li><li>Catasto e successioni</li></ul><span class="vai">Entra nella Progettazione</span></a>
+      <ul><li>Sistemo la documentazione della casa</li><li>Costruisco o ristrutturo</li><li>Catasto e successioni</li></ul><span class="vai">Entra nella Progettazione</span></a>
   </div>
   <p class="nonso">Non sai da dove partire? <a href="#contatti">Chiamaci: te lo diciamo noi.</a></p>
 </div></section>'''
