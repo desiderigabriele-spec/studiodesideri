@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>La home che toglie i dubbi</title>
+<meta name="claude:search" content="Proposta per la pagina iniziale di uno studio di geometri con agenzia immobiliare: sezione per sezione, dopo la prima schermata, con una bozza di come appare sul telefono, il dubbio del cliente che ogni sezione toglie e la tecnica di persuasione usata, con le fonti. Simile a un piano di funnel o a una mappa delle obiezioni.">
+<!-- Proposta del 12 dicembre 2026. Pagina scritta da zero, niente librerie. Caratteri Playfair Display e Raleway (SIL OFL 1.1),
+     copiati da proposte/2026-12-10-sezioni-home/fonts. Le fonti sono elencate in fondo alla pagina e in docs/CREDITI.md. -->
+<style>
+@font-face{font-family:'Playfair Display';font-weight:500;font-display:swap;src:url(fonts/playfair-display-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Raleway';font-weight:400;font-display:swap;src:url(fonts/raleway-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Raleway';font-weight:600;font-display:swap;src:url(fonts/raleway-latin-600-normal.woff2) format('woff2')}
+:root{color-scheme:light;--notte:#0F1E38;--mattone:#B8432F;--cotto:#E3866C;--crema:#F3EEE4;--ardesia:#4A5568;--filo:#D5D9E0;--giallo:#F2C230;--sup:#F2F3F5}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font:400 17px/1.6 Raleway,system-ui,sans-serif;color:var(--notte);background:#fff;overflow-x:clip}
+h1,h2,h3,h4{font-family:'Playfair Display',Georgia,serif;font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:.7rem 0 0}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--giallo);outline-offset:2px}
+.w{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.testa{background:var(--notte);color:var(--crema);padding:44px 0 40px}
+.testa h1{font-size:clamp(34px,5.4vw,52px)}
+.testa .sf{max-width:44rem;color:#D5D9E0;font-size:18px}
+/* la scala dei dubbi: il percorso del cliente, una riga per gradino */
+.scala{margin-top:28px;display:grid;gap:6px;max-width:52rem}
+.scala a{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:.2rem 1rem;text-decoration:none;padding:10px 14px;border-left:4px solid var(--cotto);background:#172847}
+.scala a:hover{background:#24385B}
+.scala b{font-weight:600}
+.scala span{color:#A9B1BF}
+@media (max-width:640px){.scala a{grid-template-columns:1fr}}
+.nota{font-size:15px;color:#A9B1BF;margin-top:14px;max-width:44rem}
+main{padding-bottom:30px}
+.sez{padding:56px 0;border-bottom:1px solid var(--filo)}
+.sez:nth-child(even){background:var(--sup)}
+.sez .g{display:grid;gap:28px}
+@media (min-width:900px){.sez .g{grid-template-columns:400px minmax(0,1fr);gap:48px;align-items:start}}
+.num{font:600 13px/1 Raleway,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mattone)}
+.sez h2{font-size:clamp(28px,3.6vw,40px);margin-top:8px}
+.perche{margin-top:10px;font-size:18px;max-width:40rem}
+/* il telefono: bozza della sezione */
+.tel{border:10px solid var(--notte);border-radius:28px;background:#fff;overflow:hidden;max-width:400px;box-shadow:0 18px 40px rgba(15,30,56,.18)}
+.tel .in{padding:22px 18px 24px}
+.tel .et{font:600 11px/1.3 Raleway,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mattone)}
+.tel h3{font-size:25px;margin-top:6px}
+.tel p{font-size:15px;line-height:1.5;color:var(--ardesia)}
+.tel .scuro{background:var(--notte);color:var(--crema)}
+.tel .scuro p{color:#D5D9E0}
+.tel .scuro .et{color:var(--cotto)}
+.bt{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;margin-top:12px;padding:0 14px;font:600 15px/1.2 Raleway,sans-serif;background:var(--mattone);color:#fff;border-radius:4px}
+.bt.l{background:transparent;color:inherit;border:1px solid currentColor}
+.dc{display:inline-block;background:var(--giallo);color:var(--notte);font:600 11px/1.3 Raleway,sans-serif;padding:2px 6px;border:1px dashed var(--notte)}
+.vuoto{border:1px dashed var(--ardesia);background:var(--sup);display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;color:var(--ardesia);padding:8px}
+.sit{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.sit div{border:1px solid var(--notte);padding:10px;font-size:14px;line-height:1.3}
+.sit b{display:block;font:500 17px/1.15 'Playfair Display',serif;margin-bottom:4px}
+.sit i{font-style:normal;color:var(--ardesia);font-size:12.5px}
+.passi{margin:12px 0 0;padding:0;list-style:none;border-left:2px solid var(--mattone)}
+.passi li{padding:0 0 12px 14px;font-size:14px;line-height:1.4;position:relative}
+.passi li b{display:block;font-size:15px}
+.passi li::before{content:"";position:absolute;left:-6px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--mattone)}
+.patto{margin:12px 0 0;padding:0;list-style:none}
+.patto li{padding:9px 0;border-top:1px solid var(--filo);font-size:14px;line-height:1.4;display:flex;gap:8px}
+.patto li::before{content:"✓";color:#2E7D4F;font-weight:600;flex:none;width:14px}
+.patto li.no::before{content:"–";color:var(--mattone)}
+.scheda{border:1px solid var(--notte);margin-top:12px;font-size:13px}
+.scheda div{padding:8px 10px;border-top:1px solid var(--filo)}
+.scheda div:first-child{border-top:0;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+.caso{border:1px solid var(--notte);margin-top:12px}
+.caso .pd{display:grid;grid-template-columns:1fr 1fr}
+.caso .pd .vuoto{aspect-ratio:1;border:0;border-right:1px dashed var(--ardesia)}
+.caso .t{padding:10px;font-size:13.5px;line-height:1.4}
+.caso .t b{display:block}
+.stelle{display:flex;align-items:baseline;gap:8px;margin-top:10px}
+.stelle strong{font:500 34px/1 'Playfair Display',serif}
+.rec{border:1px dashed var(--ardesia);background:var(--sup);padding:10px;margin-top:8px;font-size:13px}
+.persone{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.persone .vuoto{aspect-ratio:4/5;font-size:11px}
+.persone small{display:block;font-size:11.5px;line-height:1.3;margin-top:4px}
+.casa{border:1px solid var(--notte);margin-top:10px}
+.casa .vuoto{aspect-ratio:16/9;border:0;border-bottom:1px dashed var(--ardesia)}
+.casa .t{padding:8px 10px;font-size:13px;line-height:1.4}
+.casa .t b{font:500 18px/1.2 'Playfair Display',serif}
+.bol{display:inline-flex;gap:6px;align-items:center;font-weight:600;font-size:12.5px;margin-top:4px}
+.bol::before{content:"✓";display:inline-grid;place-items:center;width:16px;height:16px;background:var(--notte);color:#fff;font-size:11px}
+.faq div{border-top:1px solid var(--notte);padding:10px 0;display:flex;justify-content:space-between;gap:10px;font:500 16px/1.25 'Playfair Display',serif}
+.faq div::after{content:"+";color:var(--mattone)}
+.faq{margin-top:10px;border-bottom:1px solid var(--notte)}
+.dopo{margin:10px 0 0;padding-left:18px;font-size:14px;color:#D5D9E0}
+/* il ragionamento accanto al telefono */
+.rag{display:grid;gap:16px}
+.box{background:#fff;border:1px solid var(--filo);padding:16px 18px}
+.sez:nth-child(even) .box{background:#fff}
+.box h4{font:600 13px/1.3 Raleway,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ardesia)}
+.box p:first-of-type{margin-top:6px}
+.box.dub{border-left:4px solid var(--mattone)}
+.box.dub q{font-style:italic}
+.box.tec{border-left:4px solid var(--notte)}
+.box.non{border-left:4px solid var(--ardesia)}
+.box ul{margin:6px 0 0;padding-left:18px}
+.box li{margin-top:4px}
+.fonte{font-size:14px;color:var(--ardesia)}
+.fonte a{word-break:break-word}
+/* confronto e domande */
+.tab{overflow-x:auto;margin-top:16px}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--filo)}
+th{border-bottom:2px solid var(--notte);font-weight:600}
+.cosa{background:var(--crema);padding:28px clamp(18px,4vw,36px);margin-top:20px}
+.cosa h2{font-size:clamp(28px,3.6vw,38px)}
+.cosa ol{padding-left:22px;max-width:46rem}
+.cosa li{margin-top:12px}
+.cosa li b{display:block}
+.cons{color:var(--mattone);font-weight:600}
+.limiti li{margin-top:8px}
+.fonti{font-size:14px}
+.fonti li{margin-top:6px;word-break:break-word}
+</style>
+</head>
+<body>
+<header class="testa"><div class="w">
+  <p class="num" style="color:var(--cotto)">Proposta · 12 dicembre 2026</p>
+  <h1>La home che toglie i dubbi, uno alla volta.</h1>
+  <p class="sf">Chi apre il sito ha già un problema con una casa: vendere, comprare, mettere in regola. Ha anche dei dubbi, e finché ne ha uno non chiama. Ogni sezione sotto la prima schermata risponde a un dubbio, nell'ordine in cui arrivano. In fondo c'è un solo passo da fare, piccolo.</p>
+  <nav class="scala" aria-label="Le sezioni, in ordine">
+    <a href="#s1"><b>1 · Mi riconosco</b><span>«È il mio caso?» · Qual è la tua situazione</span></a>
+    <a href="#s2"><b>2 · Capisco il rischio</b><span>«Ma mi serve davvero?» · Le carte e la casa</span></a>
+    <a href="#s3"><b>3 · Capisco come funziona</b><span>«Cosa succede se chiamo?» · Come lavoriamo, in quattro passi</span></a>
+    <a href="#s4"><b>4 · Non rischio niente</b><span>«E se poi mi vincolano?» · La scheda e i nostri impegni</span></a>
+    <a href="#s5"><b>5 · Lo hanno fatto davvero</b><span>«Sono bravi?» · Case sistemate e recensioni</span></a>
+    <a href="#s6"><b>6 · So chi trovo</b><span>«Con chi parlo?» · Le persone, dal 1985</span></a>
+    <a href="#s7"><b>7 · Per chi compra</b><span>«Cosa sto comprando?» · Case, ognuna con la sua scheda</span></a>
+    <a href="#s8"><b>8 · Mi restano due domande</b><span>«Quanto costa? Quanto tempo?» · Le domande vere</span></a>
+    <a href="#s9"><b>9 · Faccio un passo</b><span>«Va bene, e ora?» · Un passo solo, e cosa succede dopo</span></a>
+  </nav>
+  <p class="nota">Le bozze dei telefoni mostrano la forma, non i testi finali. Il giallo è un dato che manca. Tutte le fonti sono in fondo alla pagina.</p>
+</div></header>
+
+<main>
+<section class="sez" id="s1"><div class="w g">
+  <div class="tel"><div class="in"><p class="et">Da dove parti</p><h3>Qual è la tua situazione?</h3>
+ <div class="sit"><div><b>Vendo casa</b><i>«Non voglio sorprese al rogito.»</i></div><div><b>Compro casa</b><i>«Voglio sapere cosa compro.»</i></div>
+ <div><b>Ho ereditato una casa</b><i>«Non so da dove cominciare.»</i></div><div><b>Devo sistemare le carte</b><i>«Una veranda, il catasto, una pratica.»</i></div></div>
+ <p style="margin-top:12px">Non sai quale? <u>Chiamaci: te lo diciamo noi.</u></p></div></div>
+  <div class="rag">
+    <div><p class="num">Sezione 1</p><h2>Qual è la tua situazione?</h2><p class="perche">Subito dopo la prima schermata, quattro casi scritti con le parole dei clienti. Chi legge sceglie il suo e va dritto alla parte che gli serve.</p></div>
+    <div class="box dub"><h4>Il dubbio che toglie</h4><p>«È il mio caso? Fanno quello che serve a me?» Molti non sanno neanche come si chiama il loro problema. Dal forum: <q>Non ho le idee molto chiare. Pensavo che dovesse solo adeguare la planimetria</q> (ricerca 03).</p></div>
+    <div class="box tec"><h4>Come convince</h4><p><b>Poche porte, scritte come bisogni.</b> Uno studio famoso: con 6 marmellate in assaggio la gente comprava più che con 24. Ma una raccolta di 63 esperimenti trova che in media l'effetto è quasi zero, e che conta solo quando le scelte sono poco familiari. È proprio il nostro caso: chi arriva non sa come si chiama quello che gli serve (variazione catastale? sanatoria?). Quindi quattro situazioni, non quindici servizi. Lo facciamo per chiarezza, non perché «aumenta le vendite».</p><p><b>Le sue parole, non le nostre.</b> Ci si fida di più di chi ci somiglia e ci capisce (la «simpatia» di Cialdini).</p><p class="fonte">Fonti: <a href="#f3">3</a>, <a href="#f1">1</a>, <a href="#f13">13</a></p></div>
+    <div class="box non"><h4>Cosa evitiamo</h4><p>Più di quattro caselle, e i nomi dei nostri reparti («Progettazione», «Immobiliare») al posto delle situazioni delle persone.</p></div>
+    <div class="box"><h4>Cosa serve da voi</h4><p>Niente di nuovo: le quattro pagine di arrivo esistono già quasi tutte. Manca solo «Ho ereditato una casa», se lo studio segue le successioni (DA-CONFERMARE 55).</p></div>
+  </div>
+</div></section>
+<section class="sez" id="s2"><div class="w g">
+  <div class="tel"><div class="in scuro"><p class="et">Prima di vendere</p><h3>La casa com'è, e la casa sulle carte.</h3>
+ <svg viewBox="0 0 320 170" width="100%" aria-hidden="true" style="margin-top:10px"><g fill="none" stroke="#F3EEE4" stroke-width="2.4"><rect x="30" y="20" width="200" height="120"/><path d="M30 92h100M190 92h40"/></g>
+ <path d="M130 20v72M130 92h30" stroke="#F2C230" stroke-width="2.4" stroke-dasharray="6 4" fill="none"/><path d="M160 20v72M160 92h30" stroke="#E3866C" stroke-width="2.4" fill="none"/>
+ <path d="M230 92h50v48h-50z" fill="rgba(227,134,108,.18)" stroke="#E3866C" stroke-width="2.4"/><text x="236" y="160" fill="#E3866C" font-size="10" font-family="Raleway" font-weight="600">VERANDA</text></svg>
+ <p>Al rogito l'atto deve dire che la planimetria del Catasto corrisponde alla casa com'è. Una veranda chiusa, un muro spostato: spesso si scopre tardi, con la proposta già firmata.</p>
+ <p>Il Notariato consiglia di controllarlo già prima del compromesso.</p><p style="color:#fff">Se lo sai prima, hai il tempo di decidere.</p><div class="bt">Fai controllare la tua casa</div></div></div>
+  <div class="rag">
+    <div><p class="num">Sezione 2</p><h2>Le carte e la casa</h2><p class="perche">Il problema spiegato con un disegno: la pianta sulle carte e la casa vera, una sopra l'altra. Si sposta il cursore e compare la veranda che sulle carte non c'è. Poi una frase sola di legge, e una sola idea: meglio saperlo prima.</p></div>
+    <div class="box dub"><h4>Il dubbio che toglie</h4><p>«Ma mi serve davvero? La mia casa è a posto.» Chi vende di solito non sa che c'è una differenza. Dal forum: <q>L'ho scoperto ieri sera per caso mentre controllavo le ultime cose dato che stamattina sarei andato a firmare la proposta d'acquisto.</q> (ricerca 03).</p></div>
+    <div class="box tec"><h4>Come convince</h4><p><b>Il rischio detto una volta, e poi la parte buona.</b> Le perdite pesano più dei guadagni equivalenti (Kahneman e Tversky). Ma una raccolta di 165 studi trova che i messaggi che fanno paura <i>non</i> convincono di più di quelli positivi. Quindi: una frase di legge vera sul rischio, e si chiude in positivo, «se lo sai prima, hai il tempo di decidere».</p><p><b>Una voce che non è la nostra.</b> Il rischio non lo diciamo noi: lo dice la guida del Notariato, che consiglia di verificare la regolarità della casa già al preliminare. Una fonte esterna e neutra pesa più di qualunque nostra frase (autorità, Cialdini).</p><p><b>Un disegno al posto delle parole tecniche.</b> La differenza tra Catasto e casa vera si capisce in due secondi guardandola; a parole non la capisce nessuno (lo dice anche la nostra ricerca sul forum).</p><p class="fonte">Fonti: <a href="#f4">4</a>, <a href="#f14">14</a>, <a href="#f17">17</a>, <a href="#f21">21</a>, <a href="#f13">13</a></p></div>
+    <div class="box non"><h4>Cosa evitiamo</h4><p>Percentuali spaventose senza fonte («l'80% delle case…»: non regge, ricerca 03), immagini di disastri, toni da allarme. Una frase di legge vera basta.</p></div>
+    <div class="box"><h4>Cosa serve da voi</h4><p>Niente: il disegno c'è già (pagina Immobiliare). Le due frasi (legge e Notariato) le fate rileggere al geometra.</p></div>
+  </div>
+</div></section>
+<section class="sez" id="s3"><div class="w g">
+  <div class="tel"><div class="in"><p class="et">Come lavoriamo</p><h3>Quattro passi. Il primo è una telefonata.</h3>
+ <ol class="passi"><li><b>Ci chiami o ci scrivi</b>Ti diciamo cosa serve, e cosa no. <span class="dc">gratis?</span></li>
+ <li><b>Guardiamo le carte e la casa</b>Catasto, Comune, e un sopralluogo.</li>
+ <li><b>Ti scriviamo cosa abbiamo trovato</b>Cosa è a posto, cosa no, quanto tempo e quanto costa sistemarlo.</li>
+ <li><b>Decidi tu</b>Sistemare, vendere, o niente.</li></ol></div></div>
+  <div class="rag">
+    <div><p class="num">Sezione 3</p><h2>Come lavoriamo, in quattro passi</h2><p class="perche">Cosa succede dal momento in cui chiami. Il primo passo è piccolo e non impegna. Ogni passo dice chi lo fa e cosa ricevi.</p></div>
+    <div class="box dub"><h4>Il dubbio che toglie</h4><p>«Se chiamo, cosa succede? Mi ritrovo a pagare qualcosa che non ho chiesto?» Dal forum: <q>ovvio nenache sono stato avvisato e senza uno straccio di preventivo.</q> Dalle recensioni, cosa si loda: <q>spiegandomi per dettaglio tutte le operazioni che erano necessarie e le relative tempistiche.</q> (ricerca 03).</p></div>
+    <div class="box tec"><h4>Come convince</h4><p><b>Far vedere il lavoro.</b> Negli esperimenti di Buell e Norton (Harvard), quando un sito mostra il lavoro che fa, le persone lo apprezzano di più, anche se devono aspettare. Mostrare i passi fa capire perché il servizio vale.</p><p><b>Un primo passo facile.</b> Secondo il modello di Fogg una persona agisce solo se ha motivo, facilità e un invito nello stesso momento. La telefonata è il passo più facile possibile. Nota onesta: il trucco del «piccolo sì» (foot-in-the-door) negli studi è debole, in quasi metà dei casi non funziona. Non contiamo su quello, ma sulla fatica in meno. Nielsen Norman Group: chi chiede troppo e troppo presto non ottiene niente, perché la gente se ne va.</p><p class="fonte">Fonti: <a href="#f10">10</a>, <a href="#f8">8</a>, <a href="#f5">5</a>, <a href="#f7">7</a></p></div>
+    <div class="box non"><h4>Cosa evitiamo</h4><p>Promettere tempi degli uffici pubblici. Diciamo cosa facciamo noi, non quanto ci mette il Comune.</p></div>
+    <div class="box"><h4>Cosa serve da voi</h4><p>Confermare i passi (DA-CONFERMARE, «passi da confermare») e decidere se la prima telefonata è gratis.</p></div>
+  </div>
+</div></section>
+<section class="sez" id="s4"><div class="w g">
+  <div class="tel"><div class="in"><p class="et">I nostri impegni</p><h3>Cosa ti promettiamo, e cosa no.</h3>
+ <ul class="patto"><li>La scheda è tua: la puoi portare a un'altra agenzia o al notaio.</li><li>Il controllo ha il suo prezzo, staccato dalla vendita.</li>
+ <li>Preventivo scritto prima di cominciare. Le sanzioni, se ci sono, dette a parte.</li><li>Niente lavori senza la tua firma.</li>
+ <li><span>Se vendi con noi, ti aggiorniamo ogni <span class="dc">quanto?</span></span></li>
+ <li class="no">Non diciamo «è tutto in regola»: diciamo cosa abbiamo controllato.</li><li class="no">Chi controlla la casa non è chi la vende.</li></ul>
+ <div class="scheda"><div>Scheda di controllo · esempio</div><div>✓ Planimetria del Catasto confrontata con la casa</div><div>▨ Veranda chiusa senza permesso: cosa serve, tempi, costi</div><div>○ Impianti: non controllati</div></div></div></div>
+  <div class="rag">
+    <div><p class="num">Sezione 4</p><h2>La scheda e i nostri impegni</h2><p class="perche">La scheda di controllo, che c'è già, e accanto un elenco corto di impegni scritti. Anche quello che non promettiamo: è la parte che rende credibile il resto.</p></div>
+    <div class="box dub"><h4>Il dubbio che toglie</h4><p>«Chi controlla è lo stesso che vende: chiuderà un occhio?» e «L'agente sparisce dopo la firma». Dalle recensioni lette: <q>Agenti non professionali, non svolgono il loro lavoro, abbandonano il cliente a se stesso</q>; dal forum: <q>l'agente mi ha detto sarebbe bastato fare sanatoria catastale.</q> (ricerca 03).</p></div>
+    <div class="box tec"><h4>Come convince</h4><p><b>Dire il limite, e subito dopo la risposta.</b> Una raccolta di studi (Allen, 1991): un messaggio che ammette il dubbio e lo risponde convince più di uno che dice solo il bello; uno che ammette il dubbio <i>senza</i> rispondere convince meno. Quindi: «Chi controlla non è chi vende», e subito come lo garantiamo nei fatti. E il bisogno c'è: nell'indagine Tecnoborsa 2024 quasi un acquirente su due seguito da un'agenzia avrebbe voluto lì anche la verifica della regolarità dei documenti (44,9%) e il contatto con i tecnici (44,5%). Meglio poche cose negative, non troppe (Eisend, 2006).</p><p><b>Promesse precise, non garanzie grandi.</b> Le garanzie abbassano il rischio percepito, ma funzionano meglio quando sono precise, e una garanzia molto generosa da una ditta poco conosciuta non viene creduta (Hogreve e Gremler; Jeng e altri). Per questo: «preventivo scritto prima», «niente lavori senza firma», non «soddisfatti o rimborsati».</p><p><b>Impegni scritti in pubblico.</b> Per Cialdini le persone si fidano di chi è coerente con quello che ha scritto; e per lo studio è un vincolo vero.</p><p class="fonte">Fonti: <a href="#f2">2</a>, <a href="#f9">9</a>, <a href="#f1">1</a>, <a href="#f15">15</a></p></div>
+    <div class="box non"><h4>Cosa evitiamo</h4><p>Garanzie «soddisfatti o rimborsati» che lo studio non può mantenere, e la parola «garantito» (ricerca 01: controllato non vuol dire garantito).</p></div>
+    <div class="box"><h4>Cosa serve da voi</h4><p>Decidere gli impegni con lo studio e la cugina, e farli controllare da commercialista e Collegio (DA-CONFERMARE 110 e regole proposte).</p></div>
+  </div>
+</div></section>
+<section class="sez" id="s5"><div class="w g">
+  <div class="tel"><div class="in"><p class="et">Lo dicono i fatti</p><h3>Case sistemate, e chi c'era.</h3>
+ <div class="stelle"><strong><span class="dc">voto</span></strong><span>su Google · <span class="dc">quante</span> recensioni</span></div>
+ <div class="caso"><div class="pd"><div class="vuoto">prima</div><div class="vuoto" style="border-right:0">dopo</div></div>
+ <div class="t"><b>La veranda che non c'era sulle carte</b><span class="dc">storia vera: problema · cosa abbiamo fatto · tempo · com'è finita</span></div></div>
+ <div class="rec"><span class="dc">recensione vera, la più recente</span></div><p style="margin-top:10px"><u>Leggi tutte le recensioni su Google</u></p></div></div>
+  <div class="rag">
+    <div><p class="num">Sezione 5</p><h2>Case sistemate, e cosa dicono i clienti</h2><p class="perche">Una sola sezione per le prove. In alto il voto di Google e quante recensioni, con il link. Sotto, una o due storie vere: cosa non tornava, cosa avete fatto, quanto tempo, com'è finita. Poi le recensioni più recenti.</p></div>
+    <div class="box dub"><h4>Il dubbio che toglie</h4><p>«Sono bravi davvero? Altri ci sono passati?» Prima di chiamare uno studio che non conosci, cerchi chi c'è già stato.</p></div>
+    <div class="box tec"><h4>Come convince</h4><p><b>Le recensioni vere, anche quelle non perfette.</b> Lo Spiegel Research Center: le prime cinque recensioni fanno la differenza più grande; la fiducia è più alta con un voto tra 4 e 4,7, e scende vicino al 5 pieno, che sembra finto. Quindi si mostrano le più recenti, così come sono.</p><p><b>Recenti, e su Google.</b> BrightLocal 2026: il 74% cerca recensioni degli ultimi tre mesi; il 47% non sceglie un'attività con meno di 20 recensioni (campione americano, risposte date dalle persone stesse). Nielsen Norman Group: ci si fida più delle recensioni su un sito esterno che di quelle sul sito dell'azienda. Quindi il link a Google, e chiedere la recensione a ogni cliente.</p><p><b>In Italia conta il passaparola.</b> Tecnoborsa 2024: chi vende sceglie l'agenzia soprattutto su consiglio di amici e parenti (31,1%). Le recensioni sono il passaparola di chi non conosci.</p><p><b>Le foto di tutto il lavoro, non solo del risultato.</b> Nielsen Norman Group lo chiede espressamente per i siti di servizi. Da qui la storia «prima, cosa abbiamo fatto, dopo».</p><p class="fonte">Fonti: <a href="#f6">6</a>, <a href="#f7">7</a>, <a href="#f1">1</a>, <a href="#f15">15</a></p></div>
+    <div class="box non"><h4>Cosa evitiamo</h4><p>Recensioni scelte solo tra le migliori, recensioni scritte da noi, numeri di clienti senza fonte («centinaia di famiglie»).</p></div>
+    <div class="box"><h4>Cosa serve da voi</h4><p>Il link alla scheda Google, il voto e il numero di recensioni; due storie vere senza nomi e indirizzi, con foto e permesso del proprietario.</p></div>
+  </div>
+</div></section>
+<section class="sez" id="s6"><div class="w g">
+  <div class="tel"><div class="in"><p class="et">Chi c'è</p><h3>Le persone che ti rispondono.</h3>
+ <div class="persone"><div><div class="vuoto">foto vera</div><small><b>Geometra</b> Albo n. <span class="dc">?</span></small></div><div><div class="vuoto">foto vera</div><small><b>Agente immobiliare</b> <span class="dc">iscrizione</span></small></div><div><div class="vuoto">foto vera</div><small><b>Il fondatore</b> dal 1985</small></div></div>
+ <p>Lo studio è a Lamporecchio dal 1985. L'agenzia dal <span class="dc">anno</span>.</p>
+ <p>Per il resto ti presentiamo noi chi lo fa: notaio, banca, impresa, ingegnere.</p></div></div>
+  <div class="rag">
+    <div><p class="num">Sezione 6</p><h2>Chi c'è</h2><p class="perche">Le facce vere, il ruolo, il numero d'Albo. Lo studio dal 1985 e l'agenzia con il suo anno, separati. Una riga sola per la rete: per il resto vi presentiamo noi chi lo fa.</p></div>
+    <div class="box dub"><h4>Il dubbio che toglie</h4><p>«Con chi parlo? Il geometra non era in pensione?» (STRATEGIA, mappa dei dubbi). Uno studio senza facce sembra un call center.</p></div>
+    <div class="box tec"><h4>Come convince</h4><p><b>Facce vere e titoli verificabili.</b> Nielsen Norman Group: piacciono le foto delle persone vere, e delle foto di repertorio non ci si fida. Le linee guida di Stanford sulla credibilità: far vedere che dietro al sito c'è un'organizzazione vera, con persone, competenze e indirizzo.</p><p><b>Autorità e radici.</b> Cialdini: ci si fida di chi ha competenze dimostrate (il numero d'Albo) e di chi sentiamo «dei nostri» (Lamporecchio, dal 1985). Tecnoborsa 2024: un venditore su quattro (26,3%) sceglie l'agenzia vicino a casa. E nell'indagine dei geometri del 2026 il geometra è il primo tecnico a cui le famiglie si rivolgono (27%). Il suo sito racconta di un'agenzia immobiliare che, presentando l'esperienza degli agenti prima di passare la telefonata, ha avuto più appuntamenti: è un esempio, senza lo studio pubblicato.</p><p class="fonte">Fonti: <a href="#f7">7</a>, <a href="#f1">1</a>, <a href="#f15">15</a>, <a href="#f16">16</a></p></div>
+    <div class="box non"><h4>Cosa evitiamo</h4><p>Foto di repertorio, «team di professionisti», titoli che non si possono verificare.</p></div>
+    <div class="box"><h4>Cosa serve da voi</h4><p>Foto vere con consenso scritto, nomi, numero d'Albo, iscrizione dell'agente, anno dell'agenzia (già nella pagina «Completare la home»).</p></div>
+  </div>
+</div></section>
+<section class="sez" id="s7"><div class="w g">
+  <div class="tel"><div class="in"><p class="et">Case dell'agenzia</p><h3>Sai cosa compri, prima di vederla.</h3>
+ <div class="casa"><div class="vuoto">foto vera della casa</div><div class="t"><b><span class="dc">prezzo</span></b><br>Appartamento · Lamporecchio<br><span class="bol">Con la scheda di controllo</span></div></div>
+ <div class="bt l">Vedi solo le case con la scheda</div></div></div>
+  <div class="rag">
+    <div><p class="num">Sezione 7</p><h2>Case in vendita, ognuna con la sua scheda</h2><p class="perche">Per chi compra. Tre case, e su quelle controllate il segno «Con la scheda di controllo». Un filtro per vedere solo quelle.</p></div>
+    <div class="box dub"><h4>Il dubbio che toglie</h4><p>«Cosa sto comprando? Il mutuo me lo danno?» Dal forum: <q>i periti delle banche danno il mutuo solo con documenti apposto.</q> E nell'indagine Fimaa-Nomisma, chi ha comprato da solo cita le <q>informazioni incomplete per valutare l'immobile</q> (ricerca 03).</p></div>
+    <div class="box tec"><h4>Come convince</h4><p><b>Tutto quello che serve per decidere, subito.</b> Nielsen Norman Group: i siti che non danno le informazioni di base vengono scartati quasi subito. La scheda di controllo è proprio l'informazione che manca negli altri annunci. Nell'indagine Fimaa-Nomisma la prima cosa che ci si aspetta da un'agenzia è la trasparenza, e chi ha comprato da solo lamenta informazioni incomplete sulla casa (fonte di parte e del 2018: la usiamo solo come indizio). Più recente, Tecnoborsa 2024: il 44,9% degli acquirenti avrebbe voluto in agenzia la verifica della regolarità dei documenti.</p><p class="fonte">Fonti: <a href="#f7">7</a>, <a href="#f13">13</a>, <a href="#f15">15</a></p></div>
+    <div class="box non"><h4>Cosa evitiamo</h4><p>Case finte nel sito vero, annunci senza classe energetica e indici APE (obbligatori: ricerca 01).</p></div>
+    <div class="box"><h4>Cosa serve da voi</h4><p>I primi annunci veri, dopo il patentino.</p></div>
+  </div>
+</div></section>
+<section class="sez" id="s8"><div class="w g">
+  <div class="tel"><div class="in"><p class="et">Domande</p><h3>Quello che ci chiedono tutti.</h3>
+ <div class="faq"><div>Quanto costa? È un prezzo giusto?</div><div>Ho il rogito tra un mese: faccio in tempo?</div><div>Catasto o Comune: cosa devo sistemare?</div><div>Quanto prende l'agenzia? Per quanto mi lego?</div><div>Chi controlla è lo stesso che vende?</div><div>In quanto tempo si vende una casa?</div></div></div></div>
+  <div class="rag">
+    <div><p class="num">Sezione 8</p><h2>Le domande vere</h2><p class="perche">Sei domande, scritte come le fanno i clienti, con risposte corte e oneste. Dove c'è un prezzo o un tempo, un numero vero o «come si calcola».</p></div>
+    <div class="box dub"><h4>Il dubbio che toglie</h4><p>Le ultime due o tre cose che bloccano. Sono le domande che si leggono nel forum: <q>Sarei portato ad accettare questa cifra "sulla fiducia"</q>, <q>la mia paura sono i tempi</q>, <q>il mandato e' di un anno non vi sembra troppo?</q> (ricerca 03).</p></div>
+    <div class="box tec"><h4>Come convince</h4><p><b>Solo le domande che fanno davvero.</b> Nielsen Norman Group: nelle domande frequenti vanno solo quelle chieste spesso davvero. Le nostre vengono dal forum e dalle recensioni lette.</p><p><b>Il prezzo, o come si forma.</b> Nielsen Norman Group: se il prezzo cambia, mostrare dei casi tipici; vanno bene anche fasce, purché si veda tutto quello che c'è dentro. In un esperimento sul campo (Mohan, Buell e John, Harvard) mostrare i costi ha fatto aumentare gli acquisti, perché aumentava la fiducia: era una mensa, non uno studio tecnico, ma il meccanismo è lo stesso.</p><p><b>Un numero vero, quando c'è.</b> «In quanto tempo si vende?» ha una risposta ufficiale: per Banca d'Italia, nel terzo trimestre 2026, in media 5,5 mesi con uno sconto del 7,7% sul prezzo chiesto (vendite tramite agenzia, media italiana). Si scrive così, con la fonte.</p><p><b>I motivi per cui la gente evita le agenzie</b> sono la provvigione, i servizi scarsi e la poca fiducia (Tecnoborsa 2024). Sono tre domande: le mettiamo, con la risposta.</p><p class="fonte">Fonti: <a href="#f7">7</a>, <a href="#f12">12</a>, <a href="#f2">2</a>, <a href="#f18">18</a>, <a href="#f15">15</a></p></div>
+    <div class="box non"><h4>Cosa evitiamo</h4><p>Risposte vaghe («dipende») senza dire da cosa dipende. Domande inventate per fare bella figura.</p></div>
+    <div class="box"><h4>Cosa serve da voi</h4><p>Prezzi o come si calcolano, tempi di solito, provvigione e durata dell'incarico (già nella pagina «Completare la home»).</p></div>
+  </div>
+</div></section>
+<section class="sez" id="s9"><div class="w g">
+  <div class="tel"><div class="in scuro"><p class="et">Contatti</p><h3>Raccontaci la tua casa. Ti diciamo cosa serve.</h3>
+ <div class="bt">Chiama lo studio</div><div class="bt l">Scrivi su WhatsApp</div>
+ <ol class="dopo"><li>Ti risponde una persona, entro <span class="dc">quando</span>.</li><li>Ti dice cosa serve, e cosa no.</li><li>Nessun impegno prima del preventivo scritto.</li></ol>
+ <p style="margin-top:14px;border-top:1px solid #24385B;padding-top:12px">Non sei ancora pronto? <u style="color:#fff">La lista delle carte per vendere casa</u>: da stampare, gratis.</p></div></div>
+  <div class="rag">
+    <div><p class="num">Sezione 9</p><h2>Un passo solo</h2><p class="perche">In fondo una richiesta sola, con il tasto che dice cosa succede, e sotto cosa succede dopo. Per chi non è pronto: la lista delle carte per vendere casa, gratis, senza lasciare l'email.</p></div>
+    <div class="box dub"><h4>Il dubbio che toglie</h4><p>«Va bene, e adesso? Mi faranno pressione?» Chi è arrivato fin qui ha deciso a metà. Serve un passo facile e chiaro.</p></div>
+    <div class="box tec"><h4>Come convince</h4><p><b>Un invito solo, chiaro, facile.</b> Fogg: senza un invito al momento giusto non succede niente, e funziona se il passo è facile. Quindi un tasto che chiama, WhatsApp, e cosa succede dopo, con quanto tempo per la risposta. Rispondere è già una differenza: in un'indagine con un finto cliente su circa 350 agenzie di grandi città, il 47% non ha mai risposto (studio di un'azienda del settore, 2022).</p><p><b>Dare prima di chiedere.</b> Cialdini, reciprocità: chi riceve qualcosa di utile senza condizioni se ne ricorda. La lista delle carte si scarica senza lasciare l'email.</p><p><b>Niente sensi di colpa.</b> Le linee guida europee sulle pratiche commerciali dicono che far sentire in colpa chi rinuncia («No, preferisco rischiare») può essere una pratica aggressiva.</p><p class="fonte">Fonti: <a href="#f8">8</a>, <a href="#f1">1</a>, <a href="#f7">7</a>, <a href="#f11">11</a>, <a href="#f20">20</a></p></div>
+    <div class="box non"><h4>Cosa evitiamo</h4><p>Moduli lunghi, tre pulsanti diversi, l'email chiesta in cambio della lista, chiamate a sorpresa.</p></div>
+    <div class="box"><h4>Cosa serve da voi</h4><p>Orari e tempi di risposta; decidere se fare la lista (la scrivo io, la controlla il geometra).</p></div>
+  </div>
+</div></section>
+</main>
+
+<section class="w">
+  <h2 style="font-size:clamp(28px,3.6vw,38px);margin-top:50px">Cosa cambia rispetto alla home di oggi</h2>
+  <div class="tab"><table>
+    <thead><tr><th>Oggi</th><th>Nella proposta</th><th>Perché</th></tr></thead>
+    <tbody>
+      <tr><td>Si parte con «Le carte della casa»</td><td>Si parte con «Qual è la tua situazione»</td><td>Prima la persona si deve riconoscere; il servizio viene dopo.</td></tr>
+      <tr><td>—</td><td>Nuove: «Le carte e la casa» e «Come lavoriamo»</td><td>Il problema si capisce con un disegno, e la paura di chiamare cala se sai cosa succede dopo.</td></tr>
+      <tr><td>Le tre regole dentro la sezione delle carte</td><td>Diventano «I nostri impegni», con anche quello che non facciamo</td><td>Toglie il rischio a chi esita. Ammettere i limiti rende più credibili.</td></tr>
+      <tr><td>Lavori e recensioni in due sezioni</td><td>Una sola sezione: «Case sistemate», più il voto di Google</td><td>Una storia vera (problema → cosa abbiamo fatto → com'è finita) convince più di una foto sola.</td></tr>
+      <tr><td>La rete in una sezione scura</td><td>Una riga dentro «Chi c'è»</td><td>È un aiuto in più, non una ragione per chiamare. Accorcia la pagina.</td></tr>
+      <tr><td>Contatti in fondo</td><td>Un passo solo, più «La lista delle carte», gratis</td><td>Chi non è pronto a chiamare porta via qualcosa di utile e si ricorda di voi.</td></tr>
+    </tbody></table></div>
+
+  <h2 style="font-size:clamp(28px,3.6vw,38px);margin-top:50px">Cosa non facciamo, anche se «funziona»</h2>
+  <ul class="limiti" style="max-width:46rem">
+    <li><b>Niente fretta finta.</b> Niente conti alla rovescia, «ultimi posti», «offerta valida fino a». Sono tecniche che lo studio sulle pratiche ingannevoli nei siti di vendita conta tra i trucchi (fonte 11).</li>
+    <li><b>Niente paura gonfiata.</b> Non scriviamo «l'80% delle case è irregolare»: quel numero non regge (lo abbiamo controllato l'8 dicembre, ricerca 03). Diciamo cosa può succedere, non quanto spesso.</li>
+    <li><b>Niente recensioni scelte o scritte da noi.</b> Le più recenti, così come sono, con il link per leggerle tutte.</li>
+    <li><b>Niente «garantito».</b> Il controllo si fa sui documenti, e la scheda dice anche cosa non è stato controllato.</li>
+    <li><b>Niente moduli lunghi o pulsanti che fanno sentire in colpa</b> («No, preferisco rischiare»).</li>
+  </ul>
+</section>
+
+<section class="w"><div class="cosa">
+  <h2>Cosa mi serve da te</h2>
+  <ol>
+    <li><b>L'ordine ti convince?</b> Situazione → rischio → come lavoriamo → impegni → prove → persone → case → domande → un passo. <span class="cons">Consiglio questo ordine</span>: segue i dubbi nell'ordine in cui arrivano.</li>
+    <li><b>La prima telefonata e il primo sopralluogo sono gratis?</b> <span class="cons">Consiglio: la telefonata sì, sempre.</span> È il primo passo piccolo: se costa, molti non lo fanno. Il sopralluogo decidetelo voi.</li>
+    <li><b>I «nostri impegni» vanno bene?</b> Preventivo scritto prima di cominciare, con le sanzioni dette a parte; niente lavori senza firma; aggiornamento a chi vende con una cadenza fissa. Vanno decisi da studio e agenzia, e controllati con commercialista e Collegio.</li>
+    <li><b>Facciamo «La lista delle carte per vendere casa», gratis?</b> Una pagina da stampare, senza chiedere l'email. <span class="cons">Consiglio sì</span>: aiuta anche chi non chiama oggi, e su Google la gente cerca proprio questo. La scrivo io, la controlla il geometra.</li>
+    <li><b>Lo studio ha due o tre storie vere da raccontare?</b> Senza nomi e senza indirizzi: cosa non tornava nelle carte, cosa avete fatto, quanto tempo ci è voluto, com'è finita. Sono la prova più forte che possiamo mettere.</li>
+  </ol>
+  <p>Quando hai deciso, cambio la home. Prima non tocco il sito.</p>
+</div></section>
+
+<section class="w fonti" id="fonti">
+  <h2 style="font-size:28px;margin-top:50px">Fonti</h2>
+  <ol class="fonti" style="padding-left:22px"><li id="f1">Cialdini, i sette principi della persuasione (sito ufficiale). <a href="https://www.influenceatwork.com/7-principles-of-persuasion/">https://www.influenceatwork.com/7-principles-of-persuasion/</a></li><li id="f2">Messaggi a due facce: Allen 1991 (riassunto); O'Keefe 1999; Eisend 2006 (riassunto). <a href="https://www.tandfonline.com/doi/abs/10.1080/10570319109374395">https://www.tandfonline.com/doi/abs/10.1080/10570319109374395</a> · <a href="https://dokeefe.net/pub/OKeefe99AICA.pdf">https://dokeefe.net/pub/OKeefe99AICA.pdf</a> · <a href="https://ucrisportal.univie.ac.at/en/publications/two-sided-advertising-a-meta-analysis/">https://ucrisportal.univie.ac.at/en/publications/two-sided-advertising-a-meta-analysis/</a></li><li id="f3">Troppa scelta: Iyengar e Lepper 2000 (riassunto); Scheibehenne, Greifeneder e Todd 2010, 63 esperimenti. <a href="https://pubmed.ncbi.nlm.nih.gov/11138768/">https://pubmed.ncbi.nlm.nih.gov/11138768/</a> · <a href="https://scheibehenne.com/ScheibehenneGreifenederTodd2010.pdf">https://scheibehenne.com/ScheibehenneGreifenederTodd2010.pdf</a></li><li id="f4">Perdite e guadagni: Kahneman e Tversky 1979; O'Keefe e Jensen 2006, 165 risultati (soprattutto salute). <a href="https://www.econometricsociety.org/publications/econometrica/1979/03/01/prospect-theory-analysis-decision-under-risk">https://www.econometricsociety.org/publications/econometrica/1979/03/01/prospect-theory-analysis-decision-under-risk</a> · <a href="https://jakobdjensen.com/wp-content/uploads/2016/04/57.-OKeefe-Jensen-2006-Communication-Yearbook.pdf">https://jakobdjensen.com/wp-content/uploads/2016/04/57.-OKeefe-Jensen-2006-Communication-Yearbook.pdf</a></li><li id="f5">Il «piccolo sì»: Beaman e altri 1983; Dillard e altri 1984 (riassunti). Effetto debole. <a href="https://journals.sagepub.com/doi/abs/10.1177/0146167283092002">https://journals.sagepub.com/doi/abs/10.1177/0146167283092002</a> · <a href="https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1468-2958.1984.tb00028.x">https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1468-2958.1984.tb00028.x</a></li><li id="f6">Recensioni: Spiegel Research Center (dati del commercio online, 2017); BrightLocal, Local Consumer Review Survey 2026 (1.002 adulti negli Stati Uniti). <a href="https://spiegel.medill.northwestern.edu/how-online-reviews-influence-sales/">https://spiegel.medill.northwestern.edu/how-online-reviews-influence-sales/</a> · <a href="https://www.brightlocal.com/research/local-consumer-review-survey/">https://www.brightlocal.com/research/local-consumer-review-survey/</a></li><li id="f7">Fiducia nei siti: Nielsen Norman Group (Trustworthy design; informazioni sull'azienda); Stanford Web Credibility Guidelines (2002). <a href="https://www.nngroup.com/articles/trustworthy-design/">https://www.nngroup.com/articles/trustworthy-design/</a> · <a href="https://www.nngroup.com/articles/about-us-information-on-websites/">https://www.nngroup.com/articles/about-us-information-on-websites/</a> · <a href="https://credibility.stanford.edu/guidelines/index.html">https://credibility.stanford.edu/guidelines/index.html</a></li><li id="f8">Modello del comportamento di Fogg (sito ufficiale). <a href="https://behaviormodel.org/">https://behaviormodel.org/</a></li><li id="f9">Garanzie nei servizi: Hogreve e Gremler 2009, sintesi di 109 articoli; Jeng e altri 2014 (riassunto). <a href="https://www.gremler.net/personal/research/2009_Guarantee_Synthesis_JSR.pdf">https://www.gremler.net/personal/research/2009_Guarantee_Synthesis_JSR.pdf</a> · <a href="https://www.researchgate.net/publication/286120810">https://www.researchgate.net/publication/286120810</a></li><li id="f10">Far vedere il lavoro: Buell e Norton, «The Labor Illusion», Harvard (riassunto). <a href="https://www.hbs.edu/faculty/Pages/item.aspx?num=40158">https://www.hbs.edu/faculty/Pages/item.aspx?num=40158</a></li><li id="f11">Trucchi da evitare: Mathur e altri 2019 (riassunto); Commissione europea, linee guida sulla direttiva pratiche commerciali sleali, 2021. <a href="https://arxiv.org/abs/1907.07032">https://arxiv.org/abs/1907.07032</a> · <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=oj%3AJOC_2021_526_R_0001">https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=oj%3AJOC_2021_526_R_0001</a></li><li id="f12">Mostrare i costi: Mohan, Buell e John, Harvard (riassunto); Nielsen Norman Group sui prezzi. <a href="https://www.hbs.edu/faculty/Pages/item.aspx?num=56467">https://www.hbs.edu/faculty/Pages/item.aspx?num=56467</a> · <a href="https://www.nngroup.com/articles/b2b-trust-from-b2c/">https://www.nngroup.com/articles/b2b-trust-from-b2c/</a></li><li id="f13">Le nostre ricerche: docs/ricerca/03-settore-voce-clienti.md (forum, recensioni, indagine Fimaa-Nomisma 2018) e docs/STRATEGIA.md. </li><li id="f14">Legge 52/1985, art. 29, comma 1-bis (Normattiva): l'atto deve contenere «a pena di nullità» la dichiarazione di conformità allo stato di fatto. Riportata in docs/ricerca/01-regole.md. <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1985-02-27;52~art29">https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1985-02-27;52~art29</a></li><li id="f15">Tecnoborsa, Le famiglie italiane e il mercato immobiliare 2024 (biennio 2022-23, circa 2.100 famiglie in 54 grandi comuni; i venditori sono pochi, margine d'errore ampio). <a href="https://www.tecnoborsa.com/wp-content/uploads/2024/09/Tecnoborsa_famiglie_italiane_mercato_immobiliare_2024_interm_valut_CS.pdf">https://www.tecnoborsa.com/wp-content/uploads/2024/09/Tecnoborsa_famiglie_italiane_mercato_immobiliare_2024_interm_valut_CS.pdf</a></li><li id="f16">Valore Geometra 2026 (Fondazione Geometri Italiani con Smart Land e CGIA Mestre): 8.945 questionari di geometri e 1.000 famiglie. Promossa dalla categoria. Avverte che i suoi numeri non sono la quota di case irregolari. <a href="https://www.ingenio-web.it/files/valore-geometra-2026-scheda-di-approfondimento.pdf">https://www.ingenio-web.it/files/valore-geometra-2026-scheda-di-approfondimento.pdf</a></li><li id="f17">Consiglio Nazionale del Notariato, guida «Il preliminare», aggiornata a marzo 2023. <a href="https://www.notariato.it/wp-content/uploads/Garanzia_Preliminare_Guida_Notariato_QR_agg_marzo2023.pdf">https://www.notariato.it/wp-content/uploads/Garanzia_Preliminare_Guida_Notariato_QR_agg_marzo2023.pdf</a></li><li id="f18">Banca d'Italia, Sondaggio congiunturale sul mercato delle abitazioni, 3° trimestre 2026 (circa 1.500 agenzie). <a href="https://www.bancaditalia.it/pubblicazioni/sondaggio-abitazioni/2026-sondaggio-abitazioni/03/statistiche_SAB_20261118.pdf">https://www.bancaditalia.it/pubblicazioni/sondaggio-abitazioni/2026-sondaggio-abitazioni/03/statistiche_SAB_20261118.pdf</a></li><li id="f20">The 2022 Real Estate Customer Experience (vorrei.it): finto cliente, circa 350 agenzie in 20 grandi città. Studio di un'azienda commerciale. <a href="https://www.vorrei.it/media/the-2022-real-estate-customer-experience.pdf">https://www.vorrei.it/media/the-2022-real-estate-customer-experience.pdf</a></li><li id="f21">DPR 380/2001, art. 46 (Normattiva) e Cassazione, Sezioni Unite 8230/2019 (spiegata dalla Fondazione del Notariato): la difformità urbanistica di per sé non rende nullo l'atto. Per questo nel sito non scriviamo «con una difformità il rogito è nullo». <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:2001-06-06;380~art46">https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:2001-06-06;380~art46</a> · <a href="https://biblioteca.fondazionenotariato.it/art/la-nullita-urbanistica-alla-luce-della-sentenza-delle-sezioni-unite.html">https://biblioteca.fondazionenotariato.it/art/la-nullita-urbanistica-alla-luce-della-sentenza-delle-sezioni-unite.html</a></li></ol><p class="fonte">Di alcuni studi abbiamo letto solo il riassunto: è scritto accanto. Dove la fonte è debole o lontana dal nostro caso, lo dice il testo della sezione.</p>
+</section>
+<div style="height:60px"></div>
+</body>
+</html>
