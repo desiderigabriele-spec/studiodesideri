@@ -162,3 +162,10 @@ I riferimenti di legge sono in [ricerca/01-regole.md](ricerca/01-regole.md).
 | 131 | In tutto il sito «le carte» è diventato «la documentazione» / «i documenti». Da rileggere se qualche frase suona strana | Fatto, da guardare |
 | 132 | Le tre promesse vicino ai pulsanti: «Preventivo scritto, prima», «Nessun impegno», «La scheda è tua». Lo studio deve poterle mantenere sempre | Da confermare |
 | 133 | Home, Tav. 03 «Come lavoriamo», passo 3: «Poi ti aggiorniamo»: ogni quanto? | Manca |
+| 134 | Progettazione, Tav. 02 «Che pratica serve»: le cinque righe (CILA, SCIA, permesso di costruire, sanatoria, DOCFA) sono «di solito» e valgono le regole nazionali. Il geometra le rilegge con le regole toscane (L.R. 65/2014) | Da confermare |
+| 135 | Progettazione, Tav. 03 «Forse è già in regola»: testo e calcolo delle tolleranze (dal 2% al 6%, lavori entro il 24 maggio 2024) da rileggere dal geometra | Da confermare |
+| 136 | Progettazione, Tav. 04 «I bonus»: percentuali del 2026 e del 2027 dall'Agenzia delle Entrate. Prima del lancio ricontrollare con la legge di bilancio 2027. Lo studio segue la parte tecnica dei bonus? | Da confermare |
+| 137 | Progettazione, Tav. 05: i sette passi; la prima telefonata è gratis? in quanti giorni il sopralluogo? fate direzione lavori e sicurezza in cantiere? Il termine dei 15 giorni per l'agibilità va riletto sul testo ufficiale (letto su Brocardi) | Manca |
+| 138 | Progettazione, Tav. 06 «Quanto costa»: prezzi «da… a…» per planimetria, CILA, SCIA, sanatoria e controllo prima di vendere (almeno tre); cosa c'è dentro il prezzo | Manca |
+| 139 | Progettazione, Tav. 07: due o tre lavori veri con foto prima e dopo e permesso scritto del cliente; voto e recensioni Google | Manca |
+| 140 | Progettazione, domande: seguite successioni e volture? Servizio e costo per chi compra all'asta (vedi riga 127). La scheda di controllo ora sta solo nella pagina Immobiliare e nella home | Manca |

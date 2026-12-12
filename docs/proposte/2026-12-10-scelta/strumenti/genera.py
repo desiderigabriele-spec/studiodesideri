@@ -162,7 +162,7 @@ def pagina(nome, titolo, qui, corpo, classe='', extra='', testa=''):
 {testata(qui)}
 <main id="corpo">
 {corpo}
-{CHIUSURA_HOME if nome == 'home.html' else C.CHIUSURA}
+{CHIUSURE.get(nome, C.CHIUSURA)}
 </main>
 {barra(qui)}
 <script src="case-esempio.js"></script>
@@ -307,7 +307,7 @@ SITUAZIONI = [
      '<path d="M8 23 24 11l16 12"/><path d="M12 20v18h24V20"/><path d="M20 38v-9h8v9"/><path d="M36 6v10M33 9h6"/>'),
     ('Compro casa', 'Voglio sapere cosa compro.', 'immobili.html',
      '<path d="M8 23 24 11l16 12"/><path d="M12 20v18h24V20"/><circle cx="24" cy="27" r="3.5"/><path d="M24 30.5V35"/>'),
-    ('Ho ereditato una casa', 'Non so da dove cominciare.', 'progettazione.html#p-carte',
+    ('Ho ereditato una casa', 'Non so da dove cominciare.', 'progettazione.html#d-eredita',
      '<rect x="11" y="8" width="20" height="28" rx="1"/><path d="M16 15h10M16 20h10M16 25h6"/><path d="m29 30 5 5 7-9"/>'),
     ('Devo sistemare la documentazione', 'Una veranda, il Catasto, una pratica.', 'progettazione.html#p-carte',
      '<path d="M8 40V8l32 32Z"/><path d="M15 33V23l10 10Z"/><path d="M8 16h4M8 22h3M8 28h4"/>'),
@@ -702,10 +702,270 @@ STUDIO = testa_pagina('', 'Lo studio') + f'''
   <p style="margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center"><a class="btn-l" href="progettazione.html">Progettazione {I_FRECCIA}</a><a class="btn-l" href="immobiliare.html">Immobiliare {I_FRECCIA}</a><a class="btn-t" href="home.html#rete">I partner dello studio</a></p>
 </div></section>'''
 
+# ------------------------------------------------------------ PROGETTAZIONE (12 dicembre 2026)
+# Dalla proposta 2026-12-12-progettazione («La Progettazione che toglie i dubbi»). Il cliente: «intanto falla con il design
+# di Studio Desideri, poi dopo pubblica e le modifiche poi si vedano». Stesse tavole della home (home.css e home.js).
+# Le regole di legge e i numeri hanno la loro fonte (docs/ricerca/08-progettazione-fonti.md); i dati dello studio sono in giallo.
+RASS_P = ('<p class="rass" data-entra>' + ''.join(f'<span>{SPUNTA}{x}</span>' for x in
+          ('Preventivo scritto, prima', 'Nessun impegno', 'Nessuna pratica senza la tua firma')) + '</p>')
+
+SITUAZIONI_P = [
+    ('Ristrutturo', 'Bagno, cucina, qualche muro.', '#pratica',
+     '<path d="M8 14h32v24H8z"/><path d="M8 22h32M8 30h32"/><path d="M18 14v8M30 22v8M18 30v8"/>'),
+    ('Costruisco o amplio', 'Una casa nuova, una stanza in più.', '#pratica',
+     '<path d="M6 23 20 12l14 11"/><path d="M10 20v18h20V20"/><path d="M30 38h12V26h-12" stroke-dasharray="3 3"/><path d="M36 6v10M31 11h10"/>'),
+    ('Ho lavori fatti senza pratica', 'Una veranda, un muro spostato.', '#p-carte',
+     '<path d="M8 40V8l32 32Z"/><path d="M15 33V23l10 10Z"/><path d="M8 16h4M8 22h3M8 28h4"/>'),
+    ('Catasto', 'Planimetria, accatastamento, voltura.', '#pratica',
+     '<rect x="9" y="8" width="30" height="32" rx="1"/><path d="M9 20h18v20M27 28h12"/><path d="M15 14h6"/>'),
+    ('Ho ereditato una casa', 'Non so da dove cominciare.', '#d-eredita',
+     '<rect x="11" y="8" width="20" height="28" rx="1"/><path d="M16 15h10M16 20h10M16 25h6"/><path d="m29 30 5 5 7-9"/>'),
+    ('Compro all\'asta', 'Cosa dice davvero la perizia?', '#d-aste',
+     '<path d="m21 9 12 12"/><path d="m16 14 12 12"/><path d="m18.5 11.5 7 7"/><path d="M22 20 9 33"/><path d="M8 40h22"/>'),
+]
+CARTE_SIT_P = ''.join(
+    f'<li data-entra style="--i:{i}"><a class="sit" href="{h}">{svg(d)}<span class="sit-n">0{i + 1}</span>'
+    f'<span class="sit-t">{t}</span><span class="sit-d">«{s}»</span><span class="sit-f">{I_FRECCIA}</span></a></li>'
+    for i, (t, s, h, d) in enumerate(SITUAZIONI_P))
+
+# Tav. 02: che pratica serve. Testo e fonte di ogni risposta stanno nel pulsante; il geometra le deve confermare (DA-CONFERMARE 134).
+PRATICHE = [
+    ('Sposto muri interni, rifaccio gli impianti', 'Di solito: CILA.',
+     'È una comunicazione al Comune con l\'asseverazione del tecnico. Si usa per i lavori che non toccano le strutture. Se manca, la sanzione è di 1.000 €.',
+     'DPR 380/2001, art. 6-bis', 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~art6bis'),
+    ('Tocco le strutture: muri portanti, solai, tetto', 'Di solito: SCIA.',
+     'I lavori possono partire il giorno in cui la presenti. Il Comune ha 30 giorni per fermarli, se manca qualcosa.',
+     'Legge 241/1990, art. 19', 'https://www.normattiva.it/atto/caricaDettaglioAtto?atto.articolo.numero=19&atto.codiceRedazionale=090G0294&atto.dataPubblicazioneGazzetta=1990-08-18&tipoDettaglio=vigente'),
+    ('Costruisco nuovo o amplio', 'Di solito: permesso di costruire.',
+     'Il Comune ha 60 giorni per l\'istruttoria e 30 per decidere. Se non risponde vale il silenzio-assenso, ma non dove ci sono vincoli.',
+     'DPR 380/2001, art. 20', 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~art20'),
+    ('Ho lavori già fatti, senza pratica', 'Prima: forse è una tolleranza. Se no, la sanatoria.',
+     'Con la nuova sanatoria il Comune ha 45 giorni per rispondere; se non risponde, la domanda è accolta. Guarda la Tav. 03.',
+     'DPR 380/2001, art. 36-bis', 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~art36bis'),
+    ('Cambia la pianta al Catasto', 'L\'aggiornamento del Catasto (DOCFA).',
+     'Lo prepara un tecnico abilitato, anche un geometra, entro 30 giorni dalla variazione.',
+     'Agenzia delle Entrate, DOCFA', 'https://www.agenziaentrate.gov.it/portale/agenzia/amministrazione-trasparente/servizi-erogati/carta-servizi/i-nostri-servizi/area-servizi-catastali/docfa'),
+]
+def _att(s): return s.replace('&', '&amp;').replace('"', '&quot;')
+PRATICHE_B = ''.join(
+    f'<li><button type="button" aria-pressed="false" data-t="{_att(t)}" data-d="{_att(d)}" data-f="{_att(f)}" data-u="{_att(u)}">'
+    f'<span class="pt-n">0{i + 1}</span><span>{q}</span></button></li>'
+    for i, (q, t, d, f, u) in enumerate(PRATICHE))
+
+SEMAFORO = ''.join(f'<li data-entra style="--i:{i}"><i class="sm-{k}" aria-hidden="true"></i><span><b>{t}</b>{d}</span></li>' for i, (k, t, d) in enumerate([
+    ('v', 'Tollerabile', 'Dentro lo scarto: non è un abuso.'),
+    ('g', 'Sanabile', 'Si mette in regola con una pratica, e si paga.'),
+    ('r', 'Bloccante', 'Non si sistema con una pratica: va visto caso per caso, prima di firmare qualunque cosa.'),
+]))
+
+PASSI_P = [
+    ('La telefonata', 'Ci dici cosa vuoi fare. Ti diciamo cosa serve, e cosa no.', 'noi', '<span class="dc">gratis?</span>'),
+    ('Sopralluogo e rilievo', 'Veniamo a vedere e misuriamo la casa com\'è oggi.', 'noi', '<span class="dc">in quanti giorni?</span>'),
+    ('Controllo dei documenti', 'Comune e Catasto: la casa è in regola? Ti scriviamo cosa abbiamo trovato, prima di progettare.', 'noi', ''),
+    ('Il progetto, con te', 'Lo disegniamo insieme. Preventivo scritto: nessuna pratica parte senza la tua firma.', 'noi', ''),
+    ('La pratica in Comune', 'CILA, SCIA o permesso di costruire. Da qui i tempi sono quelli di legge.', 'uf', ''),
+    ('Il cantiere', 'Con l\'impresa che scegli tu, o con una che ti presentiamo.', 'noi', '<span class="dc">direzione lavori e sicurezza?</span>'),
+    ('Fine lavori', 'Aggiorniamo il Catasto entro 30 giorni e presentiamo l\'agibilità entro 15. Ti restano i documenti in ordine.', 'noi', ''),
+]
+PASSI_P_LI = ''.join(
+    f'<li data-entra style="--i:{i}"><span class="ps-n">0{i + 1}</span><span class="ps-t">{t}</span>'
+    f'<span class="ps-d">{d} {x}<span class="ps-c{" uf" if c == "uf" else ""}">{"Dipende dagli uffici" if c == "uf" else "Dipende da noi"}</span></span></li>'
+    for i, (t, d, c, x) in enumerate(PASSI_P))
+
+PREZZI = ['Planimetria al Catasto', 'CILA per una ristrutturazione', 'SCIA', 'Sanatoria', 'Controllo della documentazione prima di vendere']
+PREZZI_LI = ''.join(f'<li data-entra style="--i:{i}"><span>{p}</span><span class="pz-v"><span class="dc">da … a … €</span></span></li>' for i, p in enumerate(PREZZI))
+
+PERSONE_P = '''<li><figure class="pers"><span class="pf">foto vera, con consenso</span><figcaption><span class="ru">Geometra</span><span class="nm"><span class="dc">nome</span></span><span class="cs">Iscritto all'Albo <span class="dc">numero</span>. Firma i progetti e le pratiche. Parli con lui dall'inizio alla fine.</span></figcaption></figure></li>
+<li><figure class="pers"><span class="pf">foto vera, con consenso</span><figcaption><span class="ru">Il fondatore</span><span class="nm">Dal 1985</span><span class="cs">Ha aperto lo studio di geometri a Lamporecchio.</span></figcaption></figure></li>
+<li><figure class="pers"><span class="pf">foto vera dello studio</span><figcaption><span class="ru">Lo studio</span><span class="nm">Lamporecchio</span><span class="cs"><span class="dc">indirizzo e orari</span></span></figcaption></figure></li>'''
+
+DOMANDE_P = [
+    ('Posso cominciare subito i lavori?', 'Dipende dalla pratica. Con la SCIA i lavori possono partire il giorno in cui la presenti; con il permesso di costruire bisogna aspettare la risposta del Comune (60 giorni per l\'istruttoria e 30 per decidere). Quale pratica serve lo diciamo dopo il sopralluogo. <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~art20">Fonte: DPR 380/2001, art. 20</a>'),
+    ('Quanto costa una sanatoria?', 'Ci sono due parti. Il nostro lavoro, con un preventivo scritto prima <span class="dc">da … a … €</span>. E la somma da pagare al Comune, che fissa la legge: per i lavori da SCIA va da 1.032 a 10.328 €, oppure da 516 a 5.164 € se l\'opera era in regola sia quando è stata fatta sia oggi. Le due cose te le scriviamo separate. <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~art36bis">Fonte: DPR 380/2001, art. 36-bis</a>'),
+    ('Ho ereditato una casa: cosa devo fare?', 'Prima di tutto controllare che la documentazione sia in ordine: Catasto, intestazioni, pratiche in Comune. Poi decidi con calma se tenerla, affittarla o venderla. <span class="dc">seguite anche la successione e la voltura? Con chi?</span>'),
+    ('Compro all\'asta: mi leggete la perizia?', 'Sì: leggiamo con te la perizia del tribunale, controlliamo la documentazione in Comune e al Catasto e, se si può, veniamo alla visita con il custode. Il Notariato consiglia di visitare la casa prima dell\'asta: le condizioni possono essere peggiori di come le descrive la perizia. <span class="dc">servizio e costo da confermare</span> <a href="https://notariato.it/wp-content/uploads/Acquisto_Asta_Consigli_utili.pdf">Fonte: Notariato, acquisto all\'asta</a>'),
+    ('Mi seguite anche per i bonus?', 'Per le spese del 2026 la detrazione per ristrutturare è del 50% sulla casa dove abiti e del 36% sulle altre, su una spesa massima di 96.000 € per casa. Ecobonus e sismabonus hanno le stesse percentuali. Quanto recuperi dipende dalle tue tasse: chiedi al tuo commercialista. <span class="dc">seguite voi la parte tecnica dei bonus?</span> <a href="https://temi.camera.it/leg19/temi/19_tl18_tassazione_immobili.html">Fonte: Camera dei deputati</a>'),
+    ('In quanto tempo fate il sopralluogo?', 'Di solito entro <span class="dc">quanti giorni?</span> dalla telefonata. I tempi degli uffici (Comune, Catasto) non dipendono da noi: ti diciamo sempre quali sono quelli di legge.'),
+]
+def _id_dom(q):
+    return ' id="d-aste"' if q.startswith('Compro all') else (' id="d-eredita"' if q.startswith('Ho ereditato') else '')
+DOMANDE_P_D = ''.join(f'<details name="domande"{_id_dom(q)} data-entra style="--i:{i}"><summary><span class="dq-n">0{i + 1}</span><span class="dq-t">{q}</span><span class="dq-s" aria-hidden="true"></span></summary><div class="dq-r"><p>{r}</p></div></details>'
+                      for i, (q, r) in enumerate(DOMANDE_P))
+
+TESTO_EROE_P = '''      <p class="et">Progettazione · geometri dal 1985</p>
+      <h1 class="tit6 eroe-h">Prima di mettere mano alla casa, sappi cosa si può fare.</h1>
+      <p class="intro" style="margin-top:.9rem">Progetti, pratiche in Comune e Catasto, a Lamporecchio e dintorni. Ti diciamo cosa serve, quanto costa e quanto tempo ci vuole. Prima di cominciare.</p>
+'''
+
+PRO_P = f'''{testa_pagina('pro', 'Progettazione')}
+<div class="lato pro-p" data-lato="pro" id="progettazione">
+{eroe('pro', TESTO_EROE_P)}
+<section class="sez testa sotto-eroe"><div class="dentro">
+  <div class="azioni-p" data-entra>
+    <a class="btn" href="#contatti">{TEL}<span data-chiama>Chiama il geometra</span></a>
+    <a class="btn-l" href="#contatti">{I_WA}Scrivi su WhatsApp</a>
+  </div>
+  {RASS_P}
+</div></section>
+
+<section class="sez hs" id="fare"><div class="dentro">
+  {tav(1, 'Da dove parti')}
+  <h2 class="tit6 hs-h" data-righe>Cosa vuoi fare con la casa?</h2>
+  <ul class="sit-g sei">{CARTE_SIT_P}</ul>
+  <p class="hs-sotto" data-entra>Non sai quale? <a class="btn-t" href="#contatti">Chiamaci: te lo diciamo noi.</a></p>
+</div></section>
+
+<section class="sez chiaro hs" id="pratica"><div class="dentro pt-g">
+  <div>
+    {tav(2, 'Che pratica serve')}
+    <h2 class="tit6 hs-h" data-righe>Tocca quello che vuoi fare.</h2>
+    <p class="intro" data-entra>Ti diciamo come si chiama la pratica e cosa dice la legge sui tempi. Una riga, con la sua fonte.</p>
+    <p class="nota-p" data-entra>«Di solito»: la pratica giusta la decide il geometra dopo il sopralluogo. In Toscana valgono anche le regole regionali. <span class="dc">da far confermare al geometra</span></p>
+  </div>
+  <div class="pt" data-pratica>
+    <ul class="pt-l">{PRATICHE_B}</ul>
+    <div class="pt-r" aria-live="polite"><p class="pt-t">Scegli una riga.</p><p class="pt-d">La risposta compare qui.</p></div>
+    <p data-entra style="margin-top:1.25rem"><a class="btn" href="#contatti">Chiedi al geometra quale serve</a></p>
+  </div>
+</div></section>
+
+<section class="sez scuro hs" id="p-carte"><div class="dentro">
+  {tav(3, 'Forse è già in regola')}
+  <h2 class="tit6 hs-h" data-righe>Un piccolo scarto non è sempre un abuso.</h2>
+  <p class="intro" data-entra>Per i lavori fatti entro il 24 maggio 2024, la legge tollera uno scarto dalle misure del progetto. Quanto, dipende da quanto è grande la casa. Per i lavori dopo resta il 2%.</p>
+  <div class="tl-g">
+    <div class="tl" data-toll data-entra>
+      <label for="mq">Quanti metri quadri è la casa?</label>
+      <div class="tl-in"><input type="number" id="mq" min="20" max="900" value="90" inputmode="numeric"><span>m² di superficie utile</span></div>
+      <input type="range" min="20" max="900" step="5" value="90" aria-label="Metri quadri, con il cursore">
+      <div class="tl-r" aria-live="polite"><p class="tl-p">Per una casa di <b data-mq>90</b> m²</p><p class="tl-n"><span data-pc>5</span>%</p>
+        <p class="tl-d">di scarto tollerato su altezza, distanze, cubatura, superficie. Sulla superficie sono circa <b data-es>4,5</b> m².</p></div>
+      <p class="fonte-n">Fonte: <a href="https://www.normattiva.it/eli/stato/DECRETO-LEGGE/2024/05/29/69/CONSOLIDATED">DL 69/2024</a>; in Toscana <a href="https://raccoltanormativa.consiglio.regione.toscana.it/articolo?urndoc=urn%3Anir%3Aregione.toscana%3Alegge%3A2025-08-20%3B51">L.R. 51/2025</a>. Lo conferma il geometra, misurando.</p>
+    </div>
+    <div>
+      <h3 class="tit4" data-entra>Tre esiti possibili. Capire quale è il nostro lavoro.</h3>
+      <ul class="sem">{SEMAFORO}</ul>
+      <p data-entra style="margin-top:1.5rem"><a class="btn" href="#contatti">Fai guardare la tua casa</a></p>
+    </div>
+  </div>
+  <div class="tl-sovra">
+    <h3 class="tit4" data-entra>Come lo scopriamo: i documenti sopra la casa vera.</h3>
+    <p class="nota-p" data-entra>Catasto e Comune non sono la stessa cosa. Li guardiamo tutti e due, e li confrontiamo con la casa.</p>
+    {C.SOVRA}
+  </div>
+</div></section>
+
+<section class="sez hs" id="bonus"><div class="dentro pt-g">
+  <div>
+    {tav(4, 'I bonus')}
+    <h2 class="tit6 hs-h" data-righe>Quanto ti torna dei lavori?</h2>
+    <p class="intro" data-entra>Detrazione per ristrutturare, sulle spese del 2026: 50% sulla casa dove abiti, 36% sulle altre, su una spesa massima di 96.000 € per casa. Nel 2027 scende.</p>
+    <p class="nota-p" data-entra>Si scala dalle tasse in 10 rate. Quanto recuperi davvero dipende dalle tue tasse: chiedi al commercialista. <a href="https://www.agenziaentrate.gov.it/portale/la-misura-della-detrazione-limiti-detraibilita">Fonte: Agenzia delle Entrate</a> <span class="dc">seguite voi la parte tecnica dei bonus?</span></p>
+  </div>
+  <div class="bn" data-bonus data-entra>
+    <label for="spesa">Quanto pensi di spendere?</label>
+    <div class="tl-in"><input type="number" id="spesa" min="0" max="500000" step="1000" value="40000" inputmode="numeric"><span>euro</span></div>
+    <div class="seg-b" role="group" aria-label="Che casa è"><button type="button" aria-pressed="true" data-casa="p">Ci abito</button><button type="button" aria-pressed="false" data-casa="a">Un'altra casa</button></div>
+    <div class="seg-b" role="group" aria-label="Quando paghi"><button type="button" aria-pressed="true" data-anno="2026">Pago nel 2026</button><button type="button" aria-pressed="false" data-anno="2027">Pago nel 2027</button></div>
+    <div class="bn-r" aria-live="polite"><p class="tl-p">Detrazione del <b data-bp>50</b>%, circa</p><p class="tl-n" data-bt>20.000 €</p><p class="tl-d">In 10 anni: circa <b data-ba>2.000 €</b> l'anno.<span data-bx></span></p></div>
+  </div>
+</div></section>
+
+<section class="sez chiaro hs" id="p-costruisco"><div class="dentro pt-g">
+  <div class="pt-s">
+    {tav(5, 'Come lavoriamo')}
+    <h2 class="tit6 hs-h" data-righe>Dalla telefonata all'agibilità.</h2>
+    <p class="intro" data-entra>Sette passi. Per ognuno ti diciamo da chi dipende. Guardiamo i documenti prima di progettare, così il cantiere non si ferma a metà.</p>
+    <p class="nota-p" data-entra><span class="dc">passi da confermare con lo studio</span></p>
+  </div>
+  <div class="passi-h sette" data-linea><span class="ph-l" aria-hidden="true"><i></i></span><ol>{PASSI_P_LI}</ol></div>
+</div></section>
+
+<section class="sez scuro hs" id="prezzi"><div class="dentro pt-g">
+  <div>
+    {tav(6, 'Quanto costa')}
+    <h2 class="tit6 hs-h" data-righe>Prezzi da… a…, prima di chiamare.</h2>
+    <p class="intro" data-entra>Poi il preventivo scritto, sempre prima di cominciare.</p>
+  </div>
+  <div>
+    <ul class="pz">{PREZZI_LI}</ul>
+    <div class="pz-2" data-entra><div><p class="vs-t">Dentro il prezzo</p><p>Sopralluogo, pratica, firma del geometra, deposito. <span class="dc">da confermare</span></p></div>
+      <div><p class="vs-t">A parte</p><p>Diritti del Comune, tributi del Catasto, oneri, e le somme della sanatoria se ci sono. Si pagano agli uffici, non a noi.</p></div></div>
+    <p data-entra style="margin-top:1.5rem"><a class="btn" href="#contatti">Chiedi il preventivo scritto</a></p>
+  </div>
+</div></section>
+
+<section class="sez hs" id="lavori"><div class="dentro">
+  {tav(7, 'Lavori fatti')}
+  <div class="fatti-a">
+    <h2 class="tit6 hs-h" data-righe>Prima, dopo, e quanto ci è voluto.</h2>
+    <p class="voto" data-entra><span class="v-n"><span class="dc">voto</span></span><span class="v-d">su 5 su Google, da <span class="dc">quante</span> recensioni</span></p>
+  </div>
+  <article class="caso" data-entra>
+    <div class="confronto" data-confronto>
+      <div class="cf cf-a"><span class="cf-e">Prima</span><span class="cf-p">foto vera di prima, con il permesso del proprietario</span></div>
+      <div class="cf cf-b"><span class="cf-e">Dopo</span><span class="cf-p">foto vera di dopo</span></div>
+      <span class="cf-m" aria-hidden="true"><span></span></span>
+      <input type="range" min="0" max="100" value="50" aria-label="Sposta per confrontare prima e dopo">
+    </div>
+    <div class="caso-t">
+      <p class="et">Un lavoro vero</p>
+      <h3 class="tit4">Una ristrutturazione, dalla pratica al Catasto</h3>
+      <dl>
+        <div><dt>Cosa voleva il cliente</dt><dd><span class="dc">il lavoro</span></dd></div>
+        <div><dt>Cosa abbiamo trovato nei documenti</dt><dd><span class="dc">cosa non tornava</span></dd></div>
+        <div><dt>Quanto ci è voluto</dt><dd><span class="dc">i tempi veri</span></dd></div>
+      </dl>
+      <p class="nota-p"><span class="dc">storia vera, con il permesso del cliente</span></p>
+    </div>
+  </article>
+  <h3 class="tit4 voci-h" data-entra>Le ultime recensioni</h3>
+  {scorre('Recensioni da Google', VOCI_G, 'voci-s', 'scorre')}
+</div></section>
+
+<section class="sez chiaro hs" id="chi"><div class="dentro">
+  {tav(8, 'Chi c\'è')}
+  <h2 class="tit6 hs-h" data-righe>Un geometra che firma. Una squadra che lavora con lui.</h2>
+  {scorre('Le persone dello studio', PERSONE_P, 'pers-s')}
+  <p class="intro" data-entra style="margin-top:1.75rem">Parli con una persona sola. Se servono un ingegnere per le strutture, un impiantista o un'impresa, li chiamiamo noi e li teniamo insieme. Puoi sempre scegliere altri: è un consiglio, non un obbligo.</p>
+  <p class="hs-sotto" data-entra><a class="btn-l" href="home.html#rete">Vedi la casa con tutte le mani {I_FRECCIA}</a> <span class="dc">nomi dei partner</span></p>
+</div></section>
+
+<section class="sez hs" id="domande"><div class="dentro dom-g">
+  <div>
+    {tav(9, 'Domande')}
+    <h2 class="tit6 hs-h" data-righe>Le domande che ci fanno tutti.</h2>
+    <p class="intro" data-entra>Se la tua non c'è, chiedicela. <a class="btn-t" href="#contatti">Scrivici</a></p>
+  </div>
+  <div class="dom-l">{DOMANDE_P_D}</div>
+</div></section>
+</div>'''
+
+CHIUSURA_PRO = f'''<section class="sez scuro chiusura hs" id="contatti"><div class="dentro">
+  {tav(10, 'Un passo solo')}
+  <h2 class="tit6 hs-h" data-righe>Dicci cosa vuoi fare con la casa.</h2>
+  <div class="azioni" data-entra>
+    <a class="btn" href="#contatti">{TEL}<span data-chiama>Chiama il geometra</span></a>
+    <a class="btn-l" href="#contatti">{I_WA}Scrivi su WhatsApp</a>
+  </div>
+  {RASS_P}
+  <p class="sotto-btn" style="color:var(--grigio)"><span class="dc">numero di telefono e WhatsApp</span></p>
+  <ol class="dopo-h">
+    <li data-entra><span class="dh-n">1</span><span>Ti risponde una persona, entro <span class="dc">quanto?</span></span></li>
+    <li data-entra style="--i:1"><span class="dh-n">2</span><span>Ti dice cosa serve per cominciare, e cosa no.</span></li>
+    <li data-entra style="--i:2"><span class="dh-n">3</span><span>Se vuoi, fissate il sopralluogo. Nessun impegno prima del preventivo scritto.</span></li>
+  </ol>
+  <div class="ponte-p" data-entra><p>Casa in regola, e ora la vuoi vendere?</p><a class="btn-l" href="immobiliare.html">Passa all'Immobiliare {I_FRECCIA}</a></div>
+</div>
+<p class="firma-f" aria-hidden="true" data-entra><span>Studio</span> <span>Desideri</span></p>
+</section>
+<footer class="pie"><div class="dentro"><span>Studio Desideri · Lamporecchio (PT) <span class="dc">indirizzo, partita IVA, Albo, iscrizione REA dell'agenzia</span></span><span>Privacy · Cookie</span></div></footer>'''
+CHIUSURE = {'home.html': CHIUSURA_HOME, 'progettazione.html': CHIUSURA_PRO}
+
 PAGINE = [
     ('home.html', 'Geometra e agenzia immobiliare a Lamporecchio', '', HOME, 'home', '\n<script src="home.js"></script>', TESTA_HOME + TESTA_MOTO),
     ('immobiliare.html', 'Immobiliare', 'imm', testa_pagina('imm', 'Immobiliare') + con_video(IMM, 'imm'), 'parte'),
-    ('progettazione.html', 'Progettazione', 'pro', testa_pagina('pro', 'Progettazione') + con_video(PRO, 'pro'), 'parte'),
+    ('progettazione.html', 'Progettazione: progetti, pratiche e Catasto a Lamporecchio', 'pro', PRO_P, 'parte pro-pagina', '\n<script src="home.js"></script>', TESTA_MOTO),
     ('studio.html', 'Lo studio', '', STUDIO, 'studio'),
     ('immobili.html', 'Immobili in vendita e in affitto', 'imm', IMMOBILI, 'immobili', '<script src="immobili.js"></script>'),
 ]

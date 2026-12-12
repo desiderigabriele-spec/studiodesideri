@@ -335,3 +335,86 @@ details[open] .dq-s::after{transform:rotate(0)}
 @keyframes pv-entra{from{opacity:0;transform:translateX(2rem)}}
 @media (prefers-reduced-motion:reduce){ .a-passi .pv.qui{animation:none} }
 .pv-q:focus{outline:none}
+
+/* ================= Progettazione (12 dicembre 2026, proposta «La Progettazione che toglie i dubbi») ================= */
+.sotto-eroe .azioni-p{display:flex;flex-wrap:wrap;gap:.75rem}
+.sotto-eroe .btn-l svg,.chiusura .btn-l svg{width:1.25rem;height:1.25rem}
+/* Tav. 01 con sei situazioni: due per riga sul telefono, tre sul computer */
+.sit-g.sei>li:nth-child(5){grid-column:auto}
+.sit-g.sei>li:nth-child(5) .sit{display:flex;min-height:11.5rem;padding-bottom:3.25rem}
+.sit-g.sei>li:nth-child(5) .disegno{margin:0 0 .5rem}
+.sit-g.sei>li:nth-child(5) .sit-f{position:absolute}
+@media (min-width:56rem){ .sit-g.sei{grid-template-columns:repeat(3,minmax(0,1fr))} .sit-g.sei .sit{min-height:10rem} }
+/* testo a sinistra, strumento a destra */
+.pt-g{display:grid;gap:2rem}
+@media (min-width:56rem){ .pt-g{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:4rem;align-items:start} .pt-s{position:sticky;top:calc(var(--testata) + 2rem)} }
+/* Tav. 02 · che pratica serve */
+.pt-l{display:grid;gap:.5rem}
+.pt-l button{width:100%;min-height:52px;display:grid;grid-template-columns:2.25rem 1fr;gap:.5rem;align-items:center;padding:.7rem 1rem;border:1px solid var(--notte);background:#fff;text-align:left;font-weight:600;line-height:1.3;transition:background .25s,color .25s,box-shadow .25s}
+.pt-n{font:600 var(--t1)/1 var(--testo);letter-spacing:.1em;color:var(--et)}
+.pt-l button[aria-pressed="true"]{background:var(--notte);color:var(--crema);box-shadow:6px 6px 0 var(--mattone)}
+.pt-l button[aria-pressed="true"] .pt-n{color:var(--cotto)}
+@media (hover:hover){ .pt-l button:hover{border-color:var(--mattone)} }
+.pt-r{margin-top:1rem;padding:1.1rem 1.2rem;border:1px dashed var(--ardesia);min-height:8.5rem}
+.pt-r.pieno{border:0;border-left:4px solid var(--mattone);background:var(--crema)}
+.pt-t{font:500 var(--t4)/1.2 var(--titoli)}
+.pt-d{margin-top:.4rem;color:var(--ardesia)}
+.pt-f{margin-top:.5rem;font-size:var(--t1);color:var(--ardesia)}
+.pt-f a{color:var(--notte)}
+.pt-r.cambia>*{animation:entra-s .45s var(--ease)}
+/* Tav. 03 · le tolleranze */
+.tl-g{display:grid;gap:2.5rem;margin-top:2rem}
+@media (min-width:56rem){ .tl-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4rem;align-items:start} }
+.tl,.bn{display:grid;gap:.6rem}
+.tl label,.bn label{font-weight:600}
+.tl-in{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.tl-in input{width:8.5rem;min-height:48px;padding:.4rem .7rem;font:600 1.25rem/1 var(--testo);border:1px solid currentColor;border-radius:2px;background:transparent;color:inherit}
+.scuro .tl-in input{border-color:var(--grigio)}
+.tl input[type=range]{width:100%;min-height:44px;accent-color:var(--cotto)}
+.tl-r,.bn-r{margin-top:.5rem;padding:1.2rem 1.25rem;background:var(--crema);color:var(--notte);box-shadow:8px 8px 0 var(--mattone)}
+.tl-p{font-size:var(--t1);color:var(--ardesia)}
+.tl-n{font:500 clamp(3rem,12vw,4.5rem)/1 var(--titoli);color:var(--mattone);margin-top:.2rem;font-variant-numeric:tabular-nums}
+.tl-d{margin-top:.4rem;font-size:var(--t2)}
+.tl .fonte-n{margin-top:1rem}
+.sem{display:grid;gap:.6rem;margin-top:1.25rem}
+.sem li{display:grid;grid-template-columns:1rem 1fr;gap:.9rem;padding:.9rem 1rem;border:1px solid var(--riga)}
+.sem i{width:1rem;height:1rem;border-radius:50%;margin-top:.3rem}
+.sm-v{background:#3FA86B}.sm-g{background:var(--giallo)}.sm-r{background:var(--cotto)}
+.sem b{display:block;font:500 var(--t3)/1.2 var(--titoli)}
+.sem span{color:var(--grigio)}
+.sem b{color:var(--crema)}
+.tl-sovra{margin-top:3rem;padding-top:2rem;border-top:1px solid var(--riga)}
+.tl-sovra .sovra{margin-top:1.25rem}
+/* Tav. 04 · i bonus */
+.bn{padding:1.25rem;border:1px solid var(--notte)}
+.seg-b{display:grid;grid-template-columns:1fr 1fr;margin-top:.25rem}
+.seg-b button{min-height:48px;padding:.5rem;text-align:center;border:1px solid var(--notte);font-weight:600;transition:background .2s,color .2s}
+.seg-b button+button{border-left:0}
+.seg-b button[aria-pressed="true"]{background:var(--notte);color:var(--crema)}
+.bn-r{margin-top:1rem}
+/* Tav. 05 · sette passi: sempre in colonna, anche sul computer */
+.passi-h.sette{margin-top:0}
+.ps-c{display:block;width:max-content;margin-top:.45rem;padding:.25rem .5rem;font:600 .72rem/1.2 var(--testo);letter-spacing:.1em;text-transform:uppercase;background:#fff;color:var(--notte);border:1px solid var(--filo)}
+.ps-c.uf{background:transparent;color:var(--ardesia);border-style:dashed;border-color:var(--ardesia)}
+@media (min-width:56rem){
+  .passi-h.sette ol{grid-template-columns:1fr;gap:1.6rem}
+  .passi-h.sette .ph-l{left:1.1rem;right:auto;top:.6rem;bottom:.6rem;width:1px;height:auto}
+  .passi-h.sette .ph-l i{transform-origin:top;transform:scaleY(var(--p,1))}
+  .passi-h.sette li{grid-template-columns:2.25rem 1fr;column-gap:1rem;row-gap:.2rem}
+  .passi-h.sette .ps-n{grid-row:span 2;margin-bottom:0}
+}
+/* Tav. 06 · quanto costa */
+.pz{border-top:1px solid var(--crema)}
+.pz li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.95rem 0;border-bottom:1px solid var(--riga);font:500 var(--t3)/1.3 var(--titoli)}
+.pz-v{flex:none}
+.pz-2{display:grid;gap:1rem;margin-top:1.5rem}
+@media (min-width:40rem){ .pz-2{grid-template-columns:1fr 1fr} }
+.pz-2>div{padding:1rem 1.1rem;border:1px solid var(--riga)}
+.pz-2>div:first-child{background:var(--crema);color:var(--notte);border-color:var(--crema)}
+.pz-2>div:first-child .vs-t{color:var(--mattone)}
+.pz-2 .vs-t{color:var(--cotto)}
+.pz-2 p+p{margin-top:.4rem}
+/* chiusura: il ponte verso l'Immobiliare */
+.ponte-p{margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--riga);display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;justify-content:space-between}
+.ponte-p p{font:500 var(--t4)/1.25 var(--titoli)}
+@media (prefers-reduced-motion:reduce){ .pt-r.cambia>*{animation:none} }
