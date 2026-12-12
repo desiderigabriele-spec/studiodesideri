@@ -1,7 +1,7 @@
 /* Studio Desideri · movimento delle sezioni della home (12 dicembre 2026). Scritto per questo sito, nessuna libreria.
    - le cose entrano quando arrivano nello schermo (IntersectionObserver);
    - i titoli salgono parola per parola; il testo della Tav. 02 si accende mentre scorri;
-   - le carte si sovrappongono alla casa mentre scorri, finché non tocchi tu il cursore;
+   - la prova in 30 secondi (Tav. 02) e la casa con i numeri della rete;
    - la linea dei passi si riempie; il nastro dei mestieri si muove solo quando scorri tu (niente movimento da solo);
    - le file da scorrere di lato hanno frecce, conteggio e linea di avanzamento; col mouse si possono trascinare.
    Chi ha chiesto meno movimento vede tutto fermo e già al suo posto (la classe «moto» non c'è). */
@@ -114,6 +114,67 @@
     t.addEventListener('click', function(e){ if(mosso){ e.preventDefault(); e.stopPropagation(); mosso = false; } }, true);
     agg();
   });
+
+
+  /* Tav. 02: la prova in 30 secondi. Le risposte restano qui: niente viene salvato o mandato. */
+  document.querySelectorAll('[data-prova]').forEach(function(pr){
+    var ris = pr.querySelector('[data-ris]'), tt = ris.querySelector('.ris-t'), dd = ris.querySelector('.ris-d'), tot = pr.querySelectorAll('.pv').length;
+    /* una domanda alla volta: si scorre di lato, con il conteggio e «Indietro» */
+    var pv = pr.querySelectorAll('.pv'), ora = 0;
+    var bar = document.createElement('div'); bar.className = 'pv-pr';
+    bar.innerHTML = '<span aria-live="polite">Domanda <b>1</b> di ' + tot + '</span><span class="barra-p" aria-hidden="true"><i></i></span><button type="button" hidden>Indietro</button>';
+    pr.insertBefore(bar, pr.firstChild); pr.classList.add('a-passi');
+    var nb = bar.querySelector('b'), ind = bar.querySelector('button'), cont = bar.querySelector('span');
+    function vai(k, fuoco){
+      ora = k; pr.classList.toggle('fine', k >= tot);
+      pv.forEach(function(x, i){ x.classList.toggle('qui', i === k); });
+      bar.querySelector('i').style.setProperty('--p', Math.min(k, tot) / tot);
+      cont.innerHTML = k >= tot ? 'Fatto: <b>' + tot + '</b> di ' + tot : 'Domanda <b>' + (k + 1) + '</b> di ' + tot;
+      ind.hidden = k === 0; ind.textContent = k >= tot ? 'Rifai la prova' : 'Indietro';
+      if(fuoco && pv[k]){ var q = pv[k].querySelector('.pv-q'); q.tabIndex = -1; q.focus({preventScroll:true}); }
+    }
+    ind.addEventListener('click', function(){
+      if(ora >= tot){ pr.querySelectorAll('.pv-r button').forEach(function(x){ x.setAttribute('aria-pressed','false'); }); ris.className = 'ris'; tt.textContent = 'Rispondi alle domande.'; vai(0, true); }
+      else vai(Math.max(0, ora - 1), true);
+    });
+    vai(0);
+    pr.addEventListener('click', function(e){
+      var b = e.target.closest('.pv-r button'); if(!b) return;
+      b.parentNode.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      b.closest('.pv').classList.add('fatta');
+      var dove = [].indexOf.call(pv, b.closest('.pv'));
+      setTimeout(function(){ if(dove === ora) vai(ora + 1, ora + 1 < tot); }, moto ? 380 : 0);
+      var v = [].map.call(pr.querySelectorAll('[aria-pressed="true"]'), function(x){ return x.dataset.v; });
+      var si = v.indexOf('s') > -1, forse = v.indexOf('?') > -1;
+      ris.classList.remove('si', 'forse', 'ok');
+      if(si){ ris.classList.add('si'); tt.textContent = 'Conviene controllare la documentazione prima di vendere.'; dd.textContent = 'Ti diciamo cosa serve, quanto tempo e quanto costa. Prima dell’annuncio, quando puoi ancora scegliere.'; }
+      else if(forse){ ris.classList.add('forse'); tt.textContent = 'Non saperlo è normale.'; dd.textContent = 'Succede spesso in una casa con tanti anni e tanti lavori. Con il controllo lo sai prima, e decidi tu.'; }
+      else if(v.length === tot){ ris.classList.add('ok'); tt.textContent = 'Bene: probabilmente è a posto.'; dd.textContent = 'Questa prova non è un controllo. Prima del compromesso, guardare la documentazione te lo conferma.'; }
+      else { tt.textContent = 'Ancora ' + (tot - v.length) + (tot - v.length === 1 ? ' domanda.' : ' domande.'); }
+    });
+  });
+
+  /* La rete: una casa, tante mani. Il numero toccato e il nome nell'elenco sono lo stesso pulsante. */
+  document.querySelectorAll('[data-mani]').forEach(function(m){
+    var dati = m.dataset.mani.split('|').map(function(r){ return r.split('~'); }), s = m.querySelector('.mani-s');
+    var tutti = m.querySelectorAll('[data-i]');
+    m.querySelectorAll('.mp').forEach(function(b, i){ b.style.setProperty('--k', i); });
+    function scegli(i){
+      tutti.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.i == i ? 'true' : 'false'); });
+      var d = dati[i];
+      s.innerHTML = '<p class="ms-n"></p><p class="ms-d"></p><p class="ms-q"><b>Ti serve quando</b> <span></span></p>';
+      s.querySelector('.ms-n').textContent = d[0]; s.querySelector('.ms-d').textContent = d[1]; s.querySelector('.ms-q span').textContent = d[2];
+      s.classList.remove('cambia'); void s.offsetWidth; s.classList.add('cambia');
+    }
+    tutti.forEach(function(b){ b.addEventListener('click', function(){ scegli(+b.dataset.i); }); });
+  });
+
+  /* la carta «Compro all'asta» apre la sua domanda */
+  function apriDomanda(){
+    if(location.hash !== '#d-aste') return;
+    var d = document.getElementById('d-aste'); if(d){ d.open = true; d.classList.add('visto'); }
+  }
+  addEventListener('hashchange', apriDomanda); apriDomanda();
 
   if(!moto) return;
 

@@ -233,3 +233,105 @@ details[open] .dq-s::after{transform:rotate(0)}
 @media (prefers-reduced-motion:reduce){
   .sit::before,.sit-f,.dq-s::after{transition:none}
 }
+
+/* ================= 12 dicembre, pomeriggio: rete (A1), Tav. 02 (B2), riga sotto i pulsanti (C1), l'asta ================= */
+/* Tav. 01: cinque situazioni. Sul telefono l'asta prende tutta la riga */
+.sit-g>li:nth-child(5){grid-column:1 / -1}
+.sit-g>li:nth-child(5) .sit{min-height:0;padding-bottom:1rem;display:grid;grid-template-columns:2.75rem 1fr auto;column-gap:1rem;align-items:center}
+.sit-g>li:nth-child(5) .disegno{grid-row:span 2;margin:0}
+.sit-g>li:nth-child(5) .sit-f{position:static;grid-row:1 / span 2;grid-column:3}
+.sit-g>li:nth-child(5) .sit-n{top:.6rem}
+@media (min-width:56rem){
+  .sit-g{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .sit-g>li:nth-child(5){grid-column:auto}
+  .sit-g>li:nth-child(5) .sit{display:flex;min-height:11.5rem;padding-bottom:3.25rem}
+  .sit-g>li:nth-child(5) .disegno{margin-bottom:.5rem}
+  .sit-g>li:nth-child(5) .sit-f{position:absolute}
+  .sit-t{font-size:var(--t3)}
+}
+
+/* la riga che rassicura, sotto i pulsanti */
+.rass{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;margin-top:.8rem;font-size:var(--t1);color:var(--sec)}
+.rass span{display:inline-flex;align-items:center;gap:.35rem}
+.rass .sp{width:1.05rem;height:1.05rem;stroke-width:2.4;color:var(--verde,#2E7D4F)}
+.scuro .rass .sp{color:var(--cotto)}
+
+/* Tav. 02: la prova in 30 secondi */
+.doc-g{display:grid;gap:2.5rem;margin-top:2rem}
+@media (min-width:56rem){ .doc-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4rem;align-items:start} }
+.prova ol{display:grid;gap:.75rem}
+.pv{display:grid;grid-template-columns:2.75rem 1fr;gap:.25rem .9rem;align-items:center;padding:1rem;border:1px solid var(--riga);background:var(--blu)}
+.pv-d{width:2.75rem;height:2.75rem;color:var(--cotto);grid-row:span 1}
+.pv-q{font-size:var(--t2);line-height:1.4;color:var(--crema)}
+.pv-r{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.6rem}
+.pv-r button{min-height:44px;border:1px solid var(--grigio);border-radius:2px;font-weight:600;text-align:center;color:var(--crema);transition:background .2s,color .2s,border-color .2s}
+.pv-r button[aria-pressed="true"]{background:var(--crema);color:var(--notte);border-color:var(--crema)}
+@media (hover:hover){ .pv-r button:hover{border-color:var(--crema)} }
+.pv.fatta{border-color:var(--grigio)}
+.ris{margin-top:1rem;padding:1.1rem 1.2rem;border:1px solid var(--grigio);transition:background .35s,border-color .35s,color .35s}
+.ris-t{font:500 var(--t4)/1.2 var(--titoli)}
+.ris-d{margin-top:.35rem;color:var(--grigio);font-size:var(--t1)}
+.ris.si{background:var(--crema);color:var(--notte);border-color:var(--crema)}
+.ris.si .ris-d{color:var(--ardesia)}
+.ris.forse{background:var(--blu);border-color:var(--cotto)}
+.ris.ok{border-color:var(--crema)}
+/* il vantaggio: prima e dopo, con noi più in evidenza */
+.vs{display:grid;gap:.9rem;margin-top:1.25rem}
+.vs ul{display:grid;gap:.55rem;margin-top:.6rem}
+.vs li{display:flex;gap:.6rem;align-items:flex-start;font-size:var(--t2);line-height:1.45}
+.vs .sp{flex:none;width:1.25rem;height:1.25rem;margin-top:.12rem;stroke-width:2.4}
+.vs-t{font:600 var(--t1)/1.3 var(--testo);letter-spacing:.12em;text-transform:uppercase}
+.vs-a{padding:1rem 1.1rem;border:1px dashed var(--riga);color:var(--grigio)}
+.vs-a .sp{color:var(--grigio)}
+.vs-b{position:relative;padding:1.3rem 1.2rem 1.2rem;background:var(--crema);color:var(--notte);box-shadow:8px 8px 0 var(--mattone)}
+.vs-b .vs-t{color:var(--mattone)}
+.vs-b .sp{color:var(--mattone)}
+.vs-e{position:absolute;top:-.8rem;left:1rem;background:var(--mattone);color:#fff;font:600 .75rem/1 var(--testo);letter-spacing:.12em;text-transform:uppercase;padding:.4rem .6rem}
+.fonte-n{margin-top:1rem;font-size:var(--t1);color:var(--grigio)}
+.fonte-n a{color:var(--crema)}
+.moto .vs-a.visto{opacity:.85}
+.moto .vs-b{transform:translateY(1.5rem) scale(.97)}
+.moto .vs-b.visto{transform:none}
+
+/* La rete: una casa, tante mani */
+.rete-g{display:grid;gap:2rem}
+@media (min-width:56rem){ .rete-g{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:4rem;align-items:center} }
+.mani-d{position:relative}
+.mani-svg{width:100%;height:auto;color:var(--crema)}
+.mani-svg .ac{color:var(--cotto)}
+.mani-svg .ac{stroke:var(--cotto)}
+.mp{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--mattone);color:#fff;font:600 var(--t1)/1 var(--testo);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px var(--notte);transition:transform .25s var(--ease),box-shadow .25s}
+.mp.g{background:var(--crema);color:var(--notte)}
+.mp[aria-pressed="true"]{transform:scale(1.15);box-shadow:0 0 0 3px var(--notte),0 0 0 6px var(--giallo)}
+.mp::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--cotto);opacity:0}
+.moto .mp:not([aria-pressed="true"])::after{animation:onda 2.6s var(--ease) 3;animation-delay:calc(var(--k,0) * .35s)}
+@keyframes onda{0%{transform:scale(.8);opacity:.8}70%,100%{transform:scale(1.5);opacity:0}}
+.moto .mani .mp{transform:scale(0);transition:transform .5s var(--ease)}
+.moto .mani.visto .mp{transform:none}
+.moto .mani.visto .mp[aria-pressed="true"]{transform:scale(1.15)}
+.mani-s{margin-top:1.25rem;padding:1.1rem 1.2rem;background:var(--crema);color:var(--notte);min-height:9.5rem}
+.ms-n{font:500 var(--t4)/1.2 var(--titoli)}
+.ms-d{margin-top:.3rem;color:var(--ardesia)}
+.ms-q{margin-top:.6rem}
+.ms-q b{display:block;font:600 var(--t1)/1.3 var(--testo);letter-spacing:.12em;text-transform:uppercase;color:var(--mattone)}
+.mani-s.cambia>*{animation:entra-s .45s var(--ease)}
+@keyframes entra-s{from{opacity:0;transform:translateY(.5rem)}}
+.mani-l{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.mani-l button{min-height:44px;padding:.5rem .85rem;border:1px solid var(--riga);border-radius:22px;font-size:var(--t1);color:var(--crema)}
+.mani-l button b{color:var(--cotto);margin-right:.2rem}
+.mani-l button[aria-pressed="true"]{background:var(--crema);color:var(--notte);border-color:var(--crema)}
+@media (prefers-reduced-motion:reduce){ .mani-s.cambia>*{animation:none} }
+
+/* la prova, una domanda alla volta (la mette home.js; senza script si vedono tutte insieme) */
+.pv-pr{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.75rem;font-size:var(--t1);color:var(--grigio)}
+.pv-pr b{color:var(--crema)}
+.pv-pr .barra-p{flex:1;height:2px;background:var(--riga);position:relative;overflow:hidden}
+.pv-pr .barra-p i{position:absolute;inset:0;background:var(--cotto);transform-origin:left;transform:scaleX(var(--p,0));transition:transform .4s var(--ease)}
+.pv-pr button{min-height:44px;padding:0 .25rem;font-weight:600;color:var(--crema);text-decoration:underline;text-underline-offset:.2em}
+.pv-pr button[hidden]{display:none}
+.a-passi .pv{display:none}
+.a-passi .pv.qui{display:grid;animation:pv-entra .45s var(--ease)}
+.a-passi.fine .pv{display:none}
+@keyframes pv-entra{from{opacity:0;transform:translateX(2rem)}}
+@media (prefers-reduced-motion:reduce){ .a-passi .pv.qui{animation:none} }
+.pv-q:focus{outline:none}
