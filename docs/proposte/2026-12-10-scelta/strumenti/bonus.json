@@ -1,0 +1,144 @@
+{
+  "_leggimi": "Dati dei bonus per la Tav. 04 della pagina Progettazione. Ogni percentuale e ogni limite deve avere la sua fonte ufficiale. Un periodo con «fino» passato sparisce da solo dalla pagina. Un bonus senza periodi validi sparisce. Dopo una modifica: python3 genera.py. Regole complete in docs/BONUS-AGENTE.md.",
+  "controllato": "2026-12-12",
+  "bonus": [
+    {
+      "id": "casa",
+      "lavoro": "Ristrutturo",
+      "nome": "Bonus casa (ristrutturazioni)",
+      "nota": "La percentuale più alta vale se la casa è tua (o hai un diritto reale, come l'usufrutto) e ci abiti.",
+      "rate": 10,
+      "periodi": [
+        {
+          "etichetta": "Pago nel 2026",
+          "dal": "2026-01-01",
+          "fino": "2026-12-31",
+          "principale": 50,
+          "altre": 36,
+          "limite": 96000
+        },
+        {
+          "etichetta": "Pago nel 2027",
+          "dal": "2027-01-01",
+          "fino": "2027-12-31",
+          "principale": 36,
+          "altre": 30,
+          "limite": 96000
+        },
+        {
+          "etichetta": "Dal 2028 al 2033",
+          "dal": "2028-01-01",
+          "fino": "2033-12-31",
+          "principale": 30,
+          "altre": 30,
+          "limite": 48000
+        }
+      ],
+      "fonti": [
+        {
+          "nome": "Agenzia delle Entrate",
+          "url": "https://www.agenziaentrate.gov.it/portale/la-misura-della-detrazione-limiti-detraibilita"
+        }
+      ]
+    },
+    {
+      "id": "eco",
+      "lavoro": "Infissi o isolamento",
+      "nome": "Ecobonus (risparmio energetico)",
+      "nota": "Il limite di spesa cambia secondo il lavoro: qui non lo applichiamo, lo verifichiamo noi sul tuo caso. Dal 2025 non vale per le caldaie solo a gas o gasolio.",
+      "rate": 10,
+      "periodi": [
+        {
+          "etichetta": "Pago nel 2026",
+          "dal": "2026-01-01",
+          "fino": "2026-12-31",
+          "principale": 50,
+          "altre": 36,
+          "limite": null
+        },
+        {
+          "etichetta": "Pago nel 2027",
+          "dal": "2027-01-01",
+          "fino": "2027-12-31",
+          "principale": 36,
+          "altre": 30,
+          "limite": null
+        }
+      ],
+      "fonti": [
+        {
+          "nome": "Agenzia delle Entrate",
+          "url": "https://www.agenziaentrate.gov.it/portale/aree-tematiche/casa/agevolazioni/agevolazioni-risparmio-energetico"
+        }
+      ]
+    },
+    {
+      "id": "sisma",
+      "lavoro": "Lavori antisismici",
+      "nome": "Sismabonus",
+      "nota": "Il limite di spesa dipende dal lavoro: qui non lo applichiamo, lo verifichiamo noi sul tuo caso.",
+      "rate": 10,
+      "periodi": [
+        {
+          "etichetta": "Pago nel 2026",
+          "dal": "2026-01-01",
+          "fino": "2026-12-31",
+          "principale": 50,
+          "altre": 36,
+          "limite": null
+        },
+        {
+          "etichetta": "Pago nel 2027",
+          "dal": "2027-01-01",
+          "fino": "2027-12-31",
+          "principale": 36,
+          "altre": 30,
+          "limite": null
+        }
+      ],
+      "fonti": [
+        {
+          "nome": "Camera dei deputati",
+          "url": "https://temi.camera.it/leg19/temi/19_tl18_tassazione_immobili.html"
+        },
+        {
+          "nome": "Agenzia delle Entrate (10 rate dal 2024)",
+          "url": "https://www.agenziaentrate.gov.it/portale/aree-tematiche/casa/agevolazioni/sisma-bonus"
+        }
+      ]
+    },
+    {
+      "id": "mobili",
+      "lavoro": "Mobili ed elettrodomestici",
+      "nome": "Bonus mobili",
+      "nota": "Solo per arredare una casa che stai ristrutturando. Si paga con bonifico o carta, non in contanti.",
+      "rate": 10,
+      "periodi": [
+        {
+          "etichetta": "Pago nel 2026",
+          "dal": "2026-01-01",
+          "fino": "2026-12-31",
+          "principale": 50,
+          "altre": 50,
+          "limite": 5000
+        }
+      ],
+      "fonti": [
+        {
+          "nome": "Agenzia delle Entrate",
+          "url": "https://www.agenziaentrate.gov.it/portale/aree-tematiche/casa/agevolazioni/bonus-mobili-ed-elettrodomestici"
+        }
+      ]
+    }
+  ],
+  "avvisi": [
+    {
+      "testo": "Il bonus si toglie dalle tasse che paghi, in 10 rate uguali. Se in un anno paghi meno tasse della rata, la differenza si perde.",
+      "url": "https://www.agenziaentrate.gov.it/portale/la-misura-della-detrazione"
+    },
+    {
+      "testo": "Con un reddito sopra i 75.000 € ci sono limiti in più: chiedi al commercialista.",
+      "url": "https://www.agenziaentrate.gov.it/portale/la-misura-della-detrazione-limiti-detraibilita"
+    }
+  ]
+}

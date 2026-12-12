@@ -174,22 +174,57 @@
   });
 
   /* Progettazione, Tav. 04: la detrazione per ristrutturare (Agenzia delle Entrate) */
+  /* Tav. 04 · i bonus: i dati arrivano da bonus.json (dentro la pagina). I periodi scaduti spariscono da soli. */
   document.querySelectorAll('[data-bonus]').forEach(function(w){
-    var st = {casa: 'p', anno: '2026'}, inp = w.querySelector('input');
-    var PC = {'2026': {p: 50, a: 36}, '2027': {p: 36, a: 30}};
+    var el = document.getElementById('bonus-dati'); if(!el) return;
+    var D = JSON.parse(el.textContent), oggi = new Date().toISOString().slice(0, 10);
+    var B = D.bonus.map(function(b){ return Object.assign({}, b, {periodi: b.periodi.filter(function(p){ return p.fino >= oggi; })}); })
+                   .filter(function(b){ return b.periodi.length; });
+    var st = {bn: B.length ? B[0].id : null, casa: 'principale', per: 0};
+    var inp = w.querySelector('#spesa'), rg = w.querySelector('.bn-rg'), anni = w.querySelector('[data-bn-anni]'), casa = w.querySelector('[data-bn-casa]');
+    var barre = w.querySelectorAll('.bn-b i'), q = function(s){ return w.querySelector(s); };
+    w.querySelectorAll('[data-bn]').forEach(function(x){ if(!B.some(function(b){ return b.id === x.dataset.bn; })) x.remove(); });
+    if(!B.length){ w.hidden = true; return; }
+    function bonus(){ return B.filter(function(b){ return b.id === st.bn; })[0] || B[0]; }
+    function quanto(b, p, sp){ var base = p.limite ? Math.min(sp, p.limite) : sp; return base * p[st.casa] / 100; }
+    function disegnaAnni(){
+      var b = bonus(); anni.innerHTML = '';
+      if(st.per >= b.periodi.length) st.per = 0;
+      b.periodi.forEach(function(p, i){
+        var x = document.createElement('button'); x.type = 'button'; x.textContent = p.etichetta;
+        x.setAttribute('aria-pressed', i === st.per ? 'true' : 'false'); x.dataset.per = i; anni.append(x);
+      });
+      anni.style.gridTemplateColumns = 'repeat(' + Math.min(b.periodi.length, 3) + ',1fr)';
+      anni.hidden = b.periodi.length < 2;
+      casa.hidden = b.periodi.every(function(p){ return p.principale === p.altre; });
+    }
     function calc(){
-      var sp = Math.max(0, +inp.value || 0), base = Math.min(sp, 96000), pc = PC[st.anno][st.casa], d = base * pc / 100;
-      w.querySelector('[data-bp]').textContent = pc; w.querySelector('[data-bt]').textContent = num(d) + ' €';
-      w.querySelector('[data-ba]').textContent = num(d / 10) + ' €';
-      w.querySelector('[data-bx]').textContent = sp > 96000 ? ' Oltre 96.000 € di spesa non si detrae.' : (st.anno === '2026' && st.casa === 'p' ? ' Nel 2027, sulla casa dove abiti, scende al 36%.' : '');
+      var b = bonus(), p = b.periodi[st.per], sp = Math.max(0, +inp.value || 0), d = quanto(b, p, sp), r = b.rate || 10;
+      q('[data-bn-nome]').textContent = b.nome + ': ' + p[st.casa] + '% della spesa, circa';
+      q('[data-bt]').textContent = num(d) + ' €';
+      q('[data-bn-rate]').textContent = r; q('[data-ba]').textContent = num(d / r) + ' €';
+      barre.forEach(function(x, i){ x.hidden = i >= r; });
+      var dopo = b.periodi[st.per + 1], poi = q('[data-bn-poi]');
+      if(dopo){ var d2 = quanto(b, dopo, sp); poi.textContent = d2 < d ? (dopo.etichetta + ': ' + num(d2) + ' €, cioè ' + num(d - d2) + ' € in meno.') : (dopo.etichetta + ': ' + num(d2) + ' €.'); }
+      else poi.textContent = '';
+      var x = []; if(p.limite && sp > p.limite) x.push('Oltre ' + num(p.limite) + ' € di spesa non si detrae.'); if(b.nota) x.push(b.nota);
+      q('[data-bx]').textContent = x.join(' ');
+      var f = q('[data-bn-f]'); f.textContent = 'Fonte: ';
+      b.fonti.forEach(function(s, i){ if(i) f.append(' · '); var a = document.createElement('a'); a.href = s.url; a.textContent = s.nome; f.append(a); });
+      var rr = q('.bn-r'); rr.classList.remove('cambia'); void rr.offsetWidth; rr.classList.add('cambia');
     }
     w.addEventListener('click', function(e){
-      var b = e.target.closest('.seg-b button'); if(!b) return;
-      var k = b.dataset.casa ? 'casa' : 'anno'; st[k] = b.dataset[k];
-      b.parentNode.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      var x = e.target.closest('button'); if(!x || !w.contains(x)) return;
+      if(x.dataset.bn){ st.bn = x.dataset.bn; st.per = 0; disegnaAnni(); }
+      else if(x.dataset.casa) st.casa = x.dataset.casa;
+      else if(x.dataset.per) st.per = +x.dataset.per;
+      else return;
+      x.parentNode.querySelectorAll('button').forEach(function(y){ y.setAttribute('aria-pressed', y === x ? 'true' : 'false'); });
       calc();
     });
-    inp.addEventListener('input', calc); calc();
+    inp.addEventListener('input', function(){ rg.value = inp.value; calc(); });
+    rg.addEventListener('input', function(){ inp.value = rg.value; calc(); });
+    disegnaAnni(); calc();
   });
 
   if(!moto) return;

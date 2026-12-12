@@ -392,6 +392,24 @@ details[open] .dq-s::after{transform:rotate(0)}
 .seg-b button+button{border-left:0}
 .seg-b button[aria-pressed="true"]{background:var(--notte);color:var(--crema)}
 .bn-r{margin-top:1rem}
+.bn-k{font-weight:600}
+.bn-l{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-bottom:.6rem}
+.bn-l button{min-height:52px;padding:.55rem .7rem;text-align:left;border:1px solid var(--notte);font-weight:600;line-height:1.2;transition:background .2s,color .2s}
+.bn-l button[aria-pressed="true"]{background:var(--notte);color:var(--crema);box-shadow:inset 4px 0 0 var(--mattone)}
+.bn-rg{width:100%;min-height:44px;accent-color:var(--mattone)}
+.bn-anni{grid-template-columns:repeat(3,1fr)}
+.bn-anni button{font-size:var(--t1)}
+.bn-b{display:flex;gap:4px;align-items:end;height:2.2rem;margin-top:.8rem}
+.bn-b i{flex:1;height:100%;background:var(--mattone);opacity:.85}
+.bn-b i:nth-child(odd){opacity:.65}
+.bn-poi{margin-top:.8rem;font-weight:600}
+.bn-x,.bn-f{margin-top:.5rem;font-size:var(--t1);color:var(--ardesia)}
+.bn-f a{color:var(--notte)}
+.bn-av{margin:1rem 0 0;padding-left:1.1rem;font-size:var(--t1);color:var(--ardesia);max-width:34rem}
+.bn-av li{margin-top:.35rem}
+.bn-av a{color:var(--notte)}
+.bn-r.cambia>*{animation:entra-s .45s var(--ease)}
+[data-bonus] [hidden]{display:none!important}
 /* Tav. 05 · sette passi: sempre in colonna, anche sul computer */
 .passi-h.sette{margin-top:0}
 .ps-c{display:block;width:max-content;margin-top:.45rem;padding:.25rem .5rem;font:600 .72rem/1.2 var(--testo);letter-spacing:.1em;text-transform:uppercase;background:#fff;color:var(--notte);border:1px solid var(--filo)}
