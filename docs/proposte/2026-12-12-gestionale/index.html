@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Il gestionale dello studio: cosa tengo, cosa cambio, cosa aggiungo</title>
+<meta name="claude:search" content="Proposta per un programma di gestione di uno studio tecnico con agenzia immobiliare. Elenca le funzioni viste in un gestionale per agenzie e per ognuna dice se si tiene, si adatta, si rimanda o si toglie, con il motivo. Mostra tre schermate di prova da toccare, le parti da aggiungere, l'ordine dei lavori e dove stanno i dati. In fondo cinque domande con i campi per rispondere e un pulsante per copiare le risposte.">
+<style>
+/* Studio Desideri · proposta per il gestionale (12 dicembre 2026). Scritta da zero, niente librerie.
+   Caratteri Playfair Display e Raleway (SIL OFL 1.1), copiati da proposte/2026-12-10-sezioni-home/fonts. */
+@font-face{font-family:'Playfair Display';font-weight:500;font-display:swap;src:url(fonts/playfair-display-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Raleway';font-weight:400;font-display:swap;src:url(fonts/raleway-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Raleway';font-weight:600;font-display:swap;src:url(fonts/raleway-latin-600-normal.woff2) format('woff2')}
+:root{color-scheme:light dark;--notte:#0F1E38;--mattone:#B8432F;--cotto:#E3866C;--giallo:#F2C230;--verde:#2E7D4F;
+  --bg:light-dark(#F3EEE4,#0F1E38);--carta:light-dark(#fff,#172847);--ink:light-dark(#0F1E38,#F3EEE4);--sec:light-dark(#4A5568,#A9B1BF);
+  --ln:light-dark(#D5D9E0,#24385B);--acc:light-dark(#B8432F,#E3866C);--ok:light-dark(#1F6B40,#7BD3A0);--blu:light-dark(#1E4E8C,#9CC2F5);--oro:light-dark(#7A5A00,#F2C230)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Raleway,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;line-height:1.12;margin:0}
+p{margin:0}b,strong{font-weight:600}
+a{color:var(--acc)}
+.w{max-width:1100px;margin:0 auto;padding:0 18px}
+header{background:var(--notte);color:#F3EEE4;padding:40px 0 30px}
+header h1{font-size:clamp(32px,6vw,52px);max-width:16em}
+header .sf{margin-top:14px;max-width:40em;color:#D5D9E0}
+.conta{margin-top:24px;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.conta div{border:1px solid #24385B;padding:12px}
+.conta strong{display:block;font:500 34px/1 'Playfair Display',serif;color:#E3866C}
+.conta span{font-size:14px;color:#D5D9E0}
+nav.ind{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+nav.ind a{color:#F3EEE4;text-decoration:none;border:1px solid #3A4F75;padding:11px 14px;min-height:44px;display:inline-flex;align-items:center;font-weight:600;font-size:15px}
+nav.ind a:hover,nav.ind a:focus-visible{border-color:#E3866C}
+:focus-visible{outline:3px solid var(--giallo);outline-offset:2px}
+main{padding:10px 0 70px}
+section.s{margin-top:52px;scroll-margin-top:12px}
+.n{font:600 13px/1 Raleway,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+section.s>h2{font-size:clamp(28px,4.4vw,38px);margin-top:8px;max-width:20em}
+.intro{margin-top:12px;max-width:44em}
+.intro+.intro{margin-top:10px}
+.sec{color:var(--sec)}
+.card{background:var(--carta);border:1px solid var(--ln);padding:18px}
+.due{display:grid;gap:14px;margin-top:20px}
+@media (min-width:820px){.due{grid-template-columns:1fr 1fr}}
+.card h3{font-size:23px}
+.card p{margin-top:8px}
+.card ul{margin:10px 0 0;padding-left:20px}
+.card li{margin-top:5px}
+/* schema: la casa al centro */
+.schema{margin-top:22px;display:grid;gap:10px;grid-template-columns:1fr}
+@media (min-width:820px){.schema{grid-template-columns:1fr auto 1fr;align-items:center}}
+.schema .fr{font:500 26px/1 'Playfair Display',serif;color:var(--acc);text-align:center}
+.schema .catena{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.schema .catena span{border:1px solid var(--ln);padding:8px 10px;font-weight:600;font-size:15px}
+.schema .catena .c{background:var(--notte);color:#F3EEE4;border-color:var(--notte)}
+.schema .catena i{font-style:normal;color:var(--sec)}
+/* bozza al telefono */
+.prova{margin-top:22px;display:grid;gap:18px}
+@media (min-width:900px){.prova{grid-template-columns:390px 1fr;align-items:start}}
+.tel{max-width:390px;width:100%;border:1px solid var(--ln);background:#F3EEE4;color:#0F1E38;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(15,30,56,.14)}
+.tel .top{background:#0F1E38;color:#F3EEE4;padding:14px 16px 12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.tel .top b{font:500 20px/1 'Playfair Display',serif}
+.tel .top small{font-size:13px;color:#A9B1BF}
+.tel .corpo{padding:14px 14px 16px;min-height:430px}
+.tel h4{margin:14px 0 6px;font:600 13px/1 Raleway,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#4A5568}
+.tel h4:first-child{margin-top:0}
+.riga{background:#fff;border:1px solid #D5D9E0;border-left:4px solid #B8432F;padding:10px 12px;margin-top:6px;font-size:15px;line-height:1.35}
+.riga b{display:block}
+.riga small{color:#4A5568;font-size:13.5px}
+.riga.g{border-left-color:#F2C230}.riga.v{border-left-color:#2E7D4F}.riga.b{border-left-color:#1E4E8C}
+.cat{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cat span{font-size:13.5px;border:1px solid #D5D9E0;background:#fff;padding:5px 8px}
+.linea{margin-top:8px;border-left:2px solid #0F1E38;padding-left:14px;margin-left:6px}
+.linea div{position:relative;padding:7px 0;font-size:15px;line-height:1.3}
+.linea div::before{content:"";position:absolute;left:-20px;top:13px;width:10px;height:10px;border-radius:50%;background:#B8432F}
+.linea b{font:500 19px/1 'Playfair Display',serif;margin-right:6px}
+.linea small{display:block;color:#4A5568;font-size:13.5px}
+.tab{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-top:8px}
+.col{flex:0 0 78%;scroll-snap-align:start;background:#E9E2D4;padding:10px}
+.col>b{font-size:14px;display:flex;justify-content:space-between}
+.col .riga{font-size:14px}
+.ferma{display:inline-block;margin-top:4px;font-size:12.5px;font-weight:600;color:#8A2E1F}
+.barra{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #D5D9E0;background:#fff}
+.barra button{min-height:52px;border:0;background:#fff;color:#0F1E38;font:600 15px/1.2 Raleway,sans-serif;cursor:pointer;border-top:3px solid transparent}
+.barra button[aria-selected=true]{border-top-color:#B8432F;color:#8A2E1F}
+.avv{margin-top:10px;font-size:13.5px;color:#4A5568;background:#FBF1C9;border:1px solid #F2C230;padding:7px 9px}
+.spiega h3{font-size:24px}
+.spiega p{margin-top:8px;max-width:36em}
+.spiega ul{margin:10px 0 0;padding-left:20px;max-width:36em}
+.spiega li{margin-top:6px}
+/* funzione per funzione */
+.filtri{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+.filtri button{min-height:44px;padding:10px 14px;border:1px solid var(--sec);background:transparent;color:var(--ink);font:600 15px/1.2 Raleway,sans-serif;cursor:pointer;border-radius:3px}
+.filtri button[aria-pressed=true]{background:var(--notte);color:#F3EEE4;border-color:var(--notte)}
+.gruppo{margin-top:28px}
+.gruppo>h3{font-size:25px}
+.elenco{margin-top:10px;display:grid;gap:10px}
+@media (min-width:820px){.elenco{grid-template-columns:1fr 1fr}}
+.fz{background:var(--carta);border:1px solid var(--ln);padding:14px 16px}
+.fz .et{display:inline-block;font:600 12.5px/1 Raleway,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:5px 7px;border:1px solid currentColor}
+.fz[data-s=tengo] .et{color:var(--ok)}.fz[data-s=adatto] .et{color:var(--blu)}.fz[data-s=dopo] .et{color:var(--oro)}.fz[data-s=tolgo] .et{color:var(--sec)}
+.fz h4{margin:8px 0 0;font:600 17px/1.3 Raleway,sans-serif}
+.fz p{margin-top:6px;font-size:16px}
+.fz .pq{color:var(--sec);font-size:15px}
+.fz[data-s=tolgo] h4{text-decoration:line-through;text-decoration-thickness:1px}
+.nuove{margin-top:20px;display:grid;gap:12px}
+@media (min-width:820px){.nuove{grid-template-columns:1fr 1fr 1fr}}
+.nuove .card{border-top:4px solid var(--acc)}
+.opz3{margin-top:20px;display:grid;gap:12px}
+@media (min-width:900px){.opz3{grid-template-columns:1.25fr 1fr 1fr}}
+.cons{border:2px solid var(--acc)}
+.cons .tag{display:inline-block;background:var(--mattone);color:#fff;font:600 12.5px/1 Raleway,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 8px;margin-bottom:10px}
+ol.fasi{margin:10px 0 0;padding-left:20px}
+ol.fasi li{margin-top:6px}
+.dc{background:#F2C230;color:#0F1E38;font-weight:600;font-size:14px;padding:2px 6px;white-space:nowrap}
+.fonte{font-size:14px;color:var(--sec);margin-top:8px}
+/* domande */
+.dom{margin-top:16px;background:var(--carta);border:1px solid var(--ln);border-left:4px solid var(--giallo);padding:18px}
+.dom h3{font-size:23px}
+.dom>p{margin-top:8px;max-width:46em}
+.scelte{margin-top:12px;display:grid;gap:8px}
+.scelte label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--ln);cursor:pointer;min-height:44px}
+.scelte input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--mattone)}
+.campo{margin-top:12px;display:grid;gap:4px}
+.campo span{font-weight:600;font-size:15px}
+textarea{font:400 16px/1.45 Raleway,sans-serif;width:100%;padding:10px 12px;border:1px solid var(--sec);border-radius:3px;background:var(--bg);color:var(--ink);min-height:76px;resize:vertical}
+.manda{margin-top:28px;background:var(--notte);color:#F3EEE4;padding:24px}
+.manda h3{font-size:28px}
+.manda p{margin-top:8px;max-width:44em;color:#D5D9E0}
+.manda .az{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+.manda button{font:600 16px/1.2 Raleway,sans-serif;min-height:48px;padding:12px 18px;border-radius:3px;cursor:pointer;border:1px solid currentColor;background:transparent;color:inherit}
+.manda .pieno{background:var(--mattone);border-color:var(--mattone);color:#fff}
+#esito{margin-top:10px;font-weight:600;color:#E3866C;min-height:1.5em}
+#testo{margin-top:12px;display:none;min-height:180px;background:#fff;color:#0F1E38}
+@media (prefers-reduced-motion:no-preference){.tab{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <h1>Il gestionale dello studio: cosa tengo, cosa cambio, cosa aggiungo</h1>
+  <p class="sf">Ho guardato e ascoltato tutto il video, 12 minuti e 48 secondi. Qui trovi le funzioni una per una, come diventano per uno studio solo, tre schermate di prova da toccare e cinque domande. Finché non scegli, non costruisco niente.</p>
+  <div class="conta" id="conta" aria-label="Riepilogo delle funzioni"></div>
+  <nav class="ind" aria-label="Indice">
+    <a href="#visto">Cosa ho visto</a><a href="#centro">La differenza</a><a href="#prova">Come sarebbe</a><a href="#funzioni">Funzione per funzione</a><a href="#nuovo">Cosa aggiungo</a><a href="#ordine">Da dove si parte</a><a href="#dati">Dove stanno i dati</a><a href="#domande">Cosa mi serve da te</a>
+  </nav>
+</div></header>
+
+<main class="w">
+
+<section class="s" id="visto">
+  <p class="n">01 · Cosa ho visto</p>
+  <h2>Un gestionale fatto per vendere case, e per chi ha tante sedi</h2>
+  <p class="intro">Il video presenta un programma per agenzie immobiliari e reti in franchising. Ruota intorno a un'idea: quando arriva una richiesta da un portale, anche di sera, il programma risponde da solo, fa le prime domande e fissa l'appuntamento.</p>
+  <p class="intro">Intorno a questo ci sono: l'elenco dei contatti, il calendario, il tabellone delle trattative, le schede degli immobili con mandato, visite e brochure, gli incroci tra chi cerca e cosa c'è, le stime, e una lunga parte di marketing (social, email, siti, recensioni).</p>
+  <p class="intro sec">Nel video si dice «fino al 40% di incarichi in più». È una frase loro e non porta una fonte: non la uso e non te la prometto.</p>
+</section>
+
+<section class="s" id="centro">
+  <p class="n">02 · La differenza</p>
+  <h2>Lì al centro c'è la richiesta. Da voi al centro c'è la casa.</h2>
+  <p class="intro">Un'agenzia segue una persona finché compra o vende, poi la pratica si chiude. Uno studio di geometri segue la stessa casa per decenni: un accatastamento, anni dopo una sanatoria, poi una ristrutturazione, poi magari la vendita.</p>
+  <p class="intro">Per questo non basta copiare. Tengo il modo di lavorare del video (schede, storia, tabellone, scadenze), ma metto al centro l'immobile con tutte le sue pratiche. Così, quando una casa torna in studio o va in vendita, apri la scheda e vedi tutto quello che è stato fatto dal 1985 a oggi.</p>
+  <div class="card" style="margin-top:20px">
+    <h3>Come si legano le cose</h3>
+    <div class="schema" style="margin-top:0;display:block">
+      <div class="catena"><span>Persona</span><i>possiede o incarica</i><span class="c">Immobile</span><i>ha negli anni</i><span>Pratiche</span><i>con dentro</i><span>Documenti, scadenze, incassi</span></div>
+    </div>
+    <p class="sec">Una persona può avere più immobili. Un immobile può cambiare proprietario e tenere la sua storia. Una pratica sta sempre attaccata a un immobile e a chi l'ha chiesta.</p>
+  </div>
+</section>
+
+<section class="s" id="prova">
+  <p class="n">03 · Come sarebbe</p>
+  <h2>Tre schermate di prova, da toccare</h2>
+  <p class="intro">Sono bozze per capirsi, con l'aspetto di Studio Desideri e non quello del video. I nomi, gli indirizzi e i numeri sono inventati per riempire la schermata.</p>
+  <div class="prova">
+    <div class="tel" id="tel">
+      <div class="top"><b id="tt">Oggi</b><small>Studio Desideri · bozza</small></div>
+      <div class="corpo" id="corpo"></div>
+      <div class="barra" role="tablist" aria-label="Schermate di prova">
+        <button type="button" role="tab" data-v="oggi" aria-selected="true">Oggi</button>
+        <button type="button" role="tab" data-v="casa" aria-selected="false">Immobile</button>
+        <button type="button" role="tab" data-v="tab" aria-selected="false">Pratiche</button>
+      </div>
+    </div>
+    <div class="spiega" id="spiega" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="s" id="funzioni">
+  <p class="n">04 · Funzione per funzione</p>
+  <h2>Tutto quello che c'è nel video, e che fine fa</h2>
+  <p class="intro"><b>Tengo</b>: lo rifaccio com'è. <b>Adatto</b>: stessa idea, cambiata per lo studio. <b>Più avanti</b>: utile, ma non nella prima parte. <b>Tolgo</b>: serve a un franchising o a chi fa marketing tutti i giorni, non a voi oggi.</p>
+  <div class="filtri" id="filtri" role="group" aria-label="Filtra le funzioni"></div>
+  <div id="mappa"></div>
+</section>
+
+<section class="s" id="nuovo">
+  <p class="n">05 · Cosa aggiungo</p>
+  <h2>Sei cose che nel video non ci sono, e a voi servono</h2>
+  <p class="intro">Il video parla solo di vendite. La parte del geometra va costruita apposta.</p>
+  <div class="nuove" id="nuove"></div>
+</section>
+
+<section class="s" id="ordine">
+  <p class="n">06 · Da dove si parte</p>
+  <h2>Non si fa tutto insieme: tre strade</h2>
+  <p class="intro">Ogni parte, appena pronta, la provi con dati finti. I dati veri entrano solo dopo i controlli di sicurezza.</p>
+  <div class="opz3">
+    <div class="card cons">
+      <span class="tag">Consigliata</span>
+      <h3>A · Prima l'archivio</h3>
+      <ol class="fasi">
+        <li><b>Persone, immobili, pratiche, documenti, ricerca</b>, con l'importazione dei dati che avete già e l'accesso con nome e password.</li>
+        <li><b>Agenda, scadenze, cose da fare, incassi</b>, e la schermata «Oggi».</li>
+        <li><b>Agenzia</b>: case in vendita e in affitto, mandati, richieste, incroci, brochure, report al proprietario, collegamento con il sito.</li>
+        <li><b>Messaggi che partono da soli</b>, portali, calendario di Google.</li>
+      </ol>
+      <p><b>Perché:</b> mi hai detto che il bisogno è rimettere in ordine i dati dal 1985, e l'importazione è la parte più lunga: prima parte, prima finisce. L'agenzia intanto aspetta il patentino, quindi la sua parte può arrivare terza senza far perdere tempo a nessuno.</p>
+    </div>
+    <div class="card">
+      <h3>B · Prima l'agenzia</h3>
+      <p>Si parte dalla parte più simile al video: immobili, richieste, incroci, brochure. L'archivio dello studio arriva dopo.</p>
+      <p class="sec"><b>Contro:</b> è pronta una parte che oggi non può ancora lavorare a pieno, e l'archivio resta in disordine più a lungo.</p>
+    </div>
+    <div class="card">
+      <h3>C · Tutto insieme</h3>
+      <p>Si costruisce tutto e si consegna alla fine.</p>
+      <p class="sec"><b>Contro:</b> per molto tempo non hai niente da usare, e gli errori di impostazione si scoprono tardi, quando costa di più correggerli.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="dati">
+  <p class="n">07 · Dove stanno i dati</p>
+  <h2>Qui dentro ci sono i dati dei clienti: si fa con più cura del sito</h2>
+  <div class="due">
+    <div class="card cons">
+      <span class="tag">Consigliata</span>
+      <h3>In rete, con accesso personale</h3>
+      <p>Il gestionale si apre dal browser, dal computer e dal telefono, con nome e password per ogni persona. I dati stanno in un archivio gestito, con copie fatte ogni giorno.</p>
+      <ul>
+        <li>Costo dell'archivio: da 25 dollari al mese nel piano con le copie giornaliere, tenute 7 giorni. C'è anche un piano a 0 dollari, ma si ferma dopo una settimana senza uso e non lo userei per dati veri.</li>
+        <li>Sede dei dati nell'Unione Europea: <span class="dc">da verificare</span> quando si crea l'archivio; te la scrivo.</li>
+        <li>Costo dell'ospitalità del programma: <span class="dc">da verificare</span> prima di partire.</li>
+      </ul>
+      <p class="fonte">Fonte dei prezzi: <a href="https://supabase.com/pricing">supabase.com/pricing</a>, letta il 12 dicembre 2026.</p>
+    </div>
+    <div class="card">
+      <h3>Solo in ufficio</h3>
+      <p>Il programma gira su un computer dello studio e i dati non escono da lì.</p>
+      <p class="sec"><b>Contro:</b> da fuori ufficio e dal telefono non si usa; le copie di sicurezza e gli aggiornamenti restano a carico vostro; se quel computer si rompe o viene rubato, senza copie si perde tutto.</p>
+    </div>
+  </div>
+  <div class="due">
+    <div class="card">
+      <h3>Le regole che mi do</h3>
+      <ul>
+        <li>Il gestionale sta in un posto separato dal sito e chiuso: il codice del sito oggi è visibile a tutti, quello del gestionale no.</li>
+        <li>Nessun dato di clienti passa da me in chat né da servizi esterni. Le prove si fanno con dati finti.</li>
+        <li>Ognuno vede solo quello che gli spetta, e resta scritto chi ha aperto o cambiato cosa.</li>
+        <li>Prima di mettere i dati veri: controlli completi di sicurezza, fatti apposta.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Le cose che non decido io</h3>
+      <ul>
+        <li>Informativa ai clienti, registro dei trattamenti, per quanto tempo tenere i dati: si chiede a chi vi segue per la privacy.</li>
+        <li>Se studio e agenzia sono due ditte diverse, l'agenzia non può sfogliare liberamente l'archivio dello studio: va deciso con lo stesso consulente cosa può vedere.</li>
+      </ul>
+      <p class="sec">Esistono anche gestionali già pronti per studi tecnici. Non li ho confrontati: se vuoi, lo faccio prima di partire, così scegli sapendo cosa c'è in commercio.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="domande">
+  <p class="n">08 · Cosa mi serve da te</p>
+  <h2>Cinque domande</h2>
+  <p class="intro">Rispondi qui, poi premi «Copia le risposte» e incollale in chat. Non scrivere nomi di clienti: mi serve solo capire la forma.</p>
+  <div id="dom"></div>
+  <div class="manda">
+    <h3>Mandami le risposte</h3>
+    <p>Bastano anche solo le prime tre. Le risposte restano salvate su questo telefono o computer se chiudi la pagina.</p>
+    <div class="az"><button type="button" class="pieno" id="copia">Copia le risposte</button><button type="button" id="mostra">Mostra il testo</button></div>
+    <p id="esito" role="status"></p>
+    <textarea id="testo" readonly aria-label="Le tue risposte, da copiare"></textarea>
+  </div>
+</section>
+
+</main>
+
+<script>
+{
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+/* ---------- funzione per funzione ---------- */
+const ST={tengo:'Tengo',adatto:'Adatto',dopo:'Più avanti',tolgo:'Tolgo'};
+const F=[
+ {t:'Persone e lavoro di tutti i giorni',v:[
+  ['adatto','Cruscotto con i numeri','Diventa «Oggi»: cosa scade questa settimana, quali pratiche sono ferme, gli appuntamenti, le cose da fare.','Il video conta le richieste arrivate dai portali. A uno studio serve sapere cosa scade e cosa è fermo.'],
+  ['tengo','Elenco dei contatti con campi su misura','Persone e ditte: privati, imprese, notai, tecnici, enti. La stessa persona può essere chi incarica, chi possiede e chi compra.',''],
+  ['tengo','Elenchi che si aggiornano da soli','Per esempio «chi ha una pratica aperta» o «proprietari con il mandato che scade».',''],
+  ['tengo','Scheda della persona: dati, storia, note, documenti','In più: l\'elenco dei suoi immobili e delle sue pratiche.',''],
+  ['tengo','Cose da fare, con scadenza e incaricato','Uguale. Ogni cosa da fare sta attaccata a una pratica, a una persona o a un immobile.',''],
+  ['tengo','Importazione dei contatti','Qui pesa di più che nel video: importazione da file e inserimento veloce per quello che è su carta.','Nel video l\'importazione la fa il venditore. Qui la costruisco come parte del programma, perché l\'archivio è il motivo per cui lo fai.'],
+  ['adatto','Tabellone a colonne delle trattative','Tabellone delle pratiche: ogni colonna è un passo, dalla richiesta alla chiusura. Resta l\'avviso «ferma da 12 giorni». Un secondo tabellone per l\'agenzia.','I passi di una pratica edilizia non sono quelli di una vendita: li scrive il geometra.'],
+  ['tengo','Calendario per giorno, settimana, mese','Con i tipi che servono a voi: sopralluogo, appuntamento in studio, rogito, scadenza. Ogni appuntamento resta legato alla persona e alla pratica.',''],
+  ['dopo','Collegamento con il calendario di Google','Nella quarta parte.','Prima deve funzionare bene il calendario interno.'],
+  ['dopo','Tutti i messaggi in una lista (WhatsApp, email, SMS, social)','Subito: scrivi nella storia del cliente telefonate e incontri, e un pulsante apre WhatsApp sul tuo telefono già con il numero giusto. Il collegamento vero arriva dopo.','Per ricevere WhatsApp dentro un programma si passa dal servizio di WhatsApp per le aziende, che ha costi e regole sue: li verifico prima di proportelo.'],
+  ['tolgo','Chat interna del gruppo','Bastano le note sulla pratica, che restano dove servono.','Serve a chi ha tante persone in sedi diverse.'],
+  ['dopo','Risposta automatica alle richieste, con le prime domande e l\'appuntamento fissato da solo','Nella quarta parte, e solo per l\'agenzia.','È il cuore del video, ma rende quando arrivano molte richieste dai portali, e oggi l\'agenzia non è ancora partita. Prima di scrivere in automatico a persone vere servono informativa e consenso in ordine.'],
+  ['dopo','Promemoria automatico dell\'appuntamento','Nella quarta parte. Subito: l\'avviso arriva a voi, non al cliente.',''],
+  ['adatto','Pagamenti','Per ogni pratica: preventivo, acconti, saldo, cosa resta da incassare.','Le fatture restano nel programma del commercialista: qui si vede solo chi deve ancora cosa.']
+ ]},
+ {t:'Immobili e agenzia',v:[
+  ['adatto','Scheda dell\'immobile con foto, planimetria e dati','Ogni immobile su cui lo studio ha lavorato, non solo quelli in vendita. In più: foglio, particella e subalterno, tutte le pratiche negli anni, i documenti.','Nel video l\'immobile esiste solo finché è in vendita.'],
+  ['tengo','Visita virtuale','Un campo per il collegamento, se c\'è.',''],
+  ['tengo','Mandato con avviso di scadenza e rinnovo','Uguale, nella parte dell\'agenzia.',''],
+  ['tengo','Storico dei cambi di prezzo','Uguale.',''],
+  ['tengo','Incroci tra chi cerca e gli immobili','Nei due sensi, come nel video, ma più semplice: zona, tipo, spesa, locali, metri.',''],
+  ['tengo','Richieste, visite e proposte dentro la scheda','Uguale.',''],
+  ['dopo','Foglio visita firmato a distanza con un codice','Subito: il foglio visita già compilato, da stampare e firmare. La firma a distanza dopo.','Quanto vale una firma fatta con un codice dipende da come è fatto il servizio di firma. Quale usare lo si decide con chi vi segue legalmente.'],
+  ['tengo','Brochure con il logo','Uguale: dalla scheda esce il PDF.',''],
+  ['tengo','Cartello per la vetrina con codice QR','Uguale. Il codice porta alla pagina dell\'immobile sul sito.',''],
+  ['adatto','Report al proprietario','Per l\'agenzia come nel video: visite e richieste, con i cognomi nascosti. Per lo studio la stessa idea: «a che punto è la tua pratica», da mandare al cliente. All\'inizio lo mandi tu con un tocco; l\'invio da solo arriva dopo.',''],
+  ['adatto','Censimento su mappa','La mappa dei lavori dello studio: dove avete fatto pratiche, anno per anno.','Il porta a porta per cercare case da vendere non è il lavoro dello studio. La mappa dei vostri lavori invece vi serve.'],
+  ['adatto','Stima con valore, canone e coefficienti','La stima la fa e la firma il geometra. Il programma prepara il foglio, tiene l\'archivio delle stime e le lega all\'immobile.','Un valore calcolato da solo, senza dire da dove vengono i numeri, non lo metto. Se si aggiunge, sarà con una fonte ufficiale dichiarata.'],
+  ['adatto','Pagina dei numeri','Pochi numeri e veri: pratiche per anno e per tipo, quanto restano aperte, incassi da ricevere.',''],
+  ['dopo','Pubblicazione sui portali','Nella quarta parte.','Serve quando l\'agenzia è attiva e ha i contratti con i portali.'],
+  ['adatto','Collegamento con il sito','Le case inserite nel gestionale compaiono nella pagina Immobiliare del sito. Le richieste mandate dal sito entrano nel gestionale come nuove richieste.','Nel video il venditore offre di rifare il sito. Il sito c\'è già: lo collego.'],
+  ['tengo','Dati e logo sui documenti','I dati dello studio e quelli dell\'agenzia, tenuti separati: ogni documento esce con l\'intestazione giusta.',''],
+  ['tolgo','Rete con altre agenzie','Niente condivisione con altri.','Me lo hai detto tu: è uno studio solo.'],
+  ['tolgo','Più sedi nello stesso programma','Una sede sola.','']
+ ]},
+ {t:'Il resto del video',v:[
+  ['dopo','Chat a cui chiedere i report','Subito una ricerca unica: nome, via, foglio e particella, numero di pratica, anno. La chat eventualmente dopo.',''],
+  ['tolgo','Assistenti che scrivono e pubblicano da soli, studio creativo, sala per le videochiamate','Niente.','Non c\'entrano con il lavoro dello studio.'],
+  ['tolgo','Social, campagne email, programma di affiliazione','Niente, per ora.','È un altro mestiere. Se un giorno serve, si valuta a parte.'],
+  ['tolgo','Costruttore di siti, moduli, sondaggi, quiz','Niente.','Il sito c\'è già.'],
+  ['adatto','Richiesta di recensione dopo il rogito','A pratica chiusa, un pulsante prepara il messaggio con il collegamento per la recensione. Lo mandi tu, a tutti i clienti e non solo a quelli contenti.','Scegliere a chi chiederla falserebbe le recensioni.'],
+  ['tolgo','Report sulla pubblicità','Niente.','Serve a chi fa pubblicità a pagamento tutti i mesi.'],
+  ['adatto','App per il telefono','Niente da scaricare: il gestionale si apre dal browser del telefono ed è disegnato prima per lo schermo piccolo.',''],
+  ['tolgo','Collegamenti con decine di servizi','Solo quelli che servono davvero, uno alla volta.',''],
+  ['tengo','Campi su misura ed etichette','Uguale.',''],
+  ['tengo','Registro di chi ha fatto cosa','Uguale. Serve anche per la privacy.','']
+ ]}
+];
+const tutte=F.flatMap(g=>g.v);
+const nuove=[
+ ['Le pratiche','Tipo, numero e anno, chi l\'ha chiesta, immobile, ente, protocollo, date, stato, importi, documenti. È il cuore del programma.'],
+ ['L\'archivio dal 1985','Importazione da file per quello che è già al computer. Per la carta, una riga per pratica: anno, numero, cliente, indirizzo, tipo. E il posto dove si trova il faldone.'],
+ ['Le scadenze','Ogni data che conta, con l\'avviso prima: integrazioni chieste da un ente, fine lavori, mandati.'],
+ ['La ricerca unica','Scrivi un nome, una via, un foglio e una particella, un numero di pratica o un anno, e trovi tutto quello che c\'è.'],
+ ['Chi vede cosa','Ogni persona entra con il suo accesso. Studio, agenzia e collaboratori vedono solo la loro parte.'],
+ ['Gli strumenti per la privacy','Esportare o cancellare i dati di una persona quando lo chiede, e il registro degli accessi.']
+];
+const conta={};Object.keys(ST).forEach(k=>conta[k]=tutte.filter(v=>v[0]===k).length);
+$('conta').innerHTML=Object.keys(ST).map(k=>`<div><strong>${conta[k]}</strong><span>${ST[k].toLowerCase()}</span></div>`).join('')+`<div><strong>${nuove.length}</strong><span>aggiungo</span></div>`;
+$('nuove').innerHTML=nuove.map(n=>`<div class="card"><h3>${n[0]}</h3><p>${n[1]}</p></div>`).join('');
+let filtro='tutte';
+const disegna=()=>{
+  $('filtri').innerHTML=[['tutte','Tutte ('+tutte.length+')']].concat(Object.keys(ST).map(k=>[k,ST[k]+' ('+conta[k]+')'])).map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${filtro===k}">${l}</button>`).join('');
+  $('mappa').innerHTML=F.map(g=>{const vv=g.v.filter(v=>filtro==='tutte'||v[0]===filtro);if(!vv.length)return '';
+    return `<div class="gruppo"><h3>${g.t}</h3><div class="elenco">${vv.map(v=>`<article class="fz" data-s="${v[0]}"><span class="et">${ST[v[0]]}</span><h4>${v[1]}</h4><p>${v[2]}</p>${v[3]?`<p class="pq"><b>Perché:</b> ${v[3]}</p>`:''}</article>`).join('')}</div></div>`}).join('');
+};
+$('filtri').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filtro=b.dataset.k;disegna();const n=$('filtri').querySelector(`[data-k="${filtro}"]`);if(n)n.focus()});
+disegna();
+
+/* ---------- tre schermate di prova ---------- */
+const AVV='<p class="avv">Dati inventati, solo per far vedere la schermata.</p>';
+const VISTE={
+ oggi:{t:'Oggi',h:`<h4>Scadono questa settimana</h4>
+  <div class="riga"><b>Integrazione chiesta dal Comune</b><small>Pratica 2026/014 · tra 3 giorni</small></div>
+  <div class="riga g"><b>Mandato in scadenza</b><small>Via di esempio 12 · tra 6 giorni</small></div>
+  <h4>Ferme da più di 10 giorni</h4>
+  <div class="riga"><b>Pratica 2026/009</b><small>In attesa dell'ente · ferma da 18 giorni</small></div>
+  <h4>In agenda oggi</h4>
+  <div class="riga b"><b>9:30 · Sopralluogo</b><small>Via di esempio 3</small></div>
+  <div class="riga b"><b>16:00 · Appuntamento in studio</b><small>Cliente di esempio</small></div>${AVV}`,
+  s:`<h3>«Oggi»: la prima cosa che vedi</h3><p>Nel video la prima pagina conta le richieste arrivate dai portali. Qui la prima pagina risponde a una domanda: cosa devo fare oggi per non perdere una scadenza?</p><ul><li>Le scadenze della settimana, la più vicina in alto.</li><li>Le pratiche ferme da troppo tempo: l'idea «ferma da 2 giorni» viene dal video.</li><li>Gli appuntamenti del giorno.</li></ul>`},
+ casa:{t:'Immobile',h:`<div class="riga v"><b>Via di esempio 12, Lamporecchio</b><small>Foglio 00 · Particella 000 · Subalterno 0</small></div>
+  <div class="cat"><span>Persone: 2</span><span>Documenti: 7</span><span>In vendita</span></div>
+  <h4>La storia di questa casa</h4>
+  <div class="linea">
+   <div><b>1992</b>Accatastamento<small>Pratica 1992/031 · faldone 14, scaffale B</small></div>
+   <div><b>2004</b>Sanatoria<small>Pratica 2004/008 · chiusa</small></div>
+   <div><b>2019</b>CILA per ristrutturazione<small>Pratica 2019/022 · chiusa</small></div>
+   <div><b>2026</b>Incarico di vendita<small>Agenzia · mandato fino a giugno</small></div>
+  </div>${AVV}`,
+  s:`<h3>L'immobile: il centro di tutto</h3><p>È la schermata che nel video non c'è. Ogni casa ha i suoi dati catastali e, in fila, tutto quello che lo studio ci ha fatto negli anni.</p><ul><li>Per le pratiche vecchie c'è scritto anche dove si trova la carta.</li><li>Se la casa va in vendita, l'agenzia parte da una storia già nota, nei limiti di quello che può vedere.</li><li>Dalla scheda si arriva alle persone e ai documenti con un tocco.</li></ul>`},
+ tab:{t:'Pratiche',h:`<p style="font-size:14px;color:#4A5568">Scorri di lato per vedere i passi.</p>
+  <div class="tab" tabindex="0" aria-label="Tabellone delle pratiche, scorre di lato">
+   <div class="col"><b>Preventivo <span>2</span></b><div class="riga g"><b>Frazionamento</b><small>Cliente di esempio</small></div><div class="riga g"><b>CILA</b><small>Via di esempio 5</small></div></div>
+   <div class="col"><b>In lavorazione <span>2</span></b><div class="riga b"><b>Sanatoria</b><small>Via di esempio 8</small></div><div class="riga b"><b>Variazione catastale</b><small>Via di esempio 20</small></div></div>
+   <div class="col"><b>In attesa dell'ente <span>1</span></b><div class="riga"><b>SCIA</b><small>Via di esempio 3</small><span class="ferma">Ferma da 18 giorni</span></div></div>
+   <div class="col"><b>Chiusa, da incassare <span>1</span></b><div class="riga v"><b>Accatastamento</b><small>Cliente di esempio</small></div></div>
+  </div>${AVV}`,
+  s:`<h3>Le pratiche a colonne</h3><p>È il tabellone del video, ma con i passi di una pratica al posto di quelli di una vendita. Sposti la scheda da una colonna all'altra quando la pratica avanza.</p><ul><li>I nomi dei passi qui sono una bozza: li corregge il geometra.</li><li>L'ultima colonna tiene d'occhio quello che è finito ma non ancora incassato.</li><li>Sul computer le colonne stanno tutte in vista; sul telefono si scorre di lato solo dentro il tabellone.</li></ul>`}
+};
+const mostra=k=>{const v=VISTE[k];$('tt').textContent=v.t;$('corpo').innerHTML=v.h;$('spiega').innerHTML=v.s;
+  document.querySelectorAll('.barra button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===k))};
+document.querySelector('.barra').addEventListener('click',e=>{const b=e.target.closest('button');if(b)mostra(b.dataset.v)});
+mostra('oggi');
+
+/* ---------- domande ---------- */
+const D=[
+ {id:'archivio',h:'1 · L\'archivio dal 1985: dov\'è oggi?',d:'Puoi sceglierne più di una. Se c\'è un file, non mandarmelo: scrivimi solo i titoli delle colonne.',m:1,o:['Carta, nei faldoni','Fogli di calcolo (Excel o simili)','Un vecchio programma','Cartelle sul computer, una per cliente o per pratica'],f:'Quante pratiche sono, più o meno? E i titoli delle colonne, se c\'è un file'},
+ {id:'persone',h:'2 · Chi lo userà, e studio e agenzia sono la stessa ditta?',d:'Mi serve per decidere chi vede cosa.',o:['Una ditta sola','Due ditte diverse','Non lo so, lo chiedo'],f:'Quante persone lo useranno e chi sono (per ruolo, senza nomi)'},
+ {id:'ordine',h:'3 · Da dove si parte?',o:['A · Prima l\'archivio (consigliata)','B · Prima l\'agenzia','C · Tutto insieme'],f:'Se vuoi cambiare qualcosa nell\'ordine'},
+ {id:'dati',h:'4 · Dove stanno i dati?',o:['In rete, con accesso personale (consigliata)','Solo in ufficio','Prima confronta i gestionali già pronti in commercio'],f:'Note'},
+ {id:'pratiche',h:'5 · Quali pratiche fate più spesso?',d:'Bastano i nomi come li chiamate in studio. I passi di ognuna li propongo io e il geometra li corregge.',f:'Per esempio: CILA, SCIA, sanatorie, catasto, successioni, stime…'}
+];
+const KEY='sd-gestionale-v1';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}
+const salva=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+$('dom').innerHTML=D.map(q=>`<article class="dom"><h3>${q.h}</h3>${q.d?`<p>${q.d}</p>`:''}
+ ${q.o?`<div class="scelte" role="${q.m?'group':'radiogroup'}" aria-label="${esc(q.h)}">${q.o.map((o,i)=>`<label><input type="${q.m?'checkbox':'radio'}" name="${q.id}" value="${i}"><span>${o}</span></label>`).join('')}</div>`:''}
+ <label class="campo"><span>${q.f}</span><textarea id="${q.id}-t" rows="2"></textarea></label></article>`).join('');
+for(const q of D){
+  $(q.id+'-t').value=S[q.id+'-t']||'';
+  (S[q.id]||[]).forEach(i=>{const el=document.querySelector(`input[name="${q.id}"][value="${i}"]`);if(el)el.checked=true});
+}
+$('dom').addEventListener('input',e=>{const el=e.target;
+  if(el.tagName==='TEXTAREA')S[el.id]=el.value;
+  else S[el.name]=[...document.querySelectorAll(`input[name="${el.name}"]:checked`)].map(x=>+x.value);
+  salva()});
+const testo=()=>'RISPOSTE · GESTIONALE\n\n'+D.map(q=>{const sc=(S[q.id]||[]).map(i=>q.o[i]).join('; ');const t=(S[q.id+'-t']||'').trim();
+  return q.h+'\n'+(sc?'Scelta: '+sc+'\n':'')+(t?'Note: '+t+'\n':'')+(!sc&&!t?'(nessuna risposta)\n':'')}).join('\n');
+$('mostra').addEventListener('click',()=>{const a=$('testo');a.value=testo();a.style.display='block';a.focus();a.select()});
+$('copia').addEventListener('click',async()=>{const t=testo();
+  try{await navigator.clipboard.writeText(t);$('esito').textContent='Copiate. Ora incollale in chat.'}
+  catch(e){const a=$('testo');a.value=t;a.style.display='block';a.focus();a.select();$('esito').textContent='Non riesco a copiare da solo: seleziona il testo qui sotto e copialo.'}});
+}
+</script>
+</body>
+</html>
