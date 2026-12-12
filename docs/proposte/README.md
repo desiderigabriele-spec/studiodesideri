@@ -294,3 +294,4 @@ Proposta del 9 dicembre 2026. Solo confronto: la pagina iniziale di prova e i fi
 
 - `AUDIT-SITO-ATTUALE.md` e `REDIRECT-301.md`: non servono, non esiste un sito precedente.
 - `STRUTTURA.md`, `IMMAGINI.md`, `LISTA-FOTO-VIDEO.md`: arrivano con la Fase 4, dopo la scelta della direzione.
+| 12 dicembre 2026 | Completare la home: pagina di lavoro con tutto quello che manca al posto dei cartellini gialli (5 scelte con il mio consiglio, poi i dati da chiedere a studio, agenzia, Google, commercialista e Collegio), con i campi per le risposte e «Copia le risposte» | Il cliente: «aiutami a procedere a completare la home». Raccoglie lui il materiale | `proposte/2026-12-12-completare-home/` · artifact https://claude.ai/artifact/8W5gLRyVhP25stXAPNbBG3 | In attesa delle risposte |

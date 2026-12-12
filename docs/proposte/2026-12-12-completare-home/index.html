@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Completare la home</title>
+<meta name="claude:search" content="Elenco da compilare per finire la pagina iniziale di un sito: per ogni dato mancante dice chi lo ha, cosa scrivere e dove andrà, con un campo per la risposta. In alto una barra per ogni sezione della pagina mostra quanto manca. Le risposte si copiano con un pulsante. Simile a una lista di controllo o a un modulo di raccolta materiale.">
+<style>
+/* Studio Desideri · pagina di lavoro per raccogliere i dati della home (12 dicembre 2026). Scritta da zero, niente librerie.
+   Caratteri Playfair Display e Raleway (SIL OFL 1.1), copiati da proposte/2026-12-10-sezioni-home/fonts. */
+@font-face{font-family:'Playfair Display';font-weight:500;font-display:swap;src:url(fonts/playfair-display-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Raleway';font-weight:400;font-display:swap;src:url(fonts/raleway-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Raleway';font-weight:600;font-display:swap;src:url(fonts/raleway-latin-600-normal.woff2) format('woff2')}
+:root{color-scheme:light dark;--notte:#0F1E38;--mattone:#B8432F;--cotto:#E3866C;--giallo:#F2C230;
+  --bg:light-dark(#F3EEE4,#0F1E38);--carta:light-dark(#fff,#172847);--ink:light-dark(#0F1E38,#F3EEE4);--sec:light-dark(#4A5568,#A9B1BF);
+  --ln:light-dark(#D5D9E0,#24385B);--acc:light-dark(#B8432F,#E3866C)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Raleway,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;line-height:1.1;margin:0}
+p{margin:0}
+.w{max-width:1100px;margin:0 auto;padding:0 18px}
+header{background:var(--notte);color:#F3EEE4;padding:40px 0 34px}
+header h1{font-size:clamp(32px,6vw,50px)}
+header .sf{margin-top:12px;max-width:40em;color:#D5D9E0}
+.mappa{margin-top:26px;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.mappa a{display:block;padding:10px 12px 12px;border:1px solid #24385B;color:#F3EEE4;text-decoration:none;min-height:44px}
+.mappa a:hover,.mappa a:focus-visible{border-color:#E3866C}
+.mappa b{font-weight:600;display:block}
+.mappa small{color:#A9B1BF;font-size:13px}
+.bar{height:6px;background:#24385B;margin-top:8px}
+.bar i{display:block;height:100%;background:#E3866C;width:0;transition:width .3s}
+.tot{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.tot strong{font:500 28px/1 'Playfair Display',serif;color:#E3866C}
+button,.bt{font:600 16px/1.2 Raleway,sans-serif;min-height:48px;padding:12px 18px;border-radius:3px;cursor:pointer;border:1px solid currentColor;background:transparent;color:inherit}
+.pieno{background:var(--mattone);border-color:var(--mattone);color:#fff}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--giallo);outline-offset:2px}
+main{padding:34px 0 60px}
+.gruppo{margin-top:40px}
+.gruppo:first-child{margin-top:0}
+.gruppo>h2{font-size:clamp(26px,4vw,34px)}
+.gruppo>.chi{margin-top:6px;color:var(--sec);max-width:44em}
+.voce{margin-top:16px;background:var(--carta);border:1px solid var(--ln);border-left:4px solid var(--giallo);padding:18px}
+.voce.fatta{border-left-color:#2E7D4F}
+.voce h3{font-size:22px}
+.dove{margin-top:4px;font-size:14px;color:var(--sec)}
+.voce .cosa{margin-top:10px;max-width:46em}
+.cons{margin-top:10px;padding:10px 12px;background:light-dark(#F3EEE4,#0F1E38);font-size:15px;max-width:46em}
+.cons b{color:var(--acc)}
+.opz{margin-top:12px;display:grid;gap:8px}
+.opz label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--ln);cursor:pointer;min-height:44px}
+.opz input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--mattone)}
+.campo{margin-top:12px;display:grid;gap:4px}
+.campo span{font-weight:600;font-size:15px}
+textarea,input[type=text]{font:400 16px/1.45 Raleway,sans-serif;width:100%;padding:10px 12px;border:1px solid var(--sec);border-radius:3px;background:var(--bg);color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+.es{font-size:14px;color:var(--sec)}
+.fine{margin-top:14px;display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600;cursor:pointer}
+.fine input{width:22px;height:22px;accent-color:#2E7D4F}
+.manda{margin-top:48px;background:var(--notte);color:#F3EEE4;padding:24px}
+.manda h2{font-size:30px}
+.manda p{margin-top:8px;max-width:44em;color:#D5D9E0}
+.manda .az{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+#esito{margin-top:10px;font-weight:600;color:#E3866C;min-height:1.5em}
+#testo{margin-top:12px;display:none;min-height:180px;background:#fff;color:#0F1E38}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <h1>Completare la home</h1>
+  <p class="sf">Qui c'è tutto quello che manca nella home, al posto dei cartellini gialli. Per ogni cosa: chi te la può dare, cosa scrivere e dove andrà. Scrivi le risposte qui sotto, poi premi «Copia le risposte» e incollale a me in chat. Le foto mandamele direttamente in chat.</p>
+  <div class="mappa" id="mappa"></div>
+  <div class="tot"><span><strong id="n">0</strong> fatte su <span id="t"></span></span><a class="bt" href="#manda" style="color:#F3EEE4;text-decoration:none;display:inline-flex;align-items:center">Vai a «Copia le risposte»</a></div>
+</div></header>
+<main class="w" id="lista"></main>
+<section class="w"><div class="manda" id="manda">
+  <h2>Mandami le risposte</h2>
+  <p>Non serve finire tutto. Mandami quello che hai: metto subito nel sito le parti pronte, e il giallo resta solo dove manca ancora qualcosa. Le risposte restano salvate su questo telefono o computer anche se chiudi la pagina.</p>
+  <div class="az"><button type="button" class="pieno" id="copia">Copia le risposte</button><button type="button" id="mostra">Mostra il testo</button><button type="button" id="svuota">Cancella tutto</button></div>
+  <p id="esito" role="status"></p>
+  <textarea id="testo" readonly aria-label="Le tue risposte, da copiare"></textarea>
+</div></section>
+
+<script>
+{
+const SEZ={carte:'Le carte della casa',case:'Case in vendita e in affitto',lavori:'Lavori dello studio',chi:"Chi c'è",clienti:'Cosa dicono i clienti',rete:'La rete',domande:'Domande',contatti:'Contatti e piè di pagina'};
+const G=[
+ {t:'Le scelte che fai tu',c:'Cinque decisioni. Per ognuna ti dico cosa consiglio e perché; decidi tu.',v:[
+  {id:'numeri',s:['contatti'],h:'Un numero di telefono o due?',d:'Studio e agenzia hanno numeri diversi?',o:['Un solo numero per tutto: risponde una persona e smista','Due numeri: uno per lo studio, uno per l\'agenzia'],k:'<b>Consiglio: un solo numero.</b> Nella home c\'è un solo pulsante principale, «Chiama lo studio»: con due numeri chi chiama deve prima capire quale gli serve.',f:[['Il numero (o i due numeri) e il numero WhatsApp','es. 0573 000000 · WhatsApp 333 0000000']]},
+  {id:'orari',s:['contatti'],h:'Orari, e entro quanto rispondete',d:'Nei contatti c\'è scritto «Ti risponde una persona»: serve dire quando.',k:'<b>Consiglio:</b> scrivete solo un tempo che riuscite a rispettare sempre, anche nelle settimane piene. Meglio «entro il giorno dopo» mantenuto che «subito» non mantenuto.',f:[['Orari dello studio','es. lunedì–venerdì 9–13 e 15–19'],['Entro quanto rispondete a un messaggio','es. in giornata; il sabato il lunedì']]},
+  {id:'quali',s:['clienti'],h:'Quali recensioni mostrare',o:['Le tre più recenti','Le tre che vi piacciono di più','Nessuna finché non ce ne sono almeno alcune'],k:'<b>Consiglio: le tre più recenti.</b> Se mostrate solo le migliori, chi apre Google e legge le altre se ne accorge; le più recenti dicono anche che lo studio lavora adesso.'},
+  {id:'prezzo',s:['domande','carte'],h:'Il prezzo del controllo delle carte',d:'Nelle domande c\'è «Quanto costa il controllo delle carte?».',o:['Un prezzo fisso','«Da … euro», secondo la casa','Solo preventivo, dopo aver visto le carte'],k:'<b>Consiglio: «da … euro».</b> Dà un\'idea a chi legge senza obbligarvi su case difficili. Il prezzo lo decidete voi: io non scrivo nessuna cifra che non mi date.',f:[['La cifra o come si calcola','es. da … euro per un appartamento; di più per una casa con terreno']]},
+  {id:'provv',s:['domande'],h:'La provvigione dell\'agenzia',d:'Nelle domande c\'è «Quanto prende l\'agenzia se vendo?». Oggi la risposta è «te lo diciamo al primo incontro».',o:['Scrivere la percentuale nel sito','Lasciare «te lo diciamo al primo incontro»'],k:'<b>Consiglio: decidetelo con la cugina.</b> Scriverla rende la risposta più chiara; lasciarla al primo incontro va bene se la provvigione cambia molto da casa a casa.',f:[['Percentuale o come si calcola (se la scrivete)','es. … % sul prezzo di vendita, più IVA']]}
+ ]},
+ {t:'Dallo studio tecnico',c:'Il geometra iscritto all\'Albo e il fondatore.',v:[
+  {id:'geom',s:['chi','carte'],h:'Il geometra iscritto all\'Albo',d:'Il suo nome compare nella scheda di controllo e in «Chi c\'è».',f:[['Nome e cognome',''],['Numero d\'iscrizione e Collegio (provincia)','lo trovi sul tesserino']]},
+  {id:'fond',s:['chi'],h:'Il fondatore: cosa seguiva nelle compravendite',d:'Nella pagina «Lo studio» c\'è scritto: «Da allora lo studio segue anche la parte tecnica delle compravendite: carte, Catasto, planimetrie».',k:'Il fondatore resta «il fondatore», senza nome, come avete deciso. Mi serve solo sapere se la frase è giusta.',o:['La frase è giusta così','Va corretta (scrivi sotto come)'],f:[['Correzione','']]},
+  {id:'lavori',s:['lavori'],h:'Tre lavori veri dello studio',d:'Per ognuno: cosa è stato fatto, in che comune, in che anno. Le foto mandamele in chat.',k:'Foto: quelle originali del telefono, non quelle passate da WhatsApp (escono più piccole). Niente persone, niente targhe o numeri civici leggibili. Serve il permesso del proprietario della casa.',f:[['Lavoro 1','es. ristrutturazione di un terratetto, Lamporecchio, 2023'],['Lavoro 2',''],['Lavoro 3',''],['Ci sono foto «prima e dopo»? Di quali?','']]},
+  {id:'comuni',s:['lavori'],h:'I comuni dove lavora lo studio',d:'Oggi c\'è scritto «Lamporecchio e dintorni».',f:[['Elenco dei comuni','es. Lamporecchio, Larciano, Vinci…']]},
+  {id:'tempi',s:['domande'],h:'Tempi di solito',d:'Per la domanda «Quanto tempo serve per mettere in regola una casa?».',k:'Va bene anche un intervallo. Lo scrivo come «di solito», non come promessa.',f:[['Una pratica in Comune','es. di solito da … a … settimane'],['Un aggiornamento al Catasto','']]},
+  {id:'servizi',s:['carte'],h:'Questi servizi li fa lo studio?',d:'Nel menu sono segnati «da confermare».',f:[['Cantiere e sicurezza','sì / no / solo una parte'],['Successioni, rilievi, stime','sì / no / quali']]}
+ ]},
+ {t:'Dall\'agenzia',c:'Dalla cugina. Alcune cose arrivano solo dopo il patentino: segnale come «dopo».',v:[
+  {id:'agente',s:['chi','contatti'],h:'L\'agente immobiliare',f:[['Nome e cognome',''],['Iscrizione (dopo il patentino)','numero e Camera di Commercio'],['Anno di apertura dell\'agenzia',''],['Iscrizione REA dell\'agenzia','va nel piè di pagina']]},
+  {id:'annunci',s:['case'],h:'I primi annunci veri',d:'Oggi nella home ci sono tre case d\'esempio, con la scritta «Esempio · non in vendita».',k:'Per ogni casa servono anche la classe energetica e i due indici dell\'APE: la legge li chiede negli annunci. Le foto mandamele in chat.',f:[['Le case (prezzo, tipo, zona, metri quadri, locali, bagni, classe energetica)','']]}
+ ]},
+ {t:'Da Google',c:'Dalla scheda dello studio su Google Maps.',v:[
+  {id:'google',s:['clienti'],h:'Le recensioni e il link',d:'Copia il testo così com\'è, senza correggere niente.',k:'Prima di metterle online con il nome di chi le ha scritte, chiedilo all\'avvocato, insieme alle altre domande che gli devi già fare. Se dice di no, mettiamo solo le iniziali.',f:[['Link alla scheda Google dello studio','si copia da Google Maps, con «Condividi»'],['Recensione 1: testo, nome come appare, data',''],['Recensione 2',''],['Recensione 3','']]}
+ ]},
+ {t:'Dati dello studio',c:'Vanno nei contatti e nel piè di pagina.',v:[
+  {id:'dati',s:['contatti'],h:'Indirizzo e dati fiscali',f:[['Indirizzo dello studio',''],['Email',''],['Partita IVA','']]},
+  {id:'partner',s:['rete'],h:'I partner',d:'Oggi ci sono solo i mestieri: notaio, mediatore creditizio, perito, impresa edile, ingegnere, impiantista, architetto.',k:'Prima di metterli, chiedete a ognuno se vuole essere nominato.',f:[['Nome e mestiere di ogni partner','es. Studio …, impresa edile, Larciano']]}
+ ]},
+ {t:'Dal commercialista e dal Collegio',c:'Una cosa che non decido io e non decidete da soli.',v:[
+  {id:'regole',s:['carte','domande'],h:'Le tre regole della scheda di controllo',d:'1. La scheda è tua: la puoi portare a un\'altra agenzia o al tuo notaio. 2. Il controllo ha il suo prezzo, staccato dalla vendita. 3. Non devi decidere niente sul momento.',o:['Vanno bene così','Vanno cambiate (scrivi sotto come)'],f:[['Cosa hanno detto','']]}
+ ]}
+];
+const KEY='sd-completare-home-v1';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const V=G.flatMap(g=>g.v);
+document.getElementById('t').textContent=V.length;
+document.getElementById('lista').innerHTML=G.map(g=>`<section class="gruppo"><h2>${g.t}</h2><p class="chi">${g.c}</p>${g.v.map(v=>`
+ <article class="voce" id="v-${v.id}"><h3>${v.h}</h3><p class="dove">Va in: ${v.s.map(s=>SEZ[s]).join(' · ')}</p>
+ ${v.d?`<p class="cosa">${v.d}</p>`:''}${v.k?`<p class="cons">${v.k}</p>`:''}
+ ${v.o?`<div class="opz" role="radiogroup" aria-label="${esc(v.h)}">${v.o.map((o,i)=>`<label><input type="radio" name="${v.id}-o" value="${i}"><span>${o}</span></label>`).join('')}</div>`:''}
+ ${(v.f||[]).map((f,i)=>`<label class="campo"><span>${f[0]}</span><textarea id="${v.id}-f${i}" rows="2"></textarea>${f[1]?`<small class="es">${f[1].startsWith('es.')?'Esempio di forma, non un dato: ':''}${f[1]}</small>`:''}</label>`).join('')}
+ <label class="fine"><input type="checkbox" id="${v.id}-ok"><span>Fatto</span></label></article>`).join('')}</section>`).join('');
+const fill=()=>{for(const v of V){
+  if(v.o){const r=S[v.id+'-o'];if(r!=null){const el=document.querySelector(`input[name="${v.id}-o"][value="${r}"]`);if(el)el.checked=true}}
+  (v.f||[]).forEach((f,i)=>{document.getElementById(`${v.id}-f${i}`).value=S[`${v.id}-f${i}`]||''});
+  document.getElementById(v.id+'-ok').checked=!!S[v.id+'-ok'];}};
+const conta=()=>{let n=0;const per={};Object.keys(SEZ).forEach(k=>per[k]=[0,0]);
+  for(const v of V){const ok=!!S[v.id+'-ok'];if(ok)n++;document.getElementById('v-'+v.id).classList.toggle('fatta',ok);v.s.forEach(s=>{per[s][1]++;if(ok)per[s][0]++})}
+  document.getElementById('n').textContent=n;
+  document.getElementById('mappa').innerHTML=Object.keys(SEZ).map(k=>{const [a,b]=per[k];const pri=V.find(v=>v.s.includes(k));return `<a href="#v-${pri.id}"><b>${SEZ[k]}</b><small>${a} di ${b} fatte</small><span class="bar"><i style="width:${b?Math.round(a/b*100):0}%"></i></span></a>`}).join('')};
+fill();conta();
+document.getElementById('lista').addEventListener('input',e=>{const t=e.target;
+  if(t.type==='radio')S[t.name]=t.value;else if(t.type==='checkbox'){S[t.id]=t.checked;conta()}else S[t.id]=t.value;save()});
+const testo=()=>{const r=['Completare la home: le mie risposte',''];
+  for(const g of G){r.push('== '+g.t+' ==');for(const v of g.v){
+   const ok=S[v.id+'-ok']?' [fatto]':'';r.push('- '+v.h+ok);
+   if(v.o&&S[v.id+'-o']!=null)r.push('  Scelta: '+v.o[+S[v.id+'-o']].replace(/<[^>]+>/g,''));
+   (v.f||[]).forEach((f,i)=>{const x=(S[`${v.id}-f${i}`]||'').trim();if(x)r.push('  '+f[0]+': '+x)})}
+   r.push('')}
+  return r.join('\n')};
+const box=document.getElementById('testo'),esito=document.getElementById('esito');
+const mostra=()=>{box.value=testo();box.style.display='block';box.focus();box.select()};
+document.getElementById('copia').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(testo());esito.textContent='Copiato. Ora incollalo in chat.'}
+  catch(e){mostra();esito.textContent='Non riesco a copiare da qui: il testo è qui sotto, selezionalo e copialo tu.'}});
+document.getElementById('mostra').addEventListener('click',mostra);
+let conferma=false;
+document.getElementById('svuota').addEventListener('click',e=>{
+  if(!conferma){conferma=true;e.target.textContent='Sicuro? Premi di nuovo';esito.textContent='Cancella tutte le risposte scritte qui.';setTimeout(()=>{conferma=false;e.target.textContent='Cancella tutto'},5000);return}
+  S={};save();fill();conta();conferma=false;e.target.textContent='Cancella tutto';esito.textContent='Risposte cancellate.';box.style.display='none'});
+}
+</script>
+</body>
+</html>
