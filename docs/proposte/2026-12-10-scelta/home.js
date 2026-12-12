@@ -2,6 +2,7 @@
    - le cose entrano quando arrivano nello schermo (IntersectionObserver);
    - i titoli salgono parola per parola; il testo della Tav. 02 si accende mentre scorri;
    - la prova in 30 secondi (Tav. 02) e la casa con i numeri della rete;
+   - nella Progettazione: che pratica serve, le tolleranze del Salva Casa, il conto della detrazione;
    - la linea dei passi si riempie; il nastro dei mestieri si muove solo quando scorri tu (niente movimento da solo);
    - le file da scorrere di lato hanno frecce, conteggio e linea di avanzamento; col mouse si possono trascinare.
    Chi ha chiesto meno movimento vede tutto fermo e già al suo posto (la classe «moto» non c'è). */
@@ -169,12 +170,61 @@
     tutti.forEach(function(b){ b.addEventListener('click', function(){ scegli(+b.dataset.i); }); });
   });
 
-  /* la carta «Compro all'asta» apre la sua domanda */
+  /* le carte «Compro all'asta» e «Ho ereditato» aprono la loro domanda */
   function apriDomanda(){
-    if(location.hash !== '#d-aste') return;
-    var d = document.getElementById('d-aste'); if(d){ d.open = true; d.classList.add('visto'); }
+    if(!/^#d-/.test(location.hash)) return;
+    var d = document.getElementById(location.hash.slice(1)); if(d && d.tagName === 'DETAILS'){ d.open = true; d.classList.add('visto'); }
   }
   addEventListener('hashchange', apriDomanda); apriDomanda();
+
+
+  /* Progettazione, Tav. 02: che pratica serve. Testo e fonte stanno nel pulsante. */
+  document.querySelectorAll('[data-pratica]').forEach(function(w){
+    var r = w.querySelector('.pt-r');
+    w.addEventListener('click', function(e){
+      var b = e.target.closest('.pt-l button'); if(!b) return;
+      w.querySelectorAll('.pt-l button').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      r.innerHTML = '<p class="pt-t"></p><p class="pt-d"></p><p class="pt-f">Fonte: <a></a></p>';
+      r.querySelector('.pt-t').textContent = b.dataset.t; r.querySelector('.pt-d').textContent = b.dataset.d;
+      var a = r.querySelector('a'); a.textContent = b.dataset.f; a.href = b.dataset.u;
+      r.classList.add('pieno'); r.classList.remove('cambia'); void r.offsetWidth; r.classList.add('cambia');
+    });
+  });
+
+  function num(n, d){ return n.toLocaleString('it-IT', {maximumFractionDigits: d || 0, useGrouping: 'always'}); }
+
+  /* Progettazione, Tav. 03: le tolleranze del Salva Casa (lavori fatti entro il 24 maggio 2024) */
+  document.querySelectorAll('[data-toll]').forEach(function(w){
+    var n = w.querySelector('input[type=number]'), r = w.querySelector('input[type=range]');
+    function soglia(m){ return m > 500 ? 2 : m >= 300 ? 3 : m >= 100 ? 4 : m >= 60 ? 5 : 6; }
+    function calc(v){
+      var m = Math.max(1, Math.round(+v || 0)), s = soglia(m);
+      w.querySelector('[data-mq]').textContent = num(m); w.querySelector('[data-pc]').textContent = s;
+      w.querySelector('[data-es]').textContent = num(m * s / 100, 1);
+    }
+    n.addEventListener('input', function(){ r.value = n.value; calc(n.value); });
+    r.addEventListener('input', function(){ n.value = r.value; calc(r.value); });
+    calc(n.value);
+  });
+
+  /* Progettazione, Tav. 04: la detrazione per ristrutturare (Agenzia delle Entrate) */
+  document.querySelectorAll('[data-bonus]').forEach(function(w){
+    var st = {casa: 'p', anno: '2026'}, inp = w.querySelector('input');
+    var PC = {'2026': {p: 50, a: 36}, '2027': {p: 36, a: 30}};
+    function calc(){
+      var sp = Math.max(0, +inp.value || 0), base = Math.min(sp, 96000), pc = PC[st.anno][st.casa], d = base * pc / 100;
+      w.querySelector('[data-bp]').textContent = pc; w.querySelector('[data-bt]').textContent = num(d) + ' €';
+      w.querySelector('[data-ba]').textContent = num(d / 10) + ' €';
+      w.querySelector('[data-bx]').textContent = sp > 96000 ? ' Oltre 96.000 € di spesa non si detrae.' : (st.anno === '2026' && st.casa === 'p' ? ' Nel 2027, sulla casa dove abiti, scende al 36%.' : '');
+    }
+    w.addEventListener('click', function(e){
+      var b = e.target.closest('.seg-b button'); if(!b) return;
+      var k = b.dataset.casa ? 'casa' : 'anno'; st[k] = b.dataset[k];
+      b.parentNode.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      calc();
+    });
+    inp.addEventListener('input', calc); calc();
+  });
 
   if(!moto) return;
 
