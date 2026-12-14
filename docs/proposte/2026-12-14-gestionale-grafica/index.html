@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il gestionale: tre vesti grafiche</title>
+<meta name="claude:search" content="Proposta grafica per il gestionale dello studio: la pagina Oggi e gli immobili mostrati in tre vesti diverse, su computer e su telefono. Si passa da una veste all'altra con tre bottoni e si legge idea, vantaggi e limiti di ciascuna. Bozze con dati di esempio, in blu e terracotta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Raleway:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Raleway,system-ui,sans-serif;font-weight:400;color:#0f1e38;background:#f3eee4;line-height:1.5}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;margin:0;text-wrap:balance}
+b,strong{font-weight:600}
+.pagina{max-width:1240px;margin:0 auto;padding:28px 16px 64px}
+.occhiello{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#8a2f1f}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:6px 0 12px}
+.intro{max-width:68ch;font-size:17px;margin:0 0 8px}
+.dc{display:inline-block;background:#fdf3d0;border:1px solid #c9a227;color:#4a3a00;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:600}
+.scelta{position:sticky;top:0;z-index:5;background:#f3eee4;padding:12px 0;margin:18px 0 6px;display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid #d5d9e0}
+.scelta button{font:inherit;font-weight:600;min-height:48px;padding:8px 18px;border-radius:10px;border:2px solid #0f1e38;background:#fff;color:#0f1e38;cursor:pointer}
+.scelta button[aria-pressed=true]{background:#0f1e38;color:#fff}
+.scelta button:focus-visible,.dom button:focus-visible{outline:3px solid #b8432f;outline-offset:2px}
+.nota{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:14px 0 22px}
+.nota div{background:#fff;border-radius:12px;padding:14px 16px;border:1px solid #d5d9e0}
+.nota h3{font-size:19px;margin-bottom:4px}
+.nota p{margin:0;font-size:15px}
+h2{font-size:26px;margin:26px 0 10px}
+.cornice{border-radius:14px;overflow:hidden;border:1px solid #9aa3b2;box-shadow:0 10px 30px rgb(15 30 56 /.18);background:#fff}
+.pc-esterno{position:relative;overflow:hidden}
+.pc{width:1180px;transform-origin:0 0;display:grid;grid-template-columns:232px 1fr;min-height:760px;font-size:14px;color:var(--t);background:var(--bg)}
+.tel-riga{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.tel{width:min(390px,100%);font-size:14px;color:var(--t);background:var(--bg);position:relative;padding-bottom:72px}
+.tel-testo{flex:1 1 280px;max-width:60ch}
+.tel-testo li{margin:6px 0}
+
+/* le tre vesti */
+[data-veste=a]{--bg:#f2f5fa;--t:#0f1e38;--t2:#4a5568;--sup:#fff;--bordo:#dfe4ec;--lat:#0f1e38;--lat-t:#d4dbe8;--lat-t2:#8fa0bb;--lat-att:#b8432f;--lat-att-t:#fff;--lat-bordo:transparent;--acc:#b8432f;--raggio:14px;--ombra:0 1px 2px rgb(15 30 56/.08),0 6px 16px rgb(15 30 56/.06)}
+[data-veste=b]{--bg:#f3eee4;--t:#0f1e38;--t2:#4a5568;--sup:#fff;--bordo:#ddd5c4;--lat:#fbf8f2;--lat-t:#0f1e38;--lat-t2:#6b6455;--lat-att:#ecdfcc;--lat-att-t:#8a2f1f;--lat-bordo:#ddd5c4;--acc:#b8432f;--raggio:6px;--ombra:0 1px 0 rgb(15 30 56/.06)}
+[data-veste=c]{--bg:#ffffff;--t:#0f1e38;--t2:#4a5568;--sup:#f6f7f9;--bordo:#e3e6ec;--lat:#ffffff;--lat-t:#0f1e38;--lat-t2:#6a7386;--lat-att:#e4edf8;--lat-att-t:#1e4e8c;--lat-bordo:#e3e6ec;--acc:#1e4e8c;--raggio:18px;--ombra:none}
+
+.lat{background:var(--lat);color:var(--lat-t);padding:18px 12px;border-right:1px solid var(--lat-bordo);display:flex;flex-direction:column;gap:2px}
+.marchio{font-family:"Playfair Display",serif;font-size:21px;padding:2px 10px 14px;display:flex;align-items:center;gap:10px}
+.marchio i{width:6px;height:26px;background:#b8432f;border-radius:2px}
+.nuovo{background:var(--acc);color:#fff;font-weight:600;border-radius:10px;padding:11px;text-align:center;margin:0 0 12px}
+.gr{font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:600;color:var(--lat-t2);padding:12px 10px 4px}
+.v{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px}
+.v svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.v.att{background:var(--lat-att);color:var(--lat-att-t);font-weight:600}
+.v em{margin-left:auto;font-style:normal;font-size:12px;font-weight:600;background:#b8432f;color:#fff;border-radius:999px;padding:0 7px}
+[data-veste=a] .v.att em{background:#fff;color:#8a2f1f}
+
+.lav{padding:0 26px 26px;min-width:0}
+.alto{display:flex;align-items:center;gap:12px;padding:16px 0}
+.cerca{flex:1;max-width:420px;background:var(--sup);border:1px solid var(--bordo);border-radius:999px;padding:9px 16px;color:var(--t2)}
+[data-veste=c] .cerca{background:#f6f7f9}
+.av{margin-left:auto;width:36px;height:36px;border-radius:50%;background:#1e4e8c;color:#fff;font-weight:600;display:grid;place-items:center;font-size:13px}
+.saluto h3{font-size:30px}
+.saluto p{margin:2px 0 16px;color:var(--t2)}
+.numeri{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.n{background:var(--sup);border:1px solid var(--bordo);border-radius:var(--raggio);padding:14px 16px;box-shadow:var(--ombra);position:relative;overflow:hidden}
+.n .et{font-size:12.5px;font-weight:600;color:var(--t2)}
+.n .val{font-family:"Playfair Display",serif;font-size:34px;line-height:1.15;margin-top:2px}
+.n .sotto{font-size:12.5px;color:var(--t2)}
+.n .pall{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:10px;background:var(--tinta);opacity:.16}
+[data-veste=b] .n{border-left:5px solid var(--tinta)}
+[data-veste=b] .n .pall{display:none}
+[data-veste=c] .n{background:var(--tinta);border-color:transparent;color:#fff}
+[data-veste=c] .n .et,[data-veste=c] .n .sotto{color:#fff}
+[data-veste=c] .n.chiaro,[data-veste=c] .n.chiaro .et,[data-veste=c] .n.chiaro .sotto{color:#2b2400}
+[data-veste=c] .n .pall{background:#fff;opacity:.2}
+.due{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-bottom:18px}
+.scheda{background:var(--sup);border:1px solid var(--bordo);border-radius:var(--raggio);padding:16px;box-shadow:var(--ombra);min-width:0}
+.scheda>h3{font-size:19px;margin-bottom:10px;display:flex;align-items:baseline;gap:8px}
+.scheda>h3 a{margin-left:auto;font-family:Raleway;font-size:13px;font-weight:600;color:var(--acc);text-decoration:underline}
+.ev{display:grid;grid-template-columns:86px 1fr auto;gap:10px;align-items:center;padding:9px 10px 9px 12px;border-radius:9px;border-left:4px solid var(--tinta);background:color-mix(in srgb,var(--tinta) 7%,var(--sup));margin-bottom:7px}
+.ev .ora{font-weight:600;font-size:12.5px}
+.ev b{display:block}
+.ev small,.sc small{color:var(--t2);font-size:12.5px}
+.tipo{font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 9px;background:color-mix(in srgb,var(--tinta) 16%,#fff);color:var(--scuro)}
+.sc{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--bordo)}
+.sc:first-of-type{border-top:0}
+.bollo{font-size:11.5px;font-weight:600;border-radius:6px;padding:3px 8px;white-space:nowrap}
+.r{background:#fbe6e1;color:#8a2416}.g{background:#fdf3d0;color:#5a4500}.vd{background:#e3f2e8;color:#1c5a37}.bl{background:#e4edf8;color:#173e70}
+.case{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.casa{background:var(--sup);border:1px solid var(--bordo);border-radius:var(--raggio);overflow:hidden;box-shadow:var(--ombra)}
+.foto{height:118px;position:relative;background:repeating-linear-gradient(135deg,#c9d3e2 0 12px,#bcc8da 12px 24px);display:grid;place-items:center;color:#33435e;font-size:12px;font-weight:600}
+.foto .st{position:absolute;left:8px;top:8px}
+.foto .pr{position:absolute;right:8px;bottom:8px;background:#0f1e38;color:#fff;border-radius:6px;padding:3px 8px;font-size:13px}
+.casa .tx{padding:10px 12px 12px}
+.casa .tx small{color:var(--t2);font-size:12.5px;display:block}
+.dati{display:flex;gap:10px;font-size:12.5px;color:var(--t2);margin-top:6px}
+
+/* telefono */
+.tel .alto{padding:12px 14px;background:var(--sup);border-bottom:1px solid var(--bordo)}
+[data-veste=a] .tel .alto{background:#0f1e38;color:#fff;border:0}
+[data-veste=a] .tel .alto .av{background:#b8432f}
+.tel .alto h3{font-size:20px}
+.tel .corpo{padding:14px}
+.tel .saluto h3{font-size:24px}
+.tel .numeri{grid-template-columns:1fr 1fr;gap:10px}
+.tel .n .val{font-size:28px}
+.tel .ev{grid-template-columns:74px 1fr}
+.tel .ev .tipo{display:none}
+.barra{position:absolute;left:0;right:0;bottom:0;height:64px;background:var(--sup);border-top:1px solid var(--bordo);display:grid;grid-template-columns:repeat(5,1fr);align-items:center;text-align:center;font-size:11.5px;color:var(--t2)}
+[data-veste=a] .barra{background:#0f1e38;color:#b9c4d8;border:0}
+.barra .att{color:var(--acc);font-weight:600}
+[data-veste=a] .barra .att{color:#fff}
+.barra .piu{width:50px;height:50px;border-radius:50%;background:#b8432f;color:#fff;font-size:28px;line-height:48px;margin:-22px auto 0;box-shadow:0 4px 10px rgb(15 30 56/.3)}
+
+.dom{background:#fff;border:1px solid #d5d9e0;border-radius:14px;padding:20px;margin-top:34px}
+.dom ol{padding-left:22px;margin:10px 0 0}
+.dom li{margin:10px 0}
+.cons{color:#1c5a37;font-weight:600}
+@media (prefers-reduced-motion:no-preference){.pc,.tel{transition:background .2s}}
+</style>
+</head>
+<body>
+<div class="pagina">
+  <div class="occhiello">Gestionale · proposta grafica · 14 dicembre 2026</div>
+  <h1>Tre vesti grafiche per il gestionale</h1>
+  <p class="intro">Le funzioni restano quelle di oggi: cambia come si presentano. Qui sotto la pagina <b>Oggi</b> con gli immobili, sul computer e sul telefono, in tre vesti. Tocca i bottoni per passare dall'una all'altra.</p>
+  <span class="dc">Dati di esempio: nomi, numeri e importi sono inventati</span>
+
+  <div class="scelta" role="group" aria-label="Scegli la veste">
+    <button type="button" data-v="a" aria-pressed="true">A · Blu di studio</button>
+    <button type="button" data-v="b" aria-pressed="false">B · Carta calda</button>
+    <button type="button" data-v="c" aria-pressed="false">C · Colore pieno</button>
+  </div>
+
+  <div class="nota" id="nota"></div>
+
+  <div id="palco" data-veste="a">
+    <h2>Sul computer</h2>
+    <div class="cornice"><div class="pc-esterno" id="pcEsterno"><div class="pc" id="pc">
+      <aside class="lat" id="lat"></aside>
+      <div class="lav">
+        <div class="alto"><div class="cerca">Cerca una persona, una pratica, un immobile…</div><div class="av">TE</div></div>
+        <div class="saluto"><h3>Buongiorno, Titolare</h3><p>lunedì 14 dicembre 2026 · 4 appuntamenti, 3 scadenze in settimana</p></div>
+        <div class="numeri" id="numeri"></div>
+        <div class="due">
+          <div class="scheda"><h3>Oggi in agenda <a>Apri l'agenda</a></h3><div id="agenda"></div></div>
+          <div class="scheda"><h3>Scadenze <a>Tutte</a></h3><div id="scadenze"></div></div>
+        </div>
+        <div class="scheda"><h3>Immobili in vendita <a>Tutti gli incarichi</a></h3><div class="case" id="case"></div></div>
+      </div>
+    </div></div></div>
+
+    <h2>Sul telefono</h2>
+    <div class="tel-riga">
+      <div class="cornice" style="width:min(390px,100%)"><div class="tel">
+        <div class="alto"><h3>Oggi</h3><div class="av">TE</div></div>
+        <div class="corpo">
+          <div class="saluto"><h3>Buongiorno, Titolare</h3><p>lunedì 14 dicembre 2026</p></div>
+          <div class="numeri" id="numeriTel"></div>
+          <div class="scheda" style="margin-bottom:12px"><h3>Oggi in agenda</h3><div id="agendaTel"></div></div>
+          <div class="scheda"><h3>Scadenze</h3><div id="scadenzeTel"></div></div>
+        </div>
+        <div class="barra"><span class="att">Oggi</span><span>Pratiche</span><span><div class="piu">+</div></span><span>Incarichi</span><span>Altro</span></div>
+      </div></div>
+      <div class="tel-testo">
+        <h3 style="font-size:22px;margin-bottom:6px">Cosa cambia rispetto a oggi, in tutte e tre</h3>
+        <ul>
+          <li><b>Numeri grandi in cima:</b> quante scadenze, pratiche, incarichi e quanto c'è da riscuotere. Si toccano e portano all'elenco.</li>
+          <li><b>Colore che dice qualcosa:</b> ogni tipo di appuntamento ha il suo colore; le scadenze hanno rosso, giallo o verde secondo l'urgenza.</li>
+          <li><b>Immobili con la foto grande,</b> il prezzo sopra e lo stato in evidenza. Qui la foto è un riquadro a righe: nel programma ci va quella vera che carichi tu.</li>
+          <li><b>Sul computer lo schermo si usa tutto:</b> più colonne, niente metà pagina vuota.</li>
+          <li><b>Restano:</b> i caratteri del sito, il blu e il terracotta del logo, il tema scuro, i bottoni grandi sul telefono.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="dom">
+    <h2 style="margin-top:0">Cosa mi serve da te</h2>
+    <ol>
+      <li><b>Quale veste scegli: A, B o C?</b> <span class="cons">Consiglio la A:</span> la barra blu scura dà subito l'aspetto di un programma di lavoro, usa i colori del logo e lascia il terracotta per l'azione principale, che così salta all'occhio.</li>
+      <li><b>I quattro numeri in cima a «Oggi» vanno bene?</b> Proposta: scadenze entro 7 giorni, pratiche aperte, incarichi attivi, da riscuotere. Per geometra e agente cambierebbero secondo il profilo.</li>
+      <li><b>Negli elenchi degli immobili vuoi la foto grande</b> (come qui) o righe più fitte con una foto piccola? <span class="cons">Consiglio la foto grande</span> per l'agenzia e le righe fitte per l'archivio dello studio.</li>
+      <li><b>Vuoi anche qualche grafico</b> nei report (incassi per mese, pratiche per tipo)? <span class="cons">Consiglio di sì,</span> ma solo lì: nella pagina «Oggi» bastano i numeri.</li>
+      <li><b>C'è una schermata del video che ti piace più delle altre?</b> Dimmi quale: prendo l'idea di come è organizzata, non la grafica, che deve restare tua.</li>
+    </ol>
+  </div>
+</div>
+
+<script>
+const ic={oggi:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',lista:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',sveglia:'<circle cx="12" cy="13" r="7"/><path d="M12 10v3l2 2M5 4 3 6M19 4l2 2"/>',cart:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',timbro:'<path d="M5 21h14M7 17h10v-3H7zM10 14V8a2 2 0 1 1 4 0v6"/>',euro:'<path d="M17 6a7 7 0 1 0 0 12M4 10h9M4 14h9"/>',pers:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',casa:'<path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',chiave:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3"/>',mappa:'<path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/>',graf:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
+const voci=[['g','Ogni giorno'],['oggi','Oggi',1],['cal','Agenda'],['lista','Cose da fare','5'],['sveglia','Scadenze','3'],['g','Studio tecnico'],['cart','Pratiche'],['timbro','Protocollo'],['euro','Ore e soldi'],['g','Agenzia'],['chiave','Incarichi'],['mappa','Zone e mercato'],['g','Archivio'],['pers','Persone'],['casa','Immobili'],['graf','Report']];
+document.getElementById('lat').innerHTML='<div class="marchio"><i></i>Gestionale</div><div class="nuovo">+ Nuovo</div>'+voci.map(v=>v[0]==='g'?`<div class="gr">${v[1]}</div>`:`<div class="v${v[2]===1?' att':''}"><svg viewBox="0 0 24 24">${ic[v[0]]}</svg>${v[1]}${v[2]&&v[2]!==1?`<em>${v[2]}</em>`:''}</div>`).join('');
+const numeri=[['Scadenze entro 7 giorni','3','1 è per domani','#b8432f',''],['Pratiche aperte','12','2 ferme da 30 giorni','#1e4e8c',''],['Incarichi attivi','8','3 visite in settimana','#2e7d4f',''],['Da riscuotere','4.250 €','5 persone','#f2c230','chiaro']];
+const hn=numeri.map(n=>`<div class="n ${n[4]}" style="--tinta:${n[3]}"><i class="pall"></i><div class="et">${n[0]}</div><div class="val">${n[1]}</div><div class="sotto">${n[2]}</div></div>`).join('');
+const $=id=>document.getElementById(id);
+$('numeri').innerHTML=hn;$('numeriTel').innerHTML=hn;
+const agenda=[['09:30 – 10:30','Sopralluogo per il bagno','Via di esempio 12, Lamporecchio','Sopralluogo','#1e4e8c','#173e70'],['11:30 – 12:30','In Comune per le integrazioni','Ufficio tecnico, Comune di esempio','Ufficio','#8a5a00','#5a4500'],['15:00 – 15:45','Visita con Cliente di esempio 8','Viale di esempio 27, Larciano','Visita','#b8432f','#8a2416'],['17:00 – 17:30','Telefonata con l\'impresa','Impresa di esempio srl','Telefonata','#2e7d4f','#1c5a37']];
+const ha=agenda.map(e=>`<div class="ev" style="--tinta:${e[4]};--scuro:${e[5]}"><span class="ora">${e[0]}</span><span><b>${e[1]}</b><small>${e[2]}</small></span><span class="tipo">${e[3]}</span></div>`).join('');
+$('agenda').innerHTML=ha;$('agendaTel').innerHTML=ha;
+const scad=[['Integrazioni alla SCIA','Pratica 2026/004 · Cliente di esempio 2','domani','r'],['Fine dell\'incarico di vendita','Viale di esempio 27 · Cliente di esempio 5','tra 4 giorni','g'],['Segnalazione di agibilità','Pratica 2026/006 · Cliente di esempio 1','tra 6 giorni','g'],['Rinnovo della polizza','Studio','tra 20 giorni','vd']];
+const hs=scad.map(s=>`<div class="sc"><span><b>${s[0]}</b><br><small>${s[1]}</small></span><span class="bollo ${s[3]}">${s[2]}</span></div>`).join('');
+$('scadenze').innerHTML=hs;$('scadenzeTel').innerHTML=hs;
+const caseV=[['Villetta a schiera','Via di esempio 3, Lamporecchio','274.000 €','In vendita','vd','140 m²','4 locali'],['Appartamento con terrazza','Viale di esempio 27, Larciano','185.000 €','In trattativa','g','95 m²','3 locali'],['Casa colonica','Via di esempio 40, Vinci','420.000 €','In vendita','vd','260 m²','7 locali'],['Bilocale in centro','Piazza di esempio 2, Lamporecchio','98.000 €','Nuovo','bl','55 m²','2 locali']];
+$('case').innerHTML=caseV.map(c=>`<div class="casa"><div class="foto">foto dell'immobile<span class="bollo st ${c[4]}">${c[3]}</span><span class="pr">${c[2]}</span></div><div class="tx"><b>${c[0]}</b><small>${c[1]}</small><div class="dati"><span>${c[5]}</span><span>${c[6]}</span></div></div></div>`).join('');
+const note={
+ a:[['L\'idea','Barra laterale blu scuro come il logo, area di lavoro chiara e fresca, schede con angoli morbidi e ombra leggera. Il terracotta resta solo per l\'azione principale e la voce attiva.'],['Perché funziona','È la più vicina all\'aspetto di un programma di lavoro. Il contrasto tra barra scura e pagina chiara ordina lo sguardo; il bottone «Nuovo» si trova subito.'],['Contro','Si allontana di più dal sito, che è chiaro e caldo. Sul telefono la testata scura occupa una fascia in più.']],
+ b:[['L\'idea','L\'aspetto di oggi, portato avanti: stesso fondo caldo e stessa carta, ma con i numeri in cima, il colore per gli stati, le foto e più colonne.'],['Perché funziona','Resta in famiglia con il sito e cambia meno le abitudini di chi lo ha già visto. È il passo più breve.'],['Contro','È la meno diversa da quello che ti è sembrato spoglio: l\'effetto «programma importante» è più debole.']],
+ c:[['L\'idea','Fondo bianco, barra chiara e riquadri dei numeri a colore pieno: blu, terracotta, verde e giallo. Angoli molto arrotondati.'],['Perché funziona','È la più vivace: i quattro numeri si leggono da lontano e ogni colore ha un significato fisso.'],['Contro','Tanto colore stanca dopo ore di lavoro e toglie forza agli avvisi veri. È anche la più lontana dal tono dello studio.']]};
+function scegli(v){
+ $('palco').dataset.veste=v;
+ document.querySelectorAll('.scelta button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+ $('nota').innerHTML=note[v].map(n=>`<div><h3>${n[0]}</h3><p>${n[1]}</p></div>`).join('');
+ try{localStorage.setItem('veste-gestionale',v)}catch(e){}
+}
+document.querySelectorAll('.scelta button').forEach(b=>b.addEventListener('click',()=>scegli(b.dataset.v)));
+let inizio='a';try{inizio=localStorage.getItem('veste-gestionale')||'a'}catch(e){}
+scegli(note[inizio]?inizio:'a');
+function misura(){const e=$('pcEsterno'),p=$('pc'),s=Math.min(1,e.clientWidth/1180);p.style.transform=`scale(${s})`;e.style.height=p.offsetHeight*s+'px'}
+misura();addEventListener('resize',misura);if(document.fonts)document.fonts.ready.then(misura);
+</script>
+</body>
+</html>
