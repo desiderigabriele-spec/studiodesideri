@@ -1,7 +1,7 @@
 # 004 — Gestionale: prove di una veste più moderna (proposta)
 
 **Worker:** implementer
-**Stato:** pronta
+**Stato:** completata
 
 ## Obiettivo
 
