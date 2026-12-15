@@ -1,7 +1,7 @@
 # 001 — Filmato di apertura più nitido (v8)
 
 **Worker:** implementer
-**Stato:** pronta
+**Stato:** completata
 
 ## Obiettivo
 
@@ -128,3 +128,18 @@ Nel riepilogo metti:
 - Niente ingrandimenti a 1440 o 4K e niente programmi o servizi esterni oltre ffmpeg, Pillow e Playwright già presenti.
 - Niente git: commit e push li fa l'orchestratore.
 - `docs/CREDITI.md` lo aggiorna l'orchestratore.
+
+## Esito della review (15 dicembre 2026)
+
+- Pesi finali e CRF finali sono in `strumenti/codifica8.txt`:
+
+  | File | Peso | CRF |
+  |---|---|---|
+  | AV1 orizzontale | 5,83 MB | 30 |
+  | AV1 verticale | 5,27 MB | 29 |
+  | H.264 orizzontale | 8,90 MB | 20 |
+  | H.264 verticale | 7,99 MB | 20 |
+
+  Il bitrate in `decodingInfo` è 8 Mbit/s.
+- **Criterio sul PSNR:** era sbagliato nella spec. Confrontava il v8 con un master reso più nitido e il v7 con il master morbido, quindi i due numeri non si possono confrontare. L'AV1 non lo supera di poco (42,21 contro 42,42; 42,98 contro 43,06). Ai ritagli ingranditi, invece, il v8 è chiaramente più nitido del v7 (tegole, muri di sasso) e non ci sono aloni. Accettato.
+- Il commento in testa a `codifica8.sh` dice «AV1 da 35 a 27»: 27 è il CRF di partenza, quello finale è in `codifica8.txt`.

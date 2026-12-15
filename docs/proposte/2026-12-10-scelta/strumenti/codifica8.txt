@@ -1,0 +1,8 @@
+../film/inizio-verticale-v8.webp 222862 qualita=90
+../film/inizio-orizzontale-v8.webp 210004 qualita=85
+../film/fine-verticale-v8.webp 182752 qualita=85
+../film/fine-orizzontale-v8.webp 214610 qualita=85
+../film/presentazione-verticale-v8-av1.mp4 5273181 crf=29 average:42.980546 min:40.091716
+../film/presentazione-orizzontale-v8-av1.mp4 5834353 crf=30 average:42.210421 min:39.484776
+../film/presentazione-verticale-v8-h264.mp4 7989216 crf=20 average:42.735985 min:40.003911
+../film/presentazione-orizzontale-v8-h264.mp4 8898455 crf=20 average:42.017116 min:39.340450

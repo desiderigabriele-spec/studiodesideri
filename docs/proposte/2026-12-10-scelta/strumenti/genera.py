@@ -530,7 +530,7 @@ HOME = f'''{INTRO}
   <div class="tav">
     <div class="tav-in">
       <div class="tav-m" data-film>
-        <picture><source media="(min-width:56rem), (orientation:landscape)" srcset="film/fine-orizzontale-v7.webp"><img src="film/fine-verticale-v7.webp" alt="" width="1080" height="1920" fetchpriority="high"></picture>
+        <picture><source media="(min-width:56rem), (orientation:landscape)" srcset="film/fine-orizzontale-v8.webp"><img src="film/fine-verticale-v8.webp" alt="" width="1080" height="1920" fetchpriority="high"></picture>
         <p class="didas"><button type="button" class="ferma" hidden aria-label="Ferma il filmato"><span class="ic" aria-hidden="true"></span></button></p>
       </div>
       <button type="button" class="rivedi" hidden>{I_RIVEDI}<span>Rivedi il video</span></button>
