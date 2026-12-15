@@ -170,11 +170,6 @@
 .ns-in{display:flex;align-items:center;gap:1.5rem;width:max-content;transform:translateX(var(--x,0px));will-change:transform}
 .ns-in span{font:500 var(--t6)/1.1 var(--titoli);white-space:nowrap;color:var(--crema)}
 .ns-in i{width:.6rem;height:.6rem;background:var(--cotto);transform:rotate(45deg);flex:none}
-@media (prefers-reduced-motion:reduce){
-  .ns-in{flex-wrap:wrap;width:auto;padding-inline:var(--bordo);gap:.75rem 1.25rem;transform:none}
-  .ns-in span{font-size:var(--t4)}
-  .ns-in [aria-hidden="true"]:is(span){display:none}
-}
 
 /* --- Tav. 08 · Domande: una aperta alla volta, si apre piano */
 .dom-g{display:grid;gap:2rem}
@@ -230,9 +225,6 @@ details[open] .dq-s::after{transform:rotate(0)}
 .moto .caso{transform:none;opacity:1}
 .moto .caso::after{content:"";position:absolute;inset:-1px;background:var(--fondo);transform-origin:right;transition:transform 1.2s var(--ease) .1s;pointer-events:none;z-index:3}
 .moto .caso.visto::after{transform:scaleX(0)}
-@media (prefers-reduced-motion:reduce){
-  .sit::before,.sit-f,.dq-s::after{transition:none}
-}
 
 /* ================= 12 dicembre, pomeriggio: rete (A1), Tav. 02 (B2), riga sotto i pulsanti (C1), l'asta ================= */
 /* Tav. 01: cinque situazioni. Sul telefono l'asta prende tutta la riga */
@@ -320,7 +312,6 @@ details[open] .dq-s::after{transform:rotate(0)}
 .mani-l button{min-height:44px;padding:.5rem .85rem;border:1px solid var(--riga);border-radius:22px;font-size:var(--t1);color:var(--crema)}
 .mani-l button b{color:var(--cotto);margin-right:.2rem}
 .mani-l button[aria-pressed="true"]{background:var(--crema);color:var(--notte);border-color:var(--crema)}
-@media (prefers-reduced-motion:reduce){ .mani-s.cambia>*{animation:none} }
 
 /* la prova, una domanda alla volta (la mette home.js; senza script si vedono tutte insieme) */
 .pv-pr{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.75rem;font-size:var(--t1);color:var(--grigio)}
@@ -333,7 +324,6 @@ details[open] .dq-s::after{transform:rotate(0)}
 .a-passi .pv.qui{display:grid;animation:pv-entra .45s var(--ease)}
 .a-passi.fine .pv{display:none}
 @keyframes pv-entra{from{opacity:0;transform:translateX(2rem)}}
-@media (prefers-reduced-motion:reduce){ .a-passi .pv.qui{animation:none} }
 .pv-q:focus{outline:none}
 
 /* ================= Progettazione (12 dicembre 2026, proposta «La Progettazione che toglie i dubbi») ================= */
@@ -435,7 +425,6 @@ details[open] .dq-s::after{transform:rotate(0)}
 /* chiusura: il ponte verso l'Immobiliare */
 .ponte-p{margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--riga);display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;justify-content:space-between}
 .ponte-p p{font:500 var(--t4)/1.25 var(--titoli)}
-@media (prefers-reduced-motion:reduce){ .pt-r.cambia>*{animation:none} }
 
 /* ================= 12 dicembre, sera: la scelta giusta del cliente per la home (B3 e A2) ================= */
 /* Tav. 02 · una storia in quattro quadri */
