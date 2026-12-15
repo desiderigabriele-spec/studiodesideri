@@ -95,7 +95,7 @@
     function di(x){ if(!fatto){ fatto=true; ok(x); } }
     if(!v.canPlayType || v.canPlayType(AV1)==='' || !mc || !mc.decodingInfo){ di(false); return; }
     setTimeout(function(){ di(false); },150);
-    mc.decodingInfo({type:'file',video:{contentType:AV1,width:w,height:h,bitrate:3500000,framerate:30}}).then(function(r){
+    mc.decodingInfo({type:'file',video:{contentType:AV1,width:w,height:h,bitrate:8000000,framerate:30}}).then(function(r){
       var dito=matchMedia('(pointer: coarse)').matches; di(r.supported && r.smooth && (r.powerEfficient || !dito));
     },function(){ di(false); });
   }
@@ -130,7 +130,7 @@
     var pc0=box.closest('.primo-c'), rv=pc0 && pc0.querySelector('.rivedi'), intro=document.getElementById('intro');
     var oriz=matchMedia('(min-width:56rem), (orientation:landscape)').matches, serie=oriz?'orizzontale':'verticale', d=box.querySelector('.didas'), b=d.querySelector('.ferma');
     var img=box.querySelector('picture img'), src=box.querySelector('picture source'), miniPartiti=false;
-    function foto(quale){ if(img) img.src='film/'+quale+'-verticale-v7.webp'; if(src) src.srcset='film/'+quale+'-orizzontale-v7.webp'; }
+    function foto(quale){ if(img) img.src='film/'+quale+'-verticale-v8.webp'; if(src) src.srcset='film/'+quale+'-orizzontale-v8.webp'; }
     function pronto(){ if(rv) rv.hidden=false; if(!miniPartiti){ miniPartiti=true; avviaMini(); } }
     var nav=performance.getEntriesByType && performance.getEntriesByType('navigation')[0], ricarica=nav && nav.type==='reload';
     var daQui=false; try{ daQui=document.referrer && new URL(document.referrer).origin===location.origin; }catch(e){}
@@ -177,7 +177,7 @@
       if(conLogo) logo(dopoLogo); else dopoLogo();
       formato(v, oriz?1920:1080, oriz?1080:1920, function(av1){
         if(finito) return;
-        v.src='film/presentazione-'+serie+'-v7-'+(av1?'av1':'h264')+'.mp4'; v.preload='auto'; v.load();
+        v.src='film/presentazione-'+serie+'-v8-'+(av1?'av1':'h264')+'.mp4'; v.preload='auto'; v.load();
         v.addEventListener('canplaythrough',function(){ puoi=true; vai(); },{once:true});
       });
     }
