@@ -430,16 +430,14 @@ body.oggi .filtri,body.oggi .apri-filtri,body.oggi .ordina,body.oggi .attivi{dis
 }
 
 /* la tavola si disegna: prima la cornice, poi i segni del margine. Il testo e i pulsanti sono già lì dal primo istante.
-   Niente animazione per chi ha chiesto meno movimento. */
-@media (prefers-reduced-motion: no-preference){
-  .tav .lf-t,.tav .lf-b{animation:traccia-x .9s cubic-bezier(.3,.7,.2,1) both}
-  .tav .lf-l,.tav .lf-r{animation:traccia-y .9s cubic-bezier(.3,.7,.2,1) both}
-  .tav .lf-r{animation-delay:.12s}
-  .tav .lf-b{animation-delay:.24s}
-  .tav .lf-l{animation-delay:.36s}
-  .tav .cm{animation:compare .5s .8s ease both}
-  .tav .zn{animation:compare .7s .9s ease both}
-}
+   Stesso movimento per tutti, scelta del cliente del 15 dicembre 2026. */
+.tav .lf-t,.tav .lf-b{animation:traccia-x .9s cubic-bezier(.3,.7,.2,1) both}
+.tav .lf-l,.tav .lf-r{animation:traccia-y .9s cubic-bezier(.3,.7,.2,1) both}
+.tav .lf-r{animation-delay:.12s}
+.tav .lf-b{animation-delay:.24s}
+.tav .lf-l{animation-delay:.36s}
+.tav .cm{animation:compare .5s .8s ease both}
+.tav .zn{animation:compare .7s .9s ease both}
 @keyframes traccia-x{from{transform:scaleX(0)}}
 @keyframes traccia-y{from{transform:scaleY(0)}}
 @keyframes compare{from{opacity:0}}
@@ -484,7 +482,7 @@ body.oggi .filtri,body.oggi .apri-filtri,body.oggi .ordina,body.oggi .attivi{dis
    2. il filmato a tutto schermo: niente margine, niente cornice, niente scritte (.attesa);
    3. alla fine la tavola si ristringe, la cornice si disegna (la «display» che torna fa ripartire le animazioni qui sopra),
       salgono titolo, sottotitolo e i due tasti; in alto a destra «Rivedi il video».
-   Con «riduci movimento», il risparmio dati o senza JavaScript: niente logo e niente filmato, subito la tavola finita. */
+   Con il risparmio dati, con «?film=no» o senza JavaScript: niente logo e niente filmato, subito la tavola finita. */
 /* alla fine la tavola si accorcia quanto basta perché sotto si vedano il segno «Scorri» e i due riquadri (richiesta del cliente, 10 dicembre notte).
    --sotto lo misura sito.js (altezza vera di segno e riquadri); il numero qui è solo la riserva se lo script non c'è */
 [data-apertura] .primo-c .tav{min-height:max(24rem,calc(100svh - var(--testata) - var(--sotto,12rem)));max-height:none;transition:padding .7s cubic-bezier(.3,.7,.2,1),min-height .7s cubic-bezier(.3,.7,.2,1)}
@@ -506,8 +504,9 @@ body.oggi .filtri,body.oggi .apri-filtri,body.oggi .ordina,body.oggi .attivi{dis
 .rivedi{position:absolute;z-index:5;top:.6rem;right:.6rem;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.45rem .85rem;border:0;border-radius:4px;background:rgba(255,255,255,.94);color:var(--notte);font:600 .875rem/1.2 var(--testo);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .rivedi:hover{background:#fff}
 .rivedi svg{width:18px;height:18px;flex:none}
+.rivedi svg[hidden]{display:none}
 .rivedi:focus-visible{outline:3px solid var(--mattone);outline-offset:2px}
-@media (prefers-reduced-motion: no-preference){ .rivedi:not([hidden]){animation:compare .6s 1s ease both} }
+.rivedi:not([hidden]){animation:compare .6s 1s ease both}
 
 /* il logo al centro, su bianco: prima le linee (terra, tetto, comignolo), poi le parole */
 .intro-logo{position:fixed;inset:0;z-index:80;background:#fff;transition:background-color .6s ease}
@@ -536,7 +535,8 @@ html.intro-on .intro-logo{display:block}
 .scorri svg{width:18px;height:18px;color:var(--mattone)}
 .scorri:hover{color:var(--notte)}
 .scorri:focus-visible{outline:3px solid var(--mattone);outline-offset:-3px}
-@media (prefers-reduced-motion: no-preference){ .scorri svg{animation:giu-giu 1.8s ease-in-out infinite} .primo-c.attesa .scorri svg{animation:none} }
+.scorri svg{animation:giu-giu 1.8s ease-in-out infinite}
+.primo-c.attesa .scorri svg{animation:none}
 @keyframes giu-giu{0%,60%,100%{transform:none}30%{transform:translateY(4px)}}
 .po .t .fr{display:inline-block;width:.7em;height:.7em;vertical-align:.05em;margin-left:.15em;color:var(--mattone);transition:transform .2s}
 .po:hover .t .fr{transform:translateX(4px)}

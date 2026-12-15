@@ -85,15 +85,15 @@
      La prima schermata è una tavola: il filmato (circa 6 secondi) gira DENTRO la cornice, sotto il cartiglio,
      e finisce sulla foto che resta lì, uguale, così il passaggio non si vede. Il titolo e i pulsanti si leggono dal primo istante:
      per questo niente «Salta», solo il tasto per fermarlo (WCAG 2.2.2). Non parte con il risparmio dati o con «?film=no».
-     Con «riduci movimento» il logo, il filmato e i video piccoli partono lo stesso: sono una parte fondamentale del sito
-     (scelta del cliente, 15 dicembre 2026); il tasto per fermarli resta, lo scorrimento morbido resta spento.
+     Logo, filmato e video piccoli partono sempre allo stesso modo: stesso movimento per tutti, scelta del cliente
+     del 15 dicembre 2026; il tasto per fermarli resta.
      Rete lenta: il filmato parte solo quando c'è la prova che arriva in fondo senza fermarsi (vedi «basta»): l'attesa
      dura finché lo scaricamento va avanti, ma non oltre 6 secondi dalla fine del logo; poi resta la foto.
      La scritta e il tasto compaiono solo quando si muove.
      Il formato: AV1, più leggero, solo se il dispositivo lo legge senza fatica (sui telefoni deve farlo l'hardware); altrimenti H.264.
      Con «?film=perche» nell'indirizzo, in basso a sinistra compare perché il filmato non è partito o è finito:
      serve a chi lo prova sul suo telefono o computer per mandarci una foto dello schermo. */
-  var box=document.querySelector('[data-film]'), menoMoto=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var box=document.querySelector('[data-film]');
   var pc=function(){ return matchMedia('(min-width:56rem)').matches; };
   /* «?film=perche»: la scritta con il motivo, il formato, il browser, i secondi da quando la pagina è aperta
      e i secondi di filmato già scaricati. Senza «?film=perche» non si crea niente. */
@@ -135,7 +135,7 @@
   }
   /* video piccoli nei riquadri: solo sul computer (schermo da 56rem in su), dopo il filmato e solo quando i riquadri si vedono.
      Sul telefono restano le foto ferme: niente traffico in più (scelta del cliente, 10 dicembre 2026).
-     Partono anche con «riduci movimento» (scelta del cliente, 15 dicembre 2026); il tasto li ferma */
+     Stesso movimento per tutti, scelta del cliente del 15 dicembre 2026; il tasto li ferma */
   function avviaMini(){
     var minis=[].slice.call(document.querySelectorAll('video.mini')), nc=navigator.connection;
     if(!minis.length || (nc && nc.saveData) || !pc()) return;
@@ -164,14 +164,14 @@
      Ogni volta che il filmato non parte o finisce, «fine» riceve il motivo (lo mostra «?film=perche»). */
   if(box) (function(){
     var nc0=navigator.connection, filmNo=/[?&]film=no/.test(location.search);
-    var pc0=box.closest('.primo-c'), rv=pc0 && pc0.querySelector('.rivedi'), rvT=rv && rv.querySelector('span'), intro=document.getElementById('intro');
+    var pc0=box.closest('.primo-c'), rv=pc0 && pc0.querySelector('.rivedi'), rvT=rv && rv.querySelector('span'), rvG=rv && rv.querySelector('[data-ico="guarda"]'), rvR=rv && rv.querySelector('[data-ico="rivedi"]'), intro=document.getElementById('intro');
     var oriz=matchMedia('(min-width:56rem), (orientation:landscape)').matches, serie=oriz?'orizzontale':'verticale', d=box.querySelector('.didas'), b=d.querySelector('.ferma');
     var img=box.querySelector('picture img'), src=box.querySelector('picture source'), miniPartiti=false;
     function foto(quale){ if(img) img.src='film/'+quale+'-verticale-v8.webp'; if(src) src.srcset='film/'+quale+'-orizzontale-v8.webp'; }
     /* «sd-film-visto» in sessionStorage: il filmato è arrivato in fondo almeno una volta in questa visita */
     function visto(){ try{ return sessionStorage.getItem('sd-film-visto')==='1'; }catch(e){ return false; } }
     function pronto(){
-      if(rv){ if(rvT) rvT.textContent = visto() ? 'Rivedi il video' : 'Guarda il video'; rv.hidden=false; }
+      if(rv){ var v0=visto(); if(rvT) rvT.textContent = v0 ? 'Rivedi il video' : 'Guarda il video'; if(rvG) rvG.toggleAttribute('hidden',v0); if(rvR) rvR.toggleAttribute('hidden',!v0); /* sulle icone «hidden» è solo un attributo: lo nasconde sito.css */ rv.hidden=false; }
       if(!miniPartiti){ miniPartiti=true; avviaMini(); }
     }
     var nav=performance.getEntriesByType && performance.getEntriesByType('navigation')[0], ricarica=nav && nav.type==='reload';
@@ -183,7 +183,7 @@
     var salta = (nc0 && nc0.saveData) ? 'risparmio dati' : filmNo ? 'film=no' : (apre && daQui && !ricarica) ? "arrivi da un'altra pagina" : '';
     /* il tasto in alto fa partire il filmato anche quando all'apertura è stato saltato (risparmio dati, «?film=no», arrivo da un'altra pagina) */
     var b0=null;
-    if(rv) rv.addEventListener('click',function(){ b0=rv; scrollTo({top:0,behavior:menoMoto?'auto':'smooth'}); filmato(false,true); });
+    if(rv) rv.addEventListener('click',function(){ b0=rv; scrollTo({top:0,behavior:'smooth'}); filmato(false,true); });
     if(salta){ document.documentElement.classList.remove('intro-on'); pronto(); scrivi(salta); return; }
     /* conLogo: prima il logo che si disegna; dalClic: l'ha chiesto la persona con il tasto in alto */
     function filmato(conLogo,dalClic){
@@ -313,7 +313,7 @@
   var v=document.getElementById('v'), so=document.getElementById('sovra');
   if(v&&so){ var agg=function(){ so.style.setProperty('--v', v.value/100); }; v.addEventListener('input',agg); agg(); }
   /* video in alto, dietro al titolo (Immobiliare e Progettazione).
-     Si carica e parte da solo, anche con «riduci movimento»: è una parte fondamentale del sito (scelta del cliente,
+     Si carica e parte da solo, sempre: stesso movimento per tutti (scelta del cliente,
      15 dicembre 2026). Il pulsante lo ferma e lo fa ripartire (WCAG 2.2.2 «Pausa, stop, nascondi»).
      Ogni 2,5 s cambia la parola che dice la scena. */
   document.querySelectorAll('[data-vid-box]').forEach(function(box){

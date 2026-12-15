@@ -196,9 +196,9 @@ def squadra(colonne=8, righe=4):
 I_WA = ico('<path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6Z"/><path d="M9 10.5c.5 2 2 3.6 4.3 4.2"/>')
 
 # il filmato d'apertura parte dentro la foto: sito.js lo crea solo se serve (non con il risparmio dati o con «?film=no»).
-# Con «riduci movimento» il logo e il filmato partono lo stesso (scelta del cliente, 15 dicembre 2026)
+# Stesso movimento per tutti, scelta del cliente del 15 dicembre 2026
 TESTA_HOME = '''
-<script>/* decide subito se parte il logo, così la pagina finita non si vede per un attimo prima del bianco. Stesse regole di sito.js; anche con «riduci movimento» (scelta del cliente, 15 dicembre 2026) */
+<script>/* decide subito se parte il logo, così la pagina finita non si vede per un attimo prima del bianco. Stesse regole di sito.js; stesso movimento per tutti (scelta del cliente, 15 dicembre 2026) */
 (function(){try{var c=navigator.connection,n=performance.getEntriesByType('navigation')[0],r=n&&n.type==='reload',q=!!document.referrer&&new URL(document.referrer).origin===location.origin;
 if(!(c&&c.saveData)&&!/[?&]film=no/.test(location.search)&&(r||!q))document.documentElement.classList.add('intro-on');}catch(e){}})();</script>'''
 
@@ -238,8 +238,10 @@ INTRO = f'<div class="intro-logo" id="intro" hidden><div class="il">{logo_intro(
 # Se home.js non parte entro 3 secondi la classe si toglie e tutto resta visibile.
 TESTA_MOTO = '''
 <link rel="stylesheet" href="home.css">
-<script>(function(){try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var h=document.documentElement;h.classList.add('moto');setTimeout(function(){if(!window.__hs)h.classList.remove('moto');},3000);}}catch(e){}})();</script>'''
-I_RIVEDI = ico('<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v4.2h4.2"/>')
+<script>(function(){try{var h=document.documentElement;h.classList.add('moto');setTimeout(function(){if(!window.__hs)h.classList.remove('moto');},3000);}catch(e){}})();</script>'''
+I_RIVEDI = ico('<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v4.2h4.2"/>').replace('<svg class="i"','<svg class="i" data-ico="rivedi" hidden',1)
+# triangolo «play» che punta a destra, solo contorno come le altre icone, centrato nel quadrato di 24
+I_GUARDA = ico('<path d="M8 5.5v13l10.5-6.5Z"/>').replace('<svg class="i"','<svg class="i" data-ico="guarda"',1)
 
 # ------------------------------------------------------------ sezioni della home (10 dicembre sera, proposta 2026-12-10-sezioni-home)
 # Le tre case vengono da case-esempio.js (finte, con l'etichetta «Esempio»). Lavori, persone e recensioni sono posti vuoti
@@ -534,7 +536,7 @@ HOME = f'''{INTRO}
         <picture><source media="(min-width:56rem), (orientation:landscape)" srcset="film/fine-orizzontale-v8.webp"><img src="film/fine-verticale-v8.webp" alt="" width="1080" height="1920" fetchpriority="high"></picture>
         <p class="didas"><button type="button" class="ferma" hidden aria-label="Ferma il filmato"><span class="ic" aria-hidden="true"></span></button></p>
       </div>
-      <button type="button" class="rivedi" hidden>{I_RIVEDI}<span>Rivedi il video</span></button>
+      <button type="button" class="rivedi" hidden>{I_GUARDA}{I_RIVEDI}<span>Guarda il video</span></button>
       <div class="cart">
         <div class="cart-t">
           <h1 class="ti"><span>Il geometra che ti segue</span> <span>e l'agenzia che ti affianca.</span></h1>
@@ -628,7 +630,7 @@ IMMOBILI = f'''{testa_pagina('imm', 'Immobili')}
 # ------------------------------------------------------------ video in alto, sotto il titolo (10 dicembre)
 # Il video gira in loop dietro al titolo, senza audio. Scene di 3 s con una parola che dice cosa si vede.
 # Sul telefono parte la versione verticale ritagliata sul soggetto. Pulsante per fermarlo (WCAG 2.2.2).
-# Con «riduci movimento» il video non si carica nemmeno: resta l'immagine ferma.
+# Stesso movimento per tutti (scelta del cliente, 15 dicembre 2026): il video parte sempre.
 SCENE_PAROLE = {
     'imm': ['La vista', 'La porta di casa', 'La visita', 'I documenti, controllati', 'Le chiavi'],
     'pro': ['Il progetto', 'Il disegno', 'Il sopralluogo', 'Il rilievo', 'La casa finita'],

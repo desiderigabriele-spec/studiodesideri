@@ -124,7 +124,3 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* piè di pagina con i dati di legge */
 .pie{background:var(--notte);color:var(--grigio);font-size:var(--t1);padding-block:1.75rem 2rem;border-top:1px solid var(--riga)}
 .pie .dentro{display:grid;gap:.6rem}
-
-/* con «riduci movimento» le animazioni restano spente, tranne l'apertura della home: il logo che si disegna (#intro),
-   il filmato, il tasto per fermarlo e il passaggio alla tavola (scelta del cliente, 15 dicembre 2026) */
-@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *:not(#intro,#intro *,video.film,.didas,.didas *,.primo-c .tav,.primo-c .cart){animation:none!important;transition:none!important} }

@@ -1,7 +1,7 @@
 # 003 — Il sito si muove sempre allo stesso modo, e l'icona «play»
 
 **Worker:** implementer
-**Stato:** pronta
+**Stato:** completata
 
 ## Obiettivo
 
@@ -97,3 +97,7 @@ Nel riepilogo metti l'esito di ogni controllo e i percorsi completi delle scherm
 - Non togliere i tasti per fermare filmato e video.
 - Non toccare le altre cartelle di `docs/proposte/`.
 - Niente git.
+
+## Esito della review (15 dicembre 2026)
+
+Passata: nessun `prefers-reduced-motion` nella cartella, stesse classi e stesse animazioni con e senza «Riduci movimento», icona play su «Guarda il video» e freccia su «Rivedi il video». Resta un commento vecchio in `strade.css` (riga ~129), senza effetto.
