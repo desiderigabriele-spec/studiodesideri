@@ -84,12 +84,46 @@
   /* ---------------------------------------------------------------- home: filmato d'apertura e video piccoli nei riquadri
      La prima schermata è una tavola: il filmato (circa 6 secondi) gira DENTRO la cornice, sotto il cartiglio,
      e finisce sulla foto che resta lì, uguale, così il passaggio non si vede. Il titolo e i pulsanti si leggono dal primo istante:
-     per questo niente «Salta», solo il tasto per fermarlo (WCAG 2.2.2). Non parte per chi ha chiesto meno movimento,
-     con il risparmio dati o con «?film=no». Rete lenta: il filmato parte solo quando può arrivare in fondo senza fermarsi (canplaythrough);
-     se dopo 3 secondi non è partito, o si ferma ad aspettare, resta la foto. La scritta e il tasto compaiono solo quando si muove.
-     Il formato: AV1, più leggero, solo se il dispositivo lo legge senza fatica (sui telefoni deve farlo l'hardware); altrimenti H.264. */
+     per questo niente «Salta», solo il tasto per fermarlo (WCAG 2.2.2). Non parte con il risparmio dati o con «?film=no».
+     Con «riduci movimento» il logo, il filmato e i video piccoli partono lo stesso: sono una parte fondamentale del sito
+     (scelta del cliente, 15 dicembre 2026); il tasto per fermarli resta, lo scorrimento morbido resta spento.
+     Rete lenta: il filmato parte solo quando c'è la prova che arriva in fondo senza fermarsi (vedi «basta»): l'attesa
+     dura finché lo scaricamento va avanti, ma non oltre 6 secondi dalla fine del logo; poi resta la foto.
+     La scritta e il tasto compaiono solo quando si muove.
+     Il formato: AV1, più leggero, solo se il dispositivo lo legge senza fatica (sui telefoni deve farlo l'hardware); altrimenti H.264.
+     Con «?film=perche» nell'indirizzo, in basso a sinistra compare perché il filmato non è partito o è finito:
+     serve a chi lo prova sul suo telefono o computer per mandarci una foto dello schermo. */
   var box=document.querySelector('[data-film]'), menoMoto=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var pc=function(){ return matchMedia('(min-width:56rem)').matches; };
+  /* «?film=perche»: la scritta con il motivo, il formato, il browser, i secondi da quando la pagina è aperta
+     e i secondi di filmato già scaricati. Senza «?film=perche» non si crea niente. */
+  var perche=/[?&]film=perche/.test(location.search), cartello=null;
+  function browser(){
+    var u=navigator.userAgent, m, nome='', so='';
+    if((m=u.match(/Edg\/(\d+)/))) nome='Edge '+m[1];
+    else if((m=u.match(/(?:CriOS|Chrome)\/(\d+)/))) nome='Chrome '+m[1];
+    else if((m=u.match(/(?:FxiOS|Firefox)\/(\d+)/))) nome='Firefox '+m[1];
+    else if((m=u.match(/Version\/([\d.]+).*Safari/))) nome='Safari '+m[1];
+    if(/iPhone|iPad|iPod/.test(u)) so='iPhone/iPad'; else if(/Mac OS X/.test(u)) so=navigator.maxTouchPoints>1?'iPad':'Mac';
+    else if(/Android/.test(u)) so='Android'; else if(/Windows/.test(u)) so='Windows'; else if(/Linux/.test(u)) so='Linux';
+    return nome ? nome+(so?' · '+so:'') : u.slice(0,60);
+  }
+  function sec(x){ return (Math.round(x*10)/10).toFixed(1).replace('.',','); }
+  /* fin dove è scaricato il filmato, dall'inizio, in secondi di filmato */
+  function scaricati(v){ try{ var bf=v.buffered; if(bf.length && bf.start(0)<=0.25) return bf.end(0); }catch(e){} return 0; }
+  function scrivi(motivo,v,fmt){
+    if(!perche) return;
+    if(!cartello){
+      cartello=document.createElement('p'); cartello.className='film-perche';
+      cartello.style.cssText='position:fixed;left:8px;bottom:8px;z-index:2147483000;margin:0;max-width:calc(100vw - 16px);box-sizing:border-box;'+
+        'padding:6px 10px;border-radius:3px;background:#0F1E38;color:#fff;font:400 13px/1.45 var(--testo);white-space:pre-line;overflow-wrap:anywhere;pointer-events:none';
+      document.body.appendChild(cartello);
+    }
+    var d=v && v.duration;
+    cartello.textContent='Filmato: '+motivo+'\nFormato: '+(fmt||'—')+'\nBrowser: '+browser()+
+      '\nPagina aperta da '+sec(performance.now()/1000)+' s'+
+      '\nScaricati: '+(v ? sec(scaricati(v))+' s di filmato'+(d>0 && isFinite(d) ? ' su '+sec(d) : '') : 'niente');
+  }
   function formato(v,w,h,ok){
     var AV1='video/mp4; codecs="av01.0.08M.08"', mc=navigator.mediaCapabilities, fatto=false;
     function di(x){ if(!fatto){ fatto=true; ok(x); } }
@@ -100,10 +134,11 @@
     },function(){ di(false); });
   }
   /* video piccoli nei riquadri: solo sul computer (schermo da 56rem in su), dopo il filmato e solo quando i riquadri si vedono.
-     Sul telefono restano le foto ferme: niente traffico in più (scelta del cliente, 10 dicembre 2026) */
+     Sul telefono restano le foto ferme: niente traffico in più (scelta del cliente, 10 dicembre 2026).
+     Partono anche con «riduci movimento» (scelta del cliente, 15 dicembre 2026); il tasto li ferma */
   function avviaMini(){
     var minis=[].slice.call(document.querySelectorAll('video.mini')), nc=navigator.connection;
-    if(!minis.length || menoMoto || (nc && nc.saveData) || !pc()) return;
+    if(!minis.length || (nc && nc.saveData) || !pc()) return;
     var nota=document.querySelector('.mini-n'), btn=nota.querySelector('.mini-f'), fermati=false, visibili=false;
     function aggiorna(){
       minis.forEach(function(v){
@@ -124,33 +159,61 @@
      2. il filmato a tutto schermo, senza cornice e senza scritte; parte solo quando può arrivare in fondo senza fermarsi;
      3. alla fine (o se il filmato non arriva, o si ferma) la tavola si disegna e salgono titolo, sottotitolo e tasti.
      Il logo e il filmato partono quando arrivi sul sito o ricarichi la pagina; tornando alla home da un'altra pagina
-     del sito si vede subito la tavola finita. «Rivedi il video» lo fa ripartire, senza il logo. */
+     del sito si vede subito la tavola finita. Il tasto in alto lo fa partire, senza il logo: «Guarda il video» se in questa
+     visita il filmato non è mai arrivato in fondo, «Rivedi il video» se l'hai già visto (richiesta del cliente, 15 dicembre 2026).
+     Ogni volta che il filmato non parte o finisce, «fine» riceve il motivo (lo mostra «?film=perche»). */
   if(box) (function(){
-    var nc0=navigator.connection, salta=menoMoto || (nc0 && nc0.saveData) || /[?&]film=no/.test(location.search);
-    var pc0=box.closest('.primo-c'), rv=pc0 && pc0.querySelector('.rivedi'), intro=document.getElementById('intro');
+    var nc0=navigator.connection, filmNo=/[?&]film=no/.test(location.search);
+    var pc0=box.closest('.primo-c'), rv=pc0 && pc0.querySelector('.rivedi'), rvT=rv && rv.querySelector('span'), intro=document.getElementById('intro');
     var oriz=matchMedia('(min-width:56rem), (orientation:landscape)').matches, serie=oriz?'orizzontale':'verticale', d=box.querySelector('.didas'), b=d.querySelector('.ferma');
     var img=box.querySelector('picture img'), src=box.querySelector('picture source'), miniPartiti=false;
     function foto(quale){ if(img) img.src='film/'+quale+'-verticale-v8.webp'; if(src) src.srcset='film/'+quale+'-orizzontale-v8.webp'; }
-    function pronto(){ if(rv) rv.hidden=false; if(!miniPartiti){ miniPartiti=true; avviaMini(); } }
+    /* «sd-film-visto» in sessionStorage: il filmato è arrivato in fondo almeno una volta in questa visita */
+    function visto(){ try{ return sessionStorage.getItem('sd-film-visto')==='1'; }catch(e){ return false; } }
+    function pronto(){
+      if(rv){ if(rvT) rvT.textContent = visto() ? 'Rivedi il video' : 'Guarda il video'; rv.hidden=false; }
+      if(!miniPartiti){ miniPartiti=true; avviaMini(); }
+    }
     var nav=performance.getEntriesByType && performance.getEntriesByType('navigation')[0], ricarica=nav && nav.type==='reload';
     var daQui=false; try{ daQui=document.referrer && new URL(document.referrer).origin===location.origin; }catch(e){}
     /* quanto spazio lasciare sotto la tavola: il segno «Scorri» e i due riquadri, misurati davvero */
     var sc=pc0 && pc0.querySelector('.scorri'), pn=pc0 && pc0.querySelector('.porte-n');
     function misura(){ if(sc && pn) pc0.style.setProperty('--sotto', Math.ceil(sc.offsetHeight+pn.offsetHeight)+'px'); }
     misura(); addEventListener('resize',misura);
-    if(salta || (apre && daQui && !ricarica)){ document.documentElement.classList.remove('intro-on'); pronto(); return; }
+    var salta = (nc0 && nc0.saveData) ? 'risparmio dati' : filmNo ? 'film=no' : (apre && daQui && !ricarica) ? "arrivi da un'altra pagina" : '';
+    /* il tasto in alto fa partire il filmato anche quando all'apertura è stato saltato (risparmio dati, «?film=no», arrivo da un'altra pagina) */
     var b0=null;
-    function filmato(conLogo){
-      var v=document.createElement('video'), finito=false, fermate=0, attesa=null, logoFatto=!conLogo, puoi=false, sicura=null;
+    if(rv) rv.addEventListener('click',function(){ b0=rv; scrollTo({top:0,behavior:menoMoto?'auto':'smooth'}); filmato(false,true); });
+    if(salta){ document.documentElement.classList.remove('intro-on'); pronto(); scrivi(salta); return; }
+    /* conLogo: prima il logo che si disegna; dalClic: l'ha chiesto la persona con il tasto in alto */
+    function filmato(conLogo,dalClic){
+      var v=document.createElement('video'), finito=false, partito=false, chiesto=false, fermate=0, attesa=null, giro=null,
+          logoFatto=false, tLogo=0, tSrc=0, tPassi=performance.now(), ultimo=0, fmt='', limite=null;
       if(apre && pc0){ pc0.classList.add('attesa'); foto('inizio'); }
       if(rv) rv.hidden=true;
       v.className='film'; v.muted=true; v.playsInline=true; v.setAttribute('playsinline',''); v.setAttribute('aria-hidden','true');
       v.setAttribute('disablepictureinpicture',''); v.tabIndex=-1;
+      /* finché non si muove il filmato è trasparente, non nascosto: Safari mette in pausa i video muti che non si vedono
+         («visibility:hidden»), e così non partirebbe mai. Quando si muove si vede di colpo (niente dissolvenza all'inizio) */
+      v.style.visibility='visible'; v.style.opacity='0'; v.style.transition='none';
       box.insertBefore(v,d);
-      function vai(){ if(finito || !logoFatto || !puoi) return; var p=v.play(); if(p && p.catch) p.catch(fine); }
-      v.addEventListener('playing',function(){ if(finito) return; clearTimeout(sicura); v.classList.add('va'); d.classList.add('gira'); b.hidden=false; if(b0===rv) b.focus(); },{once:true});
-      var fine=function(){
-        if(finito) return; finito=true; clearTimeout(attesa); clearTimeout(sicura);
+      /* il tocco sul tasto sblocca il video: dopo, Safari lo lascia partire anche con «Risparmio energetico»,
+         quando il file è pronto (che può essere qualche secondo dopo il tocco) */
+      if(dalClic){ try{ var p0=v.play(); if(p0 && p0.catch) p0.catch(function(){}); v.pause(); }catch(e){} }
+      function vai(){
+        if(finito || chiesto) return; chiesto=true;
+        var p=v.play();
+        if(p && p.catch) p.catch(function(e){ fine('il browser non lo fa partire da solo ('+((e && e.name) || 'play rifiutato')+')'); });
+      }
+      v.addEventListener('playing',function(){
+        if(finito) return; partito=true;
+        v.style.opacity=''; v.classList.add('va'); void v.offsetWidth; v.style.transition='';
+        d.classList.add('gira'); b.hidden=false; if(b0===rv) b.focus();
+      },{once:true});
+      var fine=function(motivo){
+        if(finito) return; finito=true; clearTimeout(attesa); clearTimeout(limite); clearInterval(giro);
+        if(motivo==='finito normalmente'){ try{ sessionStorage.setItem('sd-film-visto','1'); }catch(e){} }
+        scrivi(motivo,v,fmt);
         if(pc0 && pc0.classList.contains('attesa')){ foto('fine'); pc0.classList.remove('attesa'); }
         v.classList.add('via'); d.classList.remove('gira');
         /* se il fuoco era sul tasto (che sparisce), lo portiamo su «Rivedi il video»: chi usa la tastiera non perde il segno */
@@ -166,19 +229,49 @@
         else { v.pause(); b.classList.add('fermo'); b.setAttribute('aria-label','Fai ripartire il filmato'); }
       };
       b.classList.remove('fermo'); b.setAttribute('aria-label','Ferma il filmato');
-      v.addEventListener('ended',fine);
-      v.addEventListener('error',fine);
-      var aspetta=function(e){ clearTimeout(attesa); if(e.type==='waiting' && v.currentTime>0 && ++fermate>=3){ fine(); return; }
-        attesa=setTimeout(function(){ if(v.readyState<3 && !v.paused) fine(); },2500); };
+      v.addEventListener('ended',function(){ fine('finito normalmente'); });
+      v.addEventListener('error',function(){ fine('errore del file'+(v.error && v.error.code ? ' ('+v.error.code+')' : '')); });
+      /* a filmato partito: se si ferma ad aspettare il file (tre volte, o per più di 2,5 s), resta la tavola */
+      var aspetta=function(e){ if(!partito || finito) return; clearTimeout(attesa);
+        if(e.type==='waiting' && v.currentTime>0 && ++fermate>=3){ fine('si fermava'); return; }
+        attesa=setTimeout(function(){ if(v.readyState<3 && !v.paused) fine('si fermava'); },2500); };
       v.addEventListener('waiting',aspetta); v.addEventListener('stalled',aspetta);
       v.addEventListener('playing',function(){ clearTimeout(attesa); });
-      /* se 3 secondi dopo il logo il filmato non è ancora partito, resta la tavola finita */
-      function dopoLogo(){ logoFatto=true; sicura=setTimeout(function(){ if(v.currentTime<0.1) fine(); },3000); vai(); }
+      /* la prova che arriva in fondo senza fermarsi: o il file è tutto scaricato, o, al ritmo tenuto finora
+         (secondi di filmato scaricati per ogni secondo passato, da quando è partito lo scaricamento), il resto
+         arriva almeno 1 secondo prima che serva, e almeno 1 secondo è già qui. Il ritmo si misura in secondi di filmato,
+         non in byte: per questo il resto si conta una volta e mezza (nei nostri file la parte finale pesa fino a 1,5 volte
+         l'inizio, al secondo; senza questa riserva a 9 Mbit/s il filmato si fermava un attimo poco prima della fine).
+         Non basta «canplaythrough»: su una rete lenta Chrome lo dà troppo presto (a 5 Mbit/s il filmato si fermava a metà),
+         Safari a volte troppo tardi */
+      function basta(){
+        var D=v.duration, s=scaricati(v), t=(performance.now()-tSrc)/1000;
+        if(!tSrc || !(D>0) || !isFinite(D)) return false;
+        if(s>=D-0.1) return true;
+        if(s<1 || t<=0) return false;
+        return (D-s)*1.5/(s/t)+1 <= D;
+      }
+      /* ogni 0,2 s: parte appena c'è la prova; altrimenti aspetta finché lo scaricamento va avanti, ma non oltre
+         6 secondi dalla fine del logo (e non oltre 3 secondi senza che arrivi niente): poi resta la tavola */
+      function guarda(){
+        if(finito) return;
+        var ora=performance.now(), s=scaricati(v);
+        if(s>ultimo+0.01){ ultimo=s; tPassi=ora; }
+        if(logoFatto && !partito){
+          if(!chiesto && basta()) vai();
+          else if(ora-tLogo>=6000){ fine(chiesto ? 'il browser non lo fa partire da solo (play senza risposta)' : 'non arrivato in tempo'); return; }
+          else if(!chiesto && ora-Math.max(tLogo,tPassi)>=3000){ fine('non arrivato in tempo'); return; }
+        }
+        scrivi(partito ? 'sta girando' : 'aspetto il file', v, fmt);
+      }
+      giro=setInterval(guarda,200);
+      v.addEventListener('progress',guarda); v.addEventListener('loadedmetadata',guarda);
+      function dopoLogo(){ logoFatto=true; tLogo=performance.now(); guarda(); limite=setTimeout(guarda,6000); }
       if(conLogo) logo(dopoLogo); else dopoLogo();
       formato(v, oriz?1920:1080, oriz?1080:1920, function(av1){
         if(finito) return;
+        fmt=av1?'AV1':'H.264'; tSrc=performance.now();
         v.src='film/presentazione-'+serie+'-v8-'+(av1?'av1':'h264')+'.mp4'; v.preload='auto'; v.load();
-        v.addEventListener('canplaythrough',function(){ puoi=true; vai(); },{once:true});
       });
     }
     /* il logo grande: al centro, poi vola dove sta il logo della testata (stesso disegno, stessa proporzione) */
@@ -194,7 +287,6 @@
         setTimeout(function(){ document.documentElement.classList.remove('intro-on'); intro.hidden=true; intro.classList.remove('vola'); },720);
       },1900);
     }
-    if(rv) rv.addEventListener('click',function(){ b0=rv; scrollTo({top:0,behavior:'smooth'}); filmato(false); });
     filmato(!!apre);
   })();
 
@@ -221,9 +313,9 @@
   var v=document.getElementById('v'), so=document.getElementById('sovra');
   if(v&&so){ var agg=function(){ so.style.setProperty('--v', v.value/100); }; v.addEventListener('input',agg); agg(); }
   /* video in alto, dietro al titolo (Immobiliare e Progettazione).
-     Si carica e parte solo se la persona non ha chiesto meno movimento; il pulsante lo ferma e lo fa ripartire
-     (WCAG 2.2.2 «Pausa, stop, nascondi»). Ogni 2,5 s cambia la parola che dice la scena. */
-  var poco = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+     Si carica e parte da solo, anche con «riduci movimento»: è una parte fondamentale del sito (scelta del cliente,
+     15 dicembre 2026). Il pulsante lo ferma e lo fa ripartire (WCAG 2.2.2 «Pausa, stop, nascondi»).
+     Ogni 2,5 s cambia la parola che dice la scena. */
   document.querySelectorAll('[data-vid-box]').forEach(function(box){
     var v=box.querySelector('video'), b=box.querySelector('[data-vid-btn]'), t=b.querySelector('.t');
     var parole=(box.dataset.parole||'').split('|'), pp=box.querySelector('.parola'), pw=box.querySelector('[data-parola]'), pn=box.querySelector('[data-n]'), ora=0;
@@ -236,8 +328,7 @@
     v.addEventListener('play', stato); v.addEventListener('pause', stato); v.addEventListener('timeupdate', parola);
     var ultima=v.querySelectorAll('source'); ultima=ultima[ultima.length-1];
     ultima.addEventListener('error', function(){ box.classList.add('senza-video'); }); /* tutte le versioni del video hanno fallito: resta l'immagine ferma */
-    if(poco){ box.classList.add('senza-video'); }
-    else { v.preload='auto'; v.load(); var p=v.play(); if(p && p.catch) p.catch(function(){ stato(); }); }
+    v.preload='auto'; v.load(); var p=v.play(); if(p && p.catch) p.catch(function(){ stato(); });
     stato();
   });
 })();
