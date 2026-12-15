@@ -37,6 +37,18 @@ Guardale, ma **non vanno copiate**: si prende lo stile, non i disegni, i testi o
 
 Il compito è una **proposta da far vedere al cliente**, non il programma vero: tre varianti dello stesso stile (D1, D2, D3) sulle due schermate più importanti, su computer e su telefono, in una pagina sola con i bottoni per cambiare variante. Poi il cliente sceglie.
 
+## Aggiornamento (15 dicembre 2026): il cliente ha già scelto la D2
+
+Il cliente ha scelto **D2 «Con i colori dello studio»** prima di vedere le prove. Quindi:
+- fai **solo la D2**: niente D1 e D3, niente bottoni per cambiare variante e niente hash `#d1`/`#d3`;
+- i bottoni Oggi / Immobili restano;
+- le schermate richieste diventano `d2-oggi-1440.png`, `d2-immobili-1440.png`, `d2-oggi-390.png`, `d2-immobili-390.png`, `vero-d2-oggi.png` e `vero-d2-immobili.png`;
+- sotto la schermata, al posto di «idea / perché / contro», scrivi in poche righe le regole della veste: colori con il loro uso, raggi degli angoli, ombre, grandezze del testo, misure della barra di lato e dei bottoni.
+
+Questa pagina diventa il **riferimento per rifare il programma vero** nella veste D2: precisione nelle misure e nei colori conta più delle descrizioni.
+
+Tutto il resto della spec vale com'è.
+
 ## File da toccare
 
 Cartella nuova `docs/proposte/2026-12-15-gestionale-moderno/` (repository del sito, `/home/user/studiodesideri`):
