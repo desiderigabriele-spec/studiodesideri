@@ -195,11 +195,12 @@ def squadra(colonne=8, righe=4):
 
 I_WA = ico('<path d="M4.5 19.5 5.6 16A8 8 0 1 1 8.4 18.6Z"/><path d="M9 10.5c.5 2 2 3.6 4.3 4.2"/>')
 
-# il filmato d'apertura parte dentro la foto: sito.js lo crea solo se serve (non per chi ha chiesto meno movimento o il risparmio dati)
+# il filmato d'apertura parte dentro la foto: sito.js lo crea solo se serve (non con il risparmio dati o con «?film=no»).
+# Con «riduci movimento» il logo e il filmato partono lo stesso (scelta del cliente, 15 dicembre 2026)
 TESTA_HOME = '''
-<script>/* decide subito se parte il logo, così la pagina finita non si vede per un attimo prima del bianco. Stesse regole di sito.js */
+<script>/* decide subito se parte il logo, così la pagina finita non si vede per un attimo prima del bianco. Stesse regole di sito.js; anche con «riduci movimento» (scelta del cliente, 15 dicembre 2026) */
 (function(){try{var c=navigator.connection,n=performance.getEntriesByType('navigation')[0],r=n&&n.type==='reload',q=!!document.referrer&&new URL(document.referrer).origin===location.origin;
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(c&&c.saveData)&&!/[?&]film=no/.test(location.search)&&(r||!q))document.documentElement.classList.add('intro-on');}catch(e){}})();</script>'''
+if(!(c&&c.saveData)&&!/[?&]film=no/.test(location.search)&&(r||!q))document.documentElement.classList.add('intro-on');}catch(e){}})();</script>'''
 
 # sopra le porte, il segno per scorrere (richiesta del cliente, 10 dicembre notte): porta a «Chi siamo»
 SCORRI = f'''<a class="scorri" href="#situazione"><span>Scorri</span>{ico('<path d="m6 9 6 6 6-6"/>')}</a>'''

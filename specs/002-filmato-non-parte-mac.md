@@ -1,7 +1,7 @@
 # 002 — Il filmato di apertura non parte su un MacBook Pro
 
 **Worker:** implementer-deep
-**Stato:** pronta
+**Stato:** completata
 
 ## Obiettivo
 
@@ -180,3 +180,18 @@ Nel riepilogo metti:
 - Non cambiare `home.css`, `sito.css`, `vercel.json`. `genera.py`, `base.css` e le pagine solo come al punto 5.
 - Non rifare il montaggio né i file v8 pieni.
 - Niente git.
+
+## Esito della review (15 dicembre 2026)
+
+- **Partenza:** non dipende più da `canplaythrough` ma da quanto è scaricato davvero (con una riserva di 1,5 volte, perché i file v8 pesano di più verso la fine).
+  - AV1 parte da 5 Mbit/s, H.264 da 7 Mbit/s; sotto, resta la tavola entro 6 s dalla fine del logo.
+  - Nessuna fermata a metà in nessuna prova.
+- **Difetti trovati e corretti:**
+  - «Rivedi/Guarda il video» non funzionava quando l'apertura era saltata;
+  - il video era nascosto con `visibility:hidden` finché non partiva: WebKit può mettere in pausa i video nascosti.
+- **Versione leggera:** non fatta, non serve con una rete normale.
+- **Safari non provato** (non c'è WebKit): la causa vera si legge con `?film=perche` sul Mac del cliente.
+- **Da fare in seguito, se serve:**
+  - un'icona «play» per «Guarda il video»;
+  - la regola ormai senza effetto in `sito.css` (`video.film:not(.va){visibility:hidden}`);
+  - con riduci movimento la cornice non si disegna (animazione in `sito.css`).
