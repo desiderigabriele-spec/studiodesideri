@@ -105,8 +105,26 @@ Per servire la pagina via http (servono le richieste a pezzi) c'è `docs/propost
    - **Play rifiutato:** se `play()` è rifiutato (Safari con «Risparmio energetico», per esempio), resta la tavola come oggi, ma con il motivo giusto.
    - **Resta uguale:**
      - il comportamento con riduci movimento, risparmio dati, `film=no` e «arrivi da un'altra pagina»;
-     - «Rivedi il video», il tasto «Ferma il filmato» e il passaggio alla foto finale.
-4. Commenti in italiano semplice, senza nominare l'intelligenza artificiale né come è fatto il sito. Nessuna libreria esterna.
+     - il tasto «Ferma il filmato» e il passaggio alla foto finale; «Rivedi il video» cambia solo nel testo, come al punto 4.
+4. **«Guarda il video» al posto di «Rivedi il video» quando non l'hai visto** (aggiunto il 15 dicembre 2026 su richiesta del cliente).
+
+   Il cliente vuole che chi ha «Riduci movimento» o «Risparmio energetico» possa vedere il filmato lo stesso. Non lo facciamo partire da solo:
+   - con «Riduci movimento» non si forza, per rispetto di chi lo ha scelto (regola del progetto);
+   - con «Risparmio energetico» lo blocca il browser e non si può aggirare.
+
+   Lo facciamo partire con un tocco. Il tasto `.rivedi` esiste già e compare quando il filmato non parte; un clic lo fa partire, perché il clic della persona sblocca il browser.
+
+   Da cambiare:
+   - in `sito.js`, il testo dello `<span>` dentro `.rivedi` è «Guarda il video» se in questa sessione il filmato non è mai arrivato in fondo;
+   - per ricordarlo, segna in `sessionStorage` una chiave `sd-film-visto` quando il filmato finisce normalmente;
+   - quando la chiave c'è, il testo è «Rivedi il video», come oggi.
+
+   Vale anche per l'arrivo da un'altra pagina del sito. Con «Riduci movimento», il clic su «Guarda il video» fa partire il filmato: è una scelta della persona.
+
+   Controllo:
+   - `reducedMotion: 'reduce'`: compare «Guarda il video», il clic lo fa partire e alla fine compare «Rivedi il video»;
+   - play rifiutato al primo tentativo: compare «Guarda il video».
+5. Commenti in italiano semplice, senza nominare l'intelligenza artificiale né come è fatto il sito. Nessuna libreria esterna.
 
 ## Criteri di accettazione
 
