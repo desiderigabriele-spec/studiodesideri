@@ -21,6 +21,8 @@ Non sappiamo:
 - se il logo si è disegnato;
 - se il Mac ha «Riduci movimento» o «Risparmio energetico» attivi.
 
+Il lavoro precedente su questa spec è stato interrotto prima di cambiare file: si riparte da capo.
+
 Il lavoro ha due parti:
 1. trovare le cause possibili nel codice e correggere quelle che sono difetti;
 2. dare al cliente un modo per dirci perché sul suo Mac non parte.
@@ -33,6 +35,11 @@ Il filmato è la prima cosa che si vede del sito: deve partire su un Mac normale
 - Solo se le misure lo richiedono (vedi «Comportamento richiesto», punto 3):
   - `docs/proposte/2026-12-10-scelta/strumenti/codifica8.sh`;
   - file nuovi in `docs/proposte/2026-12-10-scelta/film/` con nome `presentazione-<orizzontale|verticale>-v8-leggero-<av1|h264>.mp4`.
+- Per il punto 5 («Riduci movimento» non ferma più i video):
+  - `docs/proposte/2026-12-10-scelta/sito.js`: anche `avviaMini` e la parte «video in alto» di Immobiliare e Progettazione (variabile `poco`);
+  - `docs/proposte/2026-12-10-scelta/strumenti/genera.py`: solo lo script in testa che mette `intro-on` (riga ~202);
+  - `docs/proposte/2026-12-10-scelta/base.css`: solo la regola `@media (prefers-reduced-motion:reduce)` della riga ~128;
+  - `docs/proposte/2026-12-10-scelta/home.html`, `immobiliare.html`, `progettazione.html` e le altre pagine: solo rigenerandole con `python3 genera.py` dalla cartella `strumenti/`, mai a mano.
 - Script di prova in `/tmp/claude-0/s/743579053723/scratchpad/` (non nel repo).
 
 ## Contesto
@@ -75,7 +82,6 @@ Per servire la pagina via http (servono le richieste a pezzi) c'è `docs/propost
      - se si ferma a metà.
    - Metti la tabella nel riepilogo.
 2. **Motivo della fine nel codice.** Ogni volta che il filmato non parte o finisce prima, la funzione che lo chiude deve sapere perché, con un motivo breve in italiano:
-   - riduci movimento;
    - risparmio dati;
    - film=no;
    - arrivi da un'altra pagina;
@@ -104,27 +110,39 @@ Per servire la pagina via http (servono le richieste a pezzi) c'è `docs/propost
      - Falla solo se la tabella del punto 1 mostra che serve, e dillo nel riepilogo. Se la fai, aggiungi i file all'elenco e i pesi alla tabella.
    - **Play rifiutato:** se `play()` è rifiutato (Safari con «Risparmio energetico», per esempio), resta la tavola come oggi, ma con il motivo giusto.
    - **Resta uguale:**
-     - il comportamento con riduci movimento, risparmio dati, `film=no` e «arrivi da un'altra pagina»;
+     - il comportamento con risparmio dati, `film=no` e «arrivi da un'altra pagina» (riduci movimento invece cambia: punto 5);
      - il tasto «Ferma il filmato» e il passaggio alla foto finale; «Rivedi il video» cambia solo nel testo, come al punto 4.
 4. **«Guarda il video» al posto di «Rivedi il video» quando non l'hai visto** (aggiunto il 15 dicembre 2026 su richiesta del cliente).
 
-   Il cliente vuole che chi ha «Riduci movimento» o «Risparmio energetico» possa vedere il filmato lo stesso. Non lo facciamo partire da solo:
-   - con «Riduci movimento» non si forza, per rispetto di chi lo ha scelto (regola del progetto);
-   - con «Risparmio energetico» lo blocca il browser e non si può aggirare.
-
-   Lo facciamo partire con un tocco. Il tasto `.rivedi` esiste già e compare quando il filmato non parte; un clic lo fa partire, perché il clic della persona sblocca il browser.
+   Con «Risparmio energetico» Safari blocca i video che partono da soli e non si può aggirare: lì il filmato parte con un tocco. Il tasto `.rivedi` esiste già e compare quando il filmato non parte; un clic lo fa partire, perché il clic della persona sblocca il browser.
 
    Da cambiare:
    - in `sito.js`, il testo dello `<span>` dentro `.rivedi` è «Guarda il video» se in questa sessione il filmato non è mai arrivato in fondo;
    - per ricordarlo, segna in `sessionStorage` una chiave `sd-film-visto` quando il filmato finisce normalmente;
    - quando la chiave c'è, il testo è «Rivedi il video», come oggi.
 
-   Vale anche per l'arrivo da un'altra pagina del sito. Con «Riduci movimento», il clic su «Guarda il video» fa partire il filmato: è una scelta della persona.
+   Vale anche per l'arrivo da un'altra pagina del sito e per risparmio dati e `film=no`.
 
    Controllo:
-   - `reducedMotion: 'reduce'`: compare «Guarda il video», il clic lo fa partire e alla fine compare «Rivedi il video»;
+   - `?film=no`: compare «Guarda il video», il clic lo fa partire e alla fine compare «Rivedi il video»;
    - play rifiutato al primo tentativo: compare «Guarda il video».
-5. Commenti in italiano semplice, senza nominare l'intelligenza artificiale né come è fatto il sito. Nessuna libreria esterna.
+5. **«Riduci movimento» non ferma più i video** (decisione del cliente, 15 dicembre 2026: «è una parte fondamentale del sito, anche i video che vanno nelle sezioni Immobiliare e Progettazione»). Con `prefers-reduced-motion: reduce`:
+   - **home:** il logo che si disegna, il filmato di apertura e i video piccoli dei riquadri (sul computer) si comportano esattamente come senza. Quindi:
+     - lo script in testa (`genera.py`) mette `intro-on` anche con riduci movimento;
+     - `menoMoto` non salta più né il filmato né i video piccoli;
+     - la regola di `base.css` che spegne tutte le animazioni e le transizioni non deve toccare il logo d'apertura (`#intro` e figli), il filmato (`video.film`, `.didas`) e il passaggio alla tavola, altrimenti il logo resta fermo e poi salta. Le altre animazioni della pagina restano spente come oggi.
+   - **Immobiliare e Progettazione:** il video in alto parte da solo come senza riduci movimento (niente `senza-video` per `poco`).
+   - **Restano:**
+     - il tasto «Ferma il filmato» / «Ferma il video» (WCAG 2.2.2);
+     - il salto con risparmio dati e con `?film=no`;
+     - lo scorrimento morbido spento.
+   - Nei commenti scrivi che è una scelta del cliente del 15 dicembre 2026.
+
+   Controllo: con `reducedMotion: 'reduce'` di Playwright, a 1440 e a 390:
+   - nella home il logo si disegna e vola, il filmato parte e arriva in fondo;
+   - a 1440 i video piccoli partono quando i riquadri si vedono;
+   - su `immobiliare.html` e `progettazione.html` il video in alto gira e il tasto lo ferma.
+6. Commenti in italiano semplice, senza nominare l'intelligenza artificiale né come è fatto il sito. Nessuna libreria esterna.
 
 ## Criteri di accettazione
 
@@ -138,7 +156,6 @@ Per servire la pagina via http (servono le richieste a pezzi) c'è `docs/propost
 - [ ] Con `?film=perche` la scritta compare con il motivo giusto in almeno questi casi:
   - finito normalmente;
   - `film=no` insieme a `film=perche`;
-  - riduci movimento (con `reducedMotion: 'reduce'` di Playwright);
   - non arrivato in tempo (rete lentissima, 1 Mbit/s);
   - play rifiutato (forzalo nello script di prova, per esempio sostituendo `HTMLMediaElement.prototype.play` con una funzione che rifiuta).
 
@@ -160,6 +177,6 @@ Nel riepilogo metti:
 
 ## Fuori perimetro
 
-- Non cambiare `home.css`, `sito.css`, `genera.py`, `home.html`, `vercel.json`.
+- Non cambiare `home.css`, `sito.css`, `vercel.json`. `genera.py`, `base.css` e le pagine solo come al punto 5.
 - Non rifare il montaggio né i file v8 pieni.
 - Niente git.
